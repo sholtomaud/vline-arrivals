@@ -81,3 +81,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Coach stops named by their town (GTFS 'Street/Cross Street (Town)'); more name cases in this PR's new test_gtfs.py and fixture make_gtfs.py. No test that exists on main changed.
 - **Previous Attestation:** `d2f809af61b70359601e8d30dba16ba95f33a1d2b115682a34562f6d90c0e2f8`
 - **Attestation SHA-256:** `395c5a38e591901f322427d4b788671f878d56843c7c6b10a9d3b691617590dd`
+
+## 2026-12-04T08:27:28Z — `61d8f58` (PASS)
+
+- **Commit:** `61d8f58`
+- **Timestamp:** `2026-12-04T08:27:28Z`
+- **Proof Lock Root SHA-256:** `f70a2c5109ad3a1227da16a23ee4cb8838a95fa49a1c31873c58751bea30a554`
+- **Verdict:** `PASS`
+- **Summary:** Address-only GTFS stop names lose the house number; report names each change's route. Cases added to this PR's new test_gtfs.py. No test that exists on main changed.
+- **Previous Attestation:** `395c5a38e591901f322427d4b788671f878d56843c7c6b10a9d3b691617590dd`
+- **Attestation SHA-256:** `5e5b6f285e1dc7fd20f2579318b2ec87cfdd92393f083f2df0f91ea9ddfe77c4`

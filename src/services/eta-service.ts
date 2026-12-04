@@ -60,6 +60,8 @@ export interface Timetable {
 
 export interface Change {
   station: string;
+  /** The timetable (route) of the service changed to. */
+  source?: string;
   /** Arrival of the first service at the change station. */
   arr: number;
   /** Departure of the connecting service. */
@@ -284,6 +286,7 @@ function search(
       arr: rides[i].alight.arr,
       dep: r.board.dep,
       mode: net.trips[r.trip].mode,
+      source: net.trips[r.trip].entry?.title,
     }));
     out.push({
       dep: rides[0].board.dep,

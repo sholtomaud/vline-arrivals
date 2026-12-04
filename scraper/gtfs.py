@@ -49,6 +49,8 @@ def clean_stop_name(name: str) -> str:
         n = town
     else:
         n = parts[0] if parts else name
+        # An address with no town ('85 Franklin St'): the street is the best name there is.
+        n = re.sub(r"^\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\s+", "", n)
     n = re.sub(r"\s+", " ", n).strip(" -")
     return n or name.strip()
 
