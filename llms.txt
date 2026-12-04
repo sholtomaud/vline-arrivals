@@ -1,0 +1,10 @@
+# sholtomaud/vline-arrivals
+
+> V/Line Arrivals: estimates when you'll get home on V/Line from the published timetables.
+
+## Data
+
+- [Timetable index](https://sholtomaud.github.io/vline-arrivals/data/index.json): every scraped timetable, its PDF sha256 and validity dates.
+- Parsed timetables: https://sholtomaud.github.io/vline-arrivals/data/timetables/<id>.json (ids from the index).
+
+- [Agentic Uplift control plane](https://sholtomaud.github.io/vline-arrivals/dashboard/llms.txt): its JSON endpoints, their schemas, and how to read them.
