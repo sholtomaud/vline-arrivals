@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "207f42a7312a8f846be11e1b3767b6845ba1abb90abac5438709c643aa0f947d",
+  "rootSha256": "965e6952e1bdd59fb6cb967f2198fc33eb8700afae60891ecd39b3478537b4ba",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -52,6 +52,11 @@
       "path": "e2e/share.spec.js",
       "zone": "tests",
       "sha256": "33338ad2c74371719cf3106211864cd29e1345f297a55352eef4906f96b396a8"
+    },
+    {
+      "path": "e2e/text.spec.js",
+      "zone": "tests",
+      "sha256": "becebaf174a4ebb48bd59cbd57507bf8b2f95eda87f082666a9c846d926e7da7"
     },
     {
       "path": "package.json#scripts",
@@ -142,6 +147,11 @@
       "path": "src/services/share-service.test.ts",
       "zone": "tests",
       "sha256": "919e4244998691fb573ae9e03e0026e070a9e2fcd225e95870b87d45e77cdaa8"
+    },
+    {
+      "path": "src/services/text-message.test.ts",
+      "zone": "tests",
+      "sha256": "3eea4f689abd410e503f592c92bb9fbb5f6bc43f23953babc15b25ac6a4cbf8e"
     },
     {
       "path": "tsconfig.json",

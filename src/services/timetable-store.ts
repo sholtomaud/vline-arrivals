@@ -21,6 +21,9 @@ export interface Settings {
   home: string;
   /** Optional first name, shown in ETAs you share. */
   name?: string;
+  /** Who to text when you leave, and their mobile number. */
+  contactName?: string;
+  contactTel?: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {

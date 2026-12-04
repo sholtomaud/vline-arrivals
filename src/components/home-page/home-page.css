@@ -250,3 +250,56 @@
   color: var(--boba-text-muted);
   text-align: right;
 }
+
+:host .trip-form .contact {
+  grid-column: 1 / span 2;
+  border: 0;
+  padding: 0;
+  margin: 0.25rem 0 0;
+  min-width: 0;
+}
+:host .contact legend {
+  font-size: 0.8rem;
+  color: var(--boba-text-muted);
+  margin-bottom: 0.35rem;
+}
+:host .contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+/* With someone to text, texting them is the main action, on its own row. */
+:host .actions:has(.text:not([hidden])) {
+  grid-auto-flow: row;
+  grid-template-columns: 1fr 1fr;
+}
+:host .text {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.9rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  background: #15803d;
+  border-radius: 0.8rem;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+:host .text[hidden] {
+  display: none;
+}
+:host .actions:has(.text:not([hidden])) .share {
+  min-height: 3rem;
+  font-size: 0.95rem;
+}
+:host .contact-row .field {
+  grid-column: auto;
+}
+/* The bottom bar is taller with the text button: keep the page clear of it. */
+:host .page:has(.text:not([hidden])) {
+  padding-bottom: calc(10.5rem + env(safe-area-inset-bottom));
+}

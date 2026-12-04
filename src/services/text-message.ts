@@ -1,0 +1,60 @@
+/**
+ * "Text Mum: ETA 19:36": a short text, opened in the phone's Messages app
+ * with the number and body filled in. A web app can't send the text itself;
+ * the person taps Send. No DOM here, so it is unit-tested with `node --test`.
+ */
+import { formatTime, type Estimate } from './eta-service.ts';
+
+/** "Leaving now 🚆 ETA Wendouree 19:36" */
+export function textMessage(home: string, est: Estimate): string {
+  return `Leaving now 🚆 ETA ${home} ${formatTime(est.eta)}`;
+}
+
+/** A number a dialler accepts (digits, a leading +), or null if it can't be a phone number. */
+export function cleanTel(input: string): string | null {
+  const plus = input.trim().startsWith('+');
+  const digits = input.replace(/\D/g, '');
+  if (digits.length < 6 || digits.length > 15) return null;
+  return (plus ? '+' : '') + digits;
+}
+
+/**
+ * The sms: link. "?&body=" is read correctly by both Android ("?body=") and
+ * iOS ("&body="). Null if the number isn't usable.
+ */
+export function smsHref(tel: string, body: string): string | null {
+  const number = cleanTel(tel);
+  return number ? `sms:${number}?&body=${encodeURIComponent(body)}` : null;
+}
+
+interface ContactsManager {
+  select(
+    props: string[],
+    options?: { multiple?: boolean }
+  ): Promise<{ name?: string[]; tel?: string[] }[]>;
+}
+
+/** The phone's own contact picker (Chrome on Android); undefined where there isn't one. */
+export function contactPicker(
+  nav: Navigator = navigator
+): ContactsManager | undefined {
+  const contacts = (nav as Navigator & { contacts?: ContactsManager }).contacts;
+  return contacts && typeof contacts.select === 'function'
+    ? contacts
+    : undefined;
+}
+
+/** Asks the person to choose one contact; null if they cancel or it has no number. */
+export async function chooseContact(
+  nav: Navigator = navigator
+): Promise<{ name: string; tel: string } | null> {
+  const picker = contactPicker(nav);
+  if (!picker) return null;
+  const [contact] = await picker.select(['name', 'tel'], { multiple: false });
+  const tel = contact?.tel?.find((t) => cleanTel(t));
+  if (!tel) return null;
+  return {
+    name: (contact.name?.[0] ?? '').trim().split(/\s+/)[0] || 'them',
+    tel,
+  };
+}

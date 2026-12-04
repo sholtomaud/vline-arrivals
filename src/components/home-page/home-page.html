@@ -37,6 +37,20 @@
         <span>Your first name <em>(optional, shown when you share your ETA)</em></span>
         <input name="firstName" autocomplete="given-name" maxlength="30" enterkeyhint="done" />
       </label>
+      <fieldset class="contact">
+        <legend>Text someone when you leave <em>(optional, kept on this phone only)</em></legend>
+        <div class="contact-row">
+          <label class="field">
+            <span>Name</span>
+            <input name="contactName" autocomplete="off" maxlength="30" placeholder="Mum" />
+          </label>
+          <label class="field">
+            <span>Mobile</span>
+            <input name="contactTel" type="tel" inputmode="tel" autocomplete="off" maxlength="20" />
+          </label>
+        </div>
+        <button type="button" data-pick-contact class="chip" hidden>📇 Choose contact</button>
+      </fieldset>
       <datalist id="stations"></datalist>
     </form>
     <p class="hint" data-saved>Saved on this device as your defaults.</p>
@@ -63,6 +77,7 @@
   <div class="action-bar">
     <p data-share-status class="share-status" role="status" hidden></p>
     <div class="actions">
+      <a data-text class="text" hidden>💬 Text</a>
       <button type="button" data-share class="share" hidden>📤 Share my ETA</button>
       <button type="button" data-depart class="depart">🚆 I'm departing now</button>
     </div>

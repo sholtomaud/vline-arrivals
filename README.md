@@ -46,6 +46,16 @@ from the timetable:
 The trip is remembered on the device until you clear it (or until the
 next morning).
 
+## Text Mum: ETA 19:36
+
+Save someone to text when you leave: their name and mobile number, kept on
+your phone only. On Android (Chrome), **Choose contact** opens the phone's own
+contact picker, which hands the app just that one name and number; on iPhone
+you type the number once. After **I'm departing now**, the bottom bar shows
+**💬 Text Mum: ETA 19:36**: one tap opens Messages addressed to them with
+"Leaving now 🚆 ETA Wendouree 19:36" ready, and you tap Send. (A web app can't
+send a text by itself.)
+
 ## Share my ETA
 
 After pressing **I'm departing now**, tap **Share my ETA**. Your phone's share
