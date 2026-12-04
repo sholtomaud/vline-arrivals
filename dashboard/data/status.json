@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:10:38Z",
+  "generated_at": "2026-12-04T07:18:03Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47287076406",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47288075109",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 100,
@@ -22,8 +22,8 @@
       "Python",
       "TypeScript"
     ],
-    "file_count": 68,
-    "test_file_count": 8,
+    "file_count": 107,
+    "test_file_count": 10,
     "zero_runtime_deps": true
   },
   "issues": {
@@ -38,7 +38,7 @@
     "agent_resolution_share": null
   },
   "pulls": {
-    "open": 0,
+    "open": 4,
     "merged": 0,
     "open_agent_prs": 0,
     "merged_agent_prs": 0,
@@ -55,14 +55,14 @@
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
     "issues_sampled": 0,
-    "pulls_sampled": 0,
-    "commits_sampled": 1,
+    "pulls_sampled": 4,
+    "commits_sampled": 2,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 0,
-    "passing_runs": 0,
-    "pass_rate": null,
+    "total_runs": 7,
+    "passing_runs": 7,
+    "pass_rate": 1,
     "failing_workflows": []
   },
   "delivery": {
@@ -74,10 +74,10 @@
   "readiness": {
     "score": 100,
     "autonomy": "autonomous-ready",
-    "passed": 22,
+    "passed": 23,
     "improve": 0,
     "missing": 0,
-    "waiting": 4,
+    "waiting": 3,
     "total": 26,
     "blockers": [],
     "groups": [
@@ -90,7 +90,7 @@
       {
         "group": "Code and CI",
         "score": 100,
-        "passed": 3,
+        "passed": 4,
         "total": 5
       },
       {
@@ -121,11 +121,11 @@
   },
   "proof": {
     "ok": true,
-    "root_sha256": "955b2bf9c632b9d2039529e14b887fe8242972621d06b16ae0f370e8038c3bb5",
-    "locked_files": 19,
+    "root_sha256": "f2248efeca4ceb4040fe1e75b7b8e5f1248976df33cac0c42833c090bb7016e6",
+    "locked_files": 21,
     "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 1
+    "changelog_entries": 2
   },
   "endpoints": {
     "status": "data/status.json",

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:10:38Z",
+  "generated_at": "2026-12-04T07:18:03Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "readiness": {
     "score": 100,
     "autonomy": "autonomous-ready",
-    "passed": 22,
+    "passed": 23,
     "improve": 0,
     "missing": 0,
-    "waiting": 4,
+    "waiting": 3,
     "total": 26,
     "blockers": [],
     "groups": [
@@ -22,7 +22,7 @@
       {
         "group": "Code and CI",
         "score": 100,
-        "passed": 3,
+        "passed": 4,
         "total": 5
       },
       {
@@ -130,7 +130,7 @@
       "impact": "high",
       "blocks_autonomy": true,
       "status": "pass",
-      "evidence": "Found 8 automated test file(s) across 68 repository files.",
+      "evidence": "Found 10 automated test file(s) across 107 repository files.",
       "why": "Autonomous edits without automated tests cannot be verified deterministically.",
       "recommendation": "",
       "verify_command": "npm test",
@@ -177,8 +177,8 @@
       "kind": "habit",
       "impact": "high",
       "blocks_autonomy": false,
-      "status": "waiting",
-      "evidence": "Waiting for GitHub Actions run history.",
+      "status": "pass",
+      "evidence": "Pass rate 100%; failing now: none.",
       "why": "Agents operating on a red default branch compound failures instead of converging.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.ci --repo .",
