@@ -32,7 +32,7 @@ from datetime import date, timedelta
 import pdfplumber
 
 # Bump when parsing changes, so the next scrape re-parses every timetable once.
-PARSER_VERSION = 2
+PARSER_VERSION = 3
 
 SERVICE_WORDS = {"TRAIN", "COACH", "BUS"}
 TIME_RE = re.compile(r"^(\d{1,2})[.:](\d{2})([a-zA-Z*]*)$")
@@ -207,6 +207,26 @@ def clean_label(text: str) -> tuple[str, str | None]:
     return name, kind
 
 
+def is_mode_header(ln: Line) -> bool:
+    return sum(w["text"].upper() in SERVICE_WORDS for w in ln.words) >= 2
+
+
+def is_info_header(ln: Line) -> bool:
+    """A "Service Information" row with an entry per column (G, B, A, ...)."""
+    return ln.text.lower().startswith("service information") and len(ln.words) - 2 >= 2
+
+
+def find_headers(lines: list[Line]) -> list[int]:
+    """TRAIN/COACH rows; or, in timetables without one, the Service Information row."""
+    out = []
+    for i, ln in enumerate(lines):
+        if is_mode_header(ln):
+            out.append(i)
+        elif is_info_header(ln) and not (out and out[-1] >= i - 2 and is_mode_header(lines[out[-1]])):
+            out.append(i)
+    return out
+
+
 def day_labels(lines: list[Line], header: Line) -> list[Label]:
     """Phrases with day information on the (up to two) lines just above a header."""
     out: list[Label] = []
@@ -230,8 +250,7 @@ def parse_pdf(data: bytes, year: int | None = None, base_month: int | None = Non
         for page in pdf.pages:
             words = page.extract_words(extra_attrs=["size"], keep_blank_chars=False)
             lines = group_lines(words)
-            headers = [i for i, ln in enumerate(lines)
-                       if sum(w["text"].upper() in SERVICE_WORDS for w in ln.words) >= 2]
+            headers = find_headers(lines)
             body_size = sorted(ln.size for ln in lines)[len(lines) // 2] if lines else 0
             for n, h in enumerate(headers):
                 start = headers[n - 1] + 1 if n else 0
@@ -258,6 +277,10 @@ def parse_table(header: Line, rows: list[Line], labels: list[Label] | None = Non
                 inherited: str | None = None, year: int | None = None, base_month: int | None = None,
                 body_size: float = 0.0) -> dict:
     cols = sorted((w for w in header.words if w["text"].upper() in SERVICE_WORDS), key=lambda w: w["x0"])
+    info_header = not cols
+    if info_header:  # "Service Information G B G ...": every entry after the label is a column
+        label_end = max(w["x1"] for w in header.words if w["text"].lower() in ("service", "information"))
+        cols = sorted((w for w in header.words if w["x0"] > label_end), key=lambda w: w["x0"])
     centers = [(w["x0"] + w["x1"]) / 2 for w in cols]
     gap = (centers[-1] - centers[0]) / max(len(centers) - 1, 1)
     bounds = [centers[0] - gap / 2] + [(a + b) / 2 for a, b in zip(centers, centers[1:])] + [centers[-1] + gap / 2]
@@ -289,7 +312,8 @@ def parse_table(header: Line, rows: list[Line], labels: list[Label] | None = Non
         col_days.append(days or parse_days("", year))
         col_label.append(" · ".join(x for x in [bar_text, code.text if code else None] if x) or "Every day")
 
-    services = [{"mode": w["text"].upper(), "note": None, "dayLabel": col_label[i], "days": col_days[i], "stops": []}
+    services = [{"mode": "TRAIN" if info_header else w["text"].upper(), "note": w["text"] if info_header else None,
+                 "dayLabel": col_label[i], "days": col_days[i], "stops": []}
                 for i, w in enumerate(cols)]
     stations: list[str] = []
     last_minutes = [None] * len(cols)

@@ -31,3 +31,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Parser v2 from the first real scrape: side-by-side day blocks, column day codes, date ranges; ETA: per-service days, temporary timetables win when they cover the trip, one change (train + replacement coach). Fixture JSON regenerated for per-service days and the new temporary fixture sealed; tests only added to existing files (eta-service.test.ts, test_parse.py, app.spec.js), none removed or loosened.
 - **Previous Attestation:** `3079bb64ae92d98d7102a96201b36d5a8b502fea85f23acb491a863d6e226670`
 - **Attestation SHA-256:** `18659e7025a044e4bac2b6cd1d9b02925f43c13ce79b1c42c1134f21fead6a05`
+
+## 2026-12-04T07:29:27Z — `a4cc0fa` (PASS)
+
+- **Commit:** `a4cc0fa`
+- **Timestamp:** `2026-12-04T07:29:27Z`
+- **Proof Lock Root SHA-256:** `c50267bc50bf97a6de6422b5bf50506091583fb9673030659fc505a5965ef635`
+- **Verdict:** `PASS`
+- **Summary:** Parser v3: timetables without a TRAIN/COACH row take their columns from the Service Information row (Deer Park via Ardeer). New fixture builder and test added; existing tests unchanged apart from new imports and an added test class.
+- **Previous Attestation:** `18659e7025a044e4bac2b6cd1d9b02925f43c13ce79b1c42c1134f21fead6a05`
+- **Attestation SHA-256:** `c2a6f1352a2294a18ce2fa4787338f5deb972282a016e4ffaa67f2b3eaba9354`

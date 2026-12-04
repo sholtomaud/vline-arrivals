@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "1fcebfd23367f575f77fb6cd6215385096d21a0713ab10cddbb6e41b6895b898",
+  "rootSha256": "c50267bc50bf97a6de6422b5bf50506091583fb9673030659fc505a5965ef635",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -61,12 +61,12 @@
     {
       "path": "scraper/tests/make_fixture.py",
       "zone": "tests",
-      "sha256": "2ade62d74138386268693a072ac58bb9c207f090422b63fcc64e734a82d23b58"
+      "sha256": "98409475866df49640ae21c7efbc80583dd3baff4c8665e962fbf4857a57b683"
     },
     {
       "path": "scraper/tests/test_parse.py",
       "zone": "tests",
-      "sha256": "dbdd25262d191c6036b41885fabd352c6426fddc016db16ae0d5f47a4a905068"
+      "sha256": "c6a6506682a1c7755f7bc103b475426ddc3be4ac25bc0d1b1cafdeae0b1003eb"
     },
     {
       "path": "scraper/tests/test_scrape.py",

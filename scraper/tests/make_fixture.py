@@ -60,7 +60,16 @@ TEMP_DOWN = [
 ]
 
 
-def table(c, top, day, rows, notes=None, title=None, bars=None, codes=None, modes=None):
+DEER_PARK = [
+    ("SOUTHERN CROSS", "dep", "04.46 05.13 05.33 05.51"),
+    ("Footscray", "", "04.54u 05.21u 05.41u 05.59u"),
+    ("Sunshine", "", "04.59u 05.26u 05.46u 06.04u"),
+    ("Ardeer", "", "– 05.30 – 06.08"),
+    ("DEER PARK", "arr", "05.04 05.33 05.51 06.11"),
+]
+
+
+def table(c, top, day, rows, notes=None, title=None, bars=None, codes=None, modes=None, mode_row=True):
     n = len(rows[0][2].split())
     x0, colw, label_w = 50, 62, 210
     if title:
@@ -85,10 +94,11 @@ def table(c, top, day, rows, notes=None, title=None, bars=None, codes=None, mode
             c.drawRightString(x0 + label_w + (i + 1) * colw - 4, top, code)
     top -= 20
     c.setFont("Helvetica-Bold", 9)
-    c.drawString(x0, top, "Service")
-    for i in range(n):
-        c.drawRightString(x0 + label_w + (i + 1) * colw - 4, top, (modes or ["TRAIN"] * n)[i])
-    top -= 13
+    if mode_row:
+        c.drawString(x0, top, "Service")
+        for i in range(n):
+            c.drawRightString(x0 + label_w + (i + 1) * colw - 4, top, (modes or ["TRAIN"] * n)[i])
+        top -= 13
     c.drawString(x0, top, "Service Information")
     for i, note in (notes or {}).items():
         c.drawRightString(x0 + label_w + (i + 1) * colw - 4, top, note)
@@ -121,6 +131,17 @@ def build(path):
     c.showPage()
     table(c, 520, None, SIDE_BY_SIDE, title=("Melbourne to Ballarat", "late and weekend"),
           bars=[(0, "Monday to Friday continued"), (3, "Saturday")], codes={2: "Fri"})
+    c.showPage()
+    c.save()
+
+
+def build_info_header(path):
+    """Like the Deer Park timetable: no TRAIN row, columns marked only by Service Information letters."""
+    c = canvas.Canvas(str(path), pagesize=A4)
+    c.setFont("Helvetica-Bold", 28)
+    c.drawString(36, 790, "Deer Park via Ardeer")
+    table(c, 740, "Monday to Friday", DEER_PARK, title=("Melbourne to Deer Park", ""),
+          notes={0: "G", 1: "B", 2: "G", 3: "B"}, mode_row=False)
     c.showPage()
     c.save()
 

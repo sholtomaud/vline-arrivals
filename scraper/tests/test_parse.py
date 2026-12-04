@@ -7,7 +7,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 
-from make_fixture import build, build_temporary  # noqa: E402
+from make_fixture import build, build_info_header, build_temporary  # noqa: E402
 from parse_pdf import parse_dates, parse_days, parse_pdf  # noqa: E402
 from scrape import describe  # noqa: E402
 
@@ -104,6 +104,22 @@ class Temporary(unittest.TestCase):
         self.assertEqual([s["mode"] for s in t["services"]], ["TRAIN", "COACH", "TRAIN", "COACH"])
         coach = t["services"][1]
         self.assertEqual([t["stations"][s[0]] for s in coach["stops"]], ["Ballarat", "Wendouree"])
+
+
+class InfoHeader(unittest.TestCase):
+    def test_columns_from_service_information_row(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "dp.pdf"
+            build_info_header(path)
+            tables = parse_pdf(path.read_bytes(), 2026, 8)
+        self.assertEqual(len(tables), 1)
+        t = tables[0]
+        self.assertEqual([s["note"] for s in t["services"]], ["G", "B", "G", "B"])
+        self.assertEqual(t["stations"][-1], "Deer Park")
+        dp = t["stations"].index("Deer Park")
+        self.assertEqual([next(st[1] for st in s["stops"] if st[0] == dp) for s in t["services"]],
+                         [304, 333, 351, 371])
+        self.assertEqual(t["days"]["weekdays"], [0, 1, 2, 3, 4])
 
 
 class Helpers(unittest.TestCase):
