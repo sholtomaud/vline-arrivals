@@ -79,9 +79,16 @@ class Build(unittest.TestCase):
         self.assertEqual(next(s for s in regular["stops"] if s[0] == fy)[3], "u")
         self.assertEqual(next(s for s in regular["stops"] if s[0] == wen), [wen, 1143, 1143, "d"])
 
+    def test_unnamed_stops_take_the_nearest_town(self):
+        stations = self.routes["gtfs-5-5-AB"]["stations"]
+        self.assertIn("Nathalia", stations)
+        self.assertIn("Goroke", stations)
+        self.assertNotIn("General Store", stations)
+
     def test_coach_bays_merge_and_past_midnight(self):
         t = self.routes["gtfs-5-5-AB"]["tables"][0]
-        c1, c2 = t["services"]
+        c1 = next(s for s in t["services"] if s["stops"][0][1] == 600)
+        c2 = next(s for s in t["services"] if s["stops"][0][2] == 23 * 60 + 50)
         self.assertEqual([t["stations"][s[0]] for s in c1["stops"]], ["Ballarat", "Apollo Bay"])
         self.assertEqual(c1["stops"][0][1:3], [600, 605])
         self.assertEqual(c2["stops"][-1][1], 26 * 60 + 40)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "f70a2c5109ad3a1227da16a23ee4cb8838a95fa49a1c31873c58751bea30a554",
+  "rootSha256": "0677f0f52bc9679a452e579df0b6bcdde9406bf67eed25a7cb350e7f639e454f",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -71,12 +71,12 @@
     {
       "path": "scraper/tests/make_gtfs.py",
       "zone": "tests",
-      "sha256": "ca77d8c56c225623d306e72087ff03fde103b0f8190bcba85fa6cce13b1ce608"
+      "sha256": "dc05a11511ff59138cded9400b2b688e1e86e6e40ea369eac53407598b89690b"
     },
     {
       "path": "scraper/tests/test_gtfs.py",
       "zone": "tests",
-      "sha256": "677913422edd1563048c2e3fcc881ad7ac4b2c422d8b3441330b4dd047b30c4d"
+      "sha256": "404b00b99f7fbeca2d0b6b2760b13b6f8a1869e1ffe4b5eb365308cfef2d75c9"
     },
     {
       "path": "scraper/tests/test_parse.py",
@@ -131,7 +131,7 @@
     {
       "path": "src/services/gtfs-sources.test.ts",
       "zone": "tests",
-      "sha256": "88b881f6638148e520f97169aebc84a0df03cb9d952952bea58bbe59838d66ac"
+      "sha256": "9a469ddad165b08d10540ffdcef4ee43e4b2d9183d2056eb84389663d9aa7dce"
     },
     {
       "path": "src/services/share-service.test.ts",

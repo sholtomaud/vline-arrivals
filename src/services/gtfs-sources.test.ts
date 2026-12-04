@@ -244,3 +244,13 @@ test('a change needs somewhere you can get off and on', () => {
     0
   );
 });
+
+test('stops with the same generic name in different towns are not one place', () => {
+  // A 07:00 coach to Nathalia's "General Store" and a 09:30 one from Goroke's
+  // must not make a Ballarat - Apollo Bay journey.
+  const list = journeysOn(gtfs, 'Ballarat', 'Apollo Bay', day('2026-12-07', 0));
+  assert.deepEqual(
+    list.map((j) => formatTime(j.dep)),
+    ['10:05', '23:50']
+  );
+});

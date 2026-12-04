@@ -18,6 +18,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import re
 import zipfile
 from datetime import date, timedelta
@@ -26,6 +27,11 @@ FOLDERS = {"1": "TRAIN", "5": "COACH"}
 # Cleaned names that still look odd, with the stop name they came from (for the scraper check).
 ODD_NAMES: dict[str, str] = {}
 WEEKDAY_COLUMNS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+
+def has_place(name: str) -> bool:
+    """Does a GTFS stop name say where it is (a station, or a town in brackets)?"""
+    return bool(re.search(r"\(([^)]*)\)\s*$", name) or re.search(r"\bstation\b", name, re.I))
 
 
 def clean_stop_name(name: str) -> str:
@@ -127,18 +133,59 @@ def _iso(yyyymmdd: str) -> str:
     return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
 
 
-def build_routes(feed: Feed, mode: str, start: date, end: date) -> list[dict]:
+def _coords(row: dict) -> tuple[float, float] | None:
+    try:
+        return float(row["stop_lat"]), float(row["stop_lon"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    lat = math.radians((a[0] + b[0]) / 2)
+    return 111.2 * math.hypot(a[0] - b[0], (a[1] - b[1]) * math.cos(lat))
+
+
+class Places:
+    """Names stops by place. A stop whose name doesn't say where it is
+    ("General Store") takes the name of the nearest stop that does, so stops
+    with the same generic name in different towns never become one place."""
+
+    def __init__(self, feeds: dict[str, Feed], within_km: float = 15.0):
+        self.within_km = within_km
+        self.named: list[tuple[tuple[float, float], str]] = []
+        for feed in feeds.values():
+            for r in feed.rows("stops.txt"):
+                where = _coords(r)
+                if where and has_place(r["stop_name"]):
+                    self.named.append((where, clean_stop_name(r["stop_name"])))
+
+    def name(self, row: dict) -> str:
+        raw = row.get("stop_name", "")
+        if has_place(raw):
+            return clean_stop_name(raw)
+        where = _coords(row)
+        if where and self.named:
+            dist, near = min((_km(where, p), n) for p, n in self.named)
+            if dist <= self.within_km:
+                return near
+        clean = clean_stop_name(raw)
+        ODD_NAMES[clean] = raw
+        return clean
+
+
+def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places | None = None) -> list[dict]:
     """One timetable per route: {route_id, title, tables}."""
     calendars = service_dates(feed, start, end)
     stops = {r["stop_id"]: r for r in feed.rows("stops.txt")}
+    places = places or Places({"_": feed})
 
     def stop_name(stop_id: str) -> str:
         s = stops.get(stop_id, {})
         parent = stops.get(s.get("parent_station") or "")
-        raw = (parent or s).get("stop_name", stop_id)
-        clean = clean_stop_name(raw)
+        row = parent or s or {"stop_name": stop_id}
+        clean = places.name(row)
         if re.search(r"\d", clean) or len(clean) > 40:
-            ODD_NAMES[clean] = raw
+            ODD_NAMES[clean] = row.get("stop_name", stop_id)
         return clean
 
     def is_replacement(stop_id: str) -> bool:
@@ -220,9 +267,11 @@ def build_routes(feed: Feed, mode: str, start: date, end: date) -> list[dict]:
 def build(zip_bytes: bytes, start: date, end: date) -> list[dict]:
     """Routes for every wanted folder: [{id, title, mode, tables, stations}]."""
     out = []
-    for folder, feed in open_folders(zip_bytes).items():
+    feeds = open_folders(zip_bytes)
+    places = Places(feeds)
+    for folder, feed in feeds.items():
         mode = FOLDERS[folder]
-        for route in build_routes(feed, mode, start, end):
+        for route in build_routes(feed, mode, start, end, places):
             rid = re.sub(r"[^A-Za-z0-9_-]+", "-", route["route_id"]).strip("-")
             stations = sorted({s for t in route["tables"] for s in t["stations"]})
             out.append({

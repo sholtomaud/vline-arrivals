@@ -6,7 +6,9 @@ Coach) holds its text files directly; the real feed's layout has varied.
 Trains: the 17:38 Southern Cross - Wendouree runs on weekdays, except during
 works on Mon 30 Nov - Fri 4 Dec 2026, when a train runs to Ballarat and a
 replacement bus (stops with platform_code R-Bus) continues to Wendouree.
-Coach: Ballarat (two bays) to Apollo Bay daily, plus a late one past midnight.
+Coach: Ballarat (two bays) to Apollo Bay daily, plus a late one past midnight,
+and two trips that each use a stop called only "General Store", in towns
+330 km apart.
 """
 
 import csv
@@ -82,11 +84,16 @@ TRAIN = {
 
 COACH = {
     "stops.txt": [
-        ["stop_id", "stop_name", "parent_station", "platform_code"],
-        ["c1", "Ballarat Railway Station/Lydiard St North (Ballarat Central)", "", ""],
-        ["c2", "Ballarat Railway Station/Bay 2 (Ballarat Central)", "", ""],
-        ["c4", "Doveton St/Mair St (Ballarat Central)", "", ""],
-        ["c3", "Apollo Bay/Great Ocean Rd (Apollo Bay)", "", ""],
+        ["stop_id", "stop_name", "parent_station", "platform_code", "stop_lat", "stop_lon"],
+        ["c1", "Ballarat Railway Station/Lydiard St North (Ballarat Central)", "", "", "-37.559", "143.860"],
+        ["c2", "Ballarat Railway Station/Bay 2 (Ballarat Central)", "", "", "-37.559", "143.861"],
+        ["c4", "Doveton St/Mair St (Ballarat Central)", "", "", "-37.563", "143.852"],
+        ["c3", "Apollo Bay/Great Ocean Rd (Apollo Bay)", "", "", "-38.757", "143.669"],
+        # Two stops named only "General Store", 330 km apart: they must not become one place.
+        ["c5", "Blake St/Bromley St (Nathalia)", "", "", "-36.057", "145.204"],
+        ["c6", "General Store", "", "", "-36.060", "145.210"],
+        ["c7", "Main St/Natimuk Rd (Goroke)", "", "", "-36.718", "141.471"],
+        ["c8", "General Store", "", "", "-36.720", "141.480"],
     ],
     "routes.txt": [
         ["route_id", "route_short_name", "route_long_name", "route_type"],
@@ -101,6 +108,8 @@ COACH = {
         ["route_id", "service_id", "trip_id", "trip_headsign", "direction_id"],
         ["5-AB", "DAILY", "C1", "Apollo Bay", "0"],
         ["5-AB", "DAILY", "C2", "Apollo Bay", "0"],
+        ["5-AB", "DAILY", "C3", "Nathalia", "0"],
+        ["5-AB", "DAILY", "C4", "Apollo Bay", "0"],
     ],
     "stop_times.txt": [
         ["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence", "pickup_type", "drop_off_type"],
@@ -109,6 +118,10 @@ COACH = {
         ["C1", "13:00:00", "13:00:00", "c3", "3", "0", "0"],
         ["C2", "23:50:00", "23:50:00", "c1", "1", "0", "0"],
         ["C2", "26:40:00", "26:40:00", "c3", "2", "0", "0"],
+        ["C3", "07:00:00", "07:00:00", "c1", "1", "0", "0"],
+        ["C3", "09:00:00", "09:00:00", "c6", "2", "0", "0"],
+        ["C4", "09:30:00", "09:30:00", "c8", "1", "0", "0"],
+        ["C4", "12:00:00", "12:00:00", "c3", "2", "0", "0"],
     ],
 }
 

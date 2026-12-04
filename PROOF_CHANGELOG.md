@@ -91,3 +91,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Address-only GTFS stop names lose the house number; report names each change's route. Cases added to this PR's new test_gtfs.py. No test that exists on main changed.
 - **Previous Attestation:** `395c5a38e591901f322427d4b788671f878d56843c7c6b10a9d3b691617590dd`
 - **Attestation SHA-256:** `5e5b6f285e1dc7fd20f2579318b2ec87cfdd92393f083f2df0f91ea9ddfe77c4`
+
+## 2026-12-04T08:39:21Z — `17b771b` (PASS)
+
+- **Commit:** `17b771b`
+- **Timestamp:** `2026-12-04T08:39:21Z`
+- **Proof Lock Root SHA-256:** `0677f0f52bc9679a452e579df0b6bcdde9406bf67eed25a7cb350e7f639e454f`
+- **Verdict:** `PASS`
+- **Summary:** GTFS stops whose name doesn't say where they are take the nearest named place; tests added to this PR's new test_gtfs.py, make_gtfs.py, gtfs-sources.test.ts and gtfs-fixture.json. No test that exists on main changed.
+- **Previous Attestation:** `5e5b6f285e1dc7fd20f2579318b2ec87cfdd92393f083f2df0f91ea9ddfe77c4`
+- **Attestation SHA-256:** `8706eabbe84cd9ec14f7621353f5b91650c17014c7008db6660466e7857c01fb`
