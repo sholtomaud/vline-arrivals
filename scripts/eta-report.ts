@@ -56,14 +56,34 @@ for (const { date, weekday } of days) {
       continue;
     }
     const j = est.journey;
-    const change = j.change
-      ? `, change at ${j.change.station} to the ${formatTime(j.change.dep)} ${j.change.mode.toLowerCase()}`
-      : '';
+    const changes = j.changes ?? (j.change ? [j.change] : []);
+    const change = changes
+      .map(
+        (c) =>
+          `, change at ${c.station} to the ${formatTime(c.dep)} ${c.mode.toLowerCase()}`
+      )
+      .join('');
     console.log(
       `- ${from} → ${to}: the ${formatTime(j.dep)} ${j.mode.toLowerCase()}${change}, ` +
         `timetabled ${formatTime(j.arr)}, ${est.delay} min late → ETA ${formatTime(est.eta)} ` +
         `(${list.length} trips that day; ${j.source})`
     );
+    // Each leg with its route, to check journeys that change.
+    let at = from;
+    let dep = j.dep;
+    let route = j.source;
+    for (const c of [
+      ...changes,
+      { station: to, arr: j.arr, dep: j.arr, source: '', mode: '' },
+    ]) {
+      if (changes.length)
+        console.log(
+          `  - ${formatTime(dep)} ${at} → ${formatTime(c.arr)} ${c.station} [${route}]`
+        );
+      at = c.station;
+      dep = c.dep;
+      route = c.source ?? '';
+    }
     const around = list.filter(
       (x) => x.dep >= clock.minutes - 150 && x.dep <= clock.minutes + 90
     );
