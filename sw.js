@@ -1,55 +1,85 @@
-// Offline support without a build plugin. Requests go to the network first,
-// so users always get the latest deploy; every successful same-origin GET is
-// cached, and the cache answers when the network is unavailable.
-const CACHE = 'vline-arrivals-v1';
+// Offline-first service worker.
+//
+// - Install: caches the app shell listed in precache.json (written at build
+//   time by scripts/precache.ts), so the app opens offline after one visit.
+// - Pages and assets: answered from the cache straight away; the network
+//   refreshes the cache in the background, so the next open has any new deploy.
+// - data/: never cached here. The timetables live in IndexedDB, which is the
+//   offline copy, and index.json must come from the network so its hash can
+//   tell the app whether anything changed.
+const SHELL = 'vline-arrivals-shell';
+const RUNTIME = 'vline-arrivals-runtime';
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        const res = await fetch('precache.json', { cache: 'no-cache' });
+        if (res.ok) {
+          const { version, files } = await res.json();
+          const cache = await caches.open(`${SHELL}-${version}`);
+          await cache.addAll(files.map((f) => new URL(f, self.registration.scope).href));
+        }
+      } catch {
+        // No precache list (a dev build): fall back to caching as pages load.
+      }
+      await self.skipWaiting();
+    })()
+  );
+});
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    (async () => {
+      const names = await caches.keys();
+      const shells = names.filter((n) => n.startsWith(SHELL));
+      // Keep only the newest complete shell (the one just installed).
+      const keep = shells.at(-1);
+      await Promise.all(shells.filter((n) => n !== keep).map((n) => caches.delete(n)));
+      await self.clients.claim();
+    })()
+  );
 });
 
 // A page's first load happens before this worker can intercept anything, so
 // the page sends the URLs it loaded (see main.ts) to be cached here.
 self.addEventListener('message', (event) => {
   if (!Array.isArray(event.data)) return;
-  const urls = [self.registration.scope, ...event.data].filter((url) =>
-    url.startsWith(self.location.origin)
-  );
+  const urls = event.data.filter((url) => url.startsWith(self.location.origin) && !isData(url));
   event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) => Promise.allSettled(urls.map((url) => cache.add(url))))
+    caches.open(RUNTIME).then((cache) => Promise.allSettled(urls.map((url) => cache.add(url))))
   );
 });
 
+function isData(url) {
+  return new URL(url).pathname.startsWith(new URL('data/', self.registration.scope).pathname);
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || !request.url.startsWith(self.location.origin))
-    return;
+  if (request.method !== 'GET' || !request.url.startsWith(self.location.origin)) return;
+  if (isData(request.url)) return; // straight to the network; IndexedDB is the offline copy
 
+  const navigate = request.mode === 'navigate';
   event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          event.waitUntil(
-            caches.open(CACHE).then((cache) => cache.put(request, copy))
-          );
-        }
-        return response;
-      })
-      .catch(async () => {
-        // Match on the URL alone: the cached copy may have been requested
-        // with different headers (e.g. by cache.add above).
-        const cached = await caches.match(request, { ignoreVary: true });
-        if (cached) return cached;
-        // Any route of the single-page app is served by the app shell.
-        if (request.mode === 'navigate') {
-          const shell = await caches.match(self.registration.scope);
-          if (shell) return shell;
-        }
-        return Response.error();
-      })
+    (async () => {
+      const cached = navigate
+        ? await caches.match(self.registration.scope, { ignoreSearch: true })
+        : await caches.match(request, { ignoreVary: true, ignoreSearch: true });
+      const refresh = fetch(request)
+        .then(async (response) => {
+          if (response.ok) {
+            const cache = await caches.open(RUNTIME);
+            await cache.put(navigate ? self.registration.scope : request, response.clone());
+          }
+          return response;
+        })
+        .catch(() => undefined);
+      if (cached) {
+        event.waitUntil(refresh);
+        return cached;
+      }
+      return (await refresh) ?? Response.error();
+    })()
   );
 });
