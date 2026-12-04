@@ -1,0 +1,27 @@
+name: Wrong time or missing service
+description: The app shows a time that doesn't match V/Line's timetable, or misses a service
+labels: [bug, timetable]
+body:
+  - type: input
+    id: trip
+    attributes:
+      label: From and to
+      placeholder: Southern Cross → Wendouree
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Date and time you looked (Melbourne time)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What the app showed, and what the timetable says
+    validations:
+      required: true
+  - type: input
+    id: pdf
+    attributes:
+      label: Link to the V/Line PDF, if you know it

@@ -1,0 +1,148 @@
+:host {
+  display: block;
+  --vline: #7b2c83;
+  --vline-dark: #5c1f63;
+}
+:host .card {
+  background: var(--boba-surface);
+  border: 1px solid var(--boba-border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+:host .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--boba-text-muted);
+  min-width: 0;
+}
+:host .field input {
+  font-size: 1rem;
+  color: var(--boba-text);
+  background: var(--boba-bg);
+  border: 1px solid var(--boba-border);
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  width: 100%;
+}
+:host .field input:focus {
+  outline: 2px solid var(--vline);
+  outline-offset: 1px;
+}
+:host .swap {
+  height: 2.6rem;
+  width: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--boba-border);
+  background: var(--boba-bg);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+:host .depart {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--vline);
+  border: 0;
+  border-radius: 0.8rem;
+  cursor: pointer;
+}
+:host .depart:hover {
+  background: var(--vline-dark);
+}
+:host .depart:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+:host .hint {
+  font-size: 0.8rem;
+  color: var(--boba-text-muted);
+}
+:host .hint a {
+  text-decoration: underline;
+}
+:host .eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--boba-text-muted);
+}
+:host .eta {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+:host .eta-place {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--boba-text-muted);
+}
+:host .countdown {
+  font-weight: 600;
+}
+:host .assumption {
+  border-left: 4px solid #d97706;
+  background: rgba(217, 119, 6, 0.1);
+  border-radius: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+}
+:host .assumption strong {
+  color: #b45309;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+:host .chip {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--boba-border);
+  background: var(--boba-bg);
+  cursor: pointer;
+}
+:host .chip:hover {
+  border-color: var(--vline);
+}
+:host .link {
+  font-size: 0.8rem;
+  color: var(--boba-text-muted);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+:host .upcoming {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+:host .upcoming li {
+  display: grid;
+  grid-template-columns: 3.5rem 1rem 3.5rem 1fr;
+  gap: 0.4rem;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--boba-border);
+  font-variant-numeric: tabular-nums;
+}
+:host .upcoming li:first-child {
+  border-top: 0;
+}
+:host .upcoming .dep,
+:host .upcoming .arr {
+  font-weight: 700;
+}
+:host .upcoming .arrow {
+  color: var(--boba-text-muted);
+}
+:host .upcoming .meta {
+  font-size: 0.75rem;
+  color: var(--boba-text-muted);
+  text-align: right;
+}

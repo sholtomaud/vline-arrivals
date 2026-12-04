@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Local guardrail (agentic-uplift Layer 1): type-check, lint and test the app
+# and the scraper before pushing. CI remains the real boundary.
+echo "[agentic-uplift] Running pre-push verification gate..."
+npm run typecheck
+npm run lint
+npm test
+if python3 -c "import pdfplumber, reportlab" 2>/dev/null; then
+  npm run test:scraper
+else
+  echo "[agentic-uplift] skipping scraper tests: pip install -r scraper/requirements-dev.txt"
+fi

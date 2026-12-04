@@ -1,0 +1,122 @@
+name: Agentic Uplift
+
+# Publishes the Agentic Uplift cockpit (https://github.com/sholtomaud/agentic-uplift)
+# for this repository at /dashboard on GitHub Pages, next to the V/Line Arrivals app.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *' # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: 'pages-branch'
+      cancel-in-progress: false
+    permissions:
+      contents: write # update /dashboard on gh-pages while preserving the app
+      issues: read # issue health and agent attribution
+      pull-requests: read # delivery and agent attribution
+      actions: read # CI health
+      pages: read # uplift pay-off history
+    outputs:
+      url: ${{ steps.merge.outputs.url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: uplift
+        uses: sholtomaud/agentic-uplift@cd50dbde07f80ad81f470bad8843b75b4da52cfd # main, 2026-11-30
+        with:
+          deploy-pages: 'false'
+          out-dir: ${{ runner.temp }}/uplift
+          monthly-agentic-budget: '50' # agents' API and CI spend
+          monthly-human-budget: '2000' # people's time
+          human-hourly-rate: '95'
+
+      - name: Merge cockpit into gh-pages /dashboard (preserving the app)
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUT: ${{ steps.uplift.outputs.site-dir }}
+        run: |
+          set -euo pipefail
+          dir="${{ runner.temp }}/pages-site"
+          remote="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          owner="${GITHUB_REPOSITORY%%/*}"
+          name="${GITHUB_REPOSITORY#*/}"
+          base="https://${owner}.github.io/${name}"
+
+          rm -rf "$dir"
+          git init --quiet "$dir"
+          cd "$dir"
+          git config http."${GITHUB_SERVER_URL}/".extraheader "$auth"
+          git remote add origin "$remote"
+          if git fetch --quiet --depth 1 origin gh-pages 2>/dev/null; then
+            git checkout --quiet -b gh-pages FETCH_HEAD
+          else
+            git checkout --quiet --orphan gh-pages
+          fi
+
+          # Replace /dashboard wholesale; the rest of gh-pages is the app and its data/.
+          rm -rf dashboard
+          mkdir -p dashboard
+          cp -R "$OUT/." dashboard/
+          touch .nojekyll
+
+          # Root llms.txt points agents at the cockpit's endpoints.
+          cat > llms.txt <<TXT
+          # ${GITHUB_REPOSITORY}
+
+          > V/Line Arrivals: estimates when you'll get home on V/Line from the published timetables.
+
+          ## Data
+
+          - [Timetable index](${base}/data/index.json): every scraped timetable, its PDF sha256 and validity dates.
+          - Parsed timetables: ${base}/data/timetables/<id>.json (ids from the index).
+
+          - [Agentic Uplift control plane](${base}/dashboard/llms.txt): its JSON endpoints, their schemas, and how to read them.
+          TXT
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Publish Agentic Uplift cockpit (${GITHUB_SHA:0:7})"
+            git push --quiet origin HEAD:gh-pages
+          fi
+
+          # Strip .git (which holds the temporary auth header) before packaging for Pages.
+          rm -rf "$dir/.git"
+          echo "url=${base}/dashboard/" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/pages-site
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    concurrency:
+      group: 'pages'
+      cancel-in-progress: false
+    permissions:
+      pages: write # deploy to GitHub Pages
+      id-token: write # deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ needs.publish.outputs.url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,137 @@
+# Scrapes the V/Line master timetables into JSON and deploys the app to
+# GitHub Pages, from the gh-pages branch (which also holds /dashboard, the
+# Agentic Uplift cockpit; see uplift.yml).
+#
+# Weekly, only what may have changed is fetched (see scraper/scrape.py):
+# known regular timetables are skipped, new links and temporary timetables
+# are downloaded and hashed, and only a changed PDF is parsed. If nothing
+# changed, the weekly run stops before building or deploying.
+name: Scrape and Deploy
+
+on:
+  schedule:
+    - cron: '23 18 * * 0' # Mondays 05:23 AEDT (Sunday 18:23 UTC)
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Re-download every PDF and compare its hash
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: 'pages-branch'
+      cancel-in-progress: false
+    permissions:
+      contents: write # update gh-pages, preserving /dashboard
+    outputs:
+      deploy: ${{ steps.decide.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out gh-pages (last scraped data and the cockpit)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="${{ runner.temp }}/pages-site"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          git init --quiet "$dir"
+          cd "$dir"
+          git config http."${GITHUB_SERVER_URL}/".extraheader "$auth"
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          if git fetch --quiet --depth 1 origin gh-pages 2>/dev/null; then
+            git checkout --quiet -b gh-pages FETCH_HEAD
+          else
+            git checkout --quiet --orphan gh-pages
+          fi
+
+      - name: Set up the scraper
+        run: |
+          python3 -m venv "${{ runner.temp }}/venv"
+          "${{ runner.temp }}/venv/bin/pip" install --quiet -r scraper/requirements.txt
+
+      - name: Scrape timetables (only what changed)
+        id: scrape
+        env:
+          FULL: ${{ inputs.full && '--full' || '' }}
+        run: |
+          "${{ runner.temp }}/venv/bin/python" -I scraper/scrape.py \
+            --out "${{ runner.temp }}/pages-site/data" $FULL
+
+      - name: Decide whether to deploy
+        id: decide
+        run: |
+          if [ "${{ steps.scrape.outputs.changed }}" = "true" ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No timetable changed; nothing to deploy."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js
+        if: steps.decide.outputs.deploy == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.x
+          cache: npm
+
+      - name: Build the app
+        if: steps.decide.outputs.deploy == 'true'
+        run: |
+          npm ci
+          npm run build -- --base "/${{ github.event.repository.name }}/"
+          # Pages serves 404.html for unknown paths, so deep links reach the router.
+          cp dist/index.html dist/404.html
+
+      - name: Merge into gh-pages (keeping data/ and /dashboard)
+        if: steps.decide.outputs.deploy == 'true'
+        run: |
+          set -euo pipefail
+          dir="${{ runner.temp }}/pages-site"
+          find "$dir" -mindepth 1 -maxdepth 1 ! -name .git ! -name data ! -name dashboard ! -name llms.txt -exec rm -rf {} +
+          cp -R dist/. "$dir/"
+          touch "$dir/.nojekyll"
+          cd "$dir"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Deploy app and timetables (${GITHUB_SHA:0:7})"
+            git push --quiet origin HEAD:gh-pages
+          fi
+          # Strip .git (which holds the temporary auth header) before packaging.
+          rm -rf "$dir/.git"
+
+      - name: Upload Pages artifact
+        if: steps.decide.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/pages-site
+
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: 'pages'
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

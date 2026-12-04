@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-subpath/
+
+# Test output
+playwright-report/
+test-results/
+
+# Local configuration
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Scraped timetables live on the gh-pages branch, not main
+public/data/
+__pycache__/
+_site/
