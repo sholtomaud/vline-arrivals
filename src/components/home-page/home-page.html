@@ -1,6 +1,14 @@
 <main class="page">
   <p data-offline class="offline" role="status" hidden></p>
 
+  <section data-shared class="card shared space-y-2" hidden aria-live="polite">
+    <p class="eyebrow" data-shared-title>Shared trip</p>
+    <p class="eta"><span data-shared-eta>--:--</span> <span class="eta-place" data-shared-place></span></p>
+    <p class="countdown" data-shared-countdown></p>
+    <p class="detail" data-shared-detail></p>
+    <button type="button" data-shared-dismiss class="link">Dismiss</button>
+  </section>
+
   <section data-result class="card result space-y-3" hidden aria-live="polite">
     <p class="eyebrow" data-result-label>Estimated arrival</p>
     <p class="eta"><span data-eta>--:--</span> <span class="eta-place" data-eta-place></span></p>
@@ -25,6 +33,10 @@
         <input name="home" list="stations" autocomplete="off" enterkeyhint="done" required />
       </label>
       <button type="button" data-swap class="swap" aria-label="Swap stations" title="Swap">⇅</button>
+      <label class="field name">
+        <span>Your first name <em>(optional, shown when you share your ETA)</em></span>
+        <input name="firstName" autocomplete="given-name" maxlength="30" enterkeyhint="done" />
+      </label>
       <datalist id="stations"></datalist>
     </form>
     <p class="hint" data-saved>Saved on this device as your defaults.</p>
@@ -46,7 +58,11 @@
   </footer>
 
   <div class="action-bar">
-    <button type="button" data-depart class="depart">🚆 I'm departing now</button>
+    <p data-share-status class="share-status" role="status" hidden></p>
+    <div class="actions">
+      <button type="button" data-share class="share" hidden>📤 Share my ETA</button>
+      <button type="button" data-depart class="depart">🚆 I'm departing now</button>
+    </div>
   </div>
 </main>
 

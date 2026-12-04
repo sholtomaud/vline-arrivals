@@ -13,15 +13,24 @@ import {
 } from '../../services/eta-service.ts';
 import {
   loadSettings,
+  loadShared,
   loadSyncedAt,
   loadTimetables,
   loadTrip,
   recoverSettings,
   saveSettings,
+  saveShared,
   saveTrip,
   sync,
   type SavedTrip,
 } from '../../services/timetable-store.ts';
+import {
+  readTrip,
+  shareText,
+  toShared,
+  tripUrl,
+  type SharedTrip,
+} from '../../services/share-service.ts';
 import template from './home-page.html?raw';
 import style from './home-page.css?raw';
 
@@ -37,6 +46,9 @@ export class HomeComponent extends BaseComponent {
   #timetables: Timetable[] = [];
   #settings = loadSettings();
   #trip: SavedTrip | null = loadTrip();
+  #shared: SharedTrip | null = loadShared();
+  /** Your current estimate, for "Share my ETA". */
+  #current: { trip: SavedTrip; est: Estimate } | null = null;
   #timer?: number;
 
   constructor() {
@@ -47,6 +59,15 @@ export class HomeComponent extends BaseComponent {
     const form = $<HTMLFormElement>(this, '[data-trip]');
     form.from.value = this.#settings.from;
     form.home.value = this.#settings.home;
+    form.firstName.value = this.#settings.name ?? '';
+
+    // A trip someone shared with you: keep it, and tidy the address bar.
+    const incoming = readTrip(this.query);
+    if (incoming) {
+      this.#shared = incoming;
+      saveShared(incoming);
+      history.replaceState(null, '', location.pathname);
+    }
 
     form.addEventListener('change', () => this.#saveForm());
     this.delegate('click', '[data-swap]', () => {
@@ -54,6 +75,12 @@ export class HomeComponent extends BaseComponent {
       this.#saveForm();
     });
     this.delegate('click', '[data-depart]', () => this.#departNow());
+    this.delegate('click', '[data-share]', () => this.#share());
+    this.delegate('click', '[data-shared-dismiss]', () => {
+      this.#shared = null;
+      saveShared(null);
+      this.#render();
+    });
     this.delegate('click', '[data-clear]', () => {
       this.#trip = null;
       saveTrip(null);
@@ -71,6 +98,7 @@ export class HomeComponent extends BaseComponent {
       this.#settings = recovered;
       form.from.value = recovered.from;
       form.home.value = recovered.home;
+      form.firstName.value = recovered.name ?? '';
     }
 
     // Offline first: calculate from what is on the device straight away,
@@ -138,9 +166,11 @@ export class HomeComponent extends BaseComponent {
 
   #saveForm() {
     const form = $<HTMLFormElement>(this, '[data-trip]');
+    const name = form.firstName.value.trim().slice(0, 30);
     this.#settings = {
       from: form.from.value.trim(),
       home: form.home.value.trim(),
+      ...(name ? { name } : {}),
     };
     saveSettings(this.#settings);
     const saved = $<HTMLElement>(this, '[data-saved]');
@@ -157,6 +187,98 @@ export class HomeComponent extends BaseComponent {
     };
     saveTrip(this.#trip);
     this.#render();
+  }
+
+  async #share() {
+    if (!this.#current) return;
+    const { trip, est } = this.#current;
+    const name = this.#settings.name;
+    const url = tripUrl(document.baseURI, toShared(trip, est, name));
+    const text = shareText(trip.from, trip.home, est, name);
+    const status = $<HTMLElement>(this, '[data-share-status]');
+    const say = (msg: string) => {
+      status.textContent = msg;
+      status.hidden = false;
+      window.setTimeout(() => (status.hidden = true), 6000);
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'My ETA', text, url });
+        return;
+      }
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      say('Copied. Paste it into a message to whoever is waiting for you.');
+    } catch (err) {
+      if ((err as Error).name === 'AbortError') return; // closed the share sheet
+      say(`${text} ${url}`); // last resort: show it to copy by hand
+    }
+  }
+
+  /**
+   * The clock for a trip's service day, or null once the trip is over: a
+   * trip from yesterday is kept until 6am, as late trains run past midnight.
+   */
+  #tripDay(date: string, clock: Clock): { clock: Clock; now: number } | null {
+    if (date === clock.date) return { clock, now: clock.minutes };
+    if (date === shiftDate(clock.date, -1) && clock.minutes <= 6 * 60) {
+      return {
+        clock: {
+          date,
+          weekday: (clock.weekday + 6) % 7,
+          minutes: clock.minutes + 24 * 60,
+        },
+        now: clock.minutes + 24 * 60,
+      };
+    }
+    return null;
+  }
+
+  #renderShared(clock: Clock) {
+    const card = $<HTMLElement>(this, '[data-shared]');
+    const s = this.#shared;
+    const day = s && this.#tripDay(s.date, clock);
+    if (!s || !day) {
+      if (s) {
+        this.#shared = null;
+        saveShared(null);
+      }
+      card.hidden = true;
+      return;
+    }
+    // Recalculate from this phone's own timetables; fall back to the sender's ETA.
+    const journey = this.#journeys(s.from, s.to, day.clock).find(
+      (j) => j.dep === s.dep
+    );
+    const delay = journey
+      ? Math.max(0, s.boardedAt - journey.dep)
+      : Math.max(0, s.boardedAt - s.dep);
+    const eta = journey ? journey.arr + delay : s.eta;
+    const who = s.name ?? 'They';
+    $(this, '[data-shared-title]').textContent = s.name
+      ? `${s.name}'s trip`
+      : 'Shared trip';
+    $(this, '[data-shared-eta]').textContent = formatTime(eta);
+    $(this, '[data-shared-place]').textContent = `at ${s.to}`;
+    const left = Math.round(eta - day.now);
+    $(this, '[data-shared-countdown]').textContent =
+      left > 0
+        ? `About ${duration(left)} from now.`
+        : left > -30
+          ? 'Should be there by now.'
+          : 'Arrived.';
+    $(this, '[data-shared-detail]').textContent =
+      `${who} pressed "departing now" at ${formatTime(s.boardedAt)} on the ${formatTime(s.dep)} from ${s.from}` +
+      (delay > 0
+        ? `, so it's taken to be running about ${duration(delay)} late`
+        : ', on time') +
+      (journey?.change
+        ? `, changing at ${journey.change.station} to the ${journey.change.mode.toLowerCase()}`
+        : '') +
+      '. All things being equal.' +
+      (journey
+        ? ''
+        : " (This is their app's estimate; your timetables aren't loaded yet.)");
+    card.hidden = false;
   }
 
   #journeys(from: string, home: string, clock: Clock) {
@@ -197,26 +319,24 @@ export class HomeComponent extends BaseComponent {
     this.#renderUpcoming(list, clock.minutes);
     $<HTMLButtonElement>(this, '[data-depart]').disabled = !list.length;
 
+    this.#renderShared(clock);
+
     const panel = $<HTMLElement>(this, '[data-result]');
+    const shareButton = $<HTMLButtonElement>(this, '[data-share]');
+    this.#current = null;
+    shareButton.hidden = true;
     const t = this.#trip;
-    // A trip from yesterday is kept until 6am (late trains run past midnight).
-    const yesterday = t && t.date !== clock.date;
-    if (
-      t &&
-      yesterday &&
-      (clock.minutes > 6 * 60 || t.date < shiftDate(clock.date, -1))
-    ) {
+    const day = t && this.#tripDay(t.date, clock);
+    if (t && !day) {
       this.#trip = null;
       saveTrip(null);
     }
-    if (!this.#trip || !t) {
+    if (!t || !day) {
       panel.hidden = true;
       return;
     }
-    const tripClock: Clock = yesterday
-      ? { date: t.date, weekday: (clock.weekday + 6) % 7, minutes: t.boardedAt }
-      : clock;
-    const nowOnTripDay = clock.minutes + (yesterday ? 24 * 60 : 0);
+    const tripClock = day.clock;
+    const nowOnTripDay = day.now;
     const tripList = this.#journeys(t.from, t.home, tripClock);
     const est = this.#estimate(t, tripList);
     panel.hidden = false;
@@ -229,6 +349,8 @@ export class HomeComponent extends BaseComponent {
       $(this, '[data-alternatives]').replaceChildren();
       return;
     }
+    this.#current = { trip: t, est };
+    shareButton.hidden = false;
     const j = est.journey;
     $(this, '[data-eta]').textContent = formatTime(est.eta);
     $(this, '[data-eta-place]').textContent = `at ${t.home}`;

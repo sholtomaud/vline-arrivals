@@ -9,14 +9,18 @@
  *   index's overall hash matches the one stored, nothing else is fetched.
  */
 import type { IndexEntry, Timetable, Table } from './eta-service.ts';
+import type { SharedTrip } from './share-service.ts';
 
 const DB = 'vline-arrivals';
 const SETTINGS_KEY = 'vline-arrivals:settings';
 const TRIP_KEY = 'vline-arrivals:trip';
+const SHARED_KEY = 'vline-arrivals:shared';
 
 export interface Settings {
   from: string;
   home: string;
+  /** Optional first name, shown in ETAs you share. */
+  name?: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -109,6 +113,24 @@ export function loadTrip(): SavedTrip | null {
 export function saveTrip(trip: SavedTrip | null) {
   if (trip) localStorage.setItem(TRIP_KEY, JSON.stringify(trip));
   else localStorage.removeItem(TRIP_KEY);
+}
+
+/** A trip someone shared with you, kept until you dismiss it or it's over. */
+export function loadShared(): SharedTrip | null {
+  try {
+    return JSON.parse(localStorage.getItem(SHARED_KEY) ?? 'null');
+  } catch {
+    return null;
+  }
+}
+
+export function saveShared(trip: SharedTrip | null) {
+  try {
+    if (trip) localStorage.setItem(SHARED_KEY, JSON.stringify(trip));
+    else localStorage.removeItem(SHARED_KEY);
+  } catch {
+    /* private mode: the trip still shows for this visit */
+  }
 }
 
 export async function loadTimetables(): Promise<Timetable[]> {

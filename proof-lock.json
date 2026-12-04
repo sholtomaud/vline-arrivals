@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "c50267bc50bf97a6de6422b5bf50506091583fb9673030659fc505a5965ef635",
+  "rootSha256": "0edc9a0b9033cfdc09f20349a1219626bd399d2c0d9a19abc81b98b445bb1746",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -42,6 +42,11 @@
       "path": "e2e/pwa.spec.js",
       "zone": "tests",
       "sha256": "d29dee3e02a5d4d2efb67167a77a4d456ee38a6153ae268864272f09b48d0253"
+    },
+    {
+      "path": "e2e/share.spec.js",
+      "zone": "tests",
+      "sha256": "33338ad2c74371719cf3106211864cd29e1345f297a55352eef4906f96b396a8"
     },
     {
       "path": "package.json#scripts",
@@ -107,6 +112,11 @@
       "path": "src/services/fixtures/ballarat-temporary-fixture.json",
       "zone": "harness",
       "sha256": "fa89a4591c2abc29b8aa52314d7e496ec42ee55f1fa011bf1d63a83526201dd5"
+    },
+    {
+      "path": "src/services/share-service.test.ts",
+      "zone": "tests",
+      "sha256": "919e4244998691fb573ae9e03e0026e070a9e2fcd225e95870b87d45e77cdaa8"
     },
     {
       "path": "tsconfig.json",

@@ -46,6 +46,23 @@ from the timetable:
 The trip is remembered on the device until you clear it (or until the
 next morning).
 
+## Share my ETA
+
+After pressing **I'm departing now**, tap **Share my ETA**. Your phone's share
+sheet opens with a message and a link, for example:
+
+> 🚆 Sam is on the 17:38 from Southern Cross, running about 19 min late.
+> ETA Wendouree 19:22, all things being equal.
+
+Send it by WhatsApp, Messages, SMS or anything else; that app delivers the
+notification. There's no server and no account: the link itself carries the
+trip (stations, day, when you pressed the button, which service was assumed,
+and your ETA). Whoever opens it sees **Sam's trip** with a live countdown,
+recalculated from the timetables on *their* phone, offline if need be (or
+your ETA, if their app hasn't loaded timetables yet). It doesn't touch their
+own defaults, and stays until they dismiss it or the trip is over. Without a
+share sheet (most desktops), the message and link are copied instead.
+
 ## Architecture: GitHub Actions + GitHub Pages only
 
 ```
