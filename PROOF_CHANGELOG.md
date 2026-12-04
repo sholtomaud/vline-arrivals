@@ -51,3 +51,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Share my ETA: new tests share-service.test.ts and e2e/share.spec.js added to the seal; no existing test or harness file changed.
 - **Previous Attestation:** `c2a6f1352a2294a18ce2fa4787338f5deb972282a016e4ffaa67f2b3eaba9354`
 - **Attestation SHA-256:** `51a5e866a95ec6565a0a03630daee87bea82d6b579bb80a77ec672fe270d41c9`
+
+## 2026-12-04T08:11:47Z — `8021cc7` (PASS)
+
+- **Commit:** `8021cc7`
+- **Timestamp:** `2026-12-04T08:11:47Z`
+- **Proof Lock Root SHA-256:** `18e02dcf43a5cde14cc816a20e4459103fdc38ed079ba6670780820988696d93`
+- **Verdict:** `PASS`
+- **Summary:** GTFS as the timetable source (#8, fixes #6): new tests test_gtfs.py, make_gtfs.py, gtfs-sources.test.ts and fixture gtfs-fixture.json added to the seal; no existing test or harness file changed.
+- **Previous Attestation:** `51a5e866a95ec6565a0a03630daee87bea82d6b579bb80a77ec672fe270d41c9`
+- **Attestation SHA-256:** `9a93fdc04003ed4f21447907d07d5571e02c972163c29e7af26f26fe1b9bcab1`

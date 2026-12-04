@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "0edc9a0b9033cfdc09f20349a1219626bd399d2c0d9a19abc81b98b445bb1746",
+  "rootSha256": "18e02dcf43a5cde14cc816a20e4459103fdc38ed079ba6670780820988696d93",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -69,6 +69,16 @@
       "sha256": "98409475866df49640ae21c7efbc80583dd3baff4c8665e962fbf4857a57b683"
     },
     {
+      "path": "scraper/tests/make_gtfs.py",
+      "zone": "tests",
+      "sha256": "7ebba4686f1b9fc7f91d4fd1ec59b80f8c3c03884cbc2f3a5777461386b0a986"
+    },
+    {
+      "path": "scraper/tests/test_gtfs.py",
+      "zone": "tests",
+      "sha256": "3ab05fe303a39a84fdcd7aad94d343e05d50c11bf644a567bdab7f0d539fb6bb"
+    },
+    {
       "path": "scraper/tests/test_parse.py",
       "zone": "tests",
       "sha256": "c6a6506682a1c7755f7bc103b475426ddc3be4ac25bc0d1b1cafdeae0b1003eb"
@@ -112,6 +122,11 @@
       "path": "src/services/fixtures/ballarat-temporary-fixture.json",
       "zone": "harness",
       "sha256": "fa89a4591c2abc29b8aa52314d7e496ec42ee55f1fa011bf1d63a83526201dd5"
+    },
+    {
+      "path": "src/services/gtfs-sources.test.ts",
+      "zone": "tests",
+      "sha256": "be168af3310a0a5ca06b997b76371b1c4624a7db2a60901d4f204dbe4f930070"
     },
     {
       "path": "src/services/share-service.test.ts",

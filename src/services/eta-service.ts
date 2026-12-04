@@ -22,6 +22,8 @@ export interface Service {
   /** The service's own days, when they differ from the table's. */
   days?: Days;
   dayLabel?: string;
+  /** GTFS: the key of this service's dates in the table's `calendars`. */
+  cal?: string;
 }
 
 export interface Table {
@@ -30,6 +32,8 @@ export interface Table {
   days: Days;
   stations: string[];
   services: Service[];
+  /** GTFS: service calendar id → the dates (YYYY-MM-DD) it runs. */
+  calendars?: Record<string, string[]>;
 }
 
 export interface IndexEntry {
@@ -41,6 +45,12 @@ export interface IndexEntry {
   validTo: string | null;
   sha256: string;
   stations?: string[];
+  /** Where the timetable came from: Victoria's GTFS feed, or a V/Line PDF. */
+  source?: 'gtfs' | 'pdf';
+  /** A regular PDF timetable, only used when there is no GTFS data. */
+  fallback?: boolean;
+  /** A temporary PDF timetable whose services GTFS already has. */
+  superseded?: boolean;
 }
 
 export interface Timetable {
@@ -141,7 +151,11 @@ type Leg = Omit<Journey, 'source' | 'temporary'>;
 function running(tables: Table[], clock: Clock) {
   return tables.flatMap((table) =>
     table.services
-      .filter((s) => runsOn(s.days ?? table.days, clock.date, clock.weekday))
+      .filter((s) =>
+        s.cal
+          ? (table.calendars?.[s.cal]?.includes(clock.date) ?? false)
+          : runsOn(s.days ?? table.days, clock.date, clock.weekday)
+      )
       .map((service) => ({ table, service }))
   );
 }
@@ -271,7 +285,17 @@ export function journeysOn(
   to: string,
   clock: Clock
 ): Journey[] {
-  const inForceToday = timetables.filter((t) => inForce(t.entry, clock.date));
+  // With GTFS data, PDFs are only a fallback: regular ones are ignored, and a
+  // temporary one only counts if GTFS doesn't already have its services.
+  const inForceAll = timetables.filter((t) => inForce(t.entry, clock.date));
+  const hasGtfs = timetables.some((t) => t.entry.source === 'gtfs');
+  const inForceToday = hasGtfs
+    ? inForceAll.filter(
+        (t) =>
+          t.entry.source === 'gtfs' ||
+          (t.entry.temporary && !t.entry.superseded)
+      )
+    : inForceAll;
   const temporary = inForceToday.filter(
     (t) => t.entry.temporary && covers(t, from, to, clock)
   );
@@ -382,6 +406,9 @@ export function departingNow(
 
 /** Stations across all timetables, for the pickers. */
 export function allStations(entries: IndexEntry[]): string[] {
+  // Official GTFS stop names when there are any; PDF names only as a fallback.
+  const gtfs = entries.filter((e) => e.source === 'gtfs');
+  if (gtfs.length) entries = gtfs;
   const byKey = new Map<string, string>();
   for (const e of entries)
     for (const s of e.stations ?? [])

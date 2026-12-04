@@ -20,6 +20,13 @@ Work is skipped wherever the previous run's index.json says it can be:
 
 index.json carries one overall "hash" of every timetable's sha256 and dates,
 so the site (and the browser) can tell at a glance whether anything changed.
+With --gtfs, Victoria's GTFS Schedule feed is the main source (one JSON file
+per V/Line train or coach route) and the PDFs become a fallback: regular PDF
+timetables are marked `fallback` (the app uses them only if there is no GTFS
+data), and a temporary PDF timetable is marked `superseded` when GTFS already
+has its departures. The GTFS zip is only downloaded when the catalogue says
+it changed, or the published dates are a week old.
+
 Prints "changed" or "unchanged" last, and writes changed=true|false to
 $GITHUB_OUTPUT when run in GitHub Actions.
 """
@@ -33,6 +40,7 @@ import os
 import re
 import sys
 import time
+from datetime import date, timedelta
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -40,8 +48,14 @@ from urllib.parse import urljoin
 
 sys.path.insert(0, str(Path(__file__).parent))
 from parse_pdf import PARSER_VERSION, describe_layout, extract_pages, parse_pdf  # noqa: E402
+import gtfs  # noqa: E402
 
 INDEX_URL = "https://www.vline.com.au/Timetables/Additional-pages/train-coach-master-timetables"
+# Victoria's GTFS Schedule (Department of Transport and Planning, CC BY 4.0).
+GTFS_CATALOGUE = "https://opendata.transport.vic.gov.au/api/3/action/package_show?id=gtfs-schedule"
+GTFS_FALLBACK_URL = ("https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/"
+                     "resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip")
+GTFS_DAYS = 62  # how far ahead to publish service dates
 UA = "Mozilla/5.0 (compatible; vline-eta-bot/1.0; +https://github.com/)"
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
@@ -139,28 +153,104 @@ def list_timetables(extra: list[str]) -> list[dict]:
     return list(by_id.values())
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="public/data")
-    ap.add_argument("--extra", nargs="*", default=[], help="more PDF URLs to include")
-    ap.add_argument("--full", action="store_true", help="re-download every PDF to check its hash")
-    ap.add_argument("--dump-words", metavar="DIR", help="also write each downloaded PDF's word positions here")
-    args = ap.parse_args()
-    out = Path(args.out)
-    (out / "timetables").mkdir(parents=True, exist_ok=True)
-    index_path = out / "index.json"
-    old = {e["id"]: e for e in json.loads(index_path.read_text())["timetables"]} if index_path.exists() else {}
+def resolve_gtfs() -> tuple[str, str | None]:
+    """The current gtfs.zip URL and its last-modified stamp, from the portal's catalogue."""
+    try:
+        meta = json.loads(fetch(GTFS_CATALOGUE))
+        zips = [r for r in meta["result"]["resources"]
+                if (r.get("format") or "").upper() == "ZIP" and r.get("url", "").lower().endswith(".zip")]
+        zips.sort(key=lambda r: r.get("last_modified") or r.get("created") or "", reverse=True)
+        if zips:
+            return zips[0]["url"], zips[0].get("last_modified") or zips[0].get("created")
+    except Exception as exc:
+        print(f"! GTFS catalogue unavailable ({exc}); using the known download link", file=sys.stderr)
+    return GTFS_FALLBACK_URL, None
 
-    entries, changed, failures, downloads, parses = [], False, 0, 0, 0
+
+def scrape_gtfs(args, out: Path, old_index: dict) -> tuple[list[dict], dict | None]:
+    """GTFS route entries and the feed's metadata; the previous ones if anything fails."""
+    old_meta = old_index.get("gtfs")
+    old_entries = [e for e in old_index.get("timetables", []) if e.get("source") == "gtfs"]
+    today = date.fromisoformat(args.today) if args.today else date.today()
+    try:
+        if args.gtfs_zip:
+            url, stamp, data = args.gtfs_zip, None, Path(args.gtfs_zip).read_bytes()
+        else:
+            url, stamp = resolve_gtfs()
+            fresh = old_meta and (today - date.fromisoformat(old_meta["builtOn"])).days < 7
+            if (fresh and stamp and old_meta.get("url") == url and old_meta.get("lastModified") == stamp
+                    and old_meta.get("parserVersion") == PARSER_VERSION and not args.full):
+                print("= GTFS unchanged since last run; not downloading")
+                return old_entries, old_meta
+            data = fetch(url)
+        sha = hashlib.sha256(data).hexdigest()
+        if (old_meta and old_meta.get("sha256") == sha and old_meta.get("builtOn") == today.isoformat()
+                and old_meta.get("parserVersion") == PARSER_VERSION):
+            return old_entries, old_meta
+        start, end = today - timedelta(days=1), today + timedelta(days=GTFS_DAYS)
+        routes = gtfs.build(data, start, end)
+    except Exception as exc:
+        print(f"! GTFS failed ({exc}); keeping the last good copy", file=sys.stderr)
+        return old_entries, old_meta
+    if not routes:
+        print("! GTFS produced no routes; keeping the last good copy", file=sys.stderr)
+        return old_entries, old_meta
+    entries = []
+    for r in routes:
+        file_sha = gtfs.write_route(out / "timetables" / f"{r['id']}.json", r)
+        entries.append({
+            "id": r["id"], "title": r["title"], "url": url, "source": "gtfs", "temporary": False,
+            "validFrom": start.isoformat(), "validTo": end.isoformat(), "sha256": file_sha,
+            "stations": r["stations"], "tables": len(r["tables"]), "sections": [r["mode"].title()],
+        })
+    meta = {"url": url, "lastModified": stamp, "sha256": sha, "builtOn": today.isoformat(),
+            "parserVersion": PARSER_VERSION, "routes": len(entries),
+            "licence": "Department of Transport and Planning, CC BY 4.0"}
+    print(f"~ GTFS: {len(entries)} routes, {sum(len(e['stations']) for e in entries)} route-stops")
+    return entries, meta
+
+
+def mark_pdf_fallbacks(out: Path, pdf_entries: list[dict], gtfs_entries: list[dict]) -> None:
+    """With GTFS data: regular PDFs are fallback only; temporary ones unless GTFS already has them."""
+    if not gtfs_entries:
+        for e in pdf_entries:
+            e.pop("fallback", None)
+            e.pop("superseded", None)
+            e.pop("gtfsMatch", None)
+        return
+    gtfs_tables = [t for e in gtfs_entries
+                   for t in json.loads((out / "timetables" / f"{e['id']}.json").read_text())["tables"]]
+    window = (gtfs_entries[0]["validFrom"], gtfs_entries[0]["validTo"])
+    for e in pdf_entries:
+        e["source"] = "pdf"
+        if not e["temporary"]:
+            e["fallback"] = True
+            continue
+        a = max(e["validFrom"] or window[0], window[0])
+        b = min(e["validTo"] or window[1], window[1])
+        days = []
+        d = date.fromisoformat(a)
+        while d.isoformat() <= b and len(days) < 7:
+            days.append(d.isoformat())
+            d += timedelta(days=1)
+        path = out / "timetables" / f"{e['id']}.json"
+        share = gtfs.pdf_covered(json.loads(path.read_text())["tables"], gtfs_tables, days) if days and path.exists() else None
+        e["gtfsMatch"] = None if share is None else round(share, 2)
+        e["superseded"] = share is not None and share >= 0.6
+        print(f"  temporary PDF {e['title'][:50]}: GTFS has {e['gtfsMatch']} of its departures"
+              f" -> {'superseded' if e['superseded'] else 'used as override'}")
+
+
+def scrape_pdfs(args, out: Path, old: dict) -> tuple[list[dict], int, int, int]:
+    entries, failures, downloads, parses = [], 0, 0, 0
     for entry in list_timetables(args.extra):
+        entry["source"] = "pdf"
         prev = old.get(entry["id"])
         path = out / "timetables" / f"{entry['id']}.json"
         known = prev and prev.get("sha256") and path.exists() and prev.get("parserVersion") == PARSER_VERSION
         if known and not entry["temporary"] and not args.full:
             # Same link as last time: same file. Keep the parsed copy as is.
             entry.update({k: prev[k] for k in ("sha256", "tables", "stations", "parsedAt", "parserVersion") if k in prev})
-            if prev != entry:
-                changed = True
             entries.append(entry)
             continue
         try:
@@ -206,21 +296,47 @@ def main() -> int:
             entry.update(tables=len(tables), stations=stations, parserVersion=PARSER_VERSION,
                          parsedAt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
             print(f"~ parsed {entry['title']}: {len(tables)} tables, {len(stations)} stations")
-        if prev != entry:
-            changed = True
         entries.append(entry)
+    return entries, failures, downloads, parses
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="public/data")
+    ap.add_argument("--extra", nargs="*", default=[], help="more PDF URLs to include")
+    ap.add_argument("--full", action="store_true", help="re-download every PDF (and GTFS) to check its hash")
+    ap.add_argument("--dump-words", metavar="DIR", help="also write each downloaded PDF's word positions here")
+    ap.add_argument("--gtfs", action="store_true", help="use Victoria's GTFS Schedule as the main source")
+    ap.add_argument("--gtfs-zip", metavar="FILE", help="use this local gtfs.zip instead of downloading (implies --gtfs)")
+    ap.add_argument("--today", metavar="YYYY-MM-DD", help="date to publish GTFS service dates from (default: today)")
+    args = ap.parse_args()
+    out = Path(args.out)
+    (out / "timetables").mkdir(parents=True, exist_ok=True)
+    index_path = out / "index.json"
+    old_index = json.loads(index_path.read_text()) if index_path.exists() else {}
+    old = {e["id"]: e for e in old_index.get("timetables", [])}
+
+    gtfs_entries, gtfs_meta = scrape_gtfs(args, out, old_index) if (args.gtfs or args.gtfs_zip) else ([], None)
+    pdf_entries, failures, downloads, parses = scrape_pdfs(args, out, old)
+    mark_pdf_fallbacks(out, pdf_entries, gtfs_entries)
+    entries = sorted([*gtfs_entries, *pdf_entries], key=lambda e: (e.get("source") != "gtfs", e["title"]))
 
     live = {e["id"] for e in entries}
+    removed = False
     for stale in [*(out / "timetables").glob("*.json"), *(out / "debug").glob("*.txt")]:
         if stale.stem not in live:
             stale.unlink()
-            changed = True
-    if changed or not index_path.exists():
-        entries.sort(key=lambda e: e["title"])
-        overall = hashlib.sha256(json.dumps(
-            [[e["id"], e.get("sha256"), e["validFrom"], e["validTo"]] for e in entries]).encode()).hexdigest()
-        index_path.write_text(json.dumps({"source": INDEX_URL, "hash": overall, "timetables": entries}, indent=1))
-    print(f"{len(entries)} timetables, {downloads} downloaded, {parses} parsed")
+            removed = True
+    overall = hashlib.sha256(json.dumps(
+        [[e["id"], e.get("sha256"), e["validFrom"], e["validTo"], e.get("fallback"), e.get("superseded")]
+         for e in entries]).encode()).hexdigest()
+    index = {"source": INDEX_URL, "hash": overall, "timetables": entries}
+    if gtfs_meta:
+        index = {"source": INDEX_URL, "gtfs": gtfs_meta, "hash": overall, "timetables": entries}
+    changed = removed or index != old_index
+    if changed:
+        index_path.write_text(json.dumps(index, indent=1))
+    print(f"{len(entries)} timetables ({len(gtfs_entries)} from GTFS), {downloads} downloaded, {parses} parsed")
     print("changed" if changed else "unchanged")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:

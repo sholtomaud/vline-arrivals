@@ -1,7 +1,8 @@
-# Runs the scraper against V/Line's live PDFs whenever the scraper changes,
-# and fails if any station name isn't a real place name or a timetable parses
-# to nothing. The word positions of every PDF are uploaded as an artifact so
-# parser fixes can be tested against the real layouts (see AGENTS.md).
+# Runs the scraper against the live GTFS feed and V/Line PDFs whenever it
+# changes, and fails if any station name the app would offer isn't a real
+# place name, or a timetable parses to nothing. The results, and what the app
+# would answer for a few common trips, are posted on the pull request. The
+# data and every PDF's word positions are uploaded as an artifact.
 name: Scraper check
 
 on:
@@ -9,6 +10,8 @@ on:
     branches: [main]
     paths:
       - 'scraper/**'
+      - 'scripts/eta-report.ts'
+      - 'src/services/eta-service.ts'
       - '.github/workflows/scraper-check.yml'
   workflow_dispatch:
 
@@ -18,6 +21,9 @@ permissions:
 jobs:
   scrape-live:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # post the report on the pull request
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,7 +36,7 @@ jobs:
 
       - name: Scrape every timetable
         run: |
-          "${{ runner.temp }}/venv/bin/python" -I scraper/scrape.py --full \
+          "${{ runner.temp }}/venv/bin/python" -I scraper/scrape.py --gtfs --full \
             --out "${{ runner.temp }}/data" --dump-words "${{ runner.temp }}/words"
 
       - name: Upload data and word positions
@@ -43,7 +49,38 @@ jobs:
             ${{ runner.temp }}/words
           retention-days: 7
 
-      - name: Check station names
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.x
+
+      - name: Check station names and sample trips
+        id: check
         run: |
-          "${{ runner.temp }}/venv/bin/python" -I scraper/check_data.py "${{ runner.temp }}/data" | tee "$GITHUB_STEP_SUMMARY"
-          exit "${PIPESTATUS[0]}"
+          set +e
+          "${{ runner.temp }}/venv/bin/python" -I scraper/check_data.py "${{ runner.temp }}/data" > check.txt 2>&1
+          status=$?
+          node scripts/eta-report.ts "${{ runner.temp }}/data" > trips.txt 2>&1
+          {
+            echo "## Scraper check: $([ $status = 0 ] && echo 'passed ✅' || echo 'failed ❌')"
+            echo
+            echo '```'
+            head -c 50000 check.txt
+            echo '```'
+            echo
+            echo "### What the app would answer"
+            cat trips.txt
+          } > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Post the report on the pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file report.md --edit-last \
+            || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file report.md
+
+      - name: Fail if the check failed
+        run: exit "${{ steps.check.outputs.status }}"

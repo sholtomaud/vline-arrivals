@@ -1,11 +1,13 @@
-# Scrapes the V/Line master timetables into JSON and deploys the app to
+# Builds the timetables (Victoria's GTFS Schedule feed, with V/Line's PDFs as
+# a fallback) into JSON and deploys the app to
 # GitHub Pages, from the gh-pages branch (which also holds /dashboard, the
 # Agentic Uplift cockpit; see uplift.yml).
 #
-# Weekly, only what may have changed is fetched (see scraper/scrape.py):
-# known regular timetables are skipped, new links and temporary timetables
-# are downloaded and hashed, and only a changed PDF is parsed. If nothing
-# changed, the weekly run stops before building or deploying.
+# Weekly, only what may have changed is fetched (see scraper/scrape.py): the
+# GTFS zip only when the open data catalogue says it changed; known regular
+# PDFs are skipped, new and temporary ones are downloaded and hashed, and only
+# a changed PDF is parsed. If nothing changed, the weekly run stops before
+# building or deploying.
 name: Scrape and Deploy
 
 on:
@@ -60,12 +62,12 @@ jobs:
           python3 -m venv "${{ runner.temp }}/venv"
           "${{ runner.temp }}/venv/bin/pip" install --quiet -r scraper/requirements.txt
 
-      - name: Scrape timetables (only what changed)
+      - name: Timetables from GTFS, PDFs as fallback (only what changed)
         id: scrape
         env:
           FULL: ${{ inputs.full && '--full' || '' }}
         run: |
-          "${{ runner.temp }}/venv/bin/python" -I scraper/scrape.py \
+          "${{ runner.temp }}/venv/bin/python" -I scraper/scrape.py --gtfs \
             --out "${{ runner.temp }}/pages-site/data" $FULL
 
       - name: Decide whether to deploy
