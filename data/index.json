@@ -14,7 +14,7 @@
     "Interstate"
    ],
    "sha256": "a9e58727159581a31b7f9eaf02142e8c2e71415d5c740fe7234d21105b3a99f3",
-   "tables": 2,
+   "tables": 8,
    "stations": [
     "Adelaide City (Cst)",
     "Ararat",
@@ -59,7 +59,8 @@
     "Warrenheip Turn Off",
     "Yendon"
    ],
-   "parsedAt": "2026-12-04T07:13:14Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:43Z"
   },
   {
    "id": "9fba239f-6675-48c3-a086-1f9f20a778d4",
@@ -72,7 +73,7 @@
     "Interstate"
    ],
    "sha256": "ecc8fa158006ec9aaaeb94e159a85102cfe6f4312e33848cf87b1e86a3b203bf",
-   "tables": 1,
+   "tables": 3,
    "stations": [
     "Bendigo",
     "Bordertown (CST) 14.30d 14.30d 14.30d BENDIGO",
@@ -104,7 +105,8 @@
     "Tintinara 16.05d 16.05d 16.05d Kyneton",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:13:26Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:54Z"
   },
   {
    "id": "e83c84c9-8ce5-4323-b641-8deeac59defb",
@@ -119,7 +121,8 @@
    "sha256": "60af4d274cb97b54d7f4c40a52db153c5b1a5999d8189c5cf61b6143efdd24d2",
    "tables": 0,
    "stations": [],
-   "parsedAt": "2026-12-04T07:13:27Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:56Z"
   },
   {
    "id": "f802c1f4-7fec-4fc7-87ac-dc4d746070cd",
@@ -159,7 +162,8 @@
     "Wodonga",
     "Wodonga TAFE, Univ"
    ],
-   "parsedAt": "2026-12-04T07:12:16Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:44Z"
   },
   {
    "id": "6d4189ca-8e3f-4bf4-90bd-c4316b933e52",
@@ -172,7 +176,7 @@
     "North Eastern Victoria"
    ],
    "sha256": "b343d119d1d835d730538ed61dcbcbca44e00d1ed3a54de70d9817f2d2bab7e2",
-   "tables": 1,
+   "tables": 2,
    "stations": [
     "Alexandra",
     "Broadmeadows",
@@ -182,7 +186,8 @@
     "Trawool",
     "Yea"
    ],
-   "parsedAt": "2026-12-04T07:12:53Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:21Z"
   },
   {
    "id": "fff5cb11-7166-4ccb-a7da-2a34767d8591",
@@ -195,7 +200,7 @@
     "Ballarat, Ararat & Maryborough lines"
    ],
    "sha256": "76e88035bb85d7b1d2775cce84b0438bcc376f9685115c087b75bbdc6fe48550",
-   "tables": 4,
+   "tables": 7,
    "stations": [
     "ARARAT arr 10.22 11.33",
     "Ararat",
@@ -228,7 +233,8 @@
     "Wendouree",
     "Wendouree 09.31 \u2013"
    ],
-   "parsedAt": "2026-12-04T07:11:26Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:25:55Z"
   },
   {
    "id": "fcb9a873-a0e2-4bab-8e44-ceace1e43318",
@@ -242,7 +248,7 @@
     "South Western Victoria"
    ],
    "sha256": "f55217f286a9384409a8ccd638566f1077a7b36b220d3631657599495c3bd5fe",
-   "tables": 1,
+   "tables": 3,
    "stations": [
     "Ararat",
     "Ararat City Ingor St",
@@ -260,7 +266,8 @@
     "WARRNAMBOOL CITY arr 18.05 20.05 SOUTHERN CROSS",
     "Warrnambool 17.50 19.50 Footscray"
    ],
-   "parsedAt": "2026-12-04T07:12:20Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:48Z"
   },
   {
    "id": "e1785730-4522-4252-b2d5-56b39b0b9f66",
@@ -273,7 +280,7 @@
     "Traralgon & Bairnsdale lines"
    ],
    "sha256": "2806f49a3b7cad8b97f45bde7551f8ae143cc752a71cacd2b2498c5fff6a8509",
-   "tables": 3,
+   "tables": 5,
    "stations": [
     "BAIRNSDALE arr 10.00",
     "Bairnsdale",
@@ -309,7 +316,8 @@
     "Wurruk",
     "Yarragon"
    ],
-   "parsedAt": "2026-12-04T07:11:38Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:07Z"
   },
   {
    "id": "8ca71117-136c-481f-a4a9-7756b8c3dec7",
@@ -323,7 +331,7 @@
     "Western Victoria"
    ],
    "sha256": "a45afb83c71898aae4b46370e80dd5f1937caf8f726561143312756ea38f1c73",
-   "tables": 7,
+   "tables": 40,
    "stations": [
     "Ararat",
     "Ardeer",
@@ -353,7 +361,8 @@
     "Sunshine 05.32d",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:11:08Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:25:38Z"
   },
   {
    "id": "c2e1de74-ce2e-4208-a708-3a4dffe81660",
@@ -367,7 +376,7 @@
     "South Western Victoria"
    ],
    "sha256": "175c00115ff1c3fa73b611c06ca46e28070f287d0249fcbe1e303e26737cfefd",
-   "tables": 1,
+   "tables": 4,
    "stations": [
     "Ballarat",
     "Ballarat Hospital (2)",
@@ -388,7 +397,8 @@
     "WARRNAMBOOL arr 15.48 15.58 SOUTHERN CROSS",
     "Warrnambool"
    ],
-   "parsedAt": "2026-12-04T07:12:21Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:49Z"
   },
   {
    "id": "32fc290c-6a05-498e-9d37-8edaa5e857f8",
@@ -402,7 +412,7 @@
     "Western Victoria"
    ],
    "sha256": "137add731bf016f9b0544c0460d96b5f798f45a21ff4b0ec58d41d63d2c230de",
-   "tables": 4,
+   "tables": 16,
    "stations": [
     "Ararat",
     "Ardeer",
@@ -448,7 +458,8 @@
     "Talbot",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:11:24Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:25:53Z"
   },
   {
    "id": "397a2479-e978-4908-9d48-4dca2bae5204",
@@ -462,7 +473,7 @@
     "Western Victoria"
    ],
    "sha256": "9b7bf73773a574796129c2b5750ac709edd11ce73c8df67c1a13900e2460445f",
-   "tables": 17,
+   "tables": 75,
    "stations": [
     "Ararat",
     "Ardeer",
@@ -484,7 +495,8 @@
     "Talbot",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:11:19Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:25:48Z"
   },
   {
    "id": "2e06f19f-dabe-4908-905b-197183c8bb0c",
@@ -498,7 +510,7 @@
     "Western Victoria"
    ],
    "sha256": "5ed3fd4a7ecf4994568c19ebf90abaeb76269853257c27f80c68698dfb2ffcae",
-   "tables": 4,
+   "tables": 28,
    "stations": [
     "Ararat",
     "Ardeer",
@@ -529,7 +541,8 @@
     "Talbot",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:11:11Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:25:41Z"
   },
   {
    "id": "608a787d-e13e-4890-a848-210033ebb2dc",
@@ -542,7 +555,7 @@
     "Northern Victoria"
    ],
    "sha256": "280d74839f5574a0ea46d84fce616590acf5aac72fcaca38df81c9577b3c0f05",
-   "tables": 2,
+   "tables": 5,
    "stations": [
     "Barham",
     "Bendigo",
@@ -575,7 +588,8 @@
     "Torrumbarry \u2013",
     "Wallan Public Hall"
    ],
-   "parsedAt": "2026-12-04T07:12:32Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:00Z"
   },
   {
    "id": "e13ea02f-a4fc-494c-bd82-714b8f6e8a19",
@@ -588,7 +602,7 @@
     "Northern Victoria"
    ],
    "sha256": "3964942313af609459ee433711a97234e2dccb36d48581bc372a6a3a3c00e4fa",
-   "tables": 2,
+   "tables": 5,
    "stations": [
     "Barham",
     "Bendigo",
@@ -608,7 +622,8 @@
     "Southern Cross",
     "Torrumbarry"
    ],
-   "parsedAt": "2026-12-04T07:12:33Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:01Z"
   },
   {
    "id": "5ab2f9fd-3d09-4268-b20c-2df157c9d8b4",
@@ -621,7 +636,7 @@
     "Northern Victoria"
    ],
    "sha256": "07182a1df6547cdd9241f462e5008c055409e4332f3859f3f2196fb1547c17bf",
-   "tables": 2,
+   "tables": 3,
    "stations": [
     "Barham",
     "Campbellfield",
@@ -649,7 +664,8 @@
     "Torrumbarry",
     "Wallan Public Hall"
    ],
-   "parsedAt": "2026-12-04T07:12:34Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:03Z"
   },
   {
    "id": "bc1e1f8a-57fb-4d84-a435-2fea94a2db7b",
@@ -662,7 +678,7 @@
     "Northern Victoria"
    ],
    "sha256": "9f284db416e7553d8d4627774d3b6025c2a3975682876b3ec528ffdcd99935a0",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Barmah",
     "Bunbartha",
@@ -692,7 +708,8 @@
     "Wallan Public Hall",
     "Zeerust"
    ],
-   "parsedAt": "2026-12-04T07:12:36Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:05Z"
   },
   {
    "id": "98837113-f8e0-4a15-9b17-5b3372fac28f",
@@ -706,7 +723,7 @@
     "Interstate"
    ],
    "sha256": "81b07f8b408fb0647b24750b96e910f4805bae41fa9a3452b4afc486977f956f",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Bairnsdale",
     "Batemans Bay",
@@ -750,7 +767,8 @@
     "Waygara",
     "Wonboyn"
    ],
-   "parsedAt": "2026-12-04T07:13:02Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:31Z"
   },
   {
    "id": "8fb255a3-3ce9-4b68-a804-e703a9480f3f",
@@ -764,7 +782,7 @@
     "North Eastern Victoria"
    ],
    "sha256": "965e10568306adc2b866baeebb798f11433884ded8b3f40132309519bcd362d8",
-   "tables": 2,
+   "tables": 3,
    "stations": [
     "Albury",
     "Benalla",
@@ -782,7 +800,8 @@
     "Wangaratta",
     "Wodonga"
    ],
-   "parsedAt": "2026-12-04T07:12:37Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:06Z"
   },
   {
    "id": "dc276a23-bddd-43c1-874f-41d7124a7a88",
@@ -795,7 +814,7 @@
     "Bendigo, Echuca & Swan Hill lines"
    ],
    "sha256": "4d2ce42feb337a28f31a0809db65e874669b510b3f149f7a4ca5801b8dae38b4",
-   "tables": 6,
+   "tables": 8,
    "stations": [
     "Bendigo",
     "Castlemaine",
@@ -816,7 +835,8 @@
     "Watergardens",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:11:31Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:00Z"
   },
   {
    "id": "52fd66f5-eb81-431a-a27f-3c6bf822984f",
@@ -829,7 +849,7 @@
     "North Eastern Victoria"
    ],
    "sha256": "60f9bae09f7018b65d5106f1e123fe6c611b452eca2b87d43b8509c176f80d8b",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "BRIGHT arr 10.00",
     "Beechworth",
@@ -854,7 +874,8 @@
     "Wangaratta City",
     "Wangaratta City 07.12u 08.40u 08.52u"
    ],
-   "parsedAt": "2026-12-04T07:12:54Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:23Z"
   },
   {
    "id": "20650643-9b4f-4cff-a566-c7fdb2941cc4",
@@ -870,7 +891,8 @@
    "sha256": "ada7ef1f00755a32d39f6df4b8180680b0fc05f881f1245e8707a5d54983e43f",
    "tables": 0,
    "stations": [],
-   "parsedAt": "2026-12-04T07:12:55Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:24Z"
   },
   {
    "id": "afb788e8-bfc7-4faf-be76-a78858276563",
@@ -883,7 +905,7 @@
     "Interstate"
    ],
    "sha256": "422227baafec2bc589a21eb361c4b976c72fe24666d875a236640121fd33d383",
-   "tables": 1,
+   "tables": 2,
    "stations": [
     "Bairnsdale",
     "Bemm River Turn Off",
@@ -910,7 +932,8 @@
     "Traralgon",
     "Warragul"
    ],
-   "parsedAt": "2026-12-04T07:13:29Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:58Z"
   },
   {
    "id": "9c30ba2b-8876-4ab9-a4d4-ca4ae410f929",
@@ -923,7 +946,7 @@
     "South Western Victoria"
    ],
    "sha256": "9bf3fc5bed82db1f7ef96f46b82dbb1c83df982d9482da6475c7631a0fff1cc9",
-   "tables": 2,
+   "tables": 6,
    "stations": [
     "CASTERTON HOSPITAL arr 13.28",
     "Camperdown",
@@ -974,7 +997,8 @@
     "Woolsthorpe",
     "Woolsthorpe \u2013"
    ],
-   "parsedAt": "2026-12-04T07:13:16Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:44Z"
   },
   {
    "id": "b9196e5c-8a69-4e70-98c8-5afff0a13035",
@@ -987,7 +1011,7 @@
     "North Eastern Victoria"
    ],
    "sha256": "d6bda72dc24ca2fe24724d0457cacc42541f2ee5423e644a574328e1a72d6f4c",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Broadmeadows",
     "Corowa",
@@ -999,7 +1023,8 @@
     "Wangaratta",
     "Wangaratta City"
    ],
-   "parsedAt": "2026-12-04T07:12:57Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:25Z"
   },
   {
    "id": "801474af-dca1-4ead-ada5-464211e83972",
@@ -1050,7 +1075,8 @@
     "Wonthaggi",
     "Wonthaggi North"
    ],
-   "parsedAt": "2026-12-04T07:13:05Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:34Z"
   },
   {
    "id": "287e7d85-6a1d-430f-962a-0b87b3591c0d",
@@ -1063,7 +1089,7 @@
     "Northern Victoria"
    ],
    "sha256": "86c5ca2be8b0799f70b57dee2c5cb4e39dc3eaded71c82ba03fcfbddd7f23f66",
-   "tables": 2,
+   "tables": 3,
    "stations": [
     "Ballarat",
     "Daylesford",
@@ -1071,7 +1097,8 @@
     "Southern Cross",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:12:39Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:07Z"
   },
   {
    "id": "b1e72ba7-3b6b-4efb-9cde-2433b5fd4248",
@@ -1087,7 +1114,8 @@
    "sha256": "962887a23f0717b659ddcb72eead335c9796eb54ddc4b30769df6cb98a94a207",
    "tables": 0,
    "stations": [],
-   "parsedAt": "2026-12-04T07:11:01Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:25:31Z"
   },
   {
    "id": "5477823e-9261-42e3-9c57-f098edf17623",
@@ -1103,7 +1131,7 @@
     "South Western Victoria"
    ],
    "sha256": "c3c0eeda53fd75385c414ea5741e10de0ef22d991afe3147b4e5086f6e50019c",
-   "tables": 6,
+   "tables": 36,
    "stations": [
     "Ardeer",
     "Ardeer 07.04",
@@ -1129,7 +1157,8 @@
     "Sunshine 07.13d",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:11:22Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:25:51Z"
   },
   {
    "id": "b8a34e48-d9f6-4ae2-acb3-ed88ce0e5a3b",
@@ -1169,7 +1198,8 @@
     "Toolleen",
     "Wallan Public Hall"
    ],
-   "parsedAt": "2026-12-04T07:12:40Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:09Z"
   },
   {
    "id": "f2b9172d-1dba-4e03-95d4-ed2efe30a053",
@@ -1182,7 +1212,7 @@
     "Northern Victoria"
    ],
    "sha256": "9b1edf1c2188f2e773567f2dd56cfe035fb27423110db79bd5d6f56c5e645b02",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Bealiba",
     "Bendigo",
@@ -1194,7 +1224,8 @@
     "St Arnaud (1)",
     "Tarnagulla"
    ],
-   "parsedAt": "2026-12-04T07:12:42Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:10Z"
   },
   {
    "id": "9faaa8df-00c2-4809-8de2-fded788a96ad",
@@ -1250,7 +1281,8 @@
     "Welshmans Reef",
     "Yendon"
    ],
-   "parsedAt": "2026-12-04T07:13:17Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:46Z"
   },
   {
    "id": "2f25e744-3b3e-42e9-8c74-907861c8109c",
@@ -1263,7 +1295,7 @@
     "Geelong & Warrnambool lines"
    ],
    "sha256": "6bc8fcfc5172a462c9c988276ad1e2c30585b49e3535446809fd3378944f6292",
-   "tables": 9,
+   "tables": 30,
    "stations": [
     "Corio",
     "Deakin University",
@@ -1283,7 +1315,8 @@
     "West Tarneit",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:11:51Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:19Z"
   },
   {
    "id": "3fff4e72-3f4b-403b-9c3d-c28a74e8b2b6",
@@ -1297,7 +1330,7 @@
     "South Western Victoria"
    ],
    "sha256": "b90ac64c2e25d7e066f4ccf41d2093e5279d4bc184f765ebecd43ae2749f571e",
-   "tables": 9,
+   "tables": 27,
    "stations": [
     "Corio",
     "Deer Park",
@@ -1320,7 +1353,8 @@
     "West Tarneit",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:11:55Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:23Z"
   },
   {
    "id": "df420e1e-df8a-471f-a274-c747dde01300",
@@ -1334,7 +1368,7 @@
     "South Western Victoria"
    ],
    "sha256": "e4864d1abdf52b6e50324b5b9b62a471449930d2e8c77cea4daddf9df71f63a3",
-   "tables": 9,
+   "tables": 47,
    "stations": [
     "Corio",
     "Deer Park",
@@ -1354,7 +1388,8 @@
     "West Tarneit",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:11:59Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:27Z"
   },
   {
    "id": "0bbb439e-26e5-4bb6-a5bf-0f00aeb9a131",
@@ -1367,7 +1402,7 @@
     "Western Victoria"
    ],
    "sha256": "067592aa6c8bb77d814cd32796f93a3cae91a3b30a91c03c90e5a8bf495e3a0f",
-   "tables": 2,
+   "tables": 5,
    "stations": [
     "ARARAT dep 10.31",
     "ARARAT dep 11.37",
@@ -1387,7 +1422,8 @@
     "Stawell Station",
     "Sunshine"
    ],
-   "parsedAt": "2026-12-04T07:12:23Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:51Z"
   },
   {
    "id": "23c7032a-dd72-468a-8287-9abd8cce08f3",
@@ -1400,7 +1436,7 @@
     "Eastern Victoria"
    ],
    "sha256": "57ffc6ab11023f4ef60c1f73b755d2fe49eb670958129c1b07148658cfcb4480",
-   "tables": 4,
+   "tables": 10,
    "stations": [
     "BAIRNSDALE arr 10.00",
     "BAIRNSDALE dep 09.50",
@@ -1473,7 +1509,8 @@
     "Wurruk \u2013 07.45 08.20",
     "Yarragon"
    ],
-   "parsedAt": "2026-12-04T07:13:08Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:37Z"
   },
   {
    "id": "e568a482-1396-4424-aeac-b7319e5a19cb",
@@ -1514,7 +1551,8 @@
     "Yarra Glen (2)",
     "Yea"
    ],
-   "parsedAt": "2026-12-04T07:12:58Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:27Z"
   },
   {
    "id": "1e06d2b5-b023-4040-97f0-73e112985e9d",
@@ -1527,7 +1565,7 @@
     "Northern Victoria"
    ],
    "sha256": "355e1db6bfff21abf8e4e6a61497bf7adc2ec37702504d5fbf6941274eab25bf",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Bendigo",
     "Carisbrook",
@@ -1543,7 +1581,8 @@
     "Strangways",
     "Winters Flat"
    ],
-   "parsedAt": "2026-12-04T07:12:43Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:11Z"
   },
   {
    "id": "900086b2-68b6-499b-9b94-771082bb814a",
@@ -1557,7 +1596,7 @@
     "Western Victoria"
    ],
    "sha256": "273606e0a68beeda47c2555a569ec19dbf7d93901e7830e1c3342ae779922e5c",
-   "tables": 3,
+   "tables": 8,
    "stations": [
     "Ballarat",
     "CASTLEMAINE dep \u2013",
@@ -1589,7 +1628,8 @@
     "Talbot Station",
     "Winters Flat"
    ],
-   "parsedAt": "2026-12-04T07:11:29Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:25:57Z"
   },
   {
    "id": "1938f390-3ded-4bad-be5f-db76c9f9c5e9",
@@ -1602,7 +1642,7 @@
     "South Western Victoria"
    ],
    "sha256": "b3cd5cde89e33021c49e6f1641cbecf29db4bb248508dd50b617182d9e46ee13",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Aireys Inlet (1)",
     "Aireys Inlet (2)",
@@ -1642,7 +1682,8 @@
     "Wombah Park",
     "Wye River"
    ],
-   "parsedAt": "2026-12-04T07:13:19Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:47Z"
   },
   {
    "id": "d32426d3-9f7e-47a9-baab-e56e2b632355",
@@ -1655,7 +1696,7 @@
     "South Western Victoria"
    ],
    "sha256": "79fe0d7a7afcf296ad4067f1f4f86acea51f57be8251cba37fa41c0eeff91121",
-   "tables": 3,
+   "tables": 6,
    "stations": [
     "Aireys Inlet (1)",
     "Aireys Inlet (2)",
@@ -1688,7 +1729,8 @@
     "Wombah Park",
     "Wye River"
    ],
-   "parsedAt": "2026-12-04T07:13:21Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:50Z"
   },
   {
    "id": "ab6e7bef-2814-4035-8d6e-0115b94cd66d",
@@ -1702,7 +1744,7 @@
     "North Eastern Victoria"
    ],
    "sha256": "4e666e438928777c7973ecbb47a5b85d94140ddab52ca6ce0a2ad54c730d8b6d",
-   "tables": 1,
+   "tables": 3,
    "stations": [
     "Albury",
     "Annuello Turn Off 16.33 Cobram",
@@ -1744,7 +1786,8 @@
     "Yarrawonga",
     "Yarroweyah"
    ],
-   "parsedAt": "2026-12-04T07:12:44Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:14Z"
   },
   {
    "id": "654e4d54-7812-435c-a7fa-7137039b849c",
@@ -1758,7 +1801,7 @@
     "Northern Victoria"
    ],
    "sha256": "121313440f832b4ba2e62a87c5c585829e2eb79493057bee89df3cefb5bc5d96",
-   "tables": 1,
+   "tables": 3,
    "stations": [
     "Allendale",
     "BENDIGO arr 11.53 15.20 20.24 20.50 Newlyn 07.26 \u2013 \u2013",
@@ -1797,7 +1840,8 @@
     "Welshmans Reef",
     "Wood Wood 15.43"
    ],
-   "parsedAt": "2026-12-04T07:12:24Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:52Z"
   },
   {
    "id": "1659dbca-a785-47e8-a2b1-0fa0db707460",
@@ -1811,7 +1855,7 @@
     "South Western Victoria"
    ],
    "sha256": "0021c98ebe35a8cd92b900b1ab40a8f38f227b13f0bd479dfdc0e319aa84bb8e",
-   "tables": 3,
+   "tables": 6,
    "stations": [
     "Avoca",
     "Ballarat",
@@ -1857,7 +1901,8 @@
     "Woomelang",
     "Yendon"
    ],
-   "parsedAt": "2026-12-04T07:12:47Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:16Z"
   },
   {
    "id": "053f6cd2-f601-4d01-a560-85676e33f503",
@@ -1871,7 +1916,7 @@
     "Northern Victoria"
    ],
    "sha256": "e61c2b01e7ef974d78aaae9706fb7e3a14a5f0d65e86f2e82aebbaa12ea08ca5",
-   "tables": 1,
+   "tables": 3,
    "stations": [
     "Avoca",
     "Ballarat",
@@ -1896,7 +1941,8 @@
     "Talbot",
     "Talbot Station"
    ],
-   "parsedAt": "2026-12-04T07:12:25Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:53Z"
   },
   {
    "id": "0e81c53a-da10-4f38-9ddb-53d02be04100",
@@ -1909,7 +1955,7 @@
     "Northern Victoria"
    ],
    "sha256": "5dd2c14f5a1010bfa868fef4b7d36f26354a1bc60d1a421c2ec10d864eb9a196",
-   "tables": 2,
+   "tables": 6,
    "stations": [
     "Annuello Turn Off",
     "BENDIGO dep 09.18",
@@ -1980,7 +2026,8 @@
     "Woodend",
     "Woodend 10.24"
    ],
-   "parsedAt": "2026-12-04T07:12:49Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:18Z"
   },
   {
    "id": "516ce15b-ab86-4ec3-90d8-575e34173abb",
@@ -2012,7 +2059,8 @@
     "Tatura",
     "Tongala"
    ],
-   "parsedAt": "2026-12-04T07:11:35Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:03Z"
   },
   {
    "id": "e579b126-d578-4f4c-8685-c7004046f712",
@@ -2026,7 +2074,7 @@
     "Interstate"
    ],
    "sha256": "e999917790a3bbba6ccb2285ea608ff0dad7b9c5d9f922ca3a82f9479271847b",
-   "tables": 1,
+   "tables": 3,
    "stations": [
     "Ardeer",
     "Bacchus Marsh",
@@ -2056,7 +2104,8 @@
     "Westmere 11.23 21.34 12.03 21.24 BALLARAT",
     "Wickliffe 11.40 21.51 12.20 21.41 Bacchus Marsh"
    ],
-   "parsedAt": "2026-12-04T07:12:27Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:55Z"
   },
   {
    "id": "1297957b-36a9-41c4-b889-178b83fc5a0b",
@@ -2070,7 +2119,7 @@
     "Interstate"
    ],
    "sha256": "186a0a9690891208abf5af70db0a32944771d654fd0e3c4d30535e902d430764",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Dartmoor (EST)",
     "Geelong",
@@ -2088,7 +2137,8 @@
     "Yambuk (2)",
     "\u2013 Adjacent to"
    ],
-   "parsedAt": "2026-12-04T07:13:23Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:51Z"
   },
   {
    "id": "0a5efe62-9da6-4cf7-963b-ff040f9dab7d",
@@ -2101,7 +2151,7 @@
     "North Eastern Victoria"
    ],
    "sha256": "73d7184527c435f23ff6d70293ed300a569997d21e6bc39aabb704edd0752029",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Benalla",
     "Broadmeadows",
@@ -2114,7 +2164,8 @@
     "Tungamah",
     "Yarrawonga"
    ],
-   "parsedAt": "2026-12-04T07:13:00Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:28Z"
   },
   {
    "id": "7a53d84f-302a-4e4c-8e3b-24c5d66bafb2",
@@ -2127,7 +2178,7 @@
     "Western Victoria"
    ],
    "sha256": "b497ac600af831b788915a191d3478ee73a040df980153f891e8a1dfefbe2f82",
-   "tables": 4,
+   "tables": 10,
    "stations": [
     "Ararat",
     "BALLARAT dep 07.24",
@@ -2169,7 +2220,8 @@
     "Trawalla",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:12:29Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:57Z"
   },
   {
    "id": "069705e8-734d-46ef-8b78-f62b7a46326f",
@@ -2182,7 +2234,7 @@
     "Western Victoria"
    ],
    "sha256": "14697e7645da07257ec9083dac713fdafe4810d6a8f1b9bce96d0f5699085e95",
-   "tables": 1,
+   "tables": 2,
    "stations": [
     "Ardeer",
     "Bacchus Marsh",
@@ -2201,7 +2253,8 @@
     "Trawalla",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:12:30Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:58Z"
   },
   {
    "id": "a7a7d9bd-07d6-423e-a4b9-400f3b13bde6",
@@ -2214,7 +2267,7 @@
     "Eastern Victoria"
    ],
    "sha256": "b95e7d0f05d11b7f88a62137d2f22cf766c2f1dd733ba83f646a1e9ac7db4b26",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Bairnsdale",
     "Bairnsdale (1)",
@@ -2230,7 +2283,8 @@
     "Traralgon",
     "Warragul"
    ],
-   "parsedAt": "2026-12-04T07:13:09Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:38Z"
   },
   {
    "id": "b92e548a-02fa-496a-bd31-662e8be4c61a",
@@ -2243,7 +2297,7 @@
     "Eastern Victoria"
    ],
    "sha256": "aa4e361a1958ffa83e15ba8a151923d709a5da4660df55f2bbbb28fe26053d7e",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Cowwarr",
     "Cowwarr \u2013",
@@ -2274,7 +2328,8 @@
     "Traralgon \u2013 The Rise",
     "Traralgon \u2013 The Rise \u2013"
    ],
-   "parsedAt": "2026-12-04T07:13:11Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:39Z"
   },
   {
    "id": "6d8291d9-0e5b-46bc-b533-948bb790ac59",
@@ -2287,7 +2342,7 @@
     "Northern Victoria"
    ],
    "sha256": "a2ed75a4d93e9cdf6cb61723e4889a19bc2c180184e8ab9d93bce8b168c92514",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Bendigo",
     "Berriwillock",
@@ -2307,7 +2362,8 @@
     "Wedderburn",
     "Wycheproof"
    ],
-   "parsedAt": "2026-12-04T07:12:50Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:19Z"
   },
   {
    "id": "84329bbd-3a04-4177-bbd3-5e35ddbea128",
@@ -2320,7 +2376,7 @@
     "Seymour, Shepparton & Albury lines"
    ],
    "sha256": "e0d0923587c37a9ce73a16624e4ce008fb58edff53729aef01083c8bdb2406de",
-   "tables": 9,
+   "tables": 12,
    "stations": [
     "Broadford",
     "Broadmeadows",
@@ -2340,7 +2396,8 @@
     "Wallan Public Hall",
     "Wandong"
    ],
-   "parsedAt": "2026-12-04T07:12:11Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:40Z"
   },
   {
    "id": "b7fe2d7b-1140-4b48-8b2a-2c5f63451141",
@@ -2354,7 +2411,7 @@
     "North Eastern Victoria"
    ],
    "sha256": "f7da4f6fa6ef738288f2e57bba57b34e9696df854f1f4ec7046391bbe6e9a8f7",
-   "tables": 5,
+   "tables": 22,
    "stations": [
     "Broadford",
     "Broadford 06.41 07.43",
@@ -2394,7 +2451,8 @@
     "Wandong 06.45 07.03b 07.45 08.06b 08.45",
     "Wandong 14.06b 14.45 \u2013 15.06b 15.45"
    ],
-   "parsedAt": "2026-12-04T07:12:14Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:42Z"
   },
   {
    "id": "f4f05fcf-ebcf-4466-a2ae-5a40830a7395",
@@ -2408,7 +2466,7 @@
     "North Eastern Victoria"
    ],
    "sha256": "be512e8de9978d323f7451009bd1c50bd9c834acb4ff0d4d15273c576f8e3a49",
-   "tables": 3,
+   "tables": 5,
    "stations": [
     "Barooga",
     "Broadford",
@@ -2447,7 +2505,8 @@
     "Wunghnu",
     "Yarroweyah"
    ],
-   "parsedAt": "2026-12-04T07:12:18Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:47Z"
   },
   {
    "id": "792ec924-a61b-4102-8892-097f8b6072fc",
@@ -2461,7 +2520,7 @@
     "Northern Victoria"
    ],
    "sha256": "38aedd27073185729c29c288ebb2512f2ccb8acd0eed734e8a32c527f050ee5e",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "BENDIGO dep 09.18",
     "BENDIGO dep 10.00",
@@ -2551,7 +2610,8 @@
     "Woodend",
     "Woodend 10.24"
    ],
-   "parsedAt": "2026-12-04T07:11:37Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:05Z"
   },
   {
    "id": "20fead11-4b51-40ee-b60d-924ae2dccd34",
@@ -2586,7 +2646,8 @@
     "Service",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:12:51Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:20Z"
   },
   {
    "id": "d62b154e-ecd5-447d-a873-583c173eb5de",
@@ -2600,7 +2661,7 @@
     "Northern Victoria"
    ],
    "sha256": "16c5f36975411ba9423056d0a094b2a216e512c4a9c4ff3e0484b47b43047e45",
-   "tables": 2,
+   "tables": 3,
    "stations": [
     "Bendigo",
     "Castlemaine",
@@ -2620,7 +2681,8 @@
     "Swan Hill",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:11:33Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:01Z"
   },
   {
    "id": "4aa88aba-eb90-4e7a-9ad1-4b11f1931dea",
@@ -2634,7 +2696,7 @@
     "Interstate"
    ],
    "sha256": "835ff5c9fbc6e3b90b3d9fa673beb553030c06df7c3142c2449482f92e4041f3",
-   "tables": 2,
+   "tables": 3,
    "stations": [
     "Albury",
     "Benalla",
@@ -2645,7 +2707,8 @@
     "WANGARATTA dep 05.25",
     "Wangaratta"
    ],
-   "parsedAt": "2026-12-04T07:13:01Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:30Z"
   },
   {
    "id": "5e7e9721-29af-43d4-bdcf-86cf94dae4f8",
@@ -2659,7 +2722,7 @@
     "South Western Victoria"
    ],
    "sha256": "77a22e3059267fab1a55fd5bd40d674a4916bd946f3505332048b3aeb5c08b8c",
-   "tables": 8,
+   "tables": 28,
    "stations": [
     "Footscray",
     "Footscray 23.33",
@@ -2670,7 +2733,8 @@
     "Tarneit",
     "West Tarneit"
    ],
-   "parsedAt": "2026-12-04T07:12:05Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:33Z"
   },
   {
    "id": "a2314e56-2d6d-4a07-b898-36619d8650eb",
@@ -2683,7 +2747,7 @@
     "Traralgon & Bairnsdale lines"
    ],
    "sha256": "bdbbc52a40c5fefc039624c2cea65fea864bc2208c220cb402dc12572ccdcfc5",
-   "tables": 7,
+   "tables": 8,
    "stations": [
     "Berwick",
     "Bunyip",
@@ -2714,7 +2778,8 @@
     "Warragul (1)",
     "Yarragon"
    ],
-   "parsedAt": "2026-12-04T07:11:41Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:09Z"
   },
   {
    "id": "dd85229f-6f06-472e-b287-726789ee9513",
@@ -2728,7 +2793,7 @@
     "Eastern Victoria"
    ],
    "sha256": "6db306223040bbff86b39b4070f2c18d0fbd29999da6aa25e422475a058fa28e",
-   "tables": 4,
+   "tables": 32,
    "stations": [
     "Bairnsdale",
     "Bunyip",
@@ -2752,7 +2817,8 @@
     "Warragul",
     "Yarragon"
    ],
-   "parsedAt": "2026-12-04T07:11:44Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:12Z"
   },
   {
    "id": "dbfa352e-a583-4326-929f-d45f2d2970cd",
@@ -2793,7 +2859,8 @@
     "Winchelsea",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:12:07Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:35Z"
   },
   {
    "id": "38dee4d6-0e4e-423a-955f-661df9c75faa",
@@ -2806,7 +2873,7 @@
     "South Western Victoria"
    ],
    "sha256": "c889416fb7ed47336ec4d538332d1b2972d3984db3f7cb346cb4eeee7533b4ef",
-   "tables": 2,
+   "tables": 4,
    "stations": [
     "Aireys Inlet (1)",
     "Aireys Inlet (2)",
@@ -2849,7 +2916,8 @@
     "Wombah Park",
     "Wye River"
    ],
-   "parsedAt": "2026-12-04T07:13:25Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:53Z"
   },
   {
    "id": "1e7c719a-d7dd-4276-a047-29e2324e27a9",
@@ -2863,7 +2931,7 @@
     "South Western Victoria"
    ],
    "sha256": "e7820fb40bcd53b76ac3cad6672cd020af72f5d81b5718a17ba4ca5b6ce7dbab",
-   "tables": 3,
+   "tables": 11,
    "stations": [
     "Birregurra",
     "Camperdown",
@@ -2890,7 +2958,8 @@
     "Winchelsea",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:12:09Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:37Z"
   },
   {
    "id": "37906cc5-c2d9-48b7-b4ef-5ed168db50e2",
@@ -2904,7 +2973,7 @@
     "Western Victoria"
    ],
    "sha256": "5c65ed311bf396b13f2e7840d4d6d9d5c5ed09124d59785db8eb798a05f9baf7",
-   "tables": 8,
+   "tables": 18,
    "stations": [
     "Ardeer",
     "Bacchus Marsh",
@@ -2922,7 +2991,8 @@
     "Sunshine",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:11:04Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:25:35Z"
   },
   {
    "id": "f3dc4781-380e-4d5d-b99f-cb3b644d878b",
@@ -2947,7 +3017,8 @@
     "WYNDHAM VALE arr 00.16 00.36b",
     "West Tarneit \u2013 \u2013"
    ],
-   "parsedAt": "2026-12-04T07:12:02Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:26:30Z"
   },
   {
    "id": "0ef38f45-5213-456c-a792-f6d7a027b52d",
@@ -2960,7 +3031,7 @@
     "Eastern Victoria"
    ],
    "sha256": "508c14fa06155b506f5b17fb9989cfe70cacdadf5e3d985022e8b745d1d16525",
-   "tables": 4,
+   "tables": 8,
    "stations": [
     "Alberton",
     "Buffalo Turn Off",
@@ -2986,7 +3057,8 @@
     "Welshpool",
     "Yarram"
    ],
-   "parsedAt": "2026-12-04T07:13:13Z"
+   "parserVersion": 2,
+   "parsedAt": "2026-12-04T07:27:41Z"
   }
  ]
 }

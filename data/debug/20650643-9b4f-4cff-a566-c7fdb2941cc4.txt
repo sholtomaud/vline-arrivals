@@ -1,0 +1,47 @@
+Canberra - Melbourne (via Albury)
+https://www.vline.com.au/getattachment/20650643-9b4f-4cff-a566-c7fdb2941cc4/Canberra-link
+
+=== page 1 (595x842)
+  46.9 28.0 | AD@496
+  52.2 28.0 | Canberra@35 Link@162
+  71.8  6.0 | Effective@482 1@510 December@515 2024@545
+  94.6 16.0 | Melbourne@35 to@118 Canberra@137 Canberra@305 to@378 Melbourne@397
+ 111.7 16.0 | via@35 Albury@60 via@305 Albury@329
+ 137.3 10.0 | Daily@136 Daily@405
+ 148.8  7.0 | Service@37 TRAIN@163 Service@306 COACH@430
+ 157.2  7.7 | ç@177 Service@306 Information@333 ∑@447
+ 159.7  7.0 | Service@37 Information@64
+ 168.3  7.0 | SOUTHERN@37 CROSS@76 dep@121 07.07@166 CANBERRA@306 CITY@345 dep@390 08.05@435
+ 178.2  7.0 | Broadmeadows@37 07.35u@162 Murrumbateman@306 08.35u@431
+ 188.1  7.0 | Seymour@37 08.26@166 Yass@306 08.50u@431
+ 198.1  7.0 | Avenel@37 08.37@166 GUNDAGAI@306 arr@393 10.00@435
+ 208.0  7.0 | Euroa@37 08.56@166 GUNDAGAI@306 dep@390 10.10@435
+ 217.9  7.0 | Violet@37 Town@58 09.07@166 Tarcutta@306 10.40@435
+ 227.8  7.0 | Benalla@37 09.24@166 Holbrook@306 11.30@435
+ 237.7  7.0 | Wangaratta@37 09.49@166 Woomargama@306 11.40@435
+ 247.6  7.0 | Springhurst@37 10.02@166 Albury@306 12.20@435
+ 257.6  7.0 | Chiltern@37 10.10@166 WODONGA@306 arr@393 12.40@435
+ 267.9  7.0 | WODONGA@37 arr@124 10.27@166 Change@306 Service@333 TRAIN@432
+ 276.3  7.7 | Change@37 Service@64 COACH@161 Service@306 Information@333 ç@446
+ 287.2  7.7 | Service@37 Information@64 ∑@178 WODONGA@306 dep@390 13.02@435
+ 297.3  7.0 | WODONGA@37 dep@121 10.45@166 Chiltern@306 13.19@435
+ 307.2  7.0 | Albury@37 11.05@166 Springhurst@306 13.28@435
+ 317.1  7.0 | Woomargama@37 11.40@166 Wangaratta@306 13.44@435
+ 327.0  7.0 | Holbrook@37 11.55@166 Benalla@306 14.09@435
+ 336.9  7.0 | Tarcutta@37 12.45@166 Violet@306 Town@327 14.23@435
+ 346.9  7.0 | GUNDAGAI@37 arr@124 13.15@166 Euroa@306 14.33@435
+ 356.8  7.0 | GUNDAGAI@37 dep@121 13.25@166 Avenel@306 14.52@435
+ 366.7  7.0 | Yass@37 14.35d@162 Seymour@306 15.08@435
+ 376.6  7.0 | Murrumbateman@37 14.50d@162 Broadmeadows@306 15.59d@431
+ 386.5  7.0 | CANBERRA@37 CITY@76 arr@124 15.20@166 SOUTHERN@306 CROSS@345 arr@393 16.33@435
+ 689.3  6.6 | ç@41 –@48 Catering@53 /@79 ∑@83 –@90 Wheelchair@95 accessible@129 /@160 u@165 –@169 Pick@174 up@187 only@196 /@209 d@213 –@218 Set@223 down@234 only@251 /@264 Coach@268 services@287 shown@313 in@332 red@339 /@350 ££@354 Reservations@360 required@399
+ 699.3  6.0 | Altered@41 timetables@64 may@96 apply@109 on@126 public@134 holidays.@153 Please@180 check@200 vline.com.au@218 prior@257 to@272 travelling.@279 Scan@515 the@532 QR@544 code@554
+ 706.3  6.0 | Services@41 will@68 not@79 operate@90 while@115 a@131 Catastrophic@136 fire@176 danger@187 declaration@209 is@244 in@250 place@256 for@274 any@284 fire@295 district@307 that@330 the@343 service@354 travels@377 through.@398 to@515 view@523 all@538 regional@547
+ 713.3  6.0 | timetables@515 online@550
+ 745.5  8.0 | Coach@35 stop@61 Canberra@92 City@121 –@134 Jolimont@138 Centre@165 /@186 Gundagai@190 –@219 Tourist@224 Information@245 Centre@281 /@302 Holbrook@306 –@334 Corner@339 Hume@360 and@377 Albury@389 Streets@409 /@432 Murrumbateman@437 –@486 Murrumbateman@491 Hotel@540 /@557
+ 753.5  6.0 | Tarcutta@92 –@119 to@124 Canberra,@131 Caltex@161 Service@180 Station,@204 from@227 Canberra,@243 opposite@272 Caltex@299 Service@318 Station@341 /@364 Woomargama@368 –@409 BP@414 Service@423 Station@446 /@468
+ 756.2  8.0 | locations@35
+ 761.5  6.0 | Yass@92 –@107 Bus@112 Interchange,@123 Lead@162 Street,@177 near@198 Comur@213 Street@233
+ 790.9  8.5 | Plan@192 your@213 journey@235 and@269 check@287 for@315 live@329 service@346 updates@379 at@416
+ 801.5  8.5 | transport.vic.gov.au,@192 on@285 the@297 PTV@313 app@333 or@352 call@363 1800@380 800@405 007.@425
+ 821.9  6.0 | 2JV4.@35 All@51 information@59 correct@91 at@112 time@118 of@131 printing.@138

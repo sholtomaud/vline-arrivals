@@ -1,0 +1,72 @@
+Adelaide - Sydney (Speedlink)
+https://www.vline.com.au/getattachment/e83c84c9-8ce5-4323-b641-8deeac59defb/Adelaide-Melbourne-(Speedlink)-(1)
+
+=== page 1 (595x842)
+  46.9 28.0 | AD@496
+  52.2 28.0 | Speedlink@35
+  71.9  8.0 | V/Line@35 cannot@63 guarantee@91 connections@132 with@181 non-V/Line@199 services.@245 Effective@485 1@513 February@518 2026@545
+ 103.1 16.0 | Adelaide@35 to@104 Sydney@123 Sydney@305 to@362 Adelaide@381
+ 120.2 16.0 | via@35 Albury@60 via@305 Albury@329
+ 146.8 10.0 | Daily@136 Daily@405
+ 158.4  7.0 | Service@37 COACH@152 Service@306 TRAIN@424
+ 166.7  7.7 | Service@37 Information@64 SL@161 ∑@169 Service@306 Information@333 XPT@418 ƒç@431
+ 177.8  7.0 | ADELAIDE@37 CITY@74 dep@121 08.00@157 SYDNEY@306 TERMINAL@335 dep@390 20.42@427
+ 187.7  7.0 | Crafers@37 (1)@63 08.20u@153 ALBURY@306 arr@393 04.08@427
+ 197.6  7.0 | Mount@37 Barker@59 08.40u@153 Change@306 Service@333 COACH@421
+ 206.4  7.7 | Murray@37 Bridge@61 09.20u@153 Service@306 Information@333 SL@430 ∑@439
+ 217.4  7.0 | Tailem@37 Bend@60 09.40u@153 ALBURY@306 dep@390 04.25@427
+ 227.4  7.0 | Sherlock@37 10.00@157 Wodonga@306 04.35@427
+ 237.3  7.0 | Peake@37 10.12@157 Wangaratta@306 05.25@427
+ 247.2  7.0 | Geranium@37 10.25@157 Benalla@306 05.55@427
+ 257.1  7.0 | Lameroo@37 10.50@157 Shepparton@306 06.35@427
+ 267.0  7.0 | Parilla@37 11.00@157 Mooroopna@306 06.43@427
+ 277.0  7.0 | PINNAROO@37 (2)@75 (CST)@86 arr@124 11.20@157 Echuca@306 07.30@427
+ 286.9  7.0 | PINNAROO@37 (2)@75 (CST)@86 dep@121 12.00@157 ECHUCA@306 (4)@336 arr@393 07.40@427
+ 296.8  7.0 | Murrayville@37 (EST)@75 12.45@157 ECHUCA@306 (4)@336 dep@390 08.15@427
+ 306.7  7.0 | UNDERBOOL@37 arr@124 13.25@157 Gunbower@306 08.47@427
+ 316.6  7.0 | UNDERBOOL@37 dep@121 13.35@157 Cohuna@306 09.05@427
+ 326.6  7.0 | Walpeup@37 13.49@157 Kerang@306 09.34@427
+ 336.5  7.0 | Ouyen@37 (2)@59 14.10@157 Lake@306 Charm@324 09.49@427
+ 346.4  7.0 | Manangatang@37 14.53@157 Lake@306 Boga@324 10.05@427
+ 356.3  7.0 | Piangil@37 15.20@157 Swan@306 Hill@326 10.25@427
+ 366.2  7.0 | Wood@37 Wood@57 15.27@157 Nyah@306 (2)@324 10.45@427
+ 376.2  7.0 | Nyah@37 (1)@55 15.34@157 Nyah@306 (1)@324 10.47@427
+ 386.1  7.0 | NYAH@37 (2)@57 arr@124 15.35@157 Wood@306 Wood@326 10.53@427
+ 396.0  7.0 | NYAH@37 (2)@57 dep@121 16.20@157 Piangil@306 10.59@427
+ 405.9  7.0 | Swan@37 Hill@56 16.43@157 Manangatang@306 11.30@427
+ 415.8  7.0 | Lake@37 Boga@54 16.57@157 OUYEN@306 (2)@331 arr@393 12.10@427
+ 425.7  7.0 | Lake@37 Charm@54 17.12@157 OUYEN@306 (2)@331 dep@390 12.50@427
+ 435.7  7.0 | Kerang@37 17.27@157 Walpeup@306 13.10@427
+ 445.6  7.0 | Cohuna@37 17.50@157 UNDERBOOL@306 arr@393 13.25@427
+ 455.5  7.0 | Gunbower@37 18.05@157 UNDERBOOL@306 dep@390 13.35@427
+ 465.4  7.0 | ECHUCA@37 (4)@66 arr@124 18.30@157 Murrayville@306 (EST)@345 14.10@427
+ 475.3  7.0 | ECHUCA@37 (4)@66 dep@121 19.20@157 Pinnaroo@306 (1)@337 (CST)@348 14.05@427
+ 485.3  7.0 | Echuca@37 19.30@157 Parilla@306 14.15@427
+ 495.2  7.0 | Mooroopna@37 20.10@157 Lameroo@306 14.25@427
+ 505.1  7.0 | Shepparton@37 20.20@157 Geranium@306 14.53@427
+ 515.0  7.0 | Benalla@37 21.05@157 Peake@306 15.08@427
+ 524.9  7.0 | Wangaratta@37 21.35@157 Sherlock@306 15.20@427
+ 534.9  7.0 | Wodonga@37 22.25@157 TAILEM@306 BEND@334 arr@393 15.40d@422
+ 544.8  7.0 | ALBURY@37 arr@124 22.35@157 TAILEM@306 BEND@334 dep@390 16.20d@422
+ 554.7  7.0 | Change@37 Service@64 TRAIN@155 Murray@306 Bridge@331 16.40d@422
+ 563.5  7.7 | Service@37 Information@64 XPT@149 ƒç@162 Mount@306 Barker@328 17.15d@422
+ 574.5  7.0 | ALBURY@37 dep@121 23.07@157 Crafers@306 (2)@333 17.25d@422
+ 584.4  7.0 | SYDNEY@37 TERMINAL@66 arr@124 06.52@157 ADELAIDE@306 CITY@343 arr@393 17.55@427
+ 645.1  6.6 | ƒ@41 –@48 First@53 Class@67 /@84 ç@89 –@96 Catering@101 /@127 ∑@131 –@138 Wheelchair@142 accessible@176 /@208 u@212 –@217 Pick@222 up@235 only@243 /@257 d@261 –@266 Set@270 down@282 only@298 /@311 CST@316 –@329 Central@334 Standard@357 Time@385 /@400
+ 653.1  6.6 | EST@41 –@54 Eastern@59 Standard@82 Time@110 /@126 SL@130 –@139 Speedlink@144 /@174 Coach@178 services@198 shown@223 in@243 red@249 /@260 ££@265 Reservations@271 required@310
+ 656.6  6.0 | Scan@515 the@532 QR@544 code@554
+ 661.6  6.6 | ££@41 XPT@47 –@60 Train@65 service@81 operated@103 by@130 NSW@138 TrainLink@153 &@181 their@187 tickets@202 apply.@223 For@241 more@252 information@268 call@302 13@314 22@323 32@331 to@515 view@523 all@538 regional@547
+ 670.6  6.0 | Altered@41 timetables@64 may@96 apply@109 on@126 public@134 holidays.@153 Please@180 check@200 vline.com.au@218 prior@257 to@272 travelling.@279 timetables@515 online@550
+ 680.4  6.0 | Services@41 will@68 not@79 operate@90 while@115 a@131 Catastrophic@136 fire@176 danger@187 declaration@209 is@244 in@250 place@256 for@274 any@284 fire@295 district@307 that@329 the@343 service@354 travels@377 through.@398
+ 704.7  8.0 | Coach@35 stop@61 Adelaide@92 City@119 –@132 85@137 Franklin@145 Street@170 /@190 Lake@211 Charm@226 –@246 Caltex@251 Service@270 Station@294 /@316 Centre,@330 South@352 Terrace@370 /@394 Murrayville@398 –@432 Pinnaroo@448 (2)@475 –@485 BP@490 Roadhouse@499 /@532
+ 712.7  6.0 | Cohuna@92 –@115 Post@120 Office@134 /@153 Crafers@158 (1)@181 –@191 Lameroo@211 –@238 Post@242 Office@257 /@276 Manangatang@280 Opposite@330 Murrayville@357 Hotel@390 /@407 Sherlock@448 –@476 Sherlock@480 Store@507 /@524
+ 715.4  8.0 | locations@35
+ 720.7  6.0 | Main@92 Street@107 and@126 Cox@138 Place@150 /@167 –@211 Larundel@215 Street@243 (Mallee@262 Highway)@285 /@312 Nyah@330 (1)@345 –@355 Murray@360 Valley@381 Highway@400 /@425 Tailem@448 Bend@469 –Shell@485 Roadhouse,@504 North@538
+ 728.7  6.0 | Crafers@92 (2)@115 –@125 STA@130 Freeway@143 Stop@168 /@183 Mooroopna@211 –@244 Corner@249 Midland@270 Highway@294 Nyah@330 (2)@345 –@355 BP@360 Roadhouse@369 /@402 Ouyen@406 (2)@426 Terrace@448 /@472 Underbool@476 –@508 General@512 Store,@536
+ 736.7  6.0 | Echuca@92 (4)@115 –@124 Echuca@129 BP,@151 73-85@161 Murray@180 and@211 Mill@223 Street@234 /@254 Mount@258 Barker@277 –@298 West@303 –@330 Community@334 Park,@368 Oke@384 Street@397 /@416 Ouyen@448 Highway@468 /@493 Walpeup@497 –@524 General@529
+ 744.7  6.0 | Valley@92 Highway@111 /@136 Geranium@140 –@170 Roadside@174 side@211 of@224 Adelaide@231 Road,@258 200m@275 north@293 of@310 Parilla@330 –@350 Parilla@354 Store@374 /@391 Peake@396 –@415 Hotel@419 /@436 Store@448 /@465 Wood@470 Wood@487 –@505 General@510 Store@534
+ 752.7  6.0 | Stop@92 /@107 Gunbower@111 –@142 Newsagent@147 /@180 Hill@211 Street,@221 opposite@243 Cornerstone@269 Piangil@330 –@350 General@355 Store@379 /@396
+ 760.7  6.0 | Lake@92 Boga@108 –@123 Near@128 Caravan@142 Park@167 /@182 College@211 /@234 Murray@238 Bridge@260 –@280 Information@284 Pinnaroo@330 (1)@356 –@366 Opposite@370 BP@397 Roadhouse@406 /@438
+ 790.9  8.5 | Plan@192 your@213 journey@235 and@269 check@287 for@315 live@329 service@346 updates@379 at@416
+ 801.5  8.5 | transport.vic.gov.au,@192 on@285 the@297 PTV@313 app@333 or@352 call@363 1800@380 800@405 007.@425
+ 821.9  6.0 | 12JV1.@35 All@55 information@63 correct@95 at@116 time@122 of@135 printing.@141
