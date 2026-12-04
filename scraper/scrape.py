@@ -235,7 +235,11 @@ def mark_pdf_fallbacks(out: Path, pdf_entries: list[dict], gtfs_entries: list[di
             days.append(d.isoformat())
             d += timedelta(days=1)
         path = out / "timetables" / f"{e['id']}.json"
-        share = gtfs.pdf_covered(json.loads(path.read_text())["tables"], gtfs_tables, days) if days and path.exists() else None
+        try:
+            share = gtfs.pdf_covered(json.loads(path.read_text())["tables"], gtfs_tables, days) if days and path.exists() else None
+        except Exception as exc:  # a malformed PDF result shouldn't stop the run
+            print(f"! couldn't compare {e['title']} with GTFS: {exc}", file=sys.stderr)
+            share = None
         e["gtfsMatch"] = None if share is None else round(share, 2)
         e["superseded"] = share is not None and share >= 0.6
         print(f"  temporary PDF {e['title'][:50]}: GTFS has {e['gtfsMatch']} of its departures"
@@ -244,7 +248,14 @@ def mark_pdf_fallbacks(out: Path, pdf_entries: list[dict], gtfs_entries: list[di
 
 def scrape_pdfs(args, out: Path, old: dict) -> tuple[list[dict], int, int, int]:
     entries, failures, downloads, parses = [], 0, 0, 0
-    for entry in list_timetables(args.extra):
+    try:
+        listing = list_timetables(args.extra)
+    except Exception as exc:
+        # V/Line's site is down or refusing us: keep the last PDFs and carry on.
+        print(f"! V/Line timetable list unavailable ({exc}); keeping the last PDF timetables", file=sys.stderr)
+        kept = [e for e in old.values() if e.get("source", "pdf") == "pdf"]
+        return kept, 1, 0, 0
+    for entry in listing:
         entry["source"] = "pdf"
         prev = old.get(entry["id"])
         path = out / "timetables" / f"{entry['id']}.json"
@@ -342,7 +353,7 @@ def main() -> int:
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"changed={'true' if changed else 'false'}\n")
-    return 1 if failures and not entries else 0
+    return 1 if failures and not entries else 0  # only when there's nothing at all to publish
 
 
 if __name__ == "__main__":

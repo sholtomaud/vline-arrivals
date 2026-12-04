@@ -101,3 +101,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** GTFS stops whose name doesn't say where they are take the nearest named place; tests added to this PR's new test_gtfs.py, make_gtfs.py, gtfs-sources.test.ts and gtfs-fixture.json. No test that exists on main changed.
 - **Previous Attestation:** `5e5b6f285e1dc7fd20f2579318b2ec87cfdd92393f083f2df0f91ea9ddfe77c4`
 - **Attestation SHA-256:** `8706eabbe84cd9ec14f7621353f5b91650c17014c7008db6660466e7857c01fb`
+
+## 2026-12-04T08:41:24Z — `53b93f8` (PASS)
+
+- **Commit:** `53b93f8`
+- **Timestamp:** `2026-12-04T08:41:24Z`
+- **Proof Lock Root SHA-256:** `8fc79e7e7772946acbefba14bd2e66dadb00479ff640166ea0ff63cf484167df`
+- **Verdict:** `PASS`
+- **Summary:** The scraper keeps publishing GTFS when V/Line's site fails; test added to this PR's new test_gtfs.py. No test that exists on main changed.
+- **Previous Attestation:** `8706eabbe84cd9ec14f7621353f5b91650c17014c7008db6660466e7857c01fb`
+- **Attestation SHA-256:** `871047ef1c484d930f78db1901a9b04c274bd44c6dc48fb3e8a4d4a08969af24`

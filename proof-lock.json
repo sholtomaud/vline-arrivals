@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "0677f0f52bc9679a452e579df0b6bcdde9406bf67eed25a7cb350e7f639e454f",
+  "rootSha256": "8fc79e7e7772946acbefba14bd2e66dadb00479ff640166ea0ff63cf484167df",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -76,7 +76,7 @@
     {
       "path": "scraper/tests/test_gtfs.py",
       "zone": "tests",
-      "sha256": "404b00b99f7fbeca2d0b6b2760b13b6f8a1869e1ffe4b5eb365308cfef2d75c9"
+      "sha256": "49cc3e925b5239f2e31c0a4f6cbc832a6231b8f032b83872fd71ef3ad8fc3a06"
     },
     {
       "path": "scraper/tests/test_parse.py",

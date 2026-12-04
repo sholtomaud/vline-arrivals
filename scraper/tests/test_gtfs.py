@@ -138,5 +138,24 @@ class ScrapeWithGtfs(unittest.TestCase):
                          ("2026-12-01", "2027-02-02"))
 
 
+class VLineDown(unittest.TestCase):
+    def test_gtfs_still_published_when_vline_is_down(self):
+        def down(extra):
+            raise OSError("503 Service Unavailable")
+
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "gtfs.zip").write_bytes(build_gtfs_zip())
+            buf = io.StringIO()
+            with mock.patch.object(scrape, "list_timetables", down), \
+                    mock.patch.object(sys, "argv", ["scrape.py", "--out", str(d / "data"),
+                                                    "--gtfs-zip", str(d / "gtfs.zip"), "--today", "2026-12-02"]), \
+                    redirect_stdout(buf), mock.patch("sys.stderr", io.StringIO()):
+                status = scrape.main()
+            index = json.loads((d / "data" / "index.json").read_text())
+        self.assertEqual(status, 0)
+        self.assertEqual({e["source"] for e in index["timetables"]}, {"gtfs"})
+
+
 if __name__ == "__main__":
     unittest.main()
