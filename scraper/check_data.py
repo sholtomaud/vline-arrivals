@@ -57,6 +57,13 @@ def main() -> int:
             print(f"  odd GTFS stop name: {clean!r} from {raw!r}")
     else:
         print("GTFS: none (PDF timetables only)")
+    def kb(es):
+        return sum((data / "timetables" / f"{e['id']}.json").stat().st_size for e in es
+                   if (data / "timetables" / f"{e['id']}.json").exists()) // 1024
+    used = [e for e in entries if e.get("source") == "gtfs" or (e.get("temporary") and not e.get("superseded"))] \
+        if gtfs else entries
+    print(f"Download for a new phone: index {(data / 'index.json').stat().st_size // 1024} kB + "
+          f"timetables {kb(entries)} kB (of which GTFS {kb(gtfs)} kB, in use {kb(used)} kB)")
     print(f"{len(entries)} timetables; {len(names)} station names offered, {total_bad} invalid, "
           f"{len(empty)} timetables with no tables")
     for title, names_ in sorted(bad.items()):
