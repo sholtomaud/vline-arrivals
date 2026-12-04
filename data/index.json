@@ -1,7 +1,2244 @@
 {
  "source": "https://www.vline.com.au/Timetables/Additional-pages/train-coach-master-timetables",
- "hash": "4275265c0134354a1e2d2f9ccc04206db04951d84f27da02faec6c39b24a651b",
+ "gtfs": {
+  "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+  "lastModified": "2026-11-28T00:02:07.638508",
+  "sha256": "8c5c477b2046290952b44e6f843934837e3afaff9009dc9111fdac15ea266d49",
+  "builtOn": "2026-12-04",
+  "parserVersion": 3,
+  "routes": 65,
+  "licence": "Department of Transport and Planning, CC BY 4.0",
+  "oddNames": {
+   "Brambuk the National Park and Cultural Centre": "Brambuk the National Park and Cultural Centre/Grampians Rd",
+   "Tourist Information Centre, Caltex Service": "Tourist Information Centre/249 Sheridan St"
+  }
+ },
+ "hash": "1233a5f0c6ed99849da46fd8cd6f1e49934b9e25075905a974ce7c6d0d8945aa",
  "timetables": [
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V02",
+   "title": "Adelaide - Melbourne via Horsham, Ballarat & Geelong (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "f15792957fba5d4184e0eb803c827cb6b5b95fd2476a67b415284dab5ab891c4",
+   "stations": [
+    "Ararat",
+    "Ballarat",
+    "Beaufort",
+    "Calvert St",
+    "Clarendon-Lal Lal Rd",
+    "Coach Terminal",
+    "Cubitt St",
+    "Dadswells Bridge Motel",
+    "Eaglesons Rd",
+    "Forest St",
+    "Gear Ave",
+    "Geelong",
+    "General Store, Ballan W",
+    "General Store, Corio U",
+    "Hotel, Beaufort",
+    "Lawler St",
+    "McDonald St",
+    "McPhillips Rd",
+    "Navigators Rd",
+    "River St",
+    "Ryan Rd",
+    "Stawell",
+    "Trawalla PS",
+    "Walter St, Stawell",
+    "Warrenheip Rd",
+    "Yendon Rd"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V03",
+   "title": "Adelaide - Melbourne via Nhill & Bendigo (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "5c3879c0dea99b5d275090f616bfed00d982b018b670382b9262bbd1195db06e",
+   "stations": [
+    "BP Roadhouse, BP Service",
+    "BP Service, Station Rd",
+    "Bendigo",
+    "Bull St",
+    "Car Park Rear Toilet Block",
+    "Coach Terminal",
+    "Dundas St",
+    "Franklin St",
+    "Grain Silo",
+    "Information Centre, BP Service",
+    "Information Centre, Station Rd",
+    "Kaniva Community Roadhouse",
+    "Kyneton",
+    "Makin St",
+    "McDonald St",
+    "Mobil Roadhouse",
+    "Opposite Cornerstone College",
+    "Poverty St",
+    "Shell Roadhouse",
+    "South Eastern Fwy",
+    "Southern Cross Coach Terminal",
+    "Station Rd",
+    "Sweetie's Bakery",
+    "Tintinara Travel Stop",
+    "Walter St, Stawell"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V11",
+   "title": "Albury - Bendigo via Wangaratta & Shepparton (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "d84e6b577fb0b84a892f62f0973bedd87553e06472a2f6ce82d943ac51e8a984",
+   "stations": [
+    "BP Service, Rochester",
+    "Benalla",
+    "Bendigo",
+    "Birdwood Ave",
+    "Cardwell St",
+    "Elmore",
+    "La Trobe University",
+    "La Trobe University Bendigo",
+    "Mill St",
+    "Shepparton",
+    "Wangaratta"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-ABY",
+   "title": "Albury - Melbourne via Seymour",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "8a07ba9ed0f7fd1ae8ae3eedd62b512c040df8f391408617333e0f4c8bb8e2b9",
+   "stations": [
+    "Albury",
+    "Avenel",
+    "Benalla",
+    "Broadmeadows",
+    "Chiltern",
+    "Euroa",
+    "Seymour",
+    "Southern Cross",
+    "Springhurst",
+    "Violet Town",
+    "Wangaratta",
+    "Wodonga"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-ABY",
+   "title": "Albury - Melbourne via Seymour (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "b6dccff0aaad98aa79ada0bec67dc8c4b9e8ab38258b98a99bb8e8e411b9d88e",
+   "stations": [
+    "Albury",
+    "Benalla",
+    "Euroa",
+    "Ovens St",
+    "Seymour",
+    "Wangaratta",
+    "Wangaratta Coach Stop",
+    "Wodonga",
+    "Wodonga CBD",
+    "Wodonga TAFE"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-als",
+   "title": "Alexandra - Seymour via Yea (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "001e2bc116dcc6fc97c810e999bbef93c469ef048a740d83cd88b105c1f0a8ee",
+   "stations": [
+    "Bayley St",
+    "General Store, Seymour N",
+    "Seymour",
+    "Upper Goulburn Rd",
+    "east of Pechell St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-ART",
+   "title": "Ararat - Melbourne via Ballarat",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "3f2c59fe58b5f942e1fb2159fea2a0758f3d8d0af210745edda167b47d73e435",
+   "stations": [
+    "Ararat",
+    "Ardeer",
+    "Bacchus Marsh",
+    "Ballan",
+    "Ballarat",
+    "Beaufort",
+    "Caroline Springs",
+    "Cobblebank",
+    "Deer Park",
+    "Footscray",
+    "Melton",
+    "Rockbank",
+    "Southern Cross",
+    "Sunshine",
+    "Wendouree"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-ART",
+   "title": "Ararat - Melbourne via Ballarat (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "1842caf39fc823fd329dbcdfe2107f746d88f2894b3a5dc77726e381ee368841",
+   "stations": [
+    "Ararat",
+    "Ardeer",
+    "Bacchus Marsh",
+    "Ballan",
+    "Ballarat",
+    "Beaufort",
+    "Caroline Springs",
+    "Cobblebank",
+    "Deer Park",
+    "Footscray",
+    "Hotel, Beaufort",
+    "Melton",
+    "Rockbank",
+    "Southern Cross Coach Terminal",
+    "Sunshine",
+    "Trawalla PS",
+    "Wendouree"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-BDE",
+   "title": "Bairnsdale - Melbourne via Sale & Traralgon",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "ef13a67de9673e50fa9cef342e840580aa0451bc2c98d34860b42847def8c3a8",
+   "stations": [
+    "Bairnsdale",
+    "Bunyip",
+    "Caulfield",
+    "Clayton",
+    "Dandenong",
+    "Drouin",
+    "East Pakenham",
+    "Flinders Street",
+    "Garfield",
+    "Longwarry",
+    "Moe",
+    "Morwell",
+    "Nar Nar Goon",
+    "Pakenham",
+    "Richmond",
+    "Rosedale",
+    "Sale",
+    "Southern Cross",
+    "Stratford",
+    "Trafalgar",
+    "Traralgon",
+    "Tynong",
+    "Warragul",
+    "Yarragon"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-BDE",
+   "title": "Bairnsdale - Melbourne via Sale & Traralgon (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "f620b80b7029d654364a0d1471a66238a76587742ba13cff40c61bb0bde7aa23",
+   "stations": [
+    "Bairnsdale",
+    "Garfield",
+    "Gippsland Shopping Centre",
+    "Hunt Pl",
+    "Latrobe St",
+    "Lindenow Rd",
+    "Memorial Park, Stratford",
+    "Nar Nar Goon",
+    "Post Office, Stratford",
+    "Sale",
+    "Stratford",
+    "Traralgon",
+    "Traralgon Plaza SC",
+    "Tynong"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V06",
+   "title": "Ballarat - Warrnambool via Skipton (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "1cd9fdad82fed13c37bb72e261fddf69775f44f46d38089afdf7eeb2534553f1",
+   "stations": [
+    "BP Roadhouse, Beaufort",
+    "Ballarat",
+    "Ballarat Base Hospital",
+    "Bells Rd",
+    "Camperdown",
+    "Drummond St",
+    "General Store, Camperdown X",
+    "General Store, Wendouree K",
+    "Hall St",
+    "Loader St",
+    "Memorial Dr",
+    "Newsagency, Camperdown",
+    "Terang",
+    "Warrnambool",
+    "Webster St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-BAT",
+   "title": "Ballarat/Wendouree - Melbourne via Melton",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "e79312d5e8368d684163be22ade8b3bcbc00090fb03a48833695486e0ab7dc12",
+   "stations": [
+    "Ardeer",
+    "Bacchus Marsh",
+    "Ballan",
+    "Ballarat",
+    "Caroline Springs",
+    "Cobblebank",
+    "Deer Park",
+    "Footscray",
+    "Melton",
+    "Rockbank",
+    "Southern Cross",
+    "Sunshine",
+    "Wendouree"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-BAT",
+   "title": "Ballarat/Wendouree - Melbourne via Melton (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "c88be234d250d113a3209b9c5625a670596d62e052b6d44ab6f2c690cbbf5a11",
+   "stations": [
+    "Ardeer",
+    "Bacchus Marsh",
+    "Ballan",
+    "Ballan Police",
+    "Ballarat",
+    "Caroline Springs",
+    "Cobblebank",
+    "Deer Park",
+    "Footscray",
+    "Main St, Bacchus Marsh",
+    "Melton",
+    "Rockbank",
+    "Southern Cross Coach Terminal",
+    "Sunshine",
+    "Wendouree"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V10",
+   "title": "Barham - Melbourne via Bendigo (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "c110af00cd9951fa1f21c03cb114392b25e2b5333075434bed2ff17fcd33c7d1",
+   "stations": [
+    "Axedale Rd",
+    "Bendigo-Murchison Rd",
+    "Border Service",
+    "Cardwell St",
+    "Elmore",
+    "General Store, Echuca B",
+    "General Store, Tallarook A",
+    "High St, Woodend",
+    "Jennings St",
+    "King Albert Ave",
+    "Melbourne Airport",
+    "Mitchell St, Goornong",
+    "Newsagent",
+    "Post Office, Border Service",
+    "Rochester",
+    "Romsey Community Hub",
+    "Singer Rd",
+    "Southern Cross Coach Terminal",
+    "Thompson St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V07",
+   "title": "Barmah - Melbourne via Shepparton & Heathcote (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "10fa4aefab34cb6311ed89c2e7b0a95ae528da3be15eff39bda0686786b7b500",
+   "stations": [
+    "Barmah Hotel",
+    "Birdwood Ave",
+    "Bourke St, Kilmore East",
+    "Campbellfield Plaza",
+    "Coburg PS",
+    "Colbinabbin General Store",
+    "Fraser St",
+    "General Store, Shepparton S",
+    "General Store, Tallarook A",
+    "Goulburn Valley Health",
+    "Hadfield Park",
+    "High St, Murchison East",
+    "Hogan St",
+    "Hudson Park",
+    "Jennings St",
+    "Milk Bar, Caltex Service",
+    "Mill St",
+    "Mitchell St, Goornong",
+    "Morrissey St",
+    "Nathalia Hotel",
+    "Power St",
+    "School St",
+    "Shepparton",
+    "Southern Cross Coach Terminal",
+    "Station St, BP Service",
+    "Transit Centre",
+    "Zeerust Rd"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V09",
+   "title": "Batemans Bay - Melbourne via Bairnsdale (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "fd2f0c6932ea71fb824bf1dd6c517d10d86771f1dee72e9279a32e4f2cd163d4",
+   "stations": [
+    "ANZ Bank",
+    "Apex Park",
+    "Bairnsdale",
+    "Bemm River Rd",
+    "Bendigo Bank",
+    "Bennet Lane",
+    "Bermagui Motor Inn",
+    "Cann River Police",
+    "Carp St",
+    "Eurobodalla Rd",
+    "General Store, Cann River Police Q",
+    "Genoa Hotel",
+    "Hector McWilliams Dr",
+    "Imlay St",
+    "Mort Ave",
+    "Narooma Visitor Information Centre",
+    "Nicholson St",
+    "Nowa Nowa",
+    "Nowa Nowa General Store",
+    "Orient St",
+    "Park St",
+    "Post Office, Police",
+    "Princes Hwy, Service",
+    "Service, Canberra",
+    "Shops",
+    "Sydenham Inlet Rd",
+    "Township, Cann River Police",
+    "Wairewa Rd",
+    "Wapengo St",
+    "Warrens Rd",
+    "Waygara Rd",
+    "Wonboyn Rd"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-BGO",
+   "title": "Bendigo - Melbourne via Gisborne",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "677e30db91832adac19ca3d3e42c4da5a25ce5944c26fdf058ba5bba29298eac",
+   "stations": [
+    "Bendigo",
+    "Castlemaine",
+    "Clarkefield",
+    "Eaglehawk",
+    "Epsom",
+    "Footscray",
+    "Gisborne",
+    "Kangaroo Flat",
+    "Kyneton",
+    "Macedon",
+    "Malmsbury",
+    "Riddells Creek",
+    "Southern Cross",
+    "Sunbury",
+    "Watergardens",
+    "Woodend"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-BGO",
+   "title": "Bendigo - Melbourne via Gisborne (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "521904d071431f9695e50052e1f615363e2ddac8289d4ff0b48169f1863897cc",
+   "stations": [
+    "Bendigo",
+    "Castlemaine",
+    "Clarkefield",
+    "Gisborne",
+    "Gisborne Town Centre",
+    "Kangaroo Flat",
+    "Kyneton",
+    "Kyneton Town Centre",
+    "Macedon",
+    "Malmsbury",
+    "Riddells Creek",
+    "Southern Cross Coach Terminal",
+    "Sunbury",
+    "Woodend"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V14",
+   "title": "Canberra - Melbourne via Albury (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "6b1d2142eb47707ebd7b807fffdf5801ed2f9f72756fa1a40f57694530778e17",
+   "stations": [
+    "Albury",
+    "BP Service, Albury",
+    "Bus Interchange",
+    "Caltex Service, BP Service",
+    "Hume St",
+    "Jolimont Centre",
+    "Jones Park Rest Area",
+    "Murrumbateman Hotel",
+    "Paddy Osborne Park",
+    "Tourist Information Centre, Caltex Service",
+    "Westpac Bank",
+    "Wodonga"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V13",
+   "title": "Canberra - Melbourne via Bairnsdale (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "cb37d038d40b69017d03b941024627eff9fad47643971df67375434d7806e70b",
+   "stations": [
+    "Bailey St, Bairnsdale",
+    "Bairnsdale",
+    "Barracouta Rd",
+    "Bemm River Rd",
+    "Canberra",
+    "Cann River Police",
+    "Centennial Park",
+    "Forest Tech",
+    "General Store, Bairnsdale C",
+    "General Store, Cann River Police Q",
+    "General Store, Police D",
+    "Gippsland Shopping Centre",
+    "Hunters Lane",
+    "Jolimont Centre",
+    "Latrobe St",
+    "Lindenow Rd",
+    "Lookout Rd",
+    "Middle St",
+    "Monro St",
+    "Nicholson St",
+    "Nimmitabel Bakery",
+    "Nowa Nowa",
+    "Nowa Nowa General Store",
+    "Police",
+    "Post Office, Police",
+    "Post Office, Stratford",
+    "Sale",
+    "Sydenham Inlet Rd",
+    "Traralgon",
+    "War Memorial"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V17",
+   "title": "Corowa - Melbourne via Rutherglen & Wangaratta (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "86b548a0819d1e880f41c8cab42929acdb0b6c1980587e987fba51be9ddb472d",
+   "stations": [
+    "Blanche St",
+    "High St, Springhurst",
+    "Ovens St",
+    "Sanger St",
+    "Springhurst",
+    "Wangaratta",
+    "Wangaratta Coach Stop"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V15",
+   "title": "Cowes and Inverloch - Melbourne via Dandenong & Koo Wee Rup (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "75e8f56a442c321792cfd77290d7f537d94d42f47eb5b3f6914ef844b6e4245f",
+   "stations": [
+    "Anderson Bus Interchange",
+    "Bass School Rd",
+    "Bay Rd",
+    "Cape Woolamai",
+    "Clyde-Five Ways Rd",
+    "Corinella Rd",
+    "Cowes Transit Centre",
+    "Cranbourne Park SC",
+    "Dandenong",
+    "Deep Creek St",
+    "Dolphin Dr",
+    "Forrest Ave",
+    "General Store, Inverloch Police T",
+    "Grantville-Glen Alvie Rd",
+    "Gurdies - St Helier Rd",
+    "Hade Ave",
+    "Inverloch Police",
+    "Koo Wee Rup Bus Interchange",
+    "Lang Lang Bus Interchange",
+    "Lyall St",
+    "Mickle St",
+    "Ozone Hotel",
+    "Panorama Ave",
+    "Peppermint Rd",
+    "Pier Rd",
+    "Pioneer Bay",
+    "Ramsay Bvd",
+    "San Remo Post Office",
+    "Seaward Dr",
+    "South Dudley Rd",
+    "Stanley Rd",
+    "Station St, Berwick",
+    "Sunderland Bay",
+    "Sunset Strip",
+    "Ventnor Beach Rd",
+    "Walton St",
+    "Warrens Rd",
+    "White Rd",
+    "Wonthaggi Bus Interchange",
+    "Wonthaggi Community Garden"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V18",
+   "title": "Daylesford - Melbourne via  Woodend or Castlemaine (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "4f425f74d23ed607225e7f2e9dc9bff9bde81eaead00d7af0d912dff136ea5a3",
+   "stations": [
+    "CFA, Opposite",
+    "Main St, Service",
+    "Opposite",
+    "Service, Opposite",
+    "Trentham Milk Bar",
+    "Tylden Produce Store",
+    "Woodend"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V20",
+   "title": "Deniliquin - Melbourne via Moama, Echuca & Heathcote (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "54ff637917f588d568013c729f80c0160f1bd0127d919c9eabdfb9f2a78c3d22",
+   "stations": [
+    "Axedale Rd",
+    "Bendigo-Murchison Rd",
+    "Bourke St, Kilmore East",
+    "Caltex Roadhouse, Echuca",
+    "Caltex Service, Echuca",
+    "Campbellfield Plaza",
+    "Cardwell St",
+    "Echuca",
+    "Elmore",
+    "General Store, Tallarook A",
+    "Hadfield Park",
+    "High St, Woodend",
+    "Hudson Park",
+    "Jennings St",
+    "Melbourne Airport",
+    "Mitchell St, Goornong",
+    "Murray River Council",
+    "Opposite Caltex",
+    "Power St",
+    "Rochester",
+    "Romsey Community Hub",
+    "Southern Cross Coach Terminal",
+    "Sun River Home Park",
+    "Whitelock St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V19",
+   "title": "Donald - Melbourne via Bendigo (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "e49ca6dd341f05496fad6b0506b8c895985e802ab53d45828e621b92662e6130",
+   "stations": [
+    "Bendigo",
+    "Bull St",
+    "Corner Store",
+    "Dundas St",
+    "Dunolly Rd",
+    "Newbridge General Store",
+    "Post Office, Rosebery",
+    "Poverty St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-ECH",
+   "title": "Echuca/Moama - Melbourne via Bendigo or Heathcote",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "1aaffb8fa8c284b554f591c6af81c0d26c76945097495be03e22ac6096b49b99",
+   "stations": [
+    "Bendigo",
+    "Castlemaine",
+    "Clarkefield",
+    "Echuca",
+    "Elmore",
+    "Epsom",
+    "Footscray",
+    "Gisborne",
+    "Goornong",
+    "Huntly",
+    "Kangaroo Flat",
+    "Kyneton",
+    "Macedon",
+    "Malmsbury",
+    "Riddells Creek",
+    "Rochester",
+    "Southern Cross",
+    "Sunbury",
+    "Woodend"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-ECH",
+   "title": "Echuca/Moama - Melbourne via Bendigo or Heathcote (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "c5fba6f001018c29bd9fe819466d56e11acfd2aa32ef2f487c3016ec3f7d9426",
+   "stations": [
+    "Bendigo",
+    "Caltex Roadhouse, Echuca",
+    "Cardwell St",
+    "Echuca",
+    "Elmore",
+    "Goornong",
+    "Murray River Council",
+    "Rochester"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-EC2",
+   "title": "Echuca/Moama - Melbourne via Shepparton (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "d0de7756f82d2dadc4927fd79b0a8568c09e500c28ad36052e4e37633eeb7538",
+   "stations": [
+    "Echuca",
+    "Fraser St",
+    "Hogan St",
+    "Lancaster-Mooroopna Rd",
+    "Mangan St",
+    "Mill St",
+    "Morrissey St",
+    "Murchison",
+    "Murchison East",
+    "Murray River Council",
+    "Shepparton",
+    "Transit Centre"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V22",
+   "title": "Geelong - Bendigo via Ballarat (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "987c17b5c628c6d1e6ad853788df891bb496cde446bd647da865f2c37629605f",
+   "stations": [
+    "Antique Shop",
+    "Ballarat",
+    "Bendigo",
+    "CFA, Opposite",
+    "Calvert St",
+    "Castlemaine",
+    "Clarendon-Lal Lal Rd",
+    "Creswick",
+    "Forest St",
+    "Geelong",
+    "General Store, Ballan W",
+    "General Store, Corio U",
+    "Guildford General Store",
+    "Hotel, Opposite",
+    "Kangaroo Flat",
+    "Lawler St",
+    "Market St",
+    "McPhillips Rd",
+    "River St",
+    "Ryan Rd",
+    "Sovereign Hill",
+    "Station St, Kangaroo Flat"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-GEL",
+   "title": "Geelong - Melbourne",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "42d511bbfd44ac5b1b91738ad3dd1611fe00e64a21a4c6777746b712ecf1a600",
+   "stations": [
+    "Corio",
+    "Deer Park",
+    "Footscray",
+    "Geelong",
+    "Lara",
+    "Little River",
+    "Marshall",
+    "North Geelong",
+    "North Shore",
+    "South Geelong",
+    "Southern Cross",
+    "Sunshine",
+    "Tarneit",
+    "Waurn Ponds",
+    "Werribee",
+    "West Tarneit",
+    "Wyndham Vale"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-GEL",
+   "title": "Geelong - Melbourne (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "65d05a3e2e7a425ebf45b0d2f4e24041ad11015ce296425114f2518774de3650",
+   "stations": [
+    "Corio",
+    "Deakin University",
+    "Deer Park",
+    "Footscray",
+    "Geelong",
+    "Lara",
+    "Little River",
+    "Marshall",
+    "North Geelong",
+    "North Shore",
+    "South Geelong",
+    "Southern Cross Coach Terminal",
+    "Sunshine",
+    "Tarneit",
+    "Waurn Ponds",
+    "Werribee",
+    "West Tarneit",
+    "Wyndham Vale"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V41",
+   "title": "Griffith - Melbourne via Shepparton (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "7e4bff8f537dfa8950e76b367ab844e88013ca9b5231de5a06eaa23b7815a576",
+   "stations": [
+    "Big Strawberry Restaurant",
+    "Caltex Roadhouse, Cobram",
+    "Cobram",
+    "Deniliquin Rd",
+    "Farrell Park",
+    "Fraser St",
+    "General Store, Cobram G",
+    "General Store, Cobram H",
+    "Goulburn Valley Health",
+    "High St, Nagambie",
+    "Kokoda Rd",
+    "Maguire St",
+    "Memorial Park, Cobram",
+    "Mill St",
+    "Murchison",
+    "Murchison East",
+    "Nagambie",
+    "Opposite Bendigo Bank",
+    "Quinn St",
+    "Rivadestra Pizza & Pasta",
+    "Seymour",
+    "Shepparton",
+    "Stock St",
+    "Victoria Rd",
+    "Vine St",
+    "Visitors Centre",
+    "Walter St, Shepparton"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V24",
+   "title": "Halls Gap - Melbourne via Stawell & Ballarat (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "0a280fd8c6dddb1f1b8cde7d28da82f03ccdaddaca7557612198b1cfa5e7f9a2",
+   "stations": [
+    "Brambuk the National Park and Cultural Centre",
+    "Former Pleasant Creek Courthouse",
+    "Grampians Gardens Caravan Park",
+    "Information Centre, Stawell",
+    "Lake Bellfield",
+    "Lakeside Caravan Park",
+    "Recreation Reserve",
+    "Stawell",
+    "Stawell Town Hall"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V25",
+   "title": "Marlo - Lake Tyers Beach - Melbourne via Bairnsdale (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "856920244d8102dcf1d3187b85e9625fcc25e1ffd583cddbfb4b22a05f1019ff",
+   "stations": [
+    "Bailey St, Bairnsdale",
+    "Bairnsdale",
+    "Barracouta Rd",
+    "Forest Tech",
+    "General Store, Bairnsdale C",
+    "General Store, Police D",
+    "Gippsland Shopping Centre",
+    "Hunt Pl",
+    "Hunters Lane",
+    "Jetty Rd",
+    "Latrobe St",
+    "Lindenow Rd",
+    "Lookout Rd",
+    "Marlo Primary School",
+    "Middle St",
+    "Nicholson St",
+    "Nowa Nowa",
+    "Nowa Nowa General Store",
+    "Police",
+    "Post Office North",
+    "Post Office, Police",
+    "Sale",
+    "Stratford",
+    "Traralgon",
+    "Wairewa Rd",
+    "Warrens Rd",
+    "Waygara Rd"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-MBY",
+   "title": "Maryborough - Melbourne via  Ballarat",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "6e40767ebed36db0bfaa6c01b4a27628e4cf5b12ab0d4266ee45ea8351231aa6",
+   "stations": [
+    "Ardeer",
+    "Bacchus Marsh",
+    "Ballan",
+    "Ballarat",
+    "Caroline Springs",
+    "Clunes",
+    "Cobblebank",
+    "Creswick",
+    "Deer Park",
+    "Footscray",
+    "Maryborough",
+    "Melton",
+    "Rockbank",
+    "Southern Cross",
+    "Sunshine",
+    "Talbot"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-MBY",
+   "title": "Maryborough - Melbourne via  Ballarat (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "ef14899c6106cd3158781ef3c032f42f5e159ca7b930ccfc5e554f10ff6abce4",
+   "stations": [
+    "Bacchus Marsh",
+    "Ballan",
+    "Ballarat",
+    "Clunes",
+    "Creswick",
+    "Maryborough",
+    "Talbot"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V27",
+   "title": "Maryborough - Melbourne via Castlemaine (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "0ac8b664977f0d98bb2746de75839f6e7e582c013348b51127198f7f4251479a",
+   "stations": [
+    "Carisbrook General Store",
+    "Castlemaine",
+    "Daylesford - Newstead Rd",
+    "Elizabeth St, Castlemaine",
+    "Guildford General Store",
+    "Locks Lane",
+    "Maryborough",
+    "Panmure St",
+    "Sutton Rd"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V31",
+   "title": "Mildura - Albury via Kerang & Shepparton (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "74ad635454681d04b267f784fd15da2c560db732a5ab0b03ed4c6e1db924870b",
+   "stations": [
+    "Albury",
+    "Blanche St",
+    "Cobram",
+    "Echuca",
+    "Echuca BP",
+    "Farrell Park",
+    "General Store, Cobram H",
+    "High St, Springhurst",
+    "Kerang",
+    "Kokoda Rd",
+    "Kooloonong Rd",
+    "Maguire St",
+    "Mangan St",
+    "McAlpine Rd",
+    "Melbourne St",
+    "Mildura",
+    "Mill St",
+    "Newsagent",
+    "Post Office, Border Service",
+    "Quinn St",
+    "Robinvale",
+    "Sanger St",
+    "Selwyn St",
+    "Shepparton",
+    "Swan Hill",
+    "Town Hall, Cobram",
+    "Transit Centre",
+    "Tungamah Rd",
+    "Two Bays Roadhouse",
+    "Victoria Rd",
+    "Walter St, Shepparton",
+    "Wodonga",
+    "Wood Wood General Store"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V32",
+   "title": "Mildura - Ballarat via Swan Hill & Bendigo (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "633a3411960504103954984347ba32ceeb0c3460aadde604aa4ea2114b2f4743",
+   "stations": [
+    "Acacia Rd",
+    "Antique Shop",
+    "Ballarat",
+    "Bendigo",
+    "Broomfield Rd",
+    "CFA, Opposite",
+    "Castlemaine",
+    "Creswick",
+    "Creswick-Newstead Rd",
+    "Cumberland Hotel",
+    "Federation Uni Blainey Dr",
+    "Francis St",
+    "Gear Ave",
+    "Guildford General Store",
+    "Gully Rd",
+    "Hotel, Opposite",
+    "Kangaroo Flat",
+    "Lakeside Dr",
+    "Maldon Post Office",
+    "Opposite Old Garage",
+    "Panmure St",
+    "Pinjarra Dr",
+    "Railway Hotel",
+    "Roadside Store",
+    "Station St, Kangaroo Flat"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V34",
+   "title": "Mildura - Melbourne via Ballarat & Donald (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "eb97939d6ee551fd4ca759467dbc08e543b05772146d865443ec710f6e357740",
+   "stations": [
+    "BP Store",
+    "Ballarat",
+    "Boree St",
+    "Broomfield Rd",
+    "Bull St",
+    "Butcher Shop",
+    "Caltex",
+    "Clunes",
+    "Clunes-Creswick",
+    "Corner Store",
+    "Creswick",
+    "Dundas St",
+    "Dunolly Rd",
+    "General Store, Service M",
+    "Hassell St",
+    "Holyrood St",
+    "Hotel, Rosebery",
+    "Lakeside Dr",
+    "Maryborough",
+    "Memorial Park, Caltex Service",
+    "Mildura",
+    "Napier St",
+    "Post Office, Rosebery",
+    "Red Cliffs Post Office",
+    "Service, Woomelang",
+    "Southern Cross Coach Terminal",
+    "Talbot",
+    "Woomelang"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V35",
+   "title": "Mildura - Melbourne via Swan Hill & Bendigo (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "27a73d30d1d84c0c283839a467fc18fbd3c21fdd2881e02a5a0794f1f9210f25",
+   "stations": [
+    "Annuello turn off",
+    "Bendigo",
+    "Boort - Pyramid Rd",
+    "Fitzgerald Rd",
+    "General Store, Dingee E",
+    "General Store, Swan Hill F",
+    "Glossop St",
+    "Hunter St",
+    "Inglewood St",
+    "Kelly Park",
+    "Kerang",
+    "Kooloonong Rd",
+    "Loddon Valley Hwy",
+    "McAlpine Rd",
+    "Mildura",
+    "Murray Valley Hwy",
+    "Pierce Rd",
+    "Post Office, Border Service",
+    "Robinvale",
+    "Robinvale - Sea Lake Rd",
+    "Selwyn St",
+    "Service, Kerang",
+    "Swan Hill",
+    "Two Bays Roadhouse",
+    "Victoria St, Eaglehawk",
+    "Wood Wood General Store"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-mtb",
+   "title": "Mount Beauty - Melbourne via Bright (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "7601b5be483c7b6b51122bd60c2b5524c11678d5df6dd4dc8bc4729be091e6b9",
+   "stations": [
+    "Alpine Hotel",
+    "Bailey St, Wangaratta",
+    "Ely St",
+    "Everton General Store",
+    "Falls Creek Coaches",
+    "Ford St",
+    "Milawa-Bobinawarrah Rd",
+    "Ovens St",
+    "Post Office, Wangaratta",
+    "Wangaratta",
+    "Wangaratta Coach Stop"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V29",
+   "title": "Mount Gambier - Melbourne via Hamilton & Ballarat (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "1390e79f1c531b38cea021e525a4fce0c6d7774693a5ca8a56db85a6b339106d",
+   "stations": [
+    "BP Roadhouse, Beaufort",
+    "Ballarat",
+    "CFA, Ararat",
+    "Cameron St",
+    "Casterton Memorial Hospital",
+    "Drummond St",
+    "General Store, CFA J",
+    "General Store, Wendouree K",
+    "Hamilton",
+    "Information Centre, CFA",
+    "Information Centre, Hamilton",
+    "Loader St",
+    "Milk Bar, CFA",
+    "Rubicon St",
+    "Tourist Information Centre, Hamilton",
+    "Wathen St",
+    "Whyte St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V30",
+   "title": "Mount Gambier - Melbourne via Warrnambool & Geelong (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "02e9da4c72bcf6324ee0f1bcf4b83cae22eb4c6ad142988b05645b041370720a",
+   "stations": [
+    "Annesley St",
+    "General Store, Hamilton I",
+    "Henty Street Bus Interchange",
+    "Lindsay St",
+    "Narrawong Store",
+    "Port Fairy Visitor Centre",
+    "Princes Hwy, Hamilton",
+    "Spring St",
+    "Tourist Information Centre, Hamilton",
+    "Warrnambool"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V28",
+   "title": "Mt Buller/Mansfield - Melbourne via Yea (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "1afbc368a916ac99c494c1ce7728884e70c776d210a244bd235698f55d9ff784",
+   "stations": [
+    "Bundoora RMIT",
+    "Church St",
+    "Dorset Rd",
+    "Eastland SC",
+    "Euroa - Mansfield Rd",
+    "Euroa-Mansfield Rd",
+    "Exeter Rd",
+    "Flowerdale Hotel",
+    "General Store, Seymour N",
+    "General Store, Wallan V",
+    "Hazeldene Bridge",
+    "Herbert St",
+    "Lilydale",
+    "MMBL Depot",
+    "Opposite CFA",
+    "Phillip St",
+    "RMIT Bundoora Campus West",
+    "Roadhouse",
+    "Silver Creek Rd",
+    "Southern Cross Coach Terminal",
+    "Walker Park",
+    "Walnut St",
+    "Watts St",
+    "Woolshed Rd",
+    "Wrights St",
+    "east of Pechell St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V36",
+   "title": "Mulwala - Melbourne via Benalla & Seymour (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "2cbec89ff9adac3ea40bab7d33f962faf4f905ba5043c03c82ca9015ef5c632c",
+   "stations": [
+    "Benalla",
+    "Melbourne St",
+    "Saunders Reserve",
+    "St James Rd",
+    "Town Hall, Benalla",
+    "Town Hall, Cobram",
+    "Victory Park"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V37",
+   "title": "Nhill - Melbourne via Ararat & Ballarat (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "8e0a1dd569493b797e9350b6938a9ec00e7d48745c3b8686514686d5f6a7f78a",
+   "stations": [
+    "Ararat",
+    "Ballarat",
+    "Ballarat Base Hospital",
+    "Beaufort",
+    "Car Park Rear Toilet Block",
+    "Coach Terminal",
+    "Cubitt St",
+    "Dadswells Bridge Motel",
+    "Fisher St",
+    "Hotel, Beaufort",
+    "Hotel, Station Rd",
+    "Information Centre, Station Rd",
+    "Lake Burrumbeet Caravan Park",
+    "Lake Burrumbeet Caravan Pk",
+    "McDonald St",
+    "Stawell",
+    "Trawalla PS",
+    "Walter St, Stawell",
+    "Western Hwy",
+    "Windermere Way"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V38",
+   "title": "Ouyen - Melbourne via Warracknabeal & Ballarat (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "d7c9a9eaf6ccba99e0343da5cf889e6b007f8489fee2c908591f2b5df1728280",
+   "stations": [
+    "Ararat",
+    "Austin St, Rosebery",
+    "Ballarat",
+    "Beaufort",
+    "Boree St",
+    "CFA, Service",
+    "Cubitt St",
+    "Galaquil West Rd",
+    "General Store, Service M",
+    "Hogans Newsagent",
+    "Hotel, Beaufort",
+    "Main St, Stawell",
+    "Ouyen Community Park",
+    "Rosebery",
+    "Scott St",
+    "Service, Woomelang",
+    "Sheep Hills Rd",
+    "Stawell",
+    "Swann St",
+    "Trawalla PS",
+    "Walter St, Stawell",
+    "Wills St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-pay",
+   "title": "Paynesville - Melbourne via Bairnsdale (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "c12436cf9b43289ce766e30a37c056ef4fc477bff9db6a1b8d2f2e8f2e073c81",
+   "stations": [
+    "Bailey St, Bairnsdale",
+    "Bairnsdale",
+    "Raymond Island Ferry Terminal"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V16",
+   "title": "Portland - Casterton - Hamilton - Warrnambool - Melbourne (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "5f68d2bf9a2bc4f9016986d420491127d74586cace21ecf7c27bdcb27602ec31",
+   "stations": [
+    "Austin St, Warrnambool",
+    "Casterton Memorial Hospital",
+    "Condah - Coleraine Rd",
+    "General Store, Warrnambool R",
+    "Hamilton",
+    "Hamilton Town Centre",
+    "Henty Hwy",
+    "Henty Street Bus Interchange",
+    "Hexham-Chatsworth Rd",
+    "Lindsay St",
+    "Milltown CFA",
+    "Post Office, CFA",
+    "Post Office, Hamilton",
+    "Post Office, Terang",
+    "Sherwood Park",
+    "Tarrington Lutheran School",
+    "Terang",
+    "Triggers Rd",
+    "Village Green",
+    "Warrnambool",
+    "Wathen St",
+    "Webster St",
+    "Whyte St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V43",
+   "title": "Sale - Melbourne via Maffra & Traralgon (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "26d23cbb7f309fb7fa673d40abe84ba5a729767c99f7b54d895b56c0cb6821cc",
+   "stations": [
+    "Boisdale St",
+    "General Store, Stratford L",
+    "Gippsland Shopping Centre",
+    "Gordon St",
+    "Latrobe St",
+    "McEwan Rd",
+    "Opp Glengarry Hotel",
+    "Pearson St",
+    "Primary School",
+    "Railway St",
+    "Rise Bvd",
+    "Sale",
+    "Traralgon",
+    "Traralgon Plaza SC",
+    "Victoria St, Traralgon"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V39",
+   "title": "Sea Lake - Melbourne via Charlton & Bendigo (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "e116ca8ea435ecd56264dff3f9987752de731690e0311bf651595e877f6f3566",
+   "stations": [
+    "Bendigo",
+    "Bridgewater",
+    "Caltex Service, Woomelang",
+    "Garage",
+    "Glenloth Rd",
+    "Inglewood",
+    "Jacka Park",
+    "Maiden Gully Rd",
+    "Marong",
+    "Memorial Park, Caltex Service",
+    "Newsagency, Caltex Service",
+    "Nullawil - Birchip Rd",
+    "Post Office, Caltex Service",
+    "Teddywaddy Rd",
+    "Travellers Rest"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-SER",
+   "title": "Seymour - Melbourne via Broadmeadows",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "f72da44733b41fc6f552965dc8dff0803d37bcfa3c6b74472264dce23e2d136a",
+   "stations": [
+    "Broadford",
+    "Broadmeadows",
+    "Craigieburn",
+    "Donnybrook",
+    "Essendon",
+    "Heathcote Junction",
+    "Kilmore East",
+    "North Melbourne",
+    "Seymour",
+    "Southern Cross",
+    "Tallarook",
+    "Wallan",
+    "Wandong"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-SER",
+   "title": "Seymour - Melbourne via Broadmeadows (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "39157711a1742e5a4196c171b3a6ff393760af5849e1c273489a23a8b91f4007",
+   "stations": [
+    "Bourke St, Kilmore East",
+    "Bridges Barracks",
+    "Broadford",
+    "Donnybrook",
+    "Family Store",
+    "Hadfield Park",
+    "Heathcote Junction",
+    "Hudson Park",
+    "Kilmore East",
+    "Seymour",
+    "Southern Cross Coach Terminal",
+    "Tallarook",
+    "Wallan",
+    "Wandong"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-SNH",
+   "title": "Shepparton - Melbourne via Seymour",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "d850994dc3b743c3091867d8ef52dc2455ce42e6b3b89e6b2c003e563d60e950",
+   "stations": [
+    "Broadford",
+    "Broadmeadows",
+    "Craigieburn",
+    "Donnybrook",
+    "Essendon",
+    "Heathcote Junction",
+    "Kilmore East",
+    "Mooroopna",
+    "Murchison East",
+    "Nagambie",
+    "North Melbourne",
+    "Seymour",
+    "Shepparton",
+    "Southern Cross",
+    "Tallarook",
+    "Wallan",
+    "Wandong"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-SWL",
+   "title": "Swan Hill - Melbourne via Bendigo",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "444d71582fcb35013b3c8784f9316cf7afa85479361ec807c68fbd5df35eec6d",
+   "stations": [
+    "Bendigo",
+    "Castlemaine",
+    "Dingee",
+    "Eaglehawk",
+    "Footscray",
+    "Gisborne",
+    "Kangaroo Flat",
+    "Kerang",
+    "Kyneton",
+    "Malmsbury",
+    "Pyramid",
+    "Raywood",
+    "Southern Cross",
+    "Swan Hill",
+    "Watergardens",
+    "Woodend"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-SWL",
+   "title": "Swan Hill - Melbourne via Bendigo (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "e2b5e8514573316ccfa1e72ed12c05f4d444e4099acaa94a28e36954c429f285",
+   "stations": [
+    "Barraport East Rd",
+    "Bendigo",
+    "Boort",
+    "Boort - Pyramid Rd",
+    "Borung",
+    "Bridgewater",
+    "General Store, Dingee E",
+    "Glossop St",
+    "Hunter St",
+    "Inglewood",
+    "Inglewood St",
+    "Jacka Park",
+    "Kelly Park",
+    "Kerang",
+    "Korong Vale",
+    "Loddon Valley Hwy",
+    "Maiden Gully Rd",
+    "Marong",
+    "McGregor's Garage",
+    "Murray Valley Hwy",
+    "Mysia",
+    "Pierce Rd",
+    "Post Office, Border Service",
+    "Quambatook Hotel",
+    "Service, Kerang",
+    "Swan Hill",
+    "Township, Kerang",
+    "Victoria St, Eaglehawk"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V47",
+   "title": "Sydney - Adelaide via Albury (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "4c8933b2d0bf093eff6dfbbc93d9b660eb28748bdfb6798c1265267d26ff39ec",
+   "stations": [
+    "Albury",
+    "BP Roadhouse, Station Rd",
+    "BP Service, Station Rd",
+    "Benalla",
+    "Echuca",
+    "Echuca BP",
+    "Franklin St",
+    "General Store, Caltex O",
+    "General Store, Caltex P",
+    "General Store, Swan Hill F",
+    "Geranium Tce",
+    "Hambidge St",
+    "Information Centre, BP Service",
+    "Kerang",
+    "McAlpine Rd",
+    "Mill St",
+    "Murray Valley Hwy",
+    "Murrayville Hotel",
+    "Newsagent",
+    "Opposite Cornerstone College",
+    "Ouyen Community Park",
+    "Parilla Store",
+    "Peake Hotel",
+    "Post Office, Border Service",
+    "Post Office, Station Rd",
+    "Roadside Stop",
+    "Robinvale - Sea Lake Rd",
+    "Service, Kerang",
+    "Shell Roadhouse",
+    "Shepparton",
+    "Sherlock Store",
+    "South Eastern Fwy",
+    "Swan Hill",
+    "Two Bays Roadhouse",
+    "Wangaratta",
+    "Wodonga",
+    "Wood Wood General Store"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-TRN",
+   "title": "Traralgon - Melbourne via Morwell, Moe & Pakenham",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "0ba81296134987169f3a91af7426ac5f523dc7c03f8ef47e6ec5efea7f4d21bf",
+   "stations": [
+    "Berwick",
+    "Bunyip",
+    "Caulfield",
+    "Clayton",
+    "Dandenong",
+    "Drouin",
+    "East Pakenham",
+    "Flinders Street",
+    "Garfield",
+    "Longwarry",
+    "Moe",
+    "Morwell",
+    "Nar Nar Goon",
+    "Pakenham",
+    "Richmond",
+    "Southern Cross",
+    "Trafalgar",
+    "Traralgon",
+    "Tynong",
+    "Warragul",
+    "Yarragon"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-TRN",
+   "title": "Traralgon - Melbourne via Morwell, Moe & Pakenham (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "abcdf68825bf0dbbedb68371c8c1c4da9108ff302054628bb7cbf04f78f463f7",
+   "stations": [
+    "Bloomfield Rd",
+    "Bunyip",
+    "Caulfield",
+    "Centre Valley Rd",
+    "Dandenong",
+    "Drouin",
+    "East Pakenham",
+    "Garfield",
+    "John Field Dr",
+    "Latrobe Regional Hospital",
+    "Longwarry",
+    "Mid Valley Shopping Centre",
+    "Moe",
+    "Morwell",
+    "Nar Nar Goon",
+    "Pakenham",
+    "Princes Fwy",
+    "Southern Cross Coach Terminal",
+    "Trafalgar",
+    "Traralgon",
+    "Traralgon Plaza SC",
+    "Tynong",
+    "Warragul",
+    "Yarragon"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V50",
+   "title": "Warrnambool - Melbourne via Apollo Bay & Geelong (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "252c6e342dc6eb2a501f4087e7ef47bef1a8b4e6b746fdf363865c02b81dc5bf",
+   "stations": [
+    "Adiscott Rd",
+    "Anglesea Motor Inn",
+    "Bambra Rd",
+    "Bay of Islands",
+    "Beacon Bvd",
+    "Bells Bvd",
+    "Coastside Dr",
+    "Feehans Rd",
+    "Geelong",
+    "Golf Links Rd",
+    "Great Ocean Rd, Colac",
+    "Great Ocean Rd, Waurn Ponds",
+    "Grey River Rd",
+    "Grossmans Rd",
+    "Harrison St",
+    "Hawdon Ave",
+    "Jarosite Rd",
+    "Jennifer Ct",
+    "Loch Ard Gorge",
+    "London Bridge",
+    "Lorne Hotel",
+    "Lorne Visitor Centre",
+    "McRae Rd",
+    "Merrijig Dr",
+    "Moorabool St",
+    "Mount Duneed Rd",
+    "Munday St",
+    "Ocean View Cres",
+    "Old Ocean Rd",
+    "Park Lane",
+    "Peterborough General Store",
+    "Pisces Holiday Park",
+    "Point Roadknight",
+    "Post Office, Winchelsea",
+    "Reserve Rd",
+    "Roslyn Rd",
+    "School Rd",
+    "Skenes Creek Valley Rd",
+    "Surf Club",
+    "Torquay Holiday Resort",
+    "Twelve Apostles",
+    "Visitor Information Centre",
+    "Warrnambool",
+    "Waurn Ponds Shopping Centre",
+    "Yarringa Rd"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-995",
+   "title": "Warrnambool - Melbourne via Ararat & Hamilton (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "9ecacf3a492f4dde24bd2521d9a783cd2dddb16f392b4a7b661224898de77631",
+   "stations": [
+    "Ararat",
+    "Barkly St",
+    "Eversley St",
+    "Hamilton",
+    "Information Centre, Hamilton",
+    "Information Centre, Stawell",
+    "Lake Fyans Tourist Rd",
+    "Lava Street Interchange",
+    "Moyston - Dunkeld Rd",
+    "Pearses Rd",
+    "Port Fairy Visitor Centre",
+    "Warrnambool",
+    "White St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-1-aus-vic-vic-01-WBL",
+   "title": "Warrnambool - Melbourne via Colac & Geelong",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "698f1efa0dadd1918843c1014c3fa485477fa237f74e4db72f4ed5463cd84df3",
+   "stations": [
+    "Birregurra",
+    "Camperdown",
+    "Colac",
+    "Corio",
+    "Deer Park",
+    "Footscray",
+    "Geelong",
+    "Lara",
+    "Marshall",
+    "North Geelong",
+    "North Shore",
+    "Sherwood Park",
+    "South Geelong",
+    "Southern Cross",
+    "Sunshine",
+    "Tarneit",
+    "Terang",
+    "Warrnambool",
+    "Waurn Ponds",
+    "West Tarneit",
+    "Winchelsea",
+    "Wyndham Vale"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-WBL",
+   "title": "Warrnambool - Melbourne via Colac & Geelong (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "9453738633fac501950471620618a143ead044779e189fedc27abd45ebb088a0",
+   "stations": [
+    "Austin St, Birregurra",
+    "Birregurra",
+    "Colac",
+    "Deakin University",
+    "Geelong",
+    "Waurn Ponds",
+    "Winchelsea"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
+  {
+   "id": "gtfs-5-aus-vic-vic-05-V52",
+   "title": "Yarram - Melbourne via Koo Wee Rup & Dandenong (coach)",
+   "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-03",
+   "validTo": "2027-02-04",
+   "sha256": "9c7b14ddf3861ee478ad7c1400e42058ee03ef7c54fe1ec417c35f9e98856447",
+   "stations": [
+    "Alberton Store",
+    "Clarence St",
+    "Coal Creek Museum",
+    "King St",
+    "Koala Dr",
+    "Koo Wee Rup Bus Interchange",
+    "Lang Lang Bus Interchange",
+    "Leongatha",
+    "Memorial Park, Traralgon",
+    "Mitchell St, Longwarry",
+    "Neals Rd",
+    "Newsagency, Leongatha",
+    "Post Office, Leongatha",
+    "Pulhams Store",
+    "Roo Fuel",
+    "Southern Cross Coach Terminal",
+    "Welsford St"
+   ],
+   "tables": 2,
+   "sections": [
+    "Coach"
+   ]
+  },
   {
    "id": "cc001dc1-0bd7-4c0c-a749-a826feb57227",
    "title": "Adelaide - Ballarat - Geelong (via Dimboola and Ararat)",
@@ -13,6 +2250,7 @@
     "South Western Victoria",
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "a9e58727159581a31b7f9eaf02142e8c2e71415d5c740fe7234d21105b3a99f3",
    "tables": 8,
    "stations": [
@@ -59,8 +2297,9 @@
     "Warrenheip Turn Off",
     "Yendon"
    ],
+   "parsedAt": "2026-12-04T07:31:31Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:31Z"
+   "fallback": true
   },
   {
    "id": "9fba239f-6675-48c3-a086-1f9f20a778d4",
@@ -72,6 +2311,7 @@
    "sections": [
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "ecc8fa158006ec9aaaeb94e159a85102cfe6f4312e33848cf87b1e86a3b203bf",
    "tables": 3,
    "stations": [
@@ -105,8 +2345,9 @@
     "Tintinara 16.05d 16.05d 16.05d Kyneton",
     "Woodend"
    ],
+   "parsedAt": "2026-12-04T07:31:40Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:40Z"
+   "fallback": true
   },
   {
    "id": "e83c84c9-8ce5-4323-b641-8deeac59defb",
@@ -118,14 +2359,16 @@
    "sections": [
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "60af4d274cb97b54d7f4c40a52db153c5b1a5999d8189c5cf61b6143efdd24d2",
    "tables": 1,
    "stations": [
     "Albury",
     "Sydney Terminal"
    ],
+   "parsedAt": "2026-12-04T07:31:41Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:41Z"
+   "fallback": true
   },
   {
    "id": "f802c1f4-7fec-4fc7-87ac-dc4d746070cd",
@@ -137,6 +2380,7 @@
    "sections": [
     "Seymour, Shepparton & Albury lines"
    ],
+   "source": "pdf",
    "sha256": "9e98919ecbe6fb8eb198afab0bd3923523a6371d5e4ccfc20f9ffb6a359053d6",
    "tables": 4,
    "stations": [
@@ -165,8 +2409,9 @@
     "Wodonga",
     "Wodonga TAFE, Univ"
    ],
+   "parsedAt": "2026-12-04T07:30:47Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:47Z"
+   "fallback": true
   },
   {
    "id": "6d4189ca-8e3f-4bf4-90bd-c4316b933e52",
@@ -178,6 +2423,7 @@
    "sections": [
     "North Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "b343d119d1d835d730538ed61dcbcbca44e00d1ed3a54de70d9817f2d2bab7e2",
    "tables": 2,
    "stations": [
@@ -189,8 +2435,9 @@
     "Trawool",
     "Yea"
    ],
+   "parsedAt": "2026-12-04T07:31:15Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:15Z"
+   "fallback": true
   },
   {
    "id": "fff5cb11-7166-4ccb-a7da-2a34767d8591",
@@ -202,6 +2449,7 @@
    "sections": [
     "Ballarat, Ararat & Maryborough lines"
    ],
+   "source": "pdf",
    "sha256": "76e88035bb85d7b1d2775cce84b0438bcc376f9685115c087b75bbdc6fe48550",
    "tables": 7,
    "stations": [
@@ -236,8 +2484,9 @@
     "Wendouree",
     "Wendouree 09.31 \u2013"
    ],
+   "parsedAt": "2026-12-04T07:30:10Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:10Z"
+   "fallback": true
   },
   {
    "id": "fcb9a873-a0e2-4bab-8e44-ceace1e43318",
@@ -250,6 +2499,7 @@
     "Western Victoria",
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "f55217f286a9384409a8ccd638566f1077a7b36b220d3631657599495c3bd5fe",
    "tables": 3,
    "stations": [
@@ -269,8 +2519,9 @@
     "WARRNAMBOOL CITY arr 18.05 20.05 SOUTHERN CROSS",
     "Warrnambool 17.50 19.50 Footscray"
    ],
+   "parsedAt": "2026-12-04T07:30:50Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:50Z"
+   "fallback": true
   },
   {
    "id": "e1785730-4522-4252-b2d5-56b39b0b9f66",
@@ -282,6 +2533,7 @@
    "sections": [
     "Traralgon & Bairnsdale lines"
    ],
+   "source": "pdf",
    "sha256": "2806f49a3b7cad8b97f45bde7551f8ae143cc752a71cacd2b2498c5fff6a8509",
    "tables": 5,
    "stations": [
@@ -319,8 +2571,9 @@
     "Wurruk",
     "Yarragon"
    ],
+   "parsedAt": "2026-12-04T07:30:19Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:19Z"
+   "fallback": true
   },
   {
    "id": "8ca71117-136c-481f-a4a9-7756b8c3dec7",
@@ -333,6 +2586,7 @@
     "Ballarat, Ararat & Maryborough lines",
     "Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "a45afb83c71898aae4b46370e80dd5f1937caf8f726561143312756ea38f1c73",
    "tables": 40,
    "stations": [
@@ -364,8 +2618,10 @@
     "Sunshine 05.32d",
     "Wendouree"
    ],
+   "parsedAt": "2026-12-04T07:29:57Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:29:57Z"
+   "gtfsMatch": 0.94,
+   "superseded": true
   },
   {
    "id": "c2e1de74-ce2e-4208-a708-3a4dffe81660",
@@ -378,6 +2634,7 @@
     "Western Victoria",
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "175c00115ff1c3fa73b611c06ca46e28070f287d0249fcbe1e303e26737cfefd",
    "tables": 4,
    "stations": [
@@ -400,8 +2657,9 @@
     "WARRNAMBOOL arr 15.48 15.58 SOUTHERN CROSS",
     "Warrnambool"
    ],
+   "parsedAt": "2026-12-04T07:30:51Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:51Z"
+   "fallback": true
   },
   {
    "id": "32fc290c-6a05-498e-9d37-8edaa5e857f8",
@@ -414,6 +2672,7 @@
     "Ballarat, Ararat & Maryborough lines",
     "Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "137add731bf016f9b0544c0460d96b5f798f45a21ff4b0ec58d41d63d2c230de",
    "tables": 16,
    "stations": [
@@ -461,8 +2720,10 @@
     "Talbot",
     "Wendouree"
    ],
+   "parsedAt": "2026-12-04T07:30:08Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:08Z"
+   "gtfsMatch": 0.5,
+   "superseded": false
   },
   {
    "id": "397a2479-e978-4908-9d48-4dca2bae5204",
@@ -475,6 +2736,7 @@
     "Ballarat, Ararat & Maryborough lines",
     "Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "9b7bf73773a574796129c2b5750ac709edd11ce73c8df67c1a13900e2460445f",
    "tables": 75,
    "stations": [
@@ -498,8 +2760,10 @@
     "Talbot",
     "Wendouree"
    ],
+   "parsedAt": "2026-12-04T07:30:04Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:04Z"
+   "gtfsMatch": 0.42,
+   "superseded": false
   },
   {
    "id": "2e06f19f-dabe-4908-905b-197183c8bb0c",
@@ -512,6 +2776,7 @@
     "Ballarat, Ararat & Maryborough lines",
     "Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "5ed3fd4a7ecf4994568c19ebf90abaeb76269853257c27f80c68698dfb2ffcae",
    "tables": 28,
    "stations": [
@@ -544,8 +2809,10 @@
     "Talbot",
     "Wendouree"
    ],
+   "parsedAt": "2026-12-04T07:29:59Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:29:59Z"
+   "gtfsMatch": 0.98,
+   "superseded": true
   },
   {
    "id": "608a787d-e13e-4890-a848-210033ebb2dc",
@@ -557,6 +2824,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "280d74839f5574a0ea46d84fce616590acf5aac72fcaca38df81c9577b3c0f05",
    "tables": 5,
    "stations": [
@@ -591,8 +2859,9 @@
     "Torrumbarry \u2013",
     "Wallan Public Hall"
    ],
+   "parsedAt": "2026-12-04T07:31:00Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:00Z"
+   "fallback": true
   },
   {
    "id": "e13ea02f-a4fc-494c-bd82-714b8f6e8a19",
@@ -604,6 +2873,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "3964942313af609459ee433711a97234e2dccb36d48581bc372a6a3a3c00e4fa",
    "tables": 5,
    "stations": [
@@ -625,8 +2895,9 @@
     "Southern Cross",
     "Torrumbarry"
    ],
+   "parsedAt": "2026-12-04T07:31:01Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:01Z"
+   "fallback": true
   },
   {
    "id": "5ab2f9fd-3d09-4268-b20c-2df157c9d8b4",
@@ -638,6 +2909,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "07182a1df6547cdd9241f462e5008c055409e4332f3859f3f2196fb1547c17bf",
    "tables": 3,
    "stations": [
@@ -667,8 +2939,9 @@
     "Torrumbarry",
     "Wallan Public Hall"
    ],
+   "parsedAt": "2026-12-04T07:31:02Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:02Z"
+   "fallback": true
   },
   {
    "id": "bc1e1f8a-57fb-4d84-a435-2fea94a2db7b",
@@ -680,6 +2953,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "9f284db416e7553d8d4627774d3b6025c2a3975682876b3ec528ffdcd99935a0",
    "tables": 4,
    "stations": [
@@ -711,8 +2985,9 @@
     "Wallan Public Hall",
     "Zeerust"
    ],
+   "parsedAt": "2026-12-04T07:31:03Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:03Z"
+   "fallback": true
   },
   {
    "id": "98837113-f8e0-4a15-9b17-5b3372fac28f",
@@ -725,6 +3000,7 @@
     "Eastern Victoria",
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "81b07f8b408fb0647b24750b96e910f4805bae41fa9a3452b4afc486977f956f",
    "tables": 4,
    "stations": [
@@ -770,8 +3046,9 @@
     "Waygara",
     "Wonboyn"
    ],
+   "parsedAt": "2026-12-04T07:31:22Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:22Z"
+   "fallback": true
   },
   {
    "id": "8fb255a3-3ce9-4b68-a804-e703a9480f3f",
@@ -784,6 +3061,7 @@
     "Northern Victoria",
     "North Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "965e10568306adc2b866baeebb798f11433884ded8b3f40132309519bcd362d8",
    "tables": 3,
    "stations": [
@@ -803,8 +3081,9 @@
     "Wangaratta",
     "Wodonga"
    ],
+   "parsedAt": "2026-12-04T07:31:04Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:04Z"
+   "fallback": true
   },
   {
    "id": "dc276a23-bddd-43c1-874f-41d7124a7a88",
@@ -816,6 +3095,7 @@
    "sections": [
     "Bendigo, Echuca & Swan Hill lines"
    ],
+   "source": "pdf",
    "sha256": "4d2ce42feb337a28f31a0809db65e874669b510b3f149f7a4ca5801b8dae38b4",
    "tables": 8,
    "stations": [
@@ -838,8 +3118,9 @@
     "Watergardens",
     "Woodend"
    ],
+   "parsedAt": "2026-12-04T07:30:13Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:13Z"
+   "fallback": true
   },
   {
    "id": "52fd66f5-eb81-431a-a27f-3c6bf822984f",
@@ -851,6 +3132,7 @@
    "sections": [
     "North Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "60f9bae09f7018b65d5106f1e123fe6c611b452eca2b87d43b8509c176f80d8b",
    "tables": 4,
    "stations": [
@@ -877,8 +3159,9 @@
     "Wangaratta City",
     "Wangaratta City 07.12u 08.40u 08.52u"
    ],
+   "parsedAt": "2026-12-04T07:31:16Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:16Z"
+   "fallback": true
   },
   {
    "id": "20650643-9b4f-4cff-a566-c7fdb2941cc4",
@@ -891,6 +3174,7 @@
     "North Eastern Victoria",
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "ada7ef1f00755a32d39f6df4b8180680b0fc05f881f1245e8707a5d54983e43f",
    "tables": 1,
    "stations": [
@@ -904,8 +3188,9 @@
     "Woomargama",
     "Yass"
    ],
+   "parsedAt": "2026-12-04T07:31:17Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:17Z"
+   "fallback": true
   },
   {
    "id": "afb788e8-bfc7-4faf-be76-a78858276563",
@@ -917,6 +3202,7 @@
    "sections": [
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "422227baafec2bc589a21eb361c4b976c72fe24666d875a236640121fd33d383",
    "tables": 2,
    "stations": [
@@ -945,8 +3231,9 @@
     "Traralgon",
     "Warragul"
    ],
+   "parsedAt": "2026-12-04T07:31:42Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:42Z"
+   "fallback": true
   },
   {
    "id": "9c30ba2b-8876-4ab9-a4d4-ca4ae410f929",
@@ -958,6 +3245,7 @@
    "sections": [
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "9bf3fc5bed82db1f7ef96f46b82dbb1c83df982d9482da6475c7631a0fff1cc9",
    "tables": 6,
    "stations": [
@@ -1010,8 +3298,9 @@
     "Woolsthorpe",
     "Woolsthorpe \u2013"
    ],
+   "parsedAt": "2026-12-04T07:31:32Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:32Z"
+   "fallback": true
   },
   {
    "id": "b9196e5c-8a69-4e70-98c8-5afff0a13035",
@@ -1023,6 +3312,7 @@
    "sections": [
     "North Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "d6bda72dc24ca2fe24724d0457cacc42541f2ee5423e644a574328e1a72d6f4c",
    "tables": 4,
    "stations": [
@@ -1036,8 +3326,9 @@
     "Wangaratta",
     "Wangaratta City"
    ],
+   "parsedAt": "2026-12-04T07:31:18Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:18Z"
+   "fallback": true
   },
   {
    "id": "801474af-dca1-4ead-ada5-464211e83972",
@@ -1049,6 +3340,7 @@
    "sections": [
     "Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "f0c11d10f14ade3a66732b07d1b7bf5e6457db919ca084f5541f78c1b9988e5a",
    "tables": 5,
    "stations": [
@@ -1090,8 +3382,9 @@
     "Wonthaggi",
     "Wonthaggi North"
    ],
+   "parsedAt": "2026-12-04T07:31:24Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:24Z"
+   "fallback": true
   },
   {
    "id": "287e7d85-6a1d-430f-962a-0b87b3591c0d",
@@ -1103,6 +3396,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "86c5ca2be8b0799f70b57dee2c5cb4e39dc3eaded71c82ba03fcfbddd7f23f66",
    "tables": 3,
    "stations": [
@@ -1112,8 +3406,9 @@
     "Southern Cross",
     "Woodend"
    ],
+   "parsedAt": "2026-12-04T07:31:05Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:05Z"
+   "fallback": true
   },
   {
    "id": "b1e72ba7-3b6b-4efb-9cde-2433b5fd4248",
@@ -1126,6 +3421,7 @@
     "Ballarat, Ararat & Maryborough lines",
     "Geelong & Warrnambool lines"
    ],
+   "source": "pdf",
    "sha256": "962887a23f0717b659ddcb72eead335c9796eb54ddc4b30769df6cb98a94a207",
    "tables": 42,
    "stations": [
@@ -1135,8 +3431,9 @@
     "Southern Cross",
     "Sunshine"
    ],
+   "parsedAt": "2026-12-04T07:29:52Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:29:52Z"
+   "fallback": true
   },
   {
    "id": "5477823e-9261-42e3-9c57-f098edf17623",
@@ -1151,6 +3448,7 @@
     "Western Victoria",
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "c3c0eeda53fd75385c414ea5741e10de0ef22d991afe3147b4e5086f6e50019c",
    "tables": 36,
    "stations": [
@@ -1178,8 +3476,10 @@
     "Sunshine 07.13d",
     "Wendouree"
    ],
+   "parsedAt": "2026-12-04T07:30:07Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:07Z"
+   "gtfsMatch": 0.77,
+   "superseded": true
   },
   {
    "id": "b8a34e48-d9f6-4ae2-acb3-ed88ce0e5a3b",
@@ -1192,6 +3492,7 @@
     "Northern Victoria",
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "e35be238c9a9a2f15cddde77bcd0b131b5492ee1e372c626f993df1308943ba8",
    "tables": 2,
    "stations": [
@@ -1219,8 +3520,9 @@
     "Toolleen",
     "Wallan Public Hall"
    ],
+   "parsedAt": "2026-12-04T07:31:06Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:06Z"
+   "fallback": true
   },
   {
    "id": "f2b9172d-1dba-4e03-95d4-ed2efe30a053",
@@ -1232,6 +3534,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "9b1edf1c2188f2e773567f2dd56cfe035fb27423110db79bd5d6f56c5e645b02",
    "tables": 4,
    "stations": [
@@ -1245,8 +3548,9 @@
     "St Arnaud (1)",
     "Tarnagulla"
    ],
+   "parsedAt": "2026-12-04T07:31:07Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:07Z"
+   "fallback": true
   },
   {
    "id": "9faaa8df-00c2-4809-8de2-fded788a96ad",
@@ -1258,6 +3562,7 @@
    "sections": [
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "ef8d0663be2bad892b1f98fe8fc0d038e11a842393c59b65106d73b789cab49e",
    "tables": 1,
    "stations": [
@@ -1302,8 +3607,9 @@
     "Welshmans Reef",
     "Yendon"
    ],
+   "parsedAt": "2026-12-04T07:31:33Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:33Z"
+   "fallback": true
   },
   {
    "id": "2f25e744-3b3e-42e9-8c74-907861c8109c",
@@ -1315,6 +3621,7 @@
    "sections": [
     "Geelong & Warrnambool lines"
    ],
+   "source": "pdf",
    "sha256": "6bc8fcfc5172a462c9c988276ad1e2c30585b49e3535446809fd3378944f6292",
    "tables": 30,
    "stations": [
@@ -1336,8 +3643,9 @@
     "West Tarneit",
     "Wyndham Vale"
    ],
+   "parsedAt": "2026-12-04T07:30:28Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:28Z"
+   "fallback": true
   },
   {
    "id": "3fff4e72-3f4b-403b-9c3d-c28a74e8b2b6",
@@ -1350,6 +3658,7 @@
     "Geelong & Warrnambool lines",
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "b90ac64c2e25d7e066f4ccf41d2093e5279d4bc184f765ebecd43ae2749f571e",
    "tables": 27,
    "stations": [
@@ -1374,8 +3683,10 @@
     "West Tarneit",
     "Wyndham Vale"
    ],
+   "parsedAt": "2026-12-04T07:30:31Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:31Z"
+   "gtfsMatch": 0.97,
+   "superseded": true
   },
   {
    "id": "df420e1e-df8a-471f-a274-c747dde01300",
@@ -1388,6 +3699,7 @@
     "Geelong & Warrnambool lines",
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "e4864d1abdf52b6e50324b5b9b62a471449930d2e8c77cea4daddf9df71f63a3",
    "tables": 47,
    "stations": [
@@ -1409,8 +3721,10 @@
     "West Tarneit",
     "Wyndham Vale"
    ],
+   "parsedAt": "2026-12-04T07:30:34Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:34Z"
+   "gtfsMatch": 0.94,
+   "superseded": true
   },
   {
    "id": "0bbb439e-26e5-4bb6-a5bf-0f00aeb9a131",
@@ -1422,6 +3736,7 @@
    "sections": [
     "Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "067592aa6c8bb77d814cd32796f93a3cae91a3b30a91c03c90e5a8bf495e3a0f",
    "tables": 5,
    "stations": [
@@ -1443,8 +3758,9 @@
     "Stawell Station",
     "Sunshine"
    ],
+   "parsedAt": "2026-12-04T07:30:53Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:53Z"
+   "fallback": true
   },
   {
    "id": "23c7032a-dd72-468a-8287-9abd8cce08f3",
@@ -1456,6 +3772,7 @@
    "sections": [
     "Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "57ffc6ab11023f4ef60c1f73b755d2fe49eb670958129c1b07148658cfcb4480",
    "tables": 10,
    "stations": [
@@ -1530,8 +3847,9 @@
     "Wurruk \u2013 07.45 08.20",
     "Yarragon"
    ],
+   "parsedAt": "2026-12-04T07:31:26Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:26Z"
+   "fallback": true
   },
   {
    "id": "e568a482-1396-4424-aeac-b7319e5a19cb",
@@ -1543,6 +3861,7 @@
    "sections": [
     "North Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "66f7580e7dd4552ad235e22c3db99d6f1e4b961ed670e78655f2bf402aedaeb8",
    "tables": 4,
    "stations": [
@@ -1572,8 +3891,9 @@
     "Yarra Glen (2)",
     "Yea"
    ],
+   "parsedAt": "2026-12-04T07:31:19Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:19Z"
+   "fallback": true
   },
   {
    "id": "1e06d2b5-b023-4040-97f0-73e112985e9d",
@@ -1585,6 +3905,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "355e1db6bfff21abf8e4e6a61497bf7adc2ec37702504d5fbf6941274eab25bf",
    "tables": 4,
    "stations": [
@@ -1602,8 +3923,9 @@
     "Strangways",
     "Winters Flat"
    ],
+   "parsedAt": "2026-12-04T07:31:08Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:08Z"
+   "fallback": true
   },
   {
    "id": "900086b2-68b6-499b-9b94-771082bb814a",
@@ -1616,6 +3938,7 @@
     "Ballarat, Ararat & Maryborough lines",
     "Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "273606e0a68beeda47c2555a569ec19dbf7d93901e7830e1c3342ae779922e5c",
    "tables": 8,
    "stations": [
@@ -1649,8 +3972,9 @@
     "Talbot Station",
     "Winters Flat"
    ],
+   "parsedAt": "2026-12-04T07:30:12Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:12Z"
+   "fallback": true
   },
   {
    "id": "1938f390-3ded-4bad-be5f-db76c9f9c5e9",
@@ -1662,6 +3986,7 @@
    "sections": [
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "b3cd5cde89e33021c49e6f1641cbecf29db4bb248508dd50b617182d9e46ee13",
    "tables": 4,
    "stations": [
@@ -1703,8 +4028,10 @@
     "Wombah Park",
     "Wye River"
    ],
+   "parsedAt": "2026-12-04T07:31:34Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:34Z"
+   "gtfsMatch": 0.9,
+   "superseded": true
   },
   {
    "id": "d32426d3-9f7e-47a9-baab-e56e2b632355",
@@ -1716,6 +4043,7 @@
    "sections": [
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "79fe0d7a7afcf296ad4067f1f4f86acea51f57be8251cba37fa41c0eeff91121",
    "tables": 6,
    "stations": [
@@ -1750,8 +4078,9 @@
     "Wombah Park",
     "Wye River"
    ],
+   "parsedAt": "2026-12-04T07:31:37Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:37Z"
+   "fallback": true
   },
   {
    "id": "ab6e7bef-2814-4035-8d6e-0115b94cd66d",
@@ -1764,6 +4093,7 @@
     "Northern Victoria",
     "North Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "4e666e438928777c7973ecbb47a5b85d94140ddab52ca6ce0a2ad54c730d8b6d",
    "tables": 4,
    "stations": [
@@ -1806,8 +4136,9 @@
     "Yarrawonga",
     "Yarroweyah"
    ],
+   "parsedAt": "2026-12-04T07:31:09Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:09Z"
+   "fallback": true
   },
   {
    "id": "654e4d54-7812-435c-a7fa-7137039b849c",
@@ -1820,6 +4151,7 @@
     "Western Victoria",
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "121313440f832b4ba2e62a87c5c585829e2eb79493057bee89df3cefb5bc5d96",
    "tables": 4,
    "stations": [
@@ -1860,8 +4192,9 @@
     "Welshmans Reef",
     "Wood Wood 15.43"
    ],
+   "parsedAt": "2026-12-04T07:30:54Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:54Z"
+   "fallback": true
   },
   {
    "id": "1659dbca-a785-47e8-a2b1-0fa0db707460",
@@ -1874,6 +4207,7 @@
     "Northern Victoria",
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "0021c98ebe35a8cd92b900b1ab40a8f38f227b13f0bd479dfdc0e319aa84bb8e",
    "tables": 6,
    "stations": [
@@ -1921,8 +4255,9 @@
     "Woomelang",
     "Yendon"
    ],
+   "parsedAt": "2026-12-04T07:31:10Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:10Z"
+   "fallback": true
   },
   {
    "id": "053f6cd2-f601-4d01-a560-85676e33f503",
@@ -1935,6 +4270,7 @@
     "Western Victoria",
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "e61c2b01e7ef974d78aaae9706fb7e3a14a5f0d65e86f2e82aebbaa12ea08ca5",
    "tables": 3,
    "stations": [
@@ -1961,8 +4297,9 @@
     "Talbot",
     "Talbot Station"
    ],
+   "parsedAt": "2026-12-04T07:30:55Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:55Z"
+   "fallback": true
   },
   {
    "id": "0e81c53a-da10-4f38-9ddb-53d02be04100",
@@ -1974,6 +4311,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "5dd2c14f5a1010bfa868fef4b7d36f26354a1bc60d1a421c2ec10d864eb9a196",
    "tables": 6,
    "stations": [
@@ -2046,8 +4384,9 @@
     "Woodend",
     "Woodend 10.24"
    ],
+   "parsedAt": "2026-12-04T07:31:12Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:12Z"
+   "fallback": true
   },
   {
    "id": "516ce15b-ab86-4ec3-90d8-575e34173abb",
@@ -2060,6 +4399,7 @@
     "Bendigo, Echuca & Swan Hill lines",
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "472a3f0baf5cf304ba70da2461ad5b9be9dc2fe93145b6c77e9682852f24444e",
    "tables": 4,
    "stations": [
@@ -2079,8 +4419,9 @@
     "Tatura",
     "Tongala"
    ],
+   "parsedAt": "2026-12-04T07:30:16Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:16Z"
+   "fallback": true
   },
   {
    "id": "e579b126-d578-4f4c-8685-c7004046f712",
@@ -2093,6 +4434,7 @@
     "Western Victoria",
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "e999917790a3bbba6ccb2285ea608ff0dad7b9c5d9f922ca3a82f9479271847b",
    "tables": 3,
    "stations": [
@@ -2124,8 +4466,9 @@
     "Westmere 11.23 21.34 12.03 21.24 BALLARAT",
     "Wickliffe 11.40 21.51 12.20 21.41 Bacchus Marsh"
    ],
+   "parsedAt": "2026-12-04T07:30:56Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:56Z"
+   "fallback": true
   },
   {
    "id": "1297957b-36a9-41c4-b889-178b83fc5a0b",
@@ -2138,6 +4481,7 @@
     "South Western Victoria",
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "186a0a9690891208abf5af70db0a32944771d654fd0e3c4d30535e902d430764",
    "tables": 4,
    "stations": [
@@ -2157,8 +4501,9 @@
     "Yambuk (2)",
     "\u2013 Adjacent to"
    ],
+   "parsedAt": "2026-12-04T07:31:38Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:38Z"
+   "fallback": true
   },
   {
    "id": "0a5efe62-9da6-4cf7-963b-ff040f9dab7d",
@@ -2170,6 +4515,7 @@
    "sections": [
     "North Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "73d7184527c435f23ff6d70293ed300a569997d21e6bc39aabb704edd0752029",
    "tables": 4,
    "stations": [
@@ -2184,8 +4530,9 @@
     "Tungamah",
     "Yarrawonga"
    ],
+   "parsedAt": "2026-12-04T07:31:20Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:20Z"
+   "fallback": true
   },
   {
    "id": "7a53d84f-302a-4e4c-8e3b-24c5d66bafb2",
@@ -2197,6 +4544,7 @@
    "sections": [
     "Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "b497ac600af831b788915a191d3478ee73a040df980153f891e8a1dfefbe2f82",
    "tables": 11,
    "stations": [
@@ -2245,8 +4593,9 @@
     "Trawalla",
     "Wendouree"
    ],
+   "parsedAt": "2026-12-04T07:30:57Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:57Z"
+   "fallback": true
   },
   {
    "id": "069705e8-734d-46ef-8b78-f62b7a46326f",
@@ -2258,6 +4607,7 @@
    "sections": [
     "Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "14697e7645da07257ec9083dac713fdafe4810d6a8f1b9bce96d0f5699085e95",
    "tables": 2,
    "stations": [
@@ -2278,8 +4628,9 @@
     "Trawalla",
     "Wendouree"
    ],
+   "parsedAt": "2026-12-04T07:30:59Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:59Z"
+   "fallback": true
   },
   {
    "id": "a7a7d9bd-07d6-423e-a4b9-400f3b13bde6",
@@ -2291,6 +4642,7 @@
    "sections": [
     "Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "b95e7d0f05d11b7f88a62137d2f22cf766c2f1dd733ba83f646a1e9ac7db4b26",
    "tables": 4,
    "stations": [
@@ -2308,8 +4660,9 @@
     "Traralgon",
     "Warragul"
    ],
+   "parsedAt": "2026-12-04T07:31:27Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:27Z"
+   "fallback": true
   },
   {
    "id": "b92e548a-02fa-496a-bd31-662e8be4c61a",
@@ -2321,6 +4674,7 @@
    "sections": [
     "Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "aa4e361a1958ffa83e15ba8a151923d709a5da4660df55f2bbbb28fe26053d7e",
    "tables": 4,
    "stations": [
@@ -2353,8 +4707,9 @@
     "Traralgon \u2013 The Rise",
     "Traralgon \u2013 The Rise \u2013"
    ],
+   "parsedAt": "2026-12-04T07:31:28Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:28Z"
+   "fallback": true
   },
   {
    "id": "6d8291d9-0e5b-46bc-b533-948bb790ac59",
@@ -2366,6 +4721,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "a2ed75a4d93e9cdf6cb61723e4889a19bc2c180184e8ab9d93bce8b168c92514",
    "tables": 4,
    "stations": [
@@ -2387,8 +4743,9 @@
     "Wedderburn",
     "Wycheproof"
    ],
+   "parsedAt": "2026-12-04T07:31:13Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:13Z"
+   "fallback": true
   },
   {
    "id": "84329bbd-3a04-4177-bbd3-5e35ddbea128",
@@ -2400,6 +4757,7 @@
    "sections": [
     "Seymour, Shepparton & Albury lines"
    ],
+   "source": "pdf",
    "sha256": "e0d0923587c37a9ce73a16624e4ce008fb58edff53729aef01083c8bdb2406de",
    "tables": 12,
    "stations": [
@@ -2421,8 +4779,9 @@
     "Wallan Public Hall",
     "Wandong"
    ],
+   "parsedAt": "2026-12-04T07:30:44Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:44Z"
+   "fallback": true
   },
   {
    "id": "b7fe2d7b-1140-4b48-8b2a-2c5f63451141",
@@ -2435,6 +4794,7 @@
     "Seymour, Shepparton & Albury lines",
     "North Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "f7da4f6fa6ef738288f2e57bba57b34e9696df854f1f4ec7046391bbe6e9a8f7",
    "tables": 22,
    "stations": [
@@ -2476,8 +4836,10 @@
     "Wandong 06.45 07.03b 07.45 08.06b 08.45",
     "Wandong 14.06b 14.45 \u2013 15.06b 15.45"
    ],
+   "parsedAt": "2026-12-04T07:30:46Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:46Z"
+   "gtfsMatch": 0.76,
+   "superseded": true
   },
   {
    "id": "f4f05fcf-ebcf-4466-a2ae-5a40830a7395",
@@ -2490,6 +4852,7 @@
     "Seymour, Shepparton & Albury lines",
     "North Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "be512e8de9978d323f7451009bd1c50bd9c834acb4ff0d4d15273c576f8e3a49",
    "tables": 5,
    "stations": [
@@ -2530,8 +4893,9 @@
     "Wunghnu",
     "Yarroweyah"
    ],
+   "parsedAt": "2026-12-04T07:30:49Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:49Z"
+   "fallback": true
   },
   {
    "id": "792ec924-a61b-4102-8892-097f8b6072fc",
@@ -2544,6 +4908,7 @@
     "Bendigo, Echuca & Swan Hill lines",
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "38aedd27073185729c29c288ebb2512f2ccb8acd0eed734e8a32c527f050ee5e",
    "tables": 4,
    "stations": [
@@ -2635,8 +5000,9 @@
     "Woodend",
     "Woodend 10.24"
    ],
+   "parsedAt": "2026-12-04T07:30:18Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:18Z"
+   "fallback": true
   },
   {
    "id": "20fead11-4b51-40ee-b60d-924ae2dccd34",
@@ -2648,6 +5014,7 @@
    "sections": [
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "908c81c76471ce27a0b5e53b604ff70a11834b5e9d40660a1f3645d4a53c781d",
    "tables": 2,
    "stations": [
@@ -2677,8 +5044,9 @@
     "Wedderburn",
     "Woodend"
    ],
+   "parsedAt": "2026-12-04T07:31:14Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:14Z"
+   "fallback": true
   },
   {
    "id": "d62b154e-ecd5-447d-a873-583c173eb5de",
@@ -2691,6 +5059,7 @@
     "Bendigo, Echuca & Swan Hill lines",
     "Northern Victoria"
    ],
+   "source": "pdf",
    "sha256": "16c5f36975411ba9423056d0a094b2a216e512c4a9c4ff3e0484b47b43047e45",
    "tables": 3,
    "stations": [
@@ -2712,8 +5081,10 @@
     "Swan Hill",
     "Woodend"
    ],
+   "parsedAt": "2026-12-04T07:30:15Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:15Z"
+   "gtfsMatch": 0.92,
+   "superseded": true
   },
   {
    "id": "4aa88aba-eb90-4e7a-9ad1-4b11f1931dea",
@@ -2726,6 +5097,7 @@
     "North Eastern Victoria",
     "Interstate"
    ],
+   "source": "pdf",
    "sha256": "835ff5c9fbc6e3b90b3d9fa673beb553030c06df7c3142c2449482f92e4041f3",
    "tables": 5,
    "stations": [
@@ -2738,8 +5110,9 @@
     "WANGARATTA dep 05.25",
     "Wangaratta"
    ],
+   "parsedAt": "2026-12-04T07:31:21Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:21Z"
+   "fallback": true
   },
   {
    "id": "5e7e9721-29af-43d4-bdcf-86cf94dae4f8",
@@ -2752,6 +5125,7 @@
     "Geelong & Warrnambool lines",
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "77a22e3059267fab1a55fd5bd40d674a4916bd946f3505332048b3aeb5c08b8c",
    "tables": 28,
    "stations": [
@@ -2764,8 +5138,10 @@
     "Tarneit",
     "West Tarneit"
    ],
+   "parsedAt": "2026-12-04T07:30:39Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:39Z"
+   "gtfsMatch": 0.4,
+   "superseded": false
   },
   {
    "id": "a2314e56-2d6d-4a07-b898-36619d8650eb",
@@ -2777,6 +5153,7 @@
    "sections": [
     "Traralgon & Bairnsdale lines"
    ],
+   "source": "pdf",
    "sha256": "bdbbc52a40c5fefc039624c2cea65fea864bc2208c220cb402dc12572ccdcfc5",
    "tables": 8,
    "stations": [
@@ -2809,8 +5186,9 @@
     "Warragul (1)",
     "Yarragon"
    ],
+   "parsedAt": "2026-12-04T07:30:21Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:21Z"
+   "fallback": true
   },
   {
    "id": "dd85229f-6f06-472e-b287-726789ee9513",
@@ -2823,6 +5201,7 @@
     "Traralgon & Bairnsdale lines",
     "Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "6db306223040bbff86b39b4070f2c18d0fbd29999da6aa25e422475a058fa28e",
    "tables": 32,
    "stations": [
@@ -2848,8 +5227,10 @@
     "Warragul",
     "Yarragon"
    ],
+   "parsedAt": "2026-12-04T07:30:23Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:23Z"
+   "gtfsMatch": 0.84,
+   "superseded": true
   },
   {
    "id": "dbfa352e-a583-4326-929f-d45f2d2970cd",
@@ -2861,6 +5242,7 @@
    "sections": [
     "Geelong & Warrnambool lines"
    ],
+   "source": "pdf",
    "sha256": "f8083ee27943ee006f1e54383520dd03121b6cc911da9a07098e5e521fa5729a",
    "tables": 2,
    "stations": [
@@ -2890,8 +5272,9 @@
     "Winchelsea",
     "Wyndham Vale"
    ],
+   "parsedAt": "2026-12-04T07:30:41Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:41Z"
+   "fallback": true
   },
   {
    "id": "38dee4d6-0e4e-423a-955f-661df9c75faa",
@@ -2903,6 +5286,7 @@
    "sections": [
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "c889416fb7ed47336ec4d538332d1b2972d3984db3f7cb346cb4eeee7533b4ef",
    "tables": 4,
    "stations": [
@@ -2947,8 +5331,9 @@
     "Wombah Park",
     "Wye River"
    ],
+   "parsedAt": "2026-12-04T07:31:39Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:39Z"
+   "fallback": true
   },
   {
    "id": "1e7c719a-d7dd-4276-a047-29e2324e27a9",
@@ -2961,6 +5346,7 @@
     "Geelong & Warrnambool lines",
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "e7820fb40bcd53b76ac3cad6672cd020af72f5d81b5718a17ba4ca5b6ce7dbab",
    "tables": 11,
    "stations": [
@@ -2989,8 +5375,10 @@
     "Winchelsea",
     "Wyndham Vale"
    ],
+   "parsedAt": "2026-12-04T07:30:42Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:42Z"
+   "gtfsMatch": 1.0,
+   "superseded": true
   },
   {
    "id": "37906cc5-c2d9-48b7-b4ef-5ed168db50e2",
@@ -3003,6 +5391,7 @@
     "Ballarat, Ararat & Maryborough lines",
     "Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "5c65ed311bf396b13f2e7840d4d6d9d5c5ed09124d59785db8eb798a05f9baf7",
    "tables": 18,
    "stations": [
@@ -3022,8 +5411,9 @@
     "Sunshine",
     "Wendouree"
    ],
+   "parsedAt": "2026-12-04T07:29:55Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:29:55Z"
+   "fallback": true
   },
   {
    "id": "f3dc4781-380e-4d5d-b99f-cb3b644d878b",
@@ -3036,6 +5426,7 @@
     "Geelong & Warrnambool lines",
     "South Western Victoria"
    ],
+   "source": "pdf",
    "sha256": "f21c4ed3724eada1bac38c1d749ff879cbddf8debf28fc7c4afd5102b43a55eb",
    "tables": 1,
    "stations": [
@@ -3048,8 +5439,10 @@
     "WYNDHAM VALE arr 00.16 00.36b",
     "West Tarneit \u2013 \u2013"
    ],
+   "parsedAt": "2026-12-04T07:30:37Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:30:37Z"
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "0ef38f45-5213-456c-a792-f6d7a027b52d",
@@ -3061,6 +5454,7 @@
    "sections": [
     "Eastern Victoria"
    ],
+   "source": "pdf",
    "sha256": "508c14fa06155b506f5b17fb9989cfe70cacdadf5e3d985022e8b745d1d16525",
    "tables": 8,
    "stations": [
@@ -3088,8 +5482,9 @@
     "Welshpool",
     "Yarram"
    ],
+   "parsedAt": "2026-12-04T07:31:30Z",
    "parserVersion": 3,
-   "parsedAt": "2026-12-04T07:31:30Z"
+   "fallback": true
   }
  ]
 }
