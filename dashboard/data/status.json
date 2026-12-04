@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:54:33Z",
+  "generated_at": "2026-12-04T07:55:33Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47292994419",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47293032632",
   "summary": {
     "autonomy": "autonomous-ready",
-    "readiness_score": 100,
+    "readiness_score": 97,
     "proof_seal_ok": true,
     "blockers_count": 0,
     "gate_proceed": false,
@@ -38,12 +38,12 @@
     "agent_resolution_share": null
   },
   "pulls": {
-    "open": 2,
-    "merged": 3,
+    "open": 1,
+    "merged": 4,
     "open_agent_prs": 0,
     "merged_agent_prs": 0,
     "merged_assisted_prs": 1,
-    "merged_human_prs": 2,
+    "merged_human_prs": 3,
     "median_hours_to_merge": 0.7
   },
   "attribution": {
@@ -56,14 +56,16 @@
     ],
     "issues_sampled": 0,
     "pulls_sampled": 5,
-    "commits_sampled": 10,
+    "commits_sampled": 12,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 23,
-    "passing_runs": 23,
-    "pass_rate": 1,
-    "failing_workflows": []
+    "total_runs": 25,
+    "passing_runs": 24,
+    "pass_rate": 0.96,
+    "failing_workflows": [
+      "Scrape and Deploy"
+    ]
   },
   "delivery": {
     "releases_30d": 0,
@@ -72,10 +74,10 @@
     "lead_time_band": "elite"
   },
   "readiness": {
-    "score": 100,
+    "score": 97,
     "autonomy": "autonomous-ready",
-    "passed": 24,
-    "improve": 0,
+    "passed": 23,
+    "improve": 1,
     "missing": 0,
     "waiting": 2,
     "total": 26,
@@ -89,8 +91,8 @@
       },
       {
         "group": "Code and CI",
-        "score": 100,
-        "passed": 4,
+        "score": 86,
+        "passed": 3,
         "total": 5
       },
       {

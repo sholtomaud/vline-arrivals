@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-04T07:54:33Z",
+  "evaluated_at": "2026-12-04T07:55:33Z",
   "repository": "sholtomaud/vline-arrivals",
   "decision": {
     "proceed": false,
@@ -13,7 +13,9 @@
     "require_proof_seal": true,
     "open_agent_prs": 0,
     "max_open_agent_prs": 2,
-    "ci_failing_now": [],
+    "ci_failing_now": [
+      "Scrape and Deploy"
+    ],
     "agentic_monthly_spend": 0,
     "agentic_monthly_budget": 50
   }
