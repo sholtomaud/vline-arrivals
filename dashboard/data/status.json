@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:55:33Z",
+  "generated_at": "2026-12-04T09:44:52Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47293032632",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47309211110",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 97,
@@ -22,27 +22,27 @@
       "Python",
       "TypeScript"
     ],
-    "file_count": 111,
-    "test_file_count": 12,
+    "file_count": 121,
+    "test_file_count": 17,
     "zero_runtime_deps": true
   },
   "issues": {
     "open": 0,
-    "closed": 0,
-    "closed_by_agent": 0,
+    "closed": 2,
+    "closed_by_agent": 1,
     "closed_by_human": 0,
-    "closed_agent_assisted": 0,
-    "opened_by_agent": 0,
-    "fix_referenced": 0,
-    "doom_loop_ratio_7d": null,
-    "agent_resolution_share": null
+    "closed_agent_assisted": 1,
+    "opened_by_agent": 2,
+    "fix_referenced": 2,
+    "doom_loop_ratio_7d": 1,
+    "agent_resolution_share": 1
   },
   "pulls": {
     "open": 1,
-    "merged": 4,
+    "merged": 5,
     "open_agent_prs": 0,
     "merged_agent_prs": 0,
-    "merged_assisted_prs": 1,
+    "merged_assisted_prs": 2,
     "merged_human_prs": 3,
     "median_hours_to_merge": 0.7
   },
@@ -54,15 +54,15 @@
       "pull requests: author login, body trailers, squash merge commit",
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
-    "issues_sampled": 0,
-    "pulls_sampled": 5,
-    "commits_sampled": 12,
+    "issues_sampled": 2,
+    "pulls_sampled": 6,
+    "commits_sampled": 24,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 25,
-    "passing_runs": 24,
-    "pass_rate": 0.96,
+    "total_runs": 33,
+    "passing_runs": 32,
+    "pass_rate": 0.97,
     "failing_workflows": [
       "Scrape and Deploy"
     ]
@@ -123,11 +123,11 @@
   },
   "proof": {
     "ok": true,
-    "root_sha256": "0edc9a0b9033cfdc09f20349a1219626bd399d2c0d9a19abc81b98b445bb1746",
-    "locked_files": 24,
+    "root_sha256": "207f42a7312a8f846be11e1b3767b6845ba1abb90abac5438709c643aa0f947d",
+    "locked_files": 29,
     "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 5
+    "changelog_entries": 13
   },
   "endpoints": {
     "status": "data/status.json",

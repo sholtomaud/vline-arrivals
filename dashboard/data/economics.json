@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:55:33Z",
+  "generated_at": "2026-12-04T09:44:52Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "price_table": {
@@ -222,8 +222,8 @@
     "caveat": "Measured figures are lower-bound observations from the most recent GitHub records. Modeled figures ($, hands-on hours, budgets, savings) are ranges derived from the stated assumptions and price table; tune them in uplift.config.json → costs."
   },
   "sample": {
-    "resolved_issues": 0,
-    "window_days": 0
+    "resolved_issues": 2,
+    "window_days": 1
   },
   "people": {
     "resolved": 0,
@@ -234,11 +234,17 @@
     "agent_run_minutes_median": null
   },
   "agents": {
-    "resolved": 0,
-    "median_elapsed_hours": null,
-    "hands_on_hours": null,
-    "usd_per_issue": null,
-    "reported_usage_share": null,
+    "resolved": 2,
+    "median_elapsed_hours": 1.7,
+    "hands_on_hours": {
+      "low": 0.25,
+      "high": 1
+    },
+    "usd_per_issue": {
+      "low": 25.35,
+      "high": 111
+    },
+    "reported_usage_share": 0,
     "agent_run_minutes_median": null
   },
   "quality": {
@@ -251,12 +257,12 @@
       "median_review_rounds": null
     },
     "agents": {
-      "linked_fix_share": null,
-      "revert_rate": null,
-      "reopen_rate": null,
-      "change_failure_rate": null,
-      "median_hours_to_first_pr": null,
-      "median_review_rounds": null
+      "linked_fix_share": 1,
+      "revert_rate": 0,
+      "reopen_rate": 0,
+      "change_failure_rate": 0,
+      "median_hours_to_first_pr": 0,
+      "median_review_rounds": 0
     },
     "best_in_class": {
       "linked_fix_share": 0.95,
@@ -277,9 +283,9 @@
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 1,
+      "prs": 2,
       "conventional_title": 1,
-      "links_issue": 0,
+      "links_issue": 0.5,
       "attributed": 1,
       "touches_tests": 1,
       "ci_green_first_push": null
@@ -289,17 +295,17 @@
     "human": {
       "budget": 2000,
       "spent": {
-        "low": 0,
-        "high": 0
+        "low": 47.5,
+        "high": 190
       },
       "measured_spent": null,
       "pace_per_day": {
-        "low": 0,
-        "high": 0
+        "low": 11.88,
+        "high": 47.5
       },
       "projected_month_end": {
-        "low": 0,
-        "high": 0
+        "low": 368.13,
+        "high": 1472.5
       },
       "days_elapsed": 4,
       "days_in_month": 31
@@ -307,17 +313,17 @@
     "agentic": {
       "budget": 50,
       "spent": {
-        "low": 0,
-        "high": 0
+        "low": 3.2,
+        "high": 32
       },
       "measured_spent": 0,
       "pace_per_day": {
-        "low": 0,
-        "high": 0
+        "low": 0.8,
+        "high": 8
       },
       "projected_month_end": {
-        "low": 0,
-        "high": 0
+        "low": 24.8,
+        "high": 248
       },
       "days_elapsed": 4,
       "days_in_month": 31
@@ -325,16 +331,16 @@
   },
   "savings": {
     "actual_monthly": {
-      "low": 0,
-      "high": 0
+      "low": 50.7,
+      "high": 222
     },
     "all_human_counterfactual": {
-      "low": 0,
-      "high": 0
+      "low": 285,
+      "high": 1330
     },
     "monthly_savings": {
-      "low": 0,
-      "high": 0
+      "low": 63,
+      "high": 1279.3
     }
   },
   "payoff": [
@@ -342,10 +348,10 @@
       "date": "2026-12-04",
       "readiness_score": 97,
       "monthly_savings": {
-        "low": 0,
-        "high": 0
+        "low": 63,
+        "high": 1279.3
       },
-      "agent_change_failure_rate": null
+      "agent_change_failure_rate": 0
     }
   ]
 }
