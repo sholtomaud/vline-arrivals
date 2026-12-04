@@ -1,22 +1,24 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T11:13:49Z",
+  "generated_at": "2026-12-04T11:16:56Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "readiness": {
-    "score": 100,
-    "autonomy": "autonomous-ready",
-    "passed": 24,
-    "improve": 0,
+    "score": 97,
+    "autonomy": "supervised",
+    "passed": 23,
+    "improve": 1,
     "missing": 0,
     "waiting": 2,
     "total": 26,
-    "blockers": [],
+    "blockers": [
+      "proof-lock"
+    ],
     "groups": [
       {
         "group": "Proof integrity",
-        "score": 100,
-        "passed": 5,
+        "score": 89,
+        "passed": 4,
         "total": 5
       },
       {
@@ -59,12 +61,18 @@
       "kind": "setup",
       "impact": "high",
       "blocks_autonomy": true,
-      "status": "pass",
-      "evidence": "proof-lock.json is present and cryptographically intact.",
+      "status": "improve",
+      "evidence": "proof-lock.json exists, but integrity verification failed.",
       "why": "Prevents autonomous agents from silently editing or deleting existing tests or weakening verification scripts to force green CI.",
-      "recommendation": "",
+      "recommendation": "Inspect tamper violations and restore modified tests/harness, or intentionally re-seal with maintainer approval.",
       "verify_command": "node ../agentic-uplift/src/cli.ts proof check --json --repo .",
-      "fixes": []
+      "fixes": [
+        {
+          "path": "",
+          "language": "shell",
+          "content": "node ../agentic-uplift/src/cli.ts proof lock --repo ."
+        }
+      ]
     },
     {
       "id": "pr-tamper-gate",
@@ -468,6 +476,15 @@
       "check_id": "git-hooks",
       "why": "Blocks LLMs and developers locally from committing or pushing failing or tampered code before CI even runs.",
       "command": "git config core.hooksPath .githooks"
+    },
+    {
+      "id": "proof-seal",
+      "title": "Generate cryptographic proof-lock.json and attest genesis changelog entry",
+      "category": "proof-seal",
+      "status": "required",
+      "check_id": "proof-lock",
+      "why": "Seals Zone A (verification harness & hooks), Zone B (tests), and Zone C (monotonic test floors).",
+      "command": "node ../agentic-uplift/src/cli.ts proof lock --repo . && node ../agentic-uplift/src/cli.ts proof attest --summary \"Initial verified seal\" --repo ."
     },
     {
       "id": "resolver-secret",

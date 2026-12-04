@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-04T11:13:49Z",
+  "evaluated_at": "2026-12-04T11:16:56Z",
   "repository": "sholtomaud/vline-arrivals",
   "decision": {
     "proceed": false,
-    "reason": "no-eligible-issues",
-    "message": "No unclaimed eligible issues found.",
+    "reason": "proof-seal-broken",
+    "message": "Paused: cryptographic proof-lock seal is missing or tampered. Autonomous edits are blocked until a maintainer restores integrity.",
     "issue": null
   },
   "constraints": {
-    "proof_seal_ok": true,
+    "proof_seal_ok": false,
     "require_proof_seal": true,
     "open_agent_prs": 0,
     "max_open_agent_prs": 2,

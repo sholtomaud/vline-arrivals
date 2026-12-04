@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T11:13:49Z",
+  "generated_at": "2026-12-04T11:16:56Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "price_table": {
@@ -275,7 +275,7 @@
   },
   "compliance": {
     "people": {
-      "prs": 3,
+      "prs": 4,
       "conventional_title": 1,
       "links_issue": 0,
       "attributed": null,
@@ -346,7 +346,7 @@
   "payoff": [
     {
       "date": "2026-12-04",
-      "readiness_score": 100,
+      "readiness_score": 97,
       "monthly_savings": {
         "low": 47,
         "high": 1823.95

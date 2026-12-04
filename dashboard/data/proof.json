@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-04T11:13:49Z",
-  "ok": true,
+  "checked_at": "2026-12-04T11:16:56Z",
+  "ok": false,
   "source": "local:proof-lock.json",
   "root_sha256": "965e6952e1bdd59fb6cb967f2198fc33eb8700afae60891ecd39b3478537b4ba",
   "locked_files": 31,
@@ -15,7 +15,13 @@
   },
   "added_test_files": [],
   "authorized_changes": [],
-  "violations": [],
+  "violations": [
+    {
+      "code": "modified-harness-file",
+      "path": "scraper/requirements-dev.txt",
+      "message": "Locked harness file \"scraper/requirements-dev.txt\" was modified (expected 26cac03b11c2, got 6a22d41acfe1). Requires \"allow-harness-change\" PR label."
+    }
+  ],
   "changelog": {
     "valid": true,
     "count": 14,

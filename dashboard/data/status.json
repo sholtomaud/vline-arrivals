@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T11:13:49Z",
+  "generated_at": "2026-12-04T11:16:56Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47323171152",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47323638212",
   "summary": {
-    "autonomy": "autonomous-ready",
-    "readiness_score": 100,
-    "proof_seal_ok": true,
-    "blockers_count": 0,
+    "autonomy": "supervised",
+    "readiness_score": 97,
+    "proof_seal_ok": false,
+    "blockers_count": 1,
     "gate_proceed": false,
-    "gate_reason": "no-eligible-issues"
+    "gate_reason": "proof-seal-broken"
   },
   "repo": {
     "default_branch": "main",
@@ -38,12 +38,12 @@
     "agent_resolution_share": 1
   },
   "pulls": {
-    "open": 1,
-    "merged": 6,
+    "open": 0,
+    "merged": 7,
     "open_agent_prs": 0,
     "merged_agent_prs": 0,
     "merged_assisted_prs": 3,
-    "merged_human_prs": 3,
+    "merged_human_prs": 4,
     "median_hours_to_merge": 0.7
   },
   "attribution": {
@@ -56,13 +56,13 @@
     ],
     "issues_sampled": 3,
     "pulls_sampled": 7,
-    "commits_sampled": 26,
+    "commits_sampled": 28,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 36,
-    "passing_runs": 35,
-    "pass_rate": 0.972,
+    "total_runs": 39,
+    "passing_runs": 38,
+    "pass_rate": 0.974,
     "failing_workflows": []
   },
   "delivery": {
@@ -72,19 +72,21 @@
     "lead_time_band": "elite"
   },
   "readiness": {
-    "score": 100,
-    "autonomy": "autonomous-ready",
-    "passed": 24,
-    "improve": 0,
+    "score": 97,
+    "autonomy": "supervised",
+    "passed": 23,
+    "improve": 1,
     "missing": 0,
     "waiting": 2,
     "total": 26,
-    "blockers": [],
+    "blockers": [
+      "proof-lock"
+    ],
     "groups": [
       {
         "group": "Proof integrity",
-        "score": 100,
-        "passed": 5,
+        "score": 89,
+        "passed": 4,
         "total": 5
       },
       {
@@ -120,10 +122,10 @@
     ]
   },
   "proof": {
-    "ok": true,
+    "ok": false,
     "root_sha256": "965e6952e1bdd59fb6cb967f2198fc33eb8700afae60891ecd39b3478537b4ba",
     "locked_files": 31,
-    "violations_count": 0,
+    "violations_count": 1,
     "changelog_valid": true,
     "changelog_entries": 14
   },
