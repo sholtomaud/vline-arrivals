@@ -1,0 +1,370 @@
+"""Convert Victoria's GTFS Schedule feed into the app's timetable JSON.
+
+The Department of Transport and Planning publishes one weekly gtfs.zip for
+all of Victoria (CC BY 4.0), with a folder per mode. We keep:
+
+  1  Regional Train (V/Line trains, including bus replacement trips)
+  5  Regional Coach (V/Line coaches)
+
+Each folder may hold the GTFS text files directly or a nested
+google_transit.zip; both are handled. The output uses the same shape as the
+PDF parser (see AGENTS.md), with two additions: a table's `calendars` maps a
+GTFS service_id to the dates it runs, and each service names its calendar
+in `cal`. One file is written per route.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import math
+import re
+import zipfile
+from datetime import date, timedelta
+
+FOLDERS = {"1": "TRAIN", "5": "COACH"}
+# Cleaned names that still look odd, with the stop name they came from (for the scraper check).
+ODD_NAMES: dict[str, str] = {}
+WEEKDAY_COLUMNS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+
+def has_place(name: str) -> bool:
+    """Does a GTFS stop name say where it is (a station, or a town in brackets)?"""
+    return bool(re.search(r"\(([^)]*)\)\s*$", name) or re.search(r"\bstation\b", name, re.I))
+
+
+def clean_stop_name(name: str) -> str:
+    """The place a stop is in, as people name it.
+
+    Stations keep their station name: 'Southern Cross Railway Station
+    (Melbourne City)' -> 'Southern Cross'; a coach bay at a station,
+    'Ballarat Railway Station/Lydiard St North (Ballarat Central)' ->
+    'Ballarat'. Other coach stops are named 'Street/Cross Street (Town)', so
+    they take the town: 'High St/Hume Hwy (Wodonga)' -> 'Wodonga'.
+    """
+    bracket = re.search(r"\(([^)]*)\)\s*$", name)
+    town = bracket[1].strip() if bracket else None
+    base = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    parts = [p.strip() for p in re.split(r"\s*/\s*", base) if p.strip()]
+    station = next((p for p in parts if re.search(r"\b(railway|train)?\s*station\b", p, re.I)), None)
+    if station:
+        n = re.sub(r"\s+(railway|train|coach)\s+(station|stop|terminal)$", "", station, flags=re.I)
+        n = re.sub(r"\s+station$", "", n, flags=re.I)
+    elif town:
+        n = town
+    else:
+        n = parts[0] if parts else name
+        # An address with no town ('85 Franklin St'): the street is the best name there is.
+        n = re.sub(r"^\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\s+", "", n)
+    n = re.sub(r"\s+", " ", n).strip(" -")
+    return n or name.strip()
+
+
+def norm(name: str) -> str:
+    """The same matching key as the app's norm() in eta-service.ts."""
+    return re.sub(r"[^a-z]", "", re.sub(r"\s+station$", "", name.lower()))
+
+
+def minutes(hhmmss: str) -> int | None:
+    m = re.match(r"^\s*(\d{1,3}):(\d{2})(?::\d{2})?\s*$", hhmmss or "")
+    return int(m[1]) * 60 + int(m[2]) if m else None
+
+
+class Feed:
+    """The text files of one GTFS feed (one mode folder)."""
+
+    def __init__(self, files: dict[str, bytes]):
+        self.files = files
+
+    def rows(self, name: str):
+        data = self.files.get(name)
+        if data is None:
+            return iter(())
+        return csv.DictReader(io.TextIOWrapper(io.BytesIO(data), encoding="utf-8-sig"))
+
+
+def open_folders(zip_bytes: bytes, folders=FOLDERS) -> dict[str, Feed]:
+    """The feeds for the wanted mode folders, nested zip or not."""
+    outer = zipfile.ZipFile(io.BytesIO(zip_bytes))
+    names = outer.namelist()
+    feeds = {}
+    for folder in folders:
+        prefix = f"{folder}/"
+        members = [n for n in names if n.startswith(prefix) and not n.endswith("/")]
+        nested = [n for n in members if n.lower().endswith(".zip")]
+        if nested:
+            inner = zipfile.ZipFile(io.BytesIO(outer.read(nested[0])))
+            files = {n.rsplit("/", 1)[-1]: inner.read(n) for n in inner.namelist() if n.endswith(".txt")}
+        else:
+            files = {n.rsplit("/", 1)[-1]: outer.read(n) for n in members if n.endswith(".txt")}
+        if files:
+            feeds[folder] = Feed(files)
+    return feeds
+
+
+def service_dates(feed: Feed, start: date, end: date) -> dict[str, list[str]]:
+    """GTFS calendar + calendar_dates, expanded to ISO dates within [start, end]."""
+    out: dict[str, set[date]] = {}
+    for r in feed.rows("calendar.txt"):
+        a = max(start, date.fromisoformat(_iso(r["start_date"])))
+        b = min(end, date.fromisoformat(_iso(r["end_date"])))
+        days = {i for i, col in enumerate(WEEKDAY_COLUMNS) if r.get(col, "0").strip() == "1"}
+        dates = out.setdefault(r["service_id"], set())
+        d = a
+        while d <= b:
+            if d.weekday() in days:
+                dates.add(d)
+            d += timedelta(days=1)
+    for r in feed.rows("calendar_dates.txt"):
+        d = date.fromisoformat(_iso(r["date"]))
+        if not start <= d <= end:
+            continue
+        dates = out.setdefault(r["service_id"], set())
+        if r["exception_type"].strip() == "1":
+            dates.add(d)
+        elif r["exception_type"].strip() == "2":
+            dates.discard(d)
+    return {sid: sorted(x.isoformat() for x in ds) for sid, ds in out.items() if ds}
+
+
+def _iso(yyyymmdd: str) -> str:
+    s = yyyymmdd.strip()
+    return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
+
+
+def _coords(row: dict) -> tuple[float, float] | None:
+    try:
+        return float(row["stop_lat"]), float(row["stop_lon"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    lat = math.radians((a[0] + b[0]) / 2)
+    return 111.2 * math.hypot(a[0] - b[0], (a[1] - b[1]) * math.cos(lat))
+
+
+class Places:
+    """Names stops so that one name means one place.
+
+    Stops keep their cleaned name (a station, a town, or a landmark such as
+    'General Store'). When the same name is used by stops more than
+    `cluster_km` apart, each group gets the nearest station or town as a
+    qualifier ('General Store, Nathalia' and 'General Store, Goroke'), so a
+    journey can never change between two different places that share a name.
+    Bays at one station or stop stay one place.
+    """
+
+    def __init__(self, feeds: dict[str, Feed], cluster_km: float = 3.0):
+        rows = {(folder, r["stop_id"]): r for folder, feed in feeds.items() for r in feed.rows("stops.txt")}
+        named = [(w, clean_stop_name(r["stop_name"])) for r in rows.values()
+                 if has_place(r["stop_name"]) and (w := _coords(r))]
+        by_name: dict[str, list[tuple[tuple[str, str], tuple[float, float]]]] = {}
+        self.names: dict[tuple[str, str], str] = {}
+        for key, r in rows.items():
+            clean = clean_stop_name(r.get("stop_name", key[1]))
+            self.names[key] = clean
+            where = _coords(r)
+            if where:
+                by_name.setdefault(clean, []).append((key, where))
+        for clean, stops in by_name.items():
+            clusters = _cluster([w for _, w in stops], cluster_km)
+            if len(set(clusters)) < 2:
+                continue
+            centres: dict[int, list[tuple[float, float]]] = {}
+            for (_, w), c in zip(stops, clusters):
+                centres.setdefault(c, []).append(w)
+            label = {}
+            for c, ws in centres.items():
+                mid = (sum(x for x, _ in ws) / len(ws), sum(y for _, y in ws) / len(ws))
+                refs = [(_km(mid, p), n) for p, n in named if norm(n) != norm(clean)]
+                label[c] = f"{clean}, {min(refs)[1]}" if refs else clean
+            if len(set(label.values())) < len(label):  # two groups nearest the same town
+                label = {c: f"{n} {chr(65 + i)}" for i, (c, n) in enumerate(sorted(label.items()))}
+            for (key, _), c in zip(stops, clusters):
+                self.names[key] = label[c]
+
+    def name(self, folder: str, stop_id: str, row: dict) -> str:
+        return self.names.get((folder, stop_id)) or clean_stop_name(row.get("stop_name", stop_id))
+
+
+def _cluster(points: list[tuple[float, float]], km: float) -> list[int]:
+    """Single-link clusters: points within `km` of each other share a cluster number."""
+    parent = list(range(len(points)))
+
+    def root(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    order = sorted(range(len(points)), key=lambda i: points[i])
+    for n, i in enumerate(order):
+        for j in order[n + 1:]:
+            if points[j][0] - points[i][0] > km / 111.0:
+                break
+            if _km(points[i], points[j]) <= km:
+                parent[root(j)] = root(i)
+    return [root(i) for i in range(len(points))]
+
+
+def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places | None = None,
+                 folder: str = "_") -> list[dict]:
+    """One timetable per route: {route_id, title, tables}."""
+    calendars = service_dates(feed, start, end)
+    stops = {r["stop_id"]: r for r in feed.rows("stops.txt")}
+    places = places or Places({folder: feed})
+
+    def stop_name(stop_id: str) -> str:
+        s = stops.get(stop_id, {})
+        parent_id = s.get("parent_station") or ""
+        key = parent_id if parent_id in stops else stop_id
+        row = stops.get(key) or {"stop_name": stop_id}
+        clean = places.name(folder, key, row)
+        if re.search(r"\d", clean) or len(clean) > 40:
+            ODD_NAMES[clean] = row.get("stop_name", stop_id)
+        return clean
+
+    def is_replacement(stop_id: str) -> bool:
+        return (stops.get(stop_id, {}).get("platform_code") or "").strip().upper() == "R-BUS"
+
+    routes = {r["route_id"]: r for r in feed.rows("routes.txt")}
+    trips = {}
+    for r in feed.rows("trips.txt"):
+        if r["service_id"] in calendars:
+            trips[r["trip_id"]] = r
+    times: dict[str, list[dict]] = {}
+    for r in feed.rows("stop_times.txt"):
+        if r["trip_id"] in trips:
+            times.setdefault(r["trip_id"], []).append(r)
+
+    by_route: dict[str, dict] = {}
+    for trip_id, rows in times.items():
+        trip = trips[trip_id]
+        rows.sort(key=lambda r: int(r["stop_sequence"]))
+        route = routes.get(trip["route_id"], {})
+        out = by_route.setdefault(trip["route_id"], {
+            "route_id": trip["route_id"],
+            "title": (route.get("route_long_name") or route.get("route_short_name") or trip["route_id"]).strip(),
+            "tables": {},
+        })
+        direction = trip.get("direction_id") or "0"
+        table = out["tables"].setdefault(direction, {
+            "direction": None, "dayLabel": "GTFS calendar",
+            "days": {"weekdays": list(range(7)), "publicHolidays": False, "dates": []},
+            "stations": [], "services": [], "calendars": {},
+        })
+        stops_out: list[list] = []
+        replacement = False
+        for r in rows:
+            no_pickup = (r.get("pickup_type") or "0").strip() == "1"
+            no_dropoff = (r.get("drop_off_type") or "0").strip() == "1"
+            if no_pickup and no_dropoff:
+                continue
+            arr, dep = minutes(r.get("arrival_time")), minutes(r.get("departure_time"))
+            if arr is None and dep is None:
+                continue
+            arr = arr if arr is not None else dep
+            dep = dep if dep is not None else arr
+            name = stop_name(r["stop_id"])
+            replacement = replacement or is_replacement(r["stop_id"])
+            if name not in table["stations"]:
+                table["stations"].append(name)
+            idx = table["stations"].index(name)
+            flag = "d" if no_pickup else "u" if no_dropoff else ""
+            if stops_out and stops_out[-1][0] == idx:
+                # Two stops in the same town (coach bays): one stop, first arrival, last departure.
+                stops_out[-1][2] = dep
+                if stops_out[-1][3] != flag:
+                    stops_out[-1][3] = ""
+                continue
+            stops_out.append([idx, arr, dep, flag])
+        if len(stops_out) < 2:
+            continue
+        first, last = table["stations"][stops_out[0][0]], table["stations"][stops_out[-1][0]]
+        table["direction"] = table["direction"] or {"from": first, "to": last, "via": None}
+        sid = trip["service_id"]
+        table["calendars"][sid] = calendars[sid]
+        table["services"].append({
+            "mode": "COACH" if replacement or mode == "COACH" else "TRAIN",
+            "note": "Replacement coach" if replacement and mode == "TRAIN" else None,
+            "cal": sid,
+            "stops": stops_out,
+        })
+    result = []
+    for r in by_route.values():
+        tables = [t for t in r["tables"].values() if t["services"]]
+        for t in tables:
+            t["services"].sort(key=lambda s: s["stops"][0][2] if s["stops"][0][2] is not None else 0)
+        if tables:
+            result.append({"route_id": r["route_id"], "title": r["title"], "tables": tables})
+    return result
+
+
+def build(zip_bytes: bytes, start: date, end: date) -> list[dict]:
+    """Routes for every wanted folder: [{id, title, mode, tables, stations}]."""
+    out = []
+    feeds = open_folders(zip_bytes)
+    places = Places(feeds)
+    for folder, feed in feeds.items():
+        mode = FOLDERS[folder]
+        for route in build_routes(feed, mode, start, end, places, folder):
+            rid = re.sub(r"[^A-Za-z0-9_-]+", "-", route["route_id"]).strip("-")
+            stations = sorted({s for t in route["tables"] for s in t["stations"]})
+            out.append({
+                "id": f"gtfs-{folder}-{rid}",
+                "title": route["title"] + (" (coach)" if mode == "COACH" else ""),
+                "mode": mode,
+                "tables": route["tables"],
+                "stations": stations,
+            })
+    return out
+
+
+def gtfs_departures(tables: list[dict], day: str) -> set[tuple[str, int]]:
+    """(station key, departure) for every boardable stop running on `day`."""
+    out = set()
+    for t in tables:
+        cals = t.get("calendars", {})
+        for s in t["services"]:
+            if s.get("cal") and day not in cals.get(s["cal"], []):
+                continue
+            for idx, _arr, dep, flag in s["stops"]:
+                if dep is not None and flag != "d":
+                    out.add((norm(t["stations"][idx]), dep))
+    return out
+
+
+def pdf_covered(pdf_tables: list[dict], gtfs_tables: list[dict], days: list[str]) -> float | None:
+    """Share of a temporary PDF's departures (on `days`) already in GTFS.
+
+    Compares each PDF service's first departure (station and minute, give or
+    take one) with GTFS on the same day. None when there's nothing to compare.
+    """
+    gtfs_names = {norm(s) for t in gtfs_tables for s in t["stations"]}
+    matched = total = 0
+    for day in days:
+        known = gtfs_departures(gtfs_tables, day)
+        weekday = date.fromisoformat(day).weekday()
+        for t in pdf_tables:
+            for s in t["services"]:
+                d = s.get("days") or t["days"]
+                runs = day in d["dates"] if d["dates"] else weekday in d["weekdays"]
+                if not runs:
+                    continue
+                first = next((st for st in s["stops"] if st[2] is not None and st[3] != "d"), None)
+                if not first or norm(t["stations"][first[0]]) not in gtfs_names:
+                    continue
+                total += 1
+                key = norm(t["stations"][first[0]])
+                if any((key, first[2] + k) in known for k in (-1, 0, 1)):
+                    matched += 1
+    return matched / total if total >= 5 else None
+
+
+def write_route(path, entry: dict) -> str:
+    body = json.dumps({"id": entry["id"], "title": entry["title"], "tables": entry["tables"]}, separators=(",", ":"))
+    path.write_text(body)
+    import hashlib
+    return hashlib.sha256(body.encode()).hexdigest()

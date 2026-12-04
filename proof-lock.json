@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "0edc9a0b9033cfdc09f20349a1219626bd399d2c0d9a19abc81b98b445bb1746",
+  "rootSha256": "207f42a7312a8f846be11e1b3767b6845ba1abb90abac5438709c643aa0f947d",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -39,6 +39,11 @@
       "sha256": "ffca044b8b3ffd2086f2c25b7b7347e0b3756b9c5d2a1146ff4a983343b2b488"
     },
     {
+      "path": "e2e/gtfs.spec.js",
+      "zone": "tests",
+      "sha256": "beda445d267b2ae6a629af79be0a3e085d359f95b998c0c298e9e4fc7d31853f"
+    },
+    {
       "path": "e2e/pwa.spec.js",
       "zone": "tests",
       "sha256": "d29dee3e02a5d4d2efb67167a77a4d456ee38a6153ae268864272f09b48d0253"
@@ -67,6 +72,16 @@
       "path": "scraper/tests/make_fixture.py",
       "zone": "tests",
       "sha256": "98409475866df49640ae21c7efbc80583dd3baff4c8665e962fbf4857a57b683"
+    },
+    {
+      "path": "scraper/tests/make_gtfs.py",
+      "zone": "tests",
+      "sha256": "dc05a11511ff59138cded9400b2b688e1e86e6e40ea369eac53407598b89690b"
+    },
+    {
+      "path": "scraper/tests/test_gtfs.py",
+      "zone": "tests",
+      "sha256": "23a0d090ac2e2e61e92020fde048edd059c5e5f2a5308b4acb1995377af957cf"
     },
     {
       "path": "scraper/tests/test_parse.py",
@@ -99,6 +114,11 @@
       "sha256": "1e58ea34b082570fd53d3de2cb7026061c31245b28fbedfa0e478c7dbe8565d1"
     },
     {
+      "path": "src/services/changes.test.ts",
+      "zone": "tests",
+      "sha256": "b2e0e5193b169e7d2d04d84b56c445b73c3b0056025b3d7b581d18715bb0e722"
+    },
+    {
       "path": "src/services/eta-service.test.ts",
       "zone": "tests",
       "sha256": "33a0fc6cb720d9c70df4b591fe48691a2512974a73e0ca258e0e4e9e03c74654"
@@ -112,6 +132,11 @@
       "path": "src/services/fixtures/ballarat-temporary-fixture.json",
       "zone": "harness",
       "sha256": "fa89a4591c2abc29b8aa52314d7e496ec42ee55f1fa011bf1d63a83526201dd5"
+    },
+    {
+      "path": "src/services/gtfs-sources.test.ts",
+      "zone": "tests",
+      "sha256": "9a469ddad165b08d10540ffdcef4ee43e4b2d9183d2056eb84389663d9aa7dce"
     },
     {
       "path": "src/services/share-service.test.ts",

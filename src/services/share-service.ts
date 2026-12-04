@@ -7,7 +7,7 @@
  * recipient's own app recalculates from its own timetables, offline if need
  * be. No DOM here, so it is unit-tested with `node --test`.
  */
-import { formatTime, type Estimate } from './eta-service.ts';
+import { changesInBrief, formatTime, type Estimate } from './eta-service.ts';
 
 export interface SharedTrip {
   from: string;
@@ -74,9 +74,8 @@ export function shareText(
   const who = name ? `${name} is` : "I'm";
   const late =
     est.delay > 0 ? `, running about ${est.delay} min late` : ', on time';
-  const change = j.change
-    ? ` (changing at ${j.change.station} to the ${j.change.mode.toLowerCase()})`
-    : '';
+  const brief = changesInBrief(j);
+  const change = brief ? ` (${brief})` : '';
   return (
     `🚆 ${who} on the ${formatTime(j.dep)} from ${from}${late}${change}. ` +
     `ETA ${to} ${formatTime(est.eta)}, all things being equal.`

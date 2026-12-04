@@ -51,3 +51,83 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Share my ETA: new tests share-service.test.ts and e2e/share.spec.js added to the seal; no existing test or harness file changed.
 - **Previous Attestation:** `c2a6f1352a2294a18ce2fa4787338f5deb972282a016e4ffaa67f2b3eaba9354`
 - **Attestation SHA-256:** `51a5e866a95ec6565a0a03630daee87bea82d6b579bb80a77ec672fe270d41c9`
+
+## 2026-12-04T08:11:47Z — `8021cc7` (PASS)
+
+- **Commit:** `8021cc7`
+- **Timestamp:** `2026-12-04T08:11:47Z`
+- **Proof Lock Root SHA-256:** `18e02dcf43a5cde14cc816a20e4459103fdc38ed079ba6670780820988696d93`
+- **Verdict:** `PASS`
+- **Summary:** GTFS as the timetable source (#8, fixes #6): new tests test_gtfs.py, make_gtfs.py, gtfs-sources.test.ts and fixture gtfs-fixture.json added to the seal; no existing test or harness file changed.
+- **Previous Attestation:** `51a5e866a95ec6565a0a03630daee87bea82d6b579bb80a77ec672fe270d41c9`
+- **Attestation SHA-256:** `9a93fdc04003ed4f21447907d07d5571e02c972163c29e7af26f26fe1b9bcab1`
+
+## 2026-12-04T08:18:16Z — `eba4dbc` (PASS)
+
+- **Commit:** `eba4dbc`
+- **Timestamp:** `2026-12-04T08:18:16Z`
+- **Proof Lock Root SHA-256:** `e51f5b6d4b4ff42855796377a77792342dfa772710b66ab89329d2e7b804abaf`
+- **Verdict:** `PASS`
+- **Summary:** Journey search across routes with any number of changes (connection scan); address-named coach stops take their town name. New test file changes.test.ts; tests added to this PR's own new files (gtfs-sources.test.ts, test_gtfs.py). No test that exists on main changed.
+- **Previous Attestation:** `9a93fdc04003ed4f21447907d07d5571e02c972163c29e7af26f26fe1b9bcab1`
+- **Attestation SHA-256:** `d2f809af61b70359601e8d30dba16ba95f33a1d2b115682a34562f6d90c0e2f8`
+
+## 2026-12-04T08:22:52Z — `2e13243` (PASS)
+
+- **Commit:** `2e13243`
+- **Timestamp:** `2026-12-04T08:22:52Z`
+- **Proof Lock Root SHA-256:** `66a3c24140025c20a7ec9d14350023bbf8e781ccb2666fa0338dd0817067b273`
+- **Verdict:** `PASS`
+- **Summary:** Coach stops named by their town (GTFS 'Street/Cross Street (Town)'); more name cases in this PR's new test_gtfs.py and fixture make_gtfs.py. No test that exists on main changed.
+- **Previous Attestation:** `d2f809af61b70359601e8d30dba16ba95f33a1d2b115682a34562f6d90c0e2f8`
+- **Attestation SHA-256:** `395c5a38e591901f322427d4b788671f878d56843c7c6b10a9d3b691617590dd`
+
+## 2026-12-04T08:27:28Z — `61d8f58` (PASS)
+
+- **Commit:** `61d8f58`
+- **Timestamp:** `2026-12-04T08:27:28Z`
+- **Proof Lock Root SHA-256:** `f70a2c5109ad3a1227da16a23ee4cb8838a95fa49a1c31873c58751bea30a554`
+- **Verdict:** `PASS`
+- **Summary:** Address-only GTFS stop names lose the house number; report names each change's route. Cases added to this PR's new test_gtfs.py. No test that exists on main changed.
+- **Previous Attestation:** `395c5a38e591901f322427d4b788671f878d56843c7c6b10a9d3b691617590dd`
+- **Attestation SHA-256:** `5e5b6f285e1dc7fd20f2579318b2ec87cfdd92393f083f2df0f91ea9ddfe77c4`
+
+## 2026-12-04T08:39:21Z — `17b771b` (PASS)
+
+- **Commit:** `17b771b`
+- **Timestamp:** `2026-12-04T08:39:21Z`
+- **Proof Lock Root SHA-256:** `0677f0f52bc9679a452e579df0b6bcdde9406bf67eed25a7cb350e7f639e454f`
+- **Verdict:** `PASS`
+- **Summary:** GTFS stops whose name doesn't say where they are take the nearest named place; tests added to this PR's new test_gtfs.py, make_gtfs.py, gtfs-sources.test.ts and gtfs-fixture.json. No test that exists on main changed.
+- **Previous Attestation:** `5e5b6f285e1dc7fd20f2579318b2ec87cfdd92393f083f2df0f91ea9ddfe77c4`
+- **Attestation SHA-256:** `8706eabbe84cd9ec14f7621353f5b91650c17014c7008db6660466e7857c01fb`
+
+## 2026-12-04T08:41:24Z — `53b93f8` (PASS)
+
+- **Commit:** `53b93f8`
+- **Timestamp:** `2026-12-04T08:41:24Z`
+- **Proof Lock Root SHA-256:** `8fc79e7e7772946acbefba14bd2e66dadb00479ff640166ea0ff63cf484167df`
+- **Verdict:** `PASS`
+- **Summary:** The scraper keeps publishing GTFS when V/Line's site fails; test added to this PR's new test_gtfs.py. No test that exists on main changed.
+- **Previous Attestation:** `8706eabbe84cd9ec14f7621353f5b91650c17014c7008db6660466e7857c01fb`
+- **Attestation SHA-256:** `871047ef1c484d930f78db1901a9b04c274bd44c6dc48fb3e8a4d4a08969af24`
+
+## 2026-12-04T08:46:55Z — `68b78c6` (PASS)
+
+- **Commit:** `68b78c6`
+- **Timestamp:** `2026-12-04T08:46:55Z`
+- **Proof Lock Root SHA-256:** `49b4cd7dfa9b646f5d1f0fdb71ef9f3fa88ac8df8791b8fc3484208bc86c99e9`
+- **Verdict:** `PASS`
+- **Summary:** One stop name means one place: same-named GTFS stops in different places get a town qualifier; this PR's new test_gtfs.py and gtfs-fixture.json updated. No test that exists on main changed.
+- **Previous Attestation:** `871047ef1c484d930f78db1901a9b04c274bd44c6dc48fb3e8a4d4a08969af24`
+- **Attestation SHA-256:** `83b44385819c8a92f5e758a7cd2c463839176e8d90821cace5f0a859110b1cef`
+
+## 2026-12-04T08:56:27Z — `d54fd89` (PASS)
+
+- **Commit:** `d54fd89`
+- **Timestamp:** `2026-12-04T08:56:27Z`
+- **Proof Lock Root SHA-256:** `207f42a7312a8f846be11e1b3767b6845ba1abb90abac5438709c643aa0f947d`
+- **Verdict:** `PASS`
+- **Summary:** Phones skip unused PDFs when GTFS data exists; new e2e/gtfs.spec.js added to the seal. No test that exists on main changed.
+- **Previous Attestation:** `83b44385819c8a92f5e758a7cd2c463839176e8d90821cace5f0a859110b1cef`
+- **Attestation SHA-256:** `b6d60eb381147dd5042354161531b641f7b1f67d23dc9629831c20b83d5b579b`

@@ -242,34 +242,45 @@ def day_labels(lines: list[Line], header: Line) -> list[Label]:
     return out
 
 
+def extract_pages(data: bytes) -> list[list[dict]]:
+    """The words of each page with their positions: all the parser needs."""
+    keys = ("text", "x0", "x1", "top", "bottom", "size")
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        return [[{k: (round(w[k], 2) if k != "text" else w[k]) for k in keys}
+                 for w in page.extract_words(extra_attrs=["size"], keep_blank_chars=False)]
+                for page in pdf.pages]
+
+
 def parse_pdf(data: bytes, year: int | None = None, base_month: int | None = None) -> list[dict]:
+    return parse_pages(extract_pages(data), year, base_month)
+
+
+def parse_pages(pages: list[list[dict]], year: int | None = None, base_month: int | None = None) -> list[dict]:
     tables: list[dict] = []
     direction = None
     last_bar: str | None = None
-    with pdfplumber.open(io.BytesIO(data)) as pdf:
-        for page in pdf.pages:
-            words = page.extract_words(extra_attrs=["size"], keep_blank_chars=False)
-            lines = group_lines(words)
-            headers = find_headers(lines)
-            body_size = sorted(ln.size for ln in lines)[len(lines) // 2] if lines else 0
-            for n, h in enumerate(headers):
-                start = headers[n - 1] + 1 if n else 0
-                for ln in reversed(lines[start:h]):
-                    t = ln.text
-                    m = None if DAY_WORD_RE.search(t) else DIRECTION_RE.match(t)
-                    if m and ln.size >= body_size * 1.3:
-                        to = re.split(r"\s+(?:including|incl\.?)\b", m["to"].strip())[0]
-                        direction = {"from": m["from"].strip(), "to": to,
-                                     "via": (m["via"] or "").strip() or None}
-                        break
-                labels = day_labels(lines[start:h], lines[h])
-                end = headers[n + 1] if n + 1 < len(headers) else len(lines)
-                table = parse_table(lines[h], lines[h + 1:end], labels, last_bar, year, base_month, body_size)
-                last_bar = table.pop("_bar") or last_bar
-                if not table["services"]:
-                    continue
-                table["direction"] = direction
-                tables.append(table)
+    for words in pages:
+        lines = group_lines(words)
+        headers = find_headers(lines)
+        body_size = sorted(ln.size for ln in lines)[len(lines) // 2] if lines else 0
+        for n, h in enumerate(headers):
+            start = headers[n - 1] + 1 if n else 0
+            for ln in reversed(lines[start:h]):
+                t = ln.text
+                m = None if DAY_WORD_RE.search(t) else DIRECTION_RE.match(t)
+                if m and ln.size >= body_size * 1.3:
+                    to = re.split(r"\s+(?:including|incl\.?)\b", m["to"].strip())[0]
+                    direction = {"from": m["from"].strip(), "to": to,
+                                 "via": (m["via"] or "").strip() or None}
+                    break
+            labels = day_labels(lines[start:h], lines[h])
+            end = headers[n + 1] if n + 1 < len(headers) else len(lines)
+            table = parse_table(lines[h], lines[h + 1:end], labels, last_bar, year, base_month, body_size)
+            last_bar = table.pop("_bar") or last_bar
+            if not table["services"]:
+                continue
+            table["direction"] = direction
+            tables.append(table)
     return tables
 
 

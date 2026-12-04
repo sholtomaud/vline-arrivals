@@ -22,6 +22,8 @@ export interface Service {
   /** The service's own days, when they differ from the table's. */
   days?: Days;
   dayLabel?: string;
+  /** GTFS: the key of this service's dates in the table's `calendars`. */
+  cal?: string;
 }
 
 export interface Table {
@@ -30,6 +32,8 @@ export interface Table {
   days: Days;
   stations: string[];
   services: Service[];
+  /** GTFS: service calendar id → the dates (YYYY-MM-DD) it runs. */
+  calendars?: Record<string, string[]>;
 }
 
 export interface IndexEntry {
@@ -41,6 +45,12 @@ export interface IndexEntry {
   validTo: string | null;
   sha256: string;
   stations?: string[];
+  /** Where the timetable came from: Victoria's GTFS feed, or a V/Line PDF. */
+  source?: 'gtfs' | 'pdf';
+  /** A regular PDF timetable, only used when there is no GTFS data. */
+  fallback?: boolean;
+  /** A temporary PDF timetable whose services GTFS already has. */
+  superseded?: boolean;
 }
 
 export interface Timetable {
@@ -50,6 +60,8 @@ export interface Timetable {
 
 export interface Change {
   station: string;
+  /** The timetable (route) of the service changed to. */
+  source?: string;
   /** Arrival of the first service at the change station. */
   arr: number;
   /** Departure of the connecting service. */
@@ -66,8 +78,10 @@ export interface Journey {
   note: string | null;
   source: string;
   temporary: boolean;
-  /** Set when the trip needs one change, e.g. a train then a replacement coach. */
+  /** The first change, when the trip needs any (e.g. a train then a replacement coach). */
   change?: Change;
+  /** Every change, in order. */
+  changes?: Change[];
 }
 
 export interface Clock {
@@ -135,119 +149,176 @@ function runsOn(days: Days, date: string, weekday: number): boolean {
   return days.weekdays.includes(weekday);
 }
 
-type Leg = Omit<Journey, 'source' | 'temporary'>;
-
-/** The services running on a day, each with its table. */
-function running(tables: Table[], clock: Clock) {
+/** The services running on a day, each with its table and timetable. */
+function running(tables: Table[], clock: Clock, entry?: IndexEntry) {
   return tables.flatMap((table) =>
     table.services
-      .filter((s) => runsOn(s.days ?? table.days, clock.date, clock.weekday))
-      .map((service) => ({ table, service }))
+      .filter((s) =>
+        s.cal
+          ? (table.calendars?.[s.cal]?.includes(clock.date) ?? false)
+          : runsOn(s.days ?? table.days, clock.date, clock.weekday)
+      )
+      .map((service) => ({ table, service, entry }))
   );
 }
 
-/** Direct services from `from` to `to`. */
-function direct(
-  items: { table: Table; service: Service }[],
-  from: string,
-  to: string
-): Leg[] {
-  const out: Leg[] = [];
-  for (const { table, service } of items) {
-    const a = table.stations.findIndex((s) => norm(s) === norm(from));
-    const b = table.stations.findIndex((s) => norm(s) === norm(to));
-    if (a < 0 || b < 0) continue;
-    const i = service.stops.findIndex((s) => s[0] === a);
-    const j = service.stops.findIndex((s) => s[0] === b);
-    if (i < 0 || j < 0 || i >= j) continue;
-    const dep = service.stops[i][2] ?? service.stops[i][1];
-    const arr = service.stops[j][1] ?? service.stops[j][2];
-    if (dep == null || arr == null) continue;
-    if (service.stops[i][3] === 'd' || service.stops[j][3] === 'u') continue; // can't board / alight
-    out.push({ dep, arr, mode: service.mode, note: service.note });
-  }
-  return out;
+/** One hop of one service between consecutive stops. */
+interface Connection {
+  from: string;
+  to: string;
+  dep: number;
+  arr: number;
+  trip: number;
+  /** Can you get on at `from` / off at `to`? */
+  board: boolean;
+  alight: boolean;
 }
 
-/** Longest wait allowed at a change, in minutes. */
-const MAX_WAIT = 90;
+interface Network {
+  connections: Connection[];
+  trips: { mode: string; note: string | null; entry?: IndexEntry }[];
+  names: Map<string, string>;
+}
+
+function network(items: ReturnType<typeof running>): Network {
+  const connections: Connection[] = [];
+  const trips: Network['trips'] = [];
+  const names = new Map<string, string>();
+  for (const { table, service, entry } of items) {
+    const trip =
+      trips.push({ mode: service.mode, note: service.note, entry }) - 1;
+    const stops = service.stops;
+    for (let k = 0; k + 1 < stops.length; k++) {
+      const a = stops[k];
+      const b = stops[k + 1];
+      const dep = a[2] ?? a[1];
+      const arr = b[1] ?? b[2];
+      if (dep == null || arr == null) continue;
+      const from = table.stations[a[0]];
+      const to = table.stations[b[0]];
+      if (!names.has(norm(from))) names.set(norm(from), from);
+      if (!names.has(norm(to))) names.set(norm(to), to);
+      connections.push({
+        from: norm(from),
+        to: norm(to),
+        dep,
+        arr,
+        trip,
+        board: a[3] !== 'd',
+        alight: b[3] !== 'u',
+      });
+    }
+  }
+  connections.sort((x, y) => x.dep - y.dep || x.arr - y.arr);
+  return { connections, trips, names };
+}
+
+interface Ride {
+  trip: number;
+  board: Connection;
+  alight: Connection;
+}
 
 /**
- * Trips with one change: the first service from `from` to a station X, then
- * another from X to `to` leaving at or after the first arrives. For each
- * first service only the earliest arrival is kept.
+ * Earliest arrival at `to` leaving `from` at `t0` or later (connection scan):
+ * any number of changes, a change needs only to arrive by the time the next
+ * service leaves, and pick-up/set-down only stops are respected. Returns the
+ * rides taken, first to last.
  */
-function withOneChange(
-  items: { table: Table; service: Service }[],
+function earliest(
+  net: Network,
+  from: string,
+  to: string,
+  t0: number
+): Ride[] | null {
+  const best = new Map<string, number>([[from, t0]]);
+  const reachedBy = new Map<string, Ride>();
+  const boardedAt = new Map<number, Connection>();
+  for (const c of net.connections) {
+    if (c.dep < t0) continue;
+    if ((best.get(to) ?? Infinity) <= c.dep) break;
+    if (!boardedAt.has(c.trip)) {
+      if (!c.board || (best.get(c.from) ?? Infinity) > c.dep) continue;
+      boardedAt.set(c.trip, c);
+    }
+    if (c.alight && c.arr < (best.get(c.to) ?? Infinity) && c.to !== from) {
+      best.set(c.to, c.arr);
+      reachedBy.set(c.to, {
+        trip: c.trip,
+        board: boardedAt.get(c.trip)!,
+        alight: c,
+      });
+    }
+  }
+  if (!reachedBy.has(to)) return null;
+  const rides: Ride[] = [];
+  for (let at = to, guard = 0; at !== from && guard < 20; guard++) {
+    const ride = reachedBy.get(at);
+    if (!ride) return null;
+    rides.unshift(ride);
+    at = ride.board.from;
+  }
+  return rides;
+}
+
+/** Every journey from `from` to `to` among these services, best first per departure. */
+function search(
+  items: ReturnType<typeof running>,
   from: string,
   to: string
-): Leg[] {
-  const first: { dep: number; x: string; arr: number; s: Service }[] = [];
-  const second: {
-    x: string;
-    dep: number;
-    arr: number;
-    s: Service;
-    station: string;
-  }[] = [];
-  for (const { table, service } of items) {
-    const names = service.stops.map((st) => norm(table.stations[st[0]]));
-    const i = names.indexOf(norm(from));
-    const j = names.indexOf(norm(to));
-    if (i >= 0 && service.stops[i][3] !== 'd') {
-      const dep = service.stops[i][2] ?? service.stops[i][1];
-      for (let k = i + 1; k < service.stops.length && dep != null; k++) {
-        if (k === j) break;
-        const arr = service.stops[k][1] ?? service.stops[k][2];
-        if (arr != null && service.stops[k][3] !== 'u')
-          first.push({ dep, x: names[k], arr, s: service });
-      }
-    }
-    if (j >= 0 && service.stops[j][3] !== 'u') {
-      const arr = service.stops[j][1] ?? service.stops[j][2];
-      for (let k = 0; k < j && arr != null; k++) {
-        if (k === i) continue;
-        const dep = service.stops[k][2] ?? service.stops[k][1];
-        if (dep != null && service.stops[k][3] !== 'd') {
-          second.push({
-            x: names[k],
-            dep,
-            arr,
-            s: service,
-            station: table.stations[service.stops[k][0]],
-          });
-        }
-      }
-    }
+): Journey[] {
+  const net = network(items);
+  const a = norm(from);
+  const b = norm(to);
+  if (a === b) return [];
+  const starts = [
+    ...new Set(
+      net.connections.filter((c) => c.from === a && c.board).map((c) => c.dep)
+    ),
+  ];
+  const out: Journey[] = [];
+  for (const t0 of starts) {
+    const rides = earliest(net, a, b, t0);
+    if (!rides) continue;
+    const first = net.trips[rides[0].trip];
+    const changes: Change[] = rides.slice(1).map((r, i) => ({
+      station: net.names.get(r.board.from) ?? r.board.from,
+      arr: rides[i].alight.arr,
+      dep: r.board.dep,
+      mode: net.trips[r.trip].mode,
+      source: net.trips[r.trip].entry?.title,
+    }));
+    out.push({
+      dep: rides[0].board.dep,
+      arr: rides[rides.length - 1].alight.arr,
+      mode: first.mode,
+      note: first.note,
+      source: first.entry?.title ?? '',
+      temporary: rides.some((r) => net.trips[r.trip].entry?.temporary ?? false),
+      ...(changes.length ? { change: changes[0], changes } : {}),
+    });
   }
-  const best = new Map<Service, Leg>();
-  for (const a of first) {
-    for (const b of second) {
-      if (
-        b.s === a.s ||
-        b.x !== a.x ||
-        b.dep < a.arr ||
-        b.dep - a.arr > MAX_WAIT
-      )
-        continue;
-      const prev = best.get(a.s);
-      if (!prev || b.arr < prev.arr) {
-        best.set(a.s, {
-          dep: a.dep,
-          arr: b.arr,
-          mode: a.s.mode,
-          note: a.s.note,
-          change: {
-            station: b.station,
-            arr: a.arr,
-            dep: b.dep,
-            mode: b.s.mode,
-          },
-        });
-      }
-    }
+  // Keep a journey only if nothing leaving no earlier gets there no later.
+  const unique = new Map<string, Journey>();
+  for (const j of out) {
+    const key = `${j.dep}-${j.arr}`;
+    const prev = unique.get(key);
+    if (!prev || (j.changes?.length ?? 0) < (prev.changes?.length ?? 0))
+      unique.set(key, j);
   }
-  return [...best.values()];
+  const list = [...unique.values()];
+  return list
+    .filter(
+      (j) =>
+        !list.some(
+          (k) =>
+            k !== j &&
+            k.dep >= j.dep &&
+            k.arr <= j.arr &&
+            (k.dep > j.dep || k.arr < j.arr)
+        )
+    )
+    .sort((x, y) => x.dep - y.dep || x.arr - y.arr);
 }
 
 /** Does this timetable have both stations in tables running that day? */
@@ -258,12 +329,16 @@ function covers(t: Timetable, from: string, to: string, clock: Clock): boolean {
   return names.has(norm(from)) && names.has(norm(to));
 }
 
+const cache = new WeakMap<Timetable[], Map<string, Journey[]>>();
+
 /**
- * Every journey on the Melbourne service day `date`, sorted by departure:
- * direct services, plus trips with one change that a direct service doesn't
- * beat. A temporary timetable in force that covers both stations replaces
- * the regular ones, as V/Line intends — even when it means changing to a
- * replacement coach.
+ * Every journey on the Melbourne service day `clock.date`, sorted by
+ * departure, with as many changes as it takes (a train then a replacement
+ * coach, say). A journey is kept only if no later departure arrives as early.
+ * With GTFS data, PDFs are only a fallback: regular ones are ignored, and a
+ * temporary one counts only if GTFS doesn't already have its services. A
+ * temporary timetable in force that covers both stations replaces the
+ * regular ones, as V/Line intends.
  */
 export function journeysOn(
   timetables: Timetable[],
@@ -271,48 +346,31 @@ export function journeysOn(
   to: string,
   clock: Clock
 ): Journey[] {
-  const inForceToday = timetables.filter((t) => inForce(t.entry, clock.date));
-  const temporary = inForceToday.filter(
+  const key = `${clock.date}|${clock.weekday}|${norm(from)}|${norm(to)}`;
+  const memo = cache.get(timetables) ?? new Map<string, Journey[]>();
+  cache.set(timetables, memo);
+  const hit = memo.get(key);
+  if (hit) return hit;
+
+  const inForceAll = timetables.filter((t) => inForce(t.entry, clock.date));
+  const hasGtfs = timetables.some((t) => t.entry.source === 'gtfs');
+  const usable = hasGtfs
+    ? inForceAll.filter(
+        (t) =>
+          t.entry.source === 'gtfs' ||
+          (t.entry.temporary && !t.entry.superseded)
+      )
+    : inForceAll;
+  const items = (set: Timetable[]) =>
+    set.flatMap((t) => running(t.tables, clock, t.entry));
+  const temporary = usable.filter(
     (t) => t.entry.temporary && covers(t, from, to, clock)
   );
-  const collect = (set: Timetable[]) =>
-    set.flatMap(({ entry, tables }) => {
-      const items = running(tables, clock);
-      const legs = [
-        ...direct(items, from, to),
-        ...withOneChange(items, from, to),
-      ];
-      return legs.map((leg) => ({
-        ...leg,
-        source: entry.title,
-        temporary: entry.temporary,
-      }));
-    });
-  let list = temporary.length ? collect(temporary) : [];
+  let list = temporary.length ? search(items(temporary), from, to) : [];
   if (!list.length)
-    list = collect(inForceToday.filter((t) => !t.entry.temporary));
-
-  list.sort(
-    (x, y) =>
-      x.dep - y.dep || x.arr - y.arr || Number(!!x.change) - Number(!!y.change)
-  );
-  const seen = new Set<string>();
-  const unique = list.filter((j) => {
-    const key = `${j.dep}-${j.arr}`;
-    return seen.has(key) ? false : (seen.add(key), true);
-  });
-  // Drop a trip with a change when a service leaving no earlier gets there no later.
-  return unique.filter(
-    (j) =>
-      !j.change ||
-      !unique.some(
-        (k) =>
-          k !== j &&
-          k.dep >= j.dep &&
-          k.arr <= j.arr &&
-          (!k.change || k.arr < j.arr)
-      )
-  );
+    list = search(items(usable.filter((t) => !t.entry.temporary)), from, to);
+  memo.set(key, list);
+  return list;
 }
 
 /** Today's journeys plus yesterday's late-running ones, on today's clock. */
@@ -380,8 +438,26 @@ export function departingNow(
     : null;
 }
 
+/** A journey's changes, in order. */
+export function changesOf(j: Journey): Change[] {
+  return j.changes ?? (j.change ? [j.change] : []);
+}
+
+/** "changing at Ballarat to the coach", "changing at Melton and Ballarat"; '' if direct. */
+export function changesInBrief(j: Journey): string {
+  const cs = changesOf(j);
+  if (!cs.length) return '';
+  if (cs.length === 1)
+    return `changing at ${cs[0].station} to the ${cs[0].mode.toLowerCase()}`;
+  const places = cs.map((c) => c.station);
+  return `changing at ${places.slice(0, -1).join(', ')} and ${places.at(-1)}`;
+}
+
 /** Stations across all timetables, for the pickers. */
 export function allStations(entries: IndexEntry[]): string[] {
+  // Official GTFS stop names when there are any; PDF names only as a fallback.
+  const gtfs = entries.filter((e) => e.source === 'gtfs');
+  if (gtfs.length) entries = gtfs;
   const byKey = new Map<string, string>();
   for (const e of entries)
     for (const s of e.stations ?? [])

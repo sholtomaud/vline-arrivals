@@ -1,0 +1,88 @@
+"""Checks scraped data for things that can't be right.
+
+    python scraper/check_data.py [data-dir]
+
+Fails (exit 1) if any station name the app offers isn't a plausible place
+name (digits, "arr"/"dep", times, brackets or very long names), or a
+timetable has no tables. With GTFS data the app offers GTFS names only; the
+PDF fallback's names are reported but don't fail the check.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+# Letters, spaces and the punctuation real Victorian place names use
+# ("St Albans", "Bacchus Marsh", "O'Briens", "Koo Wee Rup", "Mt. Beauty"),
+# and a qualifier for names shared by different places ("General Store, Nathalia").
+NAME = re.compile(r"^[A-Za-z][A-Za-z .,'’&/-]*[A-Za-z.]$")
+
+
+def problems(name: str) -> list[str]:
+    out = []
+    if not NAME.match(name):
+        out.append("characters")
+    if re.search(r"\b(arr|dep)\b", name, re.I):
+        out.append("arr/dep")
+    if len(name) > 60:
+        out.append("too long")
+    return out
+
+
+def main() -> int:
+    data = Path(sys.argv[1] if len(sys.argv) > 1 else "public/data")
+    index = json.loads((data / "index.json").read_text())
+    entries = index["timetables"]
+    gtfs = [e for e in entries if e.get("source") == "gtfs"]
+    # The app offers GTFS names when there are any, so those must all be valid.
+    offered = gtfs or entries
+    bad: dict[str, list[str]] = {}
+    names = set()
+    for e in offered:
+        for s in e.get("stations", []):
+            names.add(s)
+            if problems(s):
+                bad.setdefault(e["title"], []).append(s)
+    empty = [e["title"] for e in offered if not e.get("tables")]
+    total_bad = sum(len(v) for v in bad.values())
+
+    meta = index.get("gtfs")
+    if meta:
+        print(f"GTFS: {meta['routes']} routes from {meta['url']} "
+              f"(modified {meta.get('lastModified')}, built {meta['builtOn']})")
+        for clean, raw in (meta.get("oddNames") or {}).items():
+            print(f"  odd GTFS stop name: {clean!r} from {raw!r}")
+    else:
+        print("GTFS: none (PDF timetables only)")
+    def kb(es):
+        return sum((data / "timetables" / f"{e['id']}.json").stat().st_size for e in es
+                   if (data / "timetables" / f"{e['id']}.json").exists()) // 1024
+    used = [e for e in entries if e.get("source") == "gtfs" or (e.get("temporary") and not e.get("superseded"))] \
+        if gtfs else entries
+    print(f"Download for a new phone: index {(data / 'index.json').stat().st_size // 1024} kB + "
+          f"timetables {kb(entries)} kB (of which GTFS {kb(gtfs)} kB, in use {kb(used)} kB)")
+    print(f"{len(entries)} timetables; {len(names)} station names offered, {total_bad} invalid, "
+          f"{len(empty)} timetables with no tables")
+    for title, names_ in sorted(bad.items()):
+        print(f"\n{title}:")
+        for n in names_[:15]:
+            print(f"  ✗ {n!r}  ({', '.join(problems(n))})")
+        if len(names_) > 15:
+            print(f"  … and {len(names_) - 15} more")
+    for title in empty:
+        print(f"  (no tables) {title}")
+    if gtfs:
+        pdf_bad = sum(1 for e in entries if e.get("source") == "pdf" for s in e.get("stations", []) if problems(s))
+        print(f"\nPDF fallback: {pdf_bad} unreadable station names in PDFs (not offered; they can't match anything)")
+        for e in entries:
+            if e.get("source") == "pdf" and e["temporary"]:
+                state = "superseded by GTFS" if e.get("superseded") else "used as an override"
+                print(f"  temporary: {e['title'][:70]} — GTFS has {e.get('gtfsMatch')} of its departures: {state}")
+    return 1 if total_bad or empty else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

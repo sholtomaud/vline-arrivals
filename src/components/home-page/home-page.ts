@@ -1,6 +1,8 @@
 import { BaseComponent } from '../../core/base-component.ts';
 import {
   allStations,
+  changesInBrief,
+  changesOf,
   departingNow,
   formatTime,
   journeysAround,
@@ -271,8 +273,8 @@ export class HomeComponent extends BaseComponent {
       (delay > 0
         ? `, so it's taken to be running about ${duration(delay)} late`
         : ', on time') +
-      (journey?.change
-        ? `, changing at ${journey.change.station} to the ${journey.change.mode.toLowerCase()}`
+      (journey && changesInBrief(journey)
+        ? `, ${changesInBrief(journey)}`
         : '') +
       '. All things being equal.' +
       (journey
@@ -364,10 +366,18 @@ export class HomeComponent extends BaseComponent {
 
     const boarded = formatTime(est.boardedAt);
     const sched = `the ${formatTime(j.dep)} ${j.mode.toLowerCase()} from ${t.from}`;
-    const change = j.change
-      ? ` It's not direct: change at ${j.change.station} (due ${formatTime(j.change.arr)}) to the ` +
-        `${formatTime(j.change.dep)} ${j.change.mode.toLowerCase()}` +
-        (est.delay > 0 ? `, which we've assumed waits for you.` : '.')
+    const cs = changesOf(j);
+    const change = cs.length
+      ? ` It's not direct: change ` +
+        cs
+          .map(
+            (c) =>
+              `at ${c.station} (due ${formatTime(c.arr)}) to the ${formatTime(c.dep)} ${c.mode.toLowerCase()}`
+          )
+          .join(', then ') +
+        (est.delay > 0
+          ? `; we've assumed ${cs.length > 1 ? 'they wait' : 'it waits'} for you.`
+          : '.')
       : '';
     const temp = j.temporary
       ? ` Using the temporary timetable: ${j.source}.`
@@ -413,9 +423,13 @@ export class HomeComponent extends BaseComponent {
         $(li, '.arr').textContent = formatTime(j.arr);
         $(li, '.meta').textContent =
           `${duration(j.arr - j.dep)} · in ${duration(j.dep - now)}` +
-          (j.change
-            ? ` · change at ${j.change.station} (${j.change.mode.toLowerCase()})`
-            : '') +
+          (changesOf(j).length === 1
+            ? ` · change at ${j.change!.station} (${j.change!.mode.toLowerCase()})`
+            : changesOf(j).length > 1
+              ? ` · ${changesOf(j).length} changes: ${changesOf(j)
+                  .map((c) => c.station)
+                  .join(', ')}`
+              : '') +
           (j.temporary ? ' · temporary timetable' : '');
         return li;
       })

@@ -179,6 +179,12 @@ export async function sync(
     ).catch(() => {});
     return { timetables: local, downloaded: 0, removed: 0, offline: false };
   }
+  // With GTFS data, PDFs that won't be used aren't downloaded (regular ones,
+  // and temporary ones GTFS already covers); the index says which.
+  const hasGtfs = index.timetables.some((e) => e.source === 'gtfs');
+  index.timetables = index.timetables.filter(
+    (e) => !hasGtfs || !(e.fallback || e.superseded)
+  );
   const have = new Map(local.map((t) => [t.entry.id, t]));
   const wanted = new Set(index.timetables.map((e) => e.id));
   let downloaded = 0;

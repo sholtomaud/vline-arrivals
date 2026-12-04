@@ -9,7 +9,7 @@ There is no server. Everything runs in two places:
 
 | Where | What |
 | --- | --- |
-| GitHub Actions (`deploy.yml`, weekly) | `scraper/scrape.py` reads V/Line's master timetable page, downloads only new or temporary PDFs, parses only those whose sha256 changed (`scraper/parse_pdf.py`), and writes JSON into `data/` on the `gh-pages` branch. |
+| GitHub Actions (`deploy.yml`, weekly) | `scraper/scrape.py --gtfs` converts Victoria's GTFS Schedule feed (`scraper/gtfs.py`, regional train and coach folders) into one JSON file per route, and still scrapes V/Line's PDFs (`scraper/parse_pdf.py`) as a fallback, marking regular PDFs `fallback` and temporary ones `superseded` when GTFS already has their departures. Everything goes into `data/` on the `gh-pages` branch. |
 | The browser | `src/services/timetable-store.ts` syncs `data/` into IndexedDB (skipping everything when `index.json`'s overall `hash` is unchanged); defaults live in localStorage, mirrored to IndexedDB. `src/services/eta-service.ts` works out the estimate. |
 
 ## 2. Layout
@@ -52,7 +52,16 @@ validFrom, validTo, sha256, stations, tables, parsedAt, sections }] }`.
 via}, dayLabel, days: {weekdays: [0=Mon…6=Sun], publicHolidays, dates},
 stations: [...], services: [{ mode, note, stops: [[stationIndex, arrive,
 depart, flag], ...], days?, dayLabel? }] }] }` — a service's own `days`
-override its table's (side-by-side day blocks, column codes). Times are minutes after midnight of the service
+override its table's (side-by-side day blocks, column codes). GTFS tables
+also have `calendars` (service id → dates) and each service a `cal`; index
+entries have `source` (`gtfs`/`pdf`), `fallback` and `superseded`; phones
+don't download `fallback`/`superseded` PDFs while GTFS data exists.
+
+Stop names (`scraper/gtfs.py`): stations keep their name, other stops take
+the town in brackets or their landmark name, and a name used more than 3 km
+apart gets the nearest town (`Places`). Journeys are found by a connection
+scan over every service running that day (`eta-service.ts`), so places are
+joined by name: never let two different places end up with the same name. Times are minutes after midnight of the service
 day and keep counting past midnight (00:15 → 1455). Flags: `u` pick up only,
 `d` set down only.
 
@@ -76,7 +85,10 @@ Turn on the local hooks with `git config core.hooksPath .githooks`.
 2. Watch it fail for the reason you expect.
 3. Write the least code that makes it pass; run everything.
 
-A PDF that parses to nothing leaves its word layout in `data/debug/<id>.txt`
+The **Scraper check** workflow runs a live scrape on pull requests touching
+the scraper or `eta-service.ts` and posts the results (invalid names, sample
+trips) as a comment; read it, since most sandboxes can't reach the GTFS or
+V/Line hosts. A PDF that parses to nothing leaves its word layout in `data/debug/<id>.txt`
 on gh-pages; read that first. When you change parsing, bump
 `PARSER_VERSION` in `scraper/parse_pdf.py` so the next scrape re-parses
 everything. A parser bug needs a case in `scraper/tests/make_fixture.py` (or a new
