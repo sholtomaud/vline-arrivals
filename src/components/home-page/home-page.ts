@@ -33,6 +33,12 @@ import {
   tripUrl,
   type SharedTrip,
 } from '../../services/share-service.ts';
+import {
+  chooseContact,
+  contactPicker,
+  smsHref,
+  textMessage,
+} from '../../services/text-message.ts';
 import template from './home-page.html?raw';
 import style from './home-page.css?raw';
 
@@ -62,6 +68,9 @@ export class HomeComponent extends BaseComponent {
     form.from.value = this.#settings.from;
     form.home.value = this.#settings.home;
     form.firstName.value = this.#settings.name ?? '';
+    form.contactName.value = this.#settings.contactName ?? '';
+    form.contactTel.value = this.#settings.contactTel ?? '';
+    $<HTMLElement>(this, '[data-pick-contact]').hidden = !contactPicker();
 
     // A trip someone shared with you: keep it, and tidy the address bar.
     const incoming = readTrip(this.query);
@@ -78,6 +87,17 @@ export class HomeComponent extends BaseComponent {
     });
     this.delegate('click', '[data-depart]', () => this.#departNow());
     this.delegate('click', '[data-share]', () => this.#share());
+    this.delegate('click', '[data-pick-contact]', async () => {
+      try {
+        const picked = await chooseContact();
+        if (!picked) return;
+        form.contactName.value = picked.name;
+        form.contactTel.value = picked.tel;
+        this.#saveForm();
+      } catch {
+        /* closed the picker */
+      }
+    });
     this.delegate('click', '[data-shared-dismiss]', () => {
       this.#shared = null;
       saveShared(null);
@@ -101,6 +121,8 @@ export class HomeComponent extends BaseComponent {
       form.from.value = recovered.from;
       form.home.value = recovered.home;
       form.firstName.value = recovered.name ?? '';
+      form.contactName.value = recovered.contactName ?? '';
+      form.contactTel.value = recovered.contactTel ?? '';
     }
 
     // Offline first: calculate from what is on the device straight away,
@@ -169,10 +191,14 @@ export class HomeComponent extends BaseComponent {
   #saveForm() {
     const form = $<HTMLFormElement>(this, '[data-trip]');
     const name = form.firstName.value.trim().slice(0, 30);
+    const contactName = form.contactName.value.trim().slice(0, 30);
+    const contactTel = form.contactTel.value.trim().slice(0, 20);
     this.#settings = {
       from: form.from.value.trim(),
       home: form.home.value.trim(),
       ...(name ? { name } : {}),
+      ...(contactName ? { contactName } : {}),
+      ...(contactTel ? { contactTel } : {}),
     };
     saveSettings(this.#settings);
     const saved = $<HTMLElement>(this, '[data-saved]');
@@ -327,6 +353,8 @@ export class HomeComponent extends BaseComponent {
     const shareButton = $<HTMLButtonElement>(this, '[data-share]');
     this.#current = null;
     shareButton.hidden = true;
+    const textLink = $<HTMLAnchorElement>(this, '[data-text]');
+    textLink.hidden = true;
     const t = this.#trip;
     const day = t && this.#tripDay(t.date, clock);
     if (t && !day) {
@@ -353,6 +381,14 @@ export class HomeComponent extends BaseComponent {
     }
     this.#current = { trip: t, est };
     shareButton.hidden = false;
+    const href = this.#settings.contactTel
+      ? smsHref(this.#settings.contactTel, textMessage(t.home, est))
+      : null;
+    if (href) {
+      textLink.href = href;
+      textLink.textContent = `💬 Text ${this.#settings.contactName || 'them'}: ETA ${formatTime(est.eta)}`;
+      textLink.hidden = false;
+    }
     const j = est.journey;
     $(this, '[data-eta]').textContent = formatTime(est.eta);
     $(this, '[data-eta-place]').textContent = `at ${t.home}`;

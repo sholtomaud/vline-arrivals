@@ -24,6 +24,10 @@ There is no server. Everything runs in two places:
 - `src/services/share-service.ts` — "Share my ETA": the trip as a link
   (`?trip=1&from=&to=&d=&b=&s=&e=&n=`), read back on the recipient's phone,
   and the message text. No server: keep it that way unless asked.
+- `src/services/text-message.ts` — "Text Mum: ETA": the short text, the
+  `sms:` link (`?&body=` works on Android and iOS) and the Contact Picker
+  (only where `navigator.contacts` exists). The contact lives in settings on
+  the phone; never send it anywhere.
 - `src/services/install.ts` — install prompt (Android) / Add to Home Screen
   hint (iOS).
 - `public/sw.js` — offline-first service worker: precaches the shell listed in
