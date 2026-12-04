@@ -121,3 +121,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** One stop name means one place: same-named GTFS stops in different places get a town qualifier; this PR's new test_gtfs.py and gtfs-fixture.json updated. No test that exists on main changed.
 - **Previous Attestation:** `871047ef1c484d930f78db1901a9b04c274bd44c6dc48fb3e8a4d4a08969af24`
 - **Attestation SHA-256:** `83b44385819c8a92f5e758a7cd2c463839176e8d90821cace5f0a859110b1cef`
+
+## 2026-12-04T08:56:27Z — `d54fd89` (PASS)
+
+- **Commit:** `d54fd89`
+- **Timestamp:** `2026-12-04T08:56:27Z`
+- **Proof Lock Root SHA-256:** `207f42a7312a8f846be11e1b3767b6845ba1abb90abac5438709c643aa0f947d`
+- **Verdict:** `PASS`
+- **Summary:** Phones skip unused PDFs when GTFS data exists; new e2e/gtfs.spec.js added to the seal. No test that exists on main changed.
+- **Previous Attestation:** `83b44385819c8a92f5e758a7cd2c463839176e8d90821cace5f0a859110b1cef`
+- **Attestation SHA-256:** `b6d60eb381147dd5042354161531b641f7b1f67d23dc9629831c20b83d5b579b`

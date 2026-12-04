@@ -54,7 +54,14 @@ stations: [...], services: [{ mode, note, stops: [[stationIndex, arrive,
 depart, flag], ...], days?, dayLabel? }] }] }` — a service's own `days`
 override its table's (side-by-side day blocks, column codes). GTFS tables
 also have `calendars` (service id → dates) and each service a `cal`; index
-entries have `source` (`gtfs`/`pdf`), `fallback` and `superseded`. Times are minutes after midnight of the service
+entries have `source` (`gtfs`/`pdf`), `fallback` and `superseded`; phones
+don't download `fallback`/`superseded` PDFs while GTFS data exists.
+
+Stop names (`scraper/gtfs.py`): stations keep their name, other stops take
+the town in brackets or their landmark name, and a name used more than 3 km
+apart gets the nearest town (`Places`). Journeys are found by a connection
+scan over every service running that day (`eta-service.ts`), so places are
+joined by name: never let two different places end up with the same name. Times are minutes after midnight of the service
 day and keep counting past midnight (00:15 → 1455). Flags: `u` pick up only,
 `d` set down only.
 

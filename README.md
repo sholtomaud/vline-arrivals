@@ -69,7 +69,9 @@ share sheet (most desktops), the message and link are copied instead.
    [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): the official
    weekly timetable data for every regional train and coach, including
    replacement buses for planned works. Stop names are the official ones,
-   tidied ("Ballarat Railway Station (Ballarat Central)" → "Ballarat").
+   tidied ("Ballarat Railway Station (Ballarat Central)" → "Ballarat"); a
+   landmark name used in different places gets the nearest town
+   ("General Store, Nathalia"), so one name always means one place.
 2. **V/Line's PDF timetables, as a fallback.** They're still scraped every
    week. A regular PDF is only used if there's no GTFS data; a temporary PDF
    (works, events) is only used if GTFS doesn't already contain its
@@ -136,6 +138,9 @@ npx playwright test --project=chromium --project=production
 ```
 
 `public/data/` is git-ignored: scraped data lives only on `gh-pages`.
+`python3 scraper/scrape.py --gtfs` builds it locally if you can reach the
+GTFS and V/Line hosts; `python3 scraper/check_data.py` checks it and
+`node scripts/eta-report.ts public/data` shows sample answers.
 
 ## Agent-ready
 
@@ -148,7 +153,9 @@ proof-aware circuit breaker allows it.
 
 ## Limitations
 
-- At most one change, and only within one timetable.
+- Journeys can change between any V/Line trains and coaches, but Melbourne's
+  Metro trains and buses aren't included, so a trip that needs a Metro train
+  (for example to Pakenham during Gippsland works) won't be found.
 - "All things being equal": the train is assumed to neither make up nor lose
   more time. It is an estimate, not live tracking — check
   [vline.com.au](https://www.vline.com.au/) for disruptions.
