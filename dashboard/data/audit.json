@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T11:16:56Z",
+  "generated_at": "2026-12-04T20:58:46Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "readiness": {
@@ -186,7 +186,7 @@
       "impact": "high",
       "blocks_autonomy": false,
       "status": "pass",
-      "evidence": "Pass rate 97%; failing now: none.",
+      "evidence": "Pass rate 98%; failing now: none.",
       "why": "Agents operating on a red default branch compound failures instead of converging.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.ci --repo .",
