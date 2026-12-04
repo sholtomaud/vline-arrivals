@@ -146,44 +146,82 @@ def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
 
 
 class Places:
-    """Names stops by place. A stop whose name doesn't say where it is
-    ("General Store") takes the name of the nearest stop that does, so stops
-    with the same generic name in different towns never become one place."""
+    """Names stops so that one name means one place.
 
-    def __init__(self, feeds: dict[str, Feed], within_km: float = 15.0):
-        self.within_km = within_km
-        self.named: list[tuple[tuple[float, float], str]] = []
-        for feed in feeds.values():
-            for r in feed.rows("stops.txt"):
-                where = _coords(r)
-                if where and has_place(r["stop_name"]):
-                    self.named.append((where, clean_stop_name(r["stop_name"])))
+    Stops keep their cleaned name (a station, a town, or a landmark such as
+    'General Store'). When the same name is used by stops more than
+    `cluster_km` apart, each group gets the nearest station or town as a
+    qualifier ('General Store, Nathalia' and 'General Store, Goroke'), so a
+    journey can never change between two different places that share a name.
+    Bays at one station or stop stay one place.
+    """
 
-    def name(self, row: dict) -> str:
-        raw = row.get("stop_name", "")
-        if has_place(raw):
-            return clean_stop_name(raw)
-        where = _coords(row)
-        if where and self.named:
-            dist, near = min((_km(where, p), n) for p, n in self.named)
-            if dist <= self.within_km:
-                return near
-        clean = clean_stop_name(raw)
-        ODD_NAMES[clean] = raw
-        return clean
+    def __init__(self, feeds: dict[str, Feed], cluster_km: float = 3.0):
+        rows = {(folder, r["stop_id"]): r for folder, feed in feeds.items() for r in feed.rows("stops.txt")}
+        named = [(w, clean_stop_name(r["stop_name"])) for r in rows.values()
+                 if has_place(r["stop_name"]) and (w := _coords(r))]
+        by_name: dict[str, list[tuple[tuple[str, str], tuple[float, float]]]] = {}
+        self.names: dict[tuple[str, str], str] = {}
+        for key, r in rows.items():
+            clean = clean_stop_name(r.get("stop_name", key[1]))
+            self.names[key] = clean
+            where = _coords(r)
+            if where:
+                by_name.setdefault(clean, []).append((key, where))
+        for clean, stops in by_name.items():
+            clusters = _cluster([w for _, w in stops], cluster_km)
+            if len(set(clusters)) < 2:
+                continue
+            centres: dict[int, list[tuple[float, float]]] = {}
+            for (_, w), c in zip(stops, clusters):
+                centres.setdefault(c, []).append(w)
+            label = {}
+            for c, ws in centres.items():
+                mid = (sum(x for x, _ in ws) / len(ws), sum(y for _, y in ws) / len(ws))
+                refs = [(_km(mid, p), n) for p, n in named if norm(n) != norm(clean)]
+                label[c] = f"{clean}, {min(refs)[1]}" if refs else clean
+            if len(set(label.values())) < len(label):  # two groups nearest the same town
+                label = {c: f"{n} {chr(65 + i)}" for i, (c, n) in enumerate(sorted(label.items()))}
+            for (key, _), c in zip(stops, clusters):
+                self.names[key] = label[c]
+
+    def name(self, folder: str, stop_id: str, row: dict) -> str:
+        return self.names.get((folder, stop_id)) or clean_stop_name(row.get("stop_name", stop_id))
 
 
-def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places | None = None) -> list[dict]:
+def _cluster(points: list[tuple[float, float]], km: float) -> list[int]:
+    """Single-link clusters: points within `km` of each other share a cluster number."""
+    parent = list(range(len(points)))
+
+    def root(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    order = sorted(range(len(points)), key=lambda i: points[i])
+    for n, i in enumerate(order):
+        for j in order[n + 1:]:
+            if points[j][0] - points[i][0] > km / 111.0:
+                break
+            if _km(points[i], points[j]) <= km:
+                parent[root(j)] = root(i)
+    return [root(i) for i in range(len(points))]
+
+
+def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places | None = None,
+                 folder: str = "_") -> list[dict]:
     """One timetable per route: {route_id, title, tables}."""
     calendars = service_dates(feed, start, end)
     stops = {r["stop_id"]: r for r in feed.rows("stops.txt")}
-    places = places or Places({"_": feed})
+    places = places or Places({folder: feed})
 
     def stop_name(stop_id: str) -> str:
         s = stops.get(stop_id, {})
-        parent = stops.get(s.get("parent_station") or "")
-        row = parent or s or {"stop_name": stop_id}
-        clean = places.name(row)
+        parent_id = s.get("parent_station") or ""
+        key = parent_id if parent_id in stops else stop_id
+        row = stops.get(key) or {"stop_name": stop_id}
+        clean = places.name(folder, key, row)
         if re.search(r"\d", clean) or len(clean) > 40:
             ODD_NAMES[clean] = row.get("stop_name", stop_id)
         return clean
@@ -271,7 +309,7 @@ def build(zip_bytes: bytes, start: date, end: date) -> list[dict]:
     places = Places(feeds)
     for folder, feed in feeds.items():
         mode = FOLDERS[folder]
-        for route in build_routes(feed, mode, start, end, places):
+        for route in build_routes(feed, mode, start, end, places, folder):
             rid = re.sub(r"[^A-Za-z0-9_-]+", "-", route["route_id"]).strip("-")
             stations = sorted({s for t in route["tables"] for s in t["stations"]})
             out.append({

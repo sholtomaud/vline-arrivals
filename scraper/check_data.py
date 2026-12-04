@@ -16,8 +16,9 @@ import sys
 from pathlib import Path
 
 # Letters, spaces and the punctuation real Victorian place names use
-# ("St Albans", "Bacchus Marsh", "O'Briens", "Koo Wee Rup", "Mt. Beauty").
-NAME = re.compile(r"^[A-Za-z][A-Za-z .'’&/-]*[A-Za-z.]$")
+# ("St Albans", "Bacchus Marsh", "O'Briens", "Koo Wee Rup", "Mt. Beauty"),
+# and a qualifier for names shared by different places ("General Store, Nathalia").
+NAME = re.compile(r"^[A-Za-z][A-Za-z .,'’&/-]*[A-Za-z.]$")
 
 
 def problems(name: str) -> list[str]:

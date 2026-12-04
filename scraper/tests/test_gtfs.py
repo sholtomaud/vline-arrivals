@@ -79,11 +79,12 @@ class Build(unittest.TestCase):
         self.assertEqual(next(s for s in regular["stops"] if s[0] == fy)[3], "u")
         self.assertEqual(next(s for s in regular["stops"] if s[0] == wen), [wen, 1143, 1143, "d"])
 
-    def test_unnamed_stops_take_the_nearest_town(self):
+    def test_one_name_means_one_place(self):
         stations = self.routes["gtfs-5-5-AB"]["stations"]
-        self.assertIn("Nathalia", stations)
-        self.assertIn("Goroke", stations)
+        self.assertIn("General Store, Nathalia", stations)
+        self.assertIn("General Store, Goroke", stations)
         self.assertNotIn("General Store", stations)
+        self.assertIn("Ballarat", stations)  # two bays 100 m apart stay one place
 
     def test_coach_bays_merge_and_past_midnight(self):
         t = self.routes["gtfs-5-5-AB"]["tables"][0]
