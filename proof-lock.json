@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "18e02dcf43a5cde14cc816a20e4459103fdc38ed079ba6670780820988696d93",
+  "rootSha256": "e51f5b6d4b4ff42855796377a77792342dfa772710b66ab89329d2e7b804abaf",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -76,7 +76,7 @@
     {
       "path": "scraper/tests/test_gtfs.py",
       "zone": "tests",
-      "sha256": "3ab05fe303a39a84fdcd7aad94d343e05d50c11bf644a567bdab7f0d539fb6bb"
+      "sha256": "9615c09acb93c2d4848287a87360ee1db90977d56ba35f3bccb35f4eecbef46c"
     },
     {
       "path": "scraper/tests/test_parse.py",
@@ -109,6 +109,11 @@
       "sha256": "1e58ea34b082570fd53d3de2cb7026061c31245b28fbedfa0e478c7dbe8565d1"
     },
     {
+      "path": "src/services/changes.test.ts",
+      "zone": "tests",
+      "sha256": "b2e0e5193b169e7d2d04d84b56c445b73c3b0056025b3d7b581d18715bb0e722"
+    },
+    {
       "path": "src/services/eta-service.test.ts",
       "zone": "tests",
       "sha256": "33a0fc6cb720d9c70df4b591fe48691a2512974a73e0ca258e0e4e9e03c74654"
@@ -126,7 +131,7 @@
     {
       "path": "src/services/gtfs-sources.test.ts",
       "zone": "tests",
-      "sha256": "be168af3310a0a5ca06b997b76371b1c4624a7db2a60901d4f204dbe4f930070"
+      "sha256": "88b881f6638148e520f97169aebc84a0df03cb9d952952bea58bbe59838d66ac"
     },
     {
       "path": "src/services/share-service.test.ts",

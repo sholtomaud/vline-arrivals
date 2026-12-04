@@ -27,7 +27,14 @@ WEEKDAY_COLUMNS = ["monday", "tuesday", "wednesday", "thursday", "friday", "satu
 
 
 def clean_stop_name(name: str) -> str:
-    """'Ballarat Railway Station/Lydiard St North (Ballarat Central)' -> 'Ballarat'."""
+    """'Ballarat Railway Station/Lydiard St North (Ballarat Central)' -> 'Ballarat'.
+
+    A stop named by street address ('85 Franklin St (Adelaide)') takes its
+    place name from the brackets instead.
+    """
+    suburb = re.search(r"\(([^)]*)\)\s*$", name)
+    if suburb and re.match(r"^\s*\d", name):
+        return suburb[1].strip()
     n = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()   # trailing "(Suburb)"
     n = re.split(r"\s*/\s*", n)[0]                       # coach stops: "Town/Street"
     n = re.sub(r"\s+(railway|train|coach)\s+(station|stop|terminal)$", "", n, flags=re.I)

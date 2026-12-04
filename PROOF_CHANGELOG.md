@@ -61,3 +61,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** GTFS as the timetable source (#8, fixes #6): new tests test_gtfs.py, make_gtfs.py, gtfs-sources.test.ts and fixture gtfs-fixture.json added to the seal; no existing test or harness file changed.
 - **Previous Attestation:** `51a5e866a95ec6565a0a03630daee87bea82d6b579bb80a77ec672fe270d41c9`
 - **Attestation SHA-256:** `9a93fdc04003ed4f21447907d07d5571e02c972163c29e7af26f26fe1b9bcab1`
+
+## 2026-12-04T08:18:16Z — `eba4dbc` (PASS)
+
+- **Commit:** `eba4dbc`
+- **Timestamp:** `2026-12-04T08:18:16Z`
+- **Proof Lock Root SHA-256:** `e51f5b6d4b4ff42855796377a77792342dfa772710b66ab89329d2e7b804abaf`
+- **Verdict:** `PASS`
+- **Summary:** Journey search across routes with any number of changes (connection scan); address-named coach stops take their town name. New test file changes.test.ts; tests added to this PR's own new files (gtfs-sources.test.ts, test_gtfs.py). No test that exists on main changed.
+- **Previous Attestation:** `9a93fdc04003ed4f21447907d07d5571e02c972163c29e7af26f26fe1b9bcab1`
+- **Attestation SHA-256:** `d2f809af61b70359601e8d30dba16ba95f33a1d2b115682a34562f6d90c0e2f8`

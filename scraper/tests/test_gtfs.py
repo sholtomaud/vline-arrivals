@@ -34,6 +34,8 @@ class Names(unittest.TestCase):
         self.assertEqual(gtfs.clean_stop_name("Apollo Bay/Great Ocean Rd (Apollo Bay)"), "Apollo Bay")
         self.assertEqual(gtfs.clean_stop_name("Bacchus Marsh Railway Station (Maddingley)"), "Bacchus Marsh")
         self.assertEqual(gtfs.clean_stop_name("Ballarat Base Hospital"), "Ballarat Base Hospital")
+        self.assertEqual(gtfs.clean_stop_name("85 Franklin St (Adelaide)"), "Adelaide")
+        self.assertEqual(gtfs.clean_stop_name("63-65 Hade Ave (Inverloch)"), "Inverloch")
 
 
 class Build(unittest.TestCase):

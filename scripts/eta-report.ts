@@ -64,5 +64,11 @@ for (const { date, weekday } of days) {
         `timetabled ${formatTime(j.arr)}, ${est.delay} min late → ETA ${formatTime(est.eta)} ` +
         `(${list.length} trips that day; ${j.source})`
     );
+    const around = list.filter(
+      (x) => x.dep >= clock.minutes - 150 && x.dep <= clock.minutes + 90
+    );
+    console.log(
+      `  - departures 15:27–19:27: ${around.map((x) => formatTime(x.dep)).join(' ') || 'none'}`
+    );
   }
 }

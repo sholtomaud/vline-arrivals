@@ -165,3 +165,82 @@ test('station pickers list official GTFS names only', () => {
     'PDF names only without GTFS'
   );
 });
+
+// Works week shaped like GTFS models it: three separate routes, two changes.
+const leg = (
+  id: string,
+  mode: string,
+  stops: [string, number, number, string][]
+): Timetable => ({
+  entry: { ...base, id, title: id, source: 'gtfs' },
+  tables: [
+    {
+      direction: null,
+      dayLabel: 'GTFS calendar',
+      days: {
+        weekdays: [0, 1, 2, 3, 4, 5, 6],
+        publicHolidays: false,
+        dates: [],
+      },
+      stations: stops.map((s) => s[0]),
+      calendars: { W: ['2026-12-09'] },
+      services: [
+        {
+          mode,
+          note: null,
+          cal: 'W',
+          stops: stops.map((s, i) => [i, s[1], s[2], s[3]]),
+        },
+      ],
+    },
+  ],
+});
+const works = [
+  leg('train', 'TRAIN', [
+    ['Southern Cross', 1058, 1058, ''],
+    ['Melton', 1095, 1095, ''],
+  ]),
+  leg('bus-a', 'COACH', [
+    ['Melton', 1105, 1105, ''],
+    ['Ballarat', 1160, 1162, ''],
+  ]),
+  leg('bus-b', 'COACH', [
+    ['Ballarat', 1170, 1170, ''],
+    ['Wendouree', 1182, 1182, ''],
+  ]),
+];
+
+test('journeys can change between routes, more than once', () => {
+  const list = journeysOn(
+    works,
+    'Southern Cross',
+    'Wendouree',
+    day('2026-12-09', 2)
+  );
+  assert.equal(list.length, 1);
+  const j = list[0];
+  assert.equal(`${formatTime(j.dep)}-${formatTime(j.arr)}`, '17:38-19:42');
+  assert.deepEqual(
+    j.changes!.map(
+      (c) => `${c.station} ${formatTime(c.arr)}/${formatTime(c.dep)} ${c.mode}`
+    ),
+    ['Melton 18:15/18:25 COACH', 'Ballarat 19:20/19:30 COACH']
+  );
+  assert.deepEqual(j.change, j.changes![0]);
+});
+
+test('a change needs somewhere you can get off and on', () => {
+  const pickUpOnly = [
+    leg('train', 'TRAIN', [
+      ['Southern Cross', 1058, 1058, ''],
+      ['Melton', 1095, 1095, 'u'],
+    ]),
+    works[1],
+    works[2],
+  ];
+  assert.equal(
+    journeysOn(pickUpOnly, 'Southern Cross', 'Wendouree', day('2026-12-09', 2))
+      .length,
+    0
+  );
+});

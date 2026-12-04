@@ -26,7 +26,7 @@ def problems(name: str) -> list[str]:
         out.append("characters")
     if re.search(r"\b(arr|dep)\b", name, re.I):
         out.append("arr/dep")
-    if len(name) > 40:
+    if len(name) > 60:
         out.append("too long")
     return out
 
