@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:25:10Z",
+  "generated_at": "2026-12-04T07:32:00Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47289021359",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47289622530",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 100,
@@ -56,12 +56,12 @@
     ],
     "issues_sampled": 0,
     "pulls_sampled": 4,
-    "commits_sampled": 3,
+    "commits_sampled": 4,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 11,
-    "passing_runs": 11,
+    "total_runs": 15,
+    "passing_runs": 15,
     "pass_rate": 1,
     "failing_workflows": []
   },
@@ -121,11 +121,11 @@
   },
   "proof": {
     "ok": true,
-    "root_sha256": "1fcebfd23367f575f77fb6cd6215385096d21a0713ab10cddbb6e41b6895b898",
+    "root_sha256": "c50267bc50bf97a6de6422b5bf50506091583fb9673030659fc505a5965ef635",
     "locked_files": 22,
     "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 3
+    "changelog_entries": 4
   },
   "endpoints": {
     "status": "data/status.json",
