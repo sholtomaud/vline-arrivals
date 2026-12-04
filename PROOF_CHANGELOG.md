@@ -41,3 +41,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Parser v3: timetables without a TRAIN/COACH row take their columns from the Service Information row (Deer Park via Ardeer). New fixture builder and test added; existing tests unchanged apart from new imports and an added test class.
 - **Previous Attestation:** `18659e7025a044e4bac2b6cd1d9b02925f43c13ce79b1c42c1134f21fead6a05`
 - **Attestation SHA-256:** `c2a6f1352a2294a18ce2fa4787338f5deb972282a016e4ffaa67f2b3eaba9354`
+
+## 2026-12-04T07:37:44Z — `7871bb9` (PASS)
+
+- **Commit:** `7871bb9`
+- **Timestamp:** `2026-12-04T07:37:44Z`
+- **Proof Lock Root SHA-256:** `0edc9a0b9033cfdc09f20349a1219626bd399d2c0d9a19abc81b98b445bb1746`
+- **Verdict:** `PASS`
+- **Summary:** Share my ETA: new tests share-service.test.ts and e2e/share.spec.js added to the seal; no existing test or harness file changed.
+- **Previous Attestation:** `c2a6f1352a2294a18ce2fa4787338f5deb972282a016e4ffaa67f2b3eaba9354`
+- **Attestation SHA-256:** `51a5e866a95ec6565a0a03630daee87bea82d6b579bb80a77ec672fe270d41c9`

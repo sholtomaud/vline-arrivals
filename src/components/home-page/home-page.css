@@ -26,10 +26,55 @@
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--boba-border);
 }
-:host .action-bar .depart {
-  display: block;
+:host .actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.6rem;
   max-width: 34rem;
   margin: 0 auto;
+}
+:host .share {
+  min-height: 3.5rem;
+  padding: 0.9rem 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vline);
+  background: var(--boba-bg);
+  border: 2px solid var(--vline);
+  border-radius: 0.8rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* With a trip under way, sharing is the main action. */
+:host .actions:has(.share:not([hidden])) .depart {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.6rem 0.5rem;
+}
+:host .share {
+  white-space: nowrap;
+}
+:host .share-status {
+  max-width: 34rem;
+  margin: 0 auto 0.5rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--boba-text-muted);
+  word-break: break-word;
+}
+:host .shared {
+  border: 2px solid var(--vline);
+}
+:host .shared .detail {
+  font-size: 0.9rem;
+}
+:host .trip-form .field.name {
+  grid-column: 1 / span 2;
+}
+:host .field em {
+  font-style: normal;
+  opacity: 0.8;
 }
 :host .offline {
   font-size: 0.85rem;

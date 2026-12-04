@@ -21,6 +21,9 @@ There is no server. Everything runs in two places:
   `src/services/fixtures/*.json` (parsed from the mock PDFs in
   `scraper/tests/make_fixture.py`). Trips may include one change.
 - `src/services/timetable-store.ts` — localStorage, IndexedDB, sync.
+- `src/services/share-service.ts` — "Share my ETA": the trip as a link
+  (`?trip=1&from=&to=&d=&b=&s=&e=&n=`), read back on the recipient's phone,
+  and the message text. No server: keep it that way unless asked.
 - `src/services/install.ts` — install prompt (Android) / Add to Home Screen
   hint (iOS).
 - `public/sw.js` — offline-first service worker: precaches the shell listed in
