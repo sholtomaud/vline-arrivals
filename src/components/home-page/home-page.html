@@ -1,22 +1,5 @@
-<main class="max-w-xl mx-auto px-4 py-6 space-y-5">
-  <section class="card space-y-4" aria-labelledby="trip-heading">
-    <h1 id="trip-heading" class="text-xl font-bold">Your trip</h1>
-    <form data-trip class="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
-      <label class="field">
-        <span>From</span>
-        <input name="from" list="stations" autocomplete="off" required />
-      </label>
-      <button type="button" data-swap class="swap" aria-label="Swap stations" title="Swap">⇄</button>
-      <label class="field">
-        <span>Home</span>
-        <input name="home" list="stations" autocomplete="off" required />
-      </label>
-      <datalist id="stations"></datalist>
-    </form>
-    <p class="hint" data-saved>Saved on this device as your defaults.</p>
-
-    <button type="button" data-depart class="depart">🚆 I'm departing now</button>
-  </section>
+<main class="page">
+  <p data-offline class="offline" role="status" hidden></p>
 
   <section data-result class="card result space-y-3" hidden aria-live="polite">
     <p class="eyebrow" data-result-label>Estimated arrival</p>
@@ -30,6 +13,23 @@
     <button type="button" data-clear class="link">Clear this trip</button>
   </section>
 
+  <section class="card space-y-4" aria-labelledby="trip-heading">
+    <h1 id="trip-heading" class="text-xl font-bold">Your trip</h1>
+    <form data-trip class="trip-form">
+      <label class="field">
+        <span>From</span>
+        <input name="from" list="stations" autocomplete="off" enterkeyhint="next" required />
+      </label>
+      <label class="field">
+        <span>Home</span>
+        <input name="home" list="stations" autocomplete="off" enterkeyhint="done" required />
+      </label>
+      <button type="button" data-swap class="swap" aria-label="Swap stations" title="Swap">⇅</button>
+      <datalist id="stations"></datalist>
+    </form>
+    <p class="hint" data-saved>Saved on this device as your defaults.</p>
+  </section>
+
   <section class="card space-y-3" aria-labelledby="next-heading">
     <h2 id="next-heading" class="text-lg font-semibold">Next direct services</h2>
     <ol data-upcoming class="upcoming"></ol>
@@ -39,11 +39,15 @@
   <footer class="hint space-y-1">
     <p data-status>Loading timetables…</p>
     <p>
-      Times come from V/Line's published PDF timetables, checked weekly. Estimates assume your train keeps
+      Times come from V/Line's published PDF timetables, checked weekly, and are kept on this device so the app works offline. Estimates assume your train keeps
       its delay and makes no further time up or loses more. Not affiliated with V/Line; check
       <a href="https://www.vline.com.au/" target="_blank" rel="noopener">vline.com.au</a> for disruptions.
     </p>
   </footer>
+
+  <div class="action-bar">
+    <button type="button" data-depart class="depart">🚆 I'm departing now</button>
+  </div>
 </main>
 
 <template data-row>

@@ -9,7 +9,7 @@
   "scripts": {
     "start": "vite --host",
     "dev": "vite --host",
-    "build": "vite build",
+    "build": "vite build && node scripts/precache.ts dist",
     "preview": "vite preview",
     "boba": "node scripts/boba.ts",
     "test": "node --test \"{src,scripts}/**/*.test.ts\"",
@@ -18,7 +18,8 @@
     "format": "prettier --write \"{src,scripts,e2e}/**/*.{ts,js}\"",
     "e2e": "playwright test",
     "scrape": "python3 scraper/scrape.py --out public/data",
-    "test:scraper": "python3 -m unittest discover -s scraper/tests"
+    "test:scraper": "python3 -m unittest discover -s scraper/tests",
+    "icons": "python3 scripts/make_icons.py"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

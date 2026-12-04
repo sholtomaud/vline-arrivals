@@ -117,6 +117,13 @@ export async function loadTimetables(): Promise<Timetable[]> {
   );
 }
 
+/** When timetables were last brought up to date (ISO string), if ever. */
+export async function loadSyncedAt(): Promise<string | undefined> {
+  return tx<string | undefined>('meta', 'readonly', (s) =>
+    s.get('syncedAt')
+  ).catch(() => undefined);
+}
+
 export interface SyncResult {
   timetables: Timetable[];
   downloaded: number;
@@ -145,6 +152,9 @@ export async function sync(
     s.get('indexHash')
   ).catch(() => undefined);
   if (index.hash && index.hash === knownHash && local.length) {
+    await tx('meta', 'readwrite', (s) =>
+      s.put(new Date().toISOString(), 'syncedAt')
+    ).catch(() => {});
     return { timetables: local, downloaded: 0, removed: 0, offline: false };
   }
   const have = new Map(local.map((t) => [t.entry.id, t]));

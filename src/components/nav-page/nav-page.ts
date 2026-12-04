@@ -1,7 +1,13 @@
-import { Router, type RouteLocation } from '../../core/router/router.ts';
 import { BaseComponent } from '../../core/base-component.ts';
+import {
+  installStore,
+  promptInstall,
+  type InstallMode,
+} from '../../services/install.ts';
 import template from './nav-page.html?raw';
 import style from './nav-page.css?raw';
+
+const HINT_KEY = 'vline-arrivals:ios-hint-dismissed';
 
 export class NavComponent extends BaseComponent {
   static tagName = 'app-nav';
@@ -10,26 +16,42 @@ export class NavComponent extends BaseComponent {
     super(template, style);
   }
 
-  // Mark the link of the current page; see the aria-current rule in the CSS.
-  #onNavigate = (event: Event) => {
-    const { path } = (event as CustomEvent<RouteLocation>).detail;
-    this.querySelectorAll('[data-nav] a').forEach((link) => {
-      if (link.getAttribute('href') === path) {
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.removeAttribute('aria-current');
+  init() {
+    this.delegate('click', '[data-install]', () => promptInstall());
+    this.delegate('click', '[data-dismiss]', () => {
+      try {
+        localStorage.setItem(HINT_KEY, '1');
+      } catch {
+        /* ignore */
       }
+      this.#show(installStore.getState().mode);
     });
-  };
+  }
 
-  // The router outlives the nav: subscribe on every connect, unsubscribe on
-  // disconnect, so a removed nav leaves nothing behind.
+  #onChange = (event: Event) =>
+    this.#show((event as CustomEvent<{ mode: InstallMode }>).detail.mode);
+
+  #show(mode: InstallMode) {
+    let dismissed = false;
+    try {
+      dismissed = localStorage.getItem(HINT_KEY) === '1';
+    } catch {
+      /* ignore */
+    }
+    (this.querySelector('[data-install]') as HTMLElement).hidden =
+      mode !== 'prompt';
+    (this.querySelector('[data-ios-hint]') as HTMLElement).hidden =
+      mode !== 'ios' || dismissed;
+  }
+
+  // The store outlives the nav: subscribe on every connect.
   connected() {
-    Router.getInstance().addEventListener('navigate', this.#onNavigate);
+    installStore.addEventListener('change', this.#onChange);
+    this.#show(installStore.getState().mode);
   }
 
   disconnectedCallback() {
-    Router.getInstance().removeEventListener('navigate', this.#onNavigate);
+    installStore.removeEventListener('change', this.#onChange);
   }
 }
 

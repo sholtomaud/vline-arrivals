@@ -1,7 +1,64 @@
 :host {
   display: block;
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
-:host a[aria-current='page'] {
-  color: var(--boba-text);
+:host .nav {
+  background: #7b2c83;
+  color: #fff;
+  /* The installed app draws under the iOS status bar (black-translucent). */
+  padding-top: env(safe-area-inset-top);
+}
+:host .nav-inner {
+  max-width: 36rem;
+  margin: 0 auto;
+  height: 3.25rem;
+  padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+:host .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+:host .brand img {
+  border-radius: 7px;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.5);
+}
+:host .install {
+  font-size: 0.85rem;
   font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  min-height: 2.25rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #7b2c83;
+  border: 0;
+  cursor: pointer;
+}
+:host .ios-hint {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0.5rem 2.5rem 0.6rem 1rem;
+  font-size: 0.85rem;
+  position: relative;
+  background: rgba(0, 0, 0, 0.15);
+}
+:host .dismiss {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
 }

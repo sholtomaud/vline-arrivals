@@ -13,6 +13,7 @@ import {
 } from '../../services/eta-service.ts';
 import {
   loadSettings,
+  loadSyncedAt,
   loadTimetables,
   loadTrip,
   recoverSettings,
@@ -29,6 +30,9 @@ const $ = <T extends Element>(root: ParentNode, sel: string) =>
 
 export class HomeComponent extends BaseComponent {
   static tagName = 'home-page';
+
+  /** Set by the router: the URL's query string (?depart=1 from the home-screen shortcut). */
+  query: Record<string, string> = {};
 
   #timetables: Timetable[] = [];
   #settings = loadSettings();
@@ -69,20 +73,67 @@ export class HomeComponent extends BaseComponent {
       form.home.value = recovered.home;
     }
 
+    // Offline first: calculate from what is on the device straight away,
+    // then bring the timetables up to date if the network allows.
     this.#timetables = await loadTimetables();
     this.#render();
+    if (this.query.depart === '1') {
+      history.replaceState(null, '', location.pathname);
+      if (this.#timetables.length) this.#departNow();
+    }
     const result = await sync();
     this.#timetables = result.timetables;
+    if (this.query.depart === '1' && !this.#trip && this.#timetables.length)
+      this.#departNow();
     this.#status(result);
     this.#render();
+    this.#showOffline();
+  }
+
+  #onConnectivity = () => {
+    this.#showOffline();
+    if (navigator.onLine) {
+      sync().then((r) => {
+        this.#timetables = r.timetables;
+        this.#status(r);
+        this.#render();
+      });
+    }
+  };
+
+  async #showOffline() {
+    const banner = $<HTMLElement>(this, '[data-offline]');
+    if (navigator.onLine) {
+      banner.hidden = true;
+      return;
+    }
+    const at = await loadSyncedAt();
+    const when = at
+      ? new Date(at).toLocaleString('en-AU', {
+          timeZone: 'Australia/Melbourne',
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          hour: 'numeric',
+          minute: '2-digit',
+        })
+      : 'never';
+    banner.textContent = this.#timetables.length
+      ? `You're offline. Estimates use the ${this.#timetables.length} timetable${this.#timetables.length === 1 ? '' : 's'} saved on this device (last checked ${when}).`
+      : "You're offline and no timetables are saved yet. Open the app once with a connection.";
+    banner.hidden = false;
   }
 
   connected() {
     this.#timer = window.setInterval(() => this.#render(), 20_000);
+    addEventListener('online', this.#onConnectivity);
+    addEventListener('offline', this.#onConnectivity);
   }
 
   disconnectedCallback() {
     window.clearInterval(this.#timer);
+    removeEventListener('online', this.#onConnectivity);
+    removeEventListener('offline', this.#onConnectivity);
   }
 
   #saveForm() {

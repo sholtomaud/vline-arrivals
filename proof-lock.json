@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "955b2bf9c632b9d2039529e14b887fe8242972621d06b16ae0f370e8038c3bb5",
+  "rootSha256": "f2248efeca4ceb4040fe1e75b7b8e5f1248976df33cac0c42833c090bb7016e6",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -39,9 +39,14 @@
       "sha256": "29bd5b234ce724d05a52de204a028593d36cbe1290249678c07ff1c6e58a68cb"
     },
     {
+      "path": "e2e/pwa.spec.js",
+      "zone": "tests",
+      "sha256": "d29dee3e02a5d4d2efb67167a77a4d456ee38a6153ae268864272f09b48d0253"
+    },
+    {
       "path": "package.json#scripts",
       "zone": "harness",
-      "sha256": "43e019c7046e0c517354de1f64636e53154ed6247e1067dd5ecc7eed8dee9ce4"
+      "sha256": "bedd900db8047377224cc8a278a3f8b4e5eddb4ecbe2b3f2c3452d570ae6ab9d"
     },
     {
       "path": "playwright.config.js",
@@ -72,6 +77,11 @@
       "path": "scripts/boba.test.ts",
       "zone": "tests",
       "sha256": "cc445c2b466de42abe6cf666c51f3f314961c5f80c41592ab1038213993af5f6"
+    },
+    {
+      "path": "scripts/make_icons.py",
+      "zone": "tests",
+      "sha256": "b9432c8876b007351715be5d180a54c188fae34761290f5766a698197282f88a"
     },
     {
       "path": "src/core/router/router.test.ts",

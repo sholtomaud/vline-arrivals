@@ -1,6 +1,9 @@
 import './styles/global.css';
 import { Router } from './core/router/router.ts';
 import './components/nav-page/nav-page.ts';
+import { listenForInstall } from './services/install.ts';
+
+listenForInstall();
 
 const router = Router.getInstance();
 router.notFound = 'not-found-page';
