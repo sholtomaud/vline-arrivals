@@ -1,0 +1,49 @@
+# Runs the scraper against V/Line's live PDFs whenever the scraper changes,
+# and fails if any station name isn't a real place name or a timetable parses
+# to nothing. The word positions of every PDF are uploaded as an artifact so
+# parser fixes can be tested against the real layouts (see AGENTS.md).
+name: Scraper check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scraper/**'
+      - '.github/workflows/scraper-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scrape-live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up the scraper
+        run: |
+          python3 -m venv "${{ runner.temp }}/venv"
+          "${{ runner.temp }}/venv/bin/pip" install --quiet -r scraper/requirements.txt
+
+      - name: Scrape every timetable
+        run: |
+          "${{ runner.temp }}/venv/bin/python" -I scraper/scrape.py --full \
+            --out "${{ runner.temp }}/data" --dump-words "${{ runner.temp }}/words"
+
+      - name: Upload data and word positions
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scraper-check
+          path: |
+            ${{ runner.temp }}/data
+            ${{ runner.temp }}/words
+          retention-days: 7
+
+      - name: Check station names
+        run: |
+          "${{ runner.temp }}/venv/bin/python" -I scraper/check_data.py "${{ runner.temp }}/data" | tee "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"

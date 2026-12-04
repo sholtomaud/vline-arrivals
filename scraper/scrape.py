@@ -39,7 +39,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 sys.path.insert(0, str(Path(__file__).parent))
-from parse_pdf import PARSER_VERSION, describe_layout, parse_pdf  # noqa: E402
+from parse_pdf import PARSER_VERSION, describe_layout, extract_pages, parse_pdf  # noqa: E402
 
 INDEX_URL = "https://www.vline.com.au/Timetables/Additional-pages/train-coach-master-timetables"
 UA = "Mozilla/5.0 (compatible; vline-eta-bot/1.0; +https://github.com/)"
@@ -144,6 +144,7 @@ def main() -> int:
     ap.add_argument("--out", default="public/data")
     ap.add_argument("--extra", nargs="*", default=[], help="more PDF URLs to include")
     ap.add_argument("--full", action="store_true", help="re-download every PDF to check its hash")
+    ap.add_argument("--dump-words", metavar="DIR", help="also write each downloaded PDF's word positions here")
     args = ap.parse_args()
     out = Path(args.out)
     (out / "timetables").mkdir(parents=True, exist_ok=True)
@@ -173,6 +174,11 @@ def main() -> int:
             continue
         sha = hashlib.sha256(pdf).hexdigest()
         entry["sha256"] = sha
+        if args.dump_words:
+            words_dir = Path(args.dump_words)
+            words_dir.mkdir(parents=True, exist_ok=True)
+            (words_dir / f"{entry['id']}.json").write_text(json.dumps(
+                {"title": entry["title"], "validFrom": entry["validFrom"], "pages": extract_pages(pdf)}))
         if known and prev["sha256"] == sha:
             entry.update({k: prev[k] for k in ("tables", "stations", "parsedAt", "parserVersion") if k in prev})
         else:
