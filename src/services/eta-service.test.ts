@@ -154,3 +154,74 @@ test('upcoming and helpers', () => {
   const c = melbourneClock(new Date('2026-12-04T06:57:00Z')); // 17:57 AEDT
   assert.deepEqual(c, { date: '2026-12-04', weekday: 4, minutes: at('17:57') });
 });
+
+// Shaped like the 30 Nov - 6 Dec 2026 Ballarat temporary timetable: trains
+// terminate at Ballarat and coaches run on to Wendouree.
+const tempFixture = JSON.parse(
+  readFileSync(
+    new URL('./fixtures/ballarat-temporary-fixture.json', import.meta.url),
+    'utf8'
+  )
+);
+const tempTimetable: Timetable = {
+  entry: {
+    ...entry,
+    id: 'temp',
+    title: tempFixture.title,
+    temporary: true,
+    validFrom: '2026-11-30',
+    validTo: '2026-12-06',
+  },
+  tables: tempFixture.tables,
+};
+
+test('a temporary timetable covering the trip wins, with a change to the coach', () => {
+  const list = journeysOn(
+    [...timetables, tempTimetable],
+    'Southern Cross',
+    'Wendouree',
+    friday(0)
+  );
+  assert.ok(list.every((j) => j.temporary));
+  assert.deepEqual(
+    list.map(
+      (j) =>
+        `${formatTime(j.dep)}-${formatTime(j.arr)} via ${j.change?.station} ${j.change?.mode}`
+    ),
+    ['17:38-19:12 via Ballarat COACH', '17:58-19:37 via Ballarat COACH']
+  );
+  const est = departingNow(list, at('17:57'))!;
+  assert.equal(formatTime(est.journey.dep), '17:38');
+  assert.equal(est.delay, 19);
+  assert.equal(formatTime(est.eta), '19:31');
+});
+
+test('the temporary timetable stops applying after its dates', () => {
+  const nextFriday: Clock = { date: '2026-12-11', weekday: 4, minutes: 0 };
+  const list = journeysOn(
+    [...timetables, tempTimetable],
+    'Southern Cross',
+    'Wendouree',
+    nextFriday
+  );
+  assert.equal(list.length, 8);
+  assert.ok(list.every((j) => !j.temporary && !j.change));
+});
+
+test('a trip with a change is dropped when a direct service is no slower', () => {
+  // Both stations are on the direct train, so the regular timetable has no changes.
+  const list = journeysOn(timetables, 'Southern Cross', 'Wendouree', friday(0));
+  assert.ok(list.every((j) => !j.change));
+});
+
+test('services keep their own days when day blocks sit side by side', () => {
+  const thursday: Clock = { date: '2026-12-03', weekday: 3, minutes: 0 };
+  const saturday: Clock = { date: '2026-12-05', weekday: 5, minutes: 0 };
+  const late = (c: Clock) =>
+    journeysOn(timetables, 'Southern Cross', 'Ballarat', c)
+      .filter((j) => j.dep >= at('21:00') || j.dep < at('11:00'))
+      .map((j) => formatTime(j.dep));
+  assert.deepEqual(late(thursday), ['21:28', '22:28']);
+  assert.deepEqual(late(friday(0)), ['21:28', '22:28', '23:28']);
+  assert.deepEqual(late(saturday), ['08:05', '09:05', '10:05']);
+});

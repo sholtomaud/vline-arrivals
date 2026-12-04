@@ -15,6 +15,8 @@ Work is skipped wherever the previous run's index.json says it can be:
   the same link), is downloaded and hashed; it is parsed only if its sha256
   differs from the last run's.
 * --full downloads and hashes everything (parsing still only on a change).
+* A timetable parsed by an older PARSER_VERSION is downloaded and parsed
+  again once, so parser fixes reach data whose PDFs haven't changed.
 
 index.json carries one overall "hash" of every timetable's sha256 and dates,
 so the site (and the browser) can tell at a glance whether anything changed.
@@ -37,7 +39,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 sys.path.insert(0, str(Path(__file__).parent))
-from parse_pdf import parse_pdf  # noqa: E402
+from parse_pdf import PARSER_VERSION, describe_layout, parse_pdf  # noqa: E402
 
 INDEX_URL = "https://www.vline.com.au/Timetables/Additional-pages/train-coach-master-timetables"
 UA = "Mozilla/5.0 (compatible; vline-eta-bot/1.0; +https://github.com/)"
@@ -152,10 +154,10 @@ def main() -> int:
     for entry in list_timetables(args.extra):
         prev = old.get(entry["id"])
         path = out / "timetables" / f"{entry['id']}.json"
-        known = prev and prev.get("sha256") and path.exists()
+        known = prev and prev.get("sha256") and path.exists() and prev.get("parserVersion") == PARSER_VERSION
         if known and not entry["temporary"] and not args.full:
             # Same link as last time: same file. Keep the parsed copy as is.
-            entry.update({k: prev[k] for k in ("sha256", "tables", "stations", "parsedAt") if k in prev})
+            entry.update({k: prev[k] for k in ("sha256", "tables", "stations", "parsedAt", "parserVersion") if k in prev})
             if prev != entry:
                 changed = True
             entries.append(entry)
@@ -172,19 +174,30 @@ def main() -> int:
         sha = hashlib.sha256(pdf).hexdigest()
         entry["sha256"] = sha
         if known and prev["sha256"] == sha:
-            entry.update({k: prev[k] for k in ("tables", "stations", "parsedAt") if k in prev})
+            entry.update({k: prev[k] for k in ("tables", "stations", "parsedAt", "parserVersion") if k in prev})
         else:
             try:
                 year = int(entry["validFrom"][:4]) if entry["validFrom"] else None
-                tables = parse_pdf(pdf, year)
+                month = int(entry["validFrom"][5:7]) if entry["validFrom"] else None
+                tables = parse_pdf(pdf, year, month)
             except Exception as exc:
                 print(f"! parse failed {entry['title']}: {exc}", file=sys.stderr)
                 tables = []
             parses += 1
+            debug = out / "debug" / f"{entry['id']}.txt"
+            if not tables:
+                # Keep the PDF's word layout so the parser can be taught it.
+                debug.parent.mkdir(exist_ok=True)
+                try:
+                    debug.write_text(f"{entry['title']}\n{entry['url']}\n\n{describe_layout(pdf)}\n")
+                except Exception as exc:
+                    debug.write_text(f"{entry['title']}\nlayout dump failed: {exc}\n")
+            elif debug.exists():
+                debug.unlink()
             stations = sorted({s for t in tables for s in t["stations"]})
             path.write_text(json.dumps({"id": entry["id"], "title": entry["title"], "tables": tables},
                                        separators=(",", ":")))
-            entry.update(tables=len(tables), stations=stations,
+            entry.update(tables=len(tables), stations=stations, parserVersion=PARSER_VERSION,
                          parsedAt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
             print(f"~ parsed {entry['title']}: {len(tables)} tables, {len(stations)} stations")
         if prev != entry:
@@ -192,7 +205,7 @@ def main() -> int:
         entries.append(entry)
 
     live = {e["id"] for e in entries}
-    for stale in (out / "timetables").glob("*.json"):
+    for stale in [*(out / "timetables").glob("*.json"), *(out / "debug").glob("*.txt")]:
         if stale.stem not in live:
             stale.unlink()
             changed = True

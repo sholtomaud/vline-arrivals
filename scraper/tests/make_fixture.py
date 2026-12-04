@@ -2,7 +2,14 @@
 
 Page 1 copies the Ballarat Line "Melbourne to Wendouree, Monday to Friday
 continued" block (effective 23 August 2026). Page 2 is an invented Saturday
-block in the other direction that runs past midnight.
+block in the other direction that runs past midnight. Page 3 copies a layout
+seen in the real PDFs: two day blocks side by side under one header row
+("Monday to Friday continued" and "Saturday"), with a "Fri" code over one
+column.
+
+build_temporary() copies the shape of the 30 Nov - 6 Dec 2026 Ballarat
+temporary timetable: a date-range heading, trains that terminate at Ballarat
+and replacement coaches on to Wendouree.
 """
 
 from reportlab.lib.pagesizes import landscape, A4
@@ -37,7 +44,23 @@ UP = [
 ]
 
 
-def table(c, top, day, rows, notes=None, title=None):
+SIDE_BY_SIDE = [
+    ("SOUTHERN CROSS", "dep", "21.28 22.28 23.28 08.05 09.05 10.05"),
+    ("Bacchus Marsh", "", "22.13 23.13 00.13 08.50 09.50 10.50"),
+    ("BALLARAT", "arr", "22.51 23.51 00.51 09.28 10.28 11.28"),
+]
+
+TEMP_DOWN = [
+    ("SOUTHERN CROSS", "dep", "17.38 _ 17.58 _"),
+    ("Footscray", "", "17.46u _ 18.06u _"),
+    ("Bacchus Marsh", "", "18.16 _ 18.38 _"),
+    ("BALLARAT", "arr", "18.54 _ 19.17 _"),
+    ("BALLARAT", "dep", "_ 19.00 _ 19.25"),
+    ("WENDOUREE", "arr", "_ 19.12 _ 19.37"),
+]
+
+
+def table(c, top, day, rows, notes=None, title=None, bars=None, codes=None, modes=None):
     n = len(rows[0][2].split())
     x0, colw, label_w = 50, 62, 210
     if title:
@@ -46,17 +69,25 @@ def table(c, top, day, rows, notes=None, title=None):
         c.setFont("Helvetica", 22)
         c.drawString(x0 + c.stringWidth(title[0] + " ", "Helvetica-Bold", 22), top, title[1])
         top -= 30
-    c.setFillColorRGB(0.25, 0.25, 0.25)
-    c.rect(x0 + label_w, top - 6, n * colw, 20, fill=1, stroke=0)
-    c.setFillColorRGB(1, 1, 1)
-    c.setFont("Helvetica-Bold", 13)
-    c.drawString(x0 + label_w + 4, top, day)
+    bars = bars or [(0, day)]
+    for k, (start, text) in enumerate(bars):
+        stop = bars[k + 1][0] if k + 1 < len(bars) else n
+        c.setFillColorRGB(0.25, 0.25, 0.25)
+        c.rect(x0 + label_w + start * colw + 1, top - 6, (stop - start) * colw - 2, 20, fill=1, stroke=0)
+        c.setFillColorRGB(1, 1, 1)
+        c.setFont("Helvetica-Bold", 13)
+        c.drawString(x0 + label_w + start * colw + 4, top, text)
     c.setFillColorRGB(0, 0, 0)
+    if codes:
+        top -= 13
+        c.setFont("Helvetica", 8)
+        for i, code in codes.items():
+            c.drawRightString(x0 + label_w + (i + 1) * colw - 4, top, code)
     top -= 20
     c.setFont("Helvetica-Bold", 9)
     c.drawString(x0, top, "Service")
     for i in range(n):
-        c.drawRightString(x0 + label_w + (i + 1) * colw - 4, top, "TRAIN")
+        c.drawRightString(x0 + label_w + (i + 1) * colw - 4, top, (modes or ["TRAIN"] * n)[i])
     top -= 13
     c.drawString(x0, top, "Service Information")
     for i, note in (notes or {}).items():
@@ -87,6 +118,19 @@ def build(path):
     c.drawString(50, 60, "u – Pick up only. d – Set down only. A – Connects with coach at Ballarat.")
     c.showPage()
     table(c, 520, "Saturday", UP, title=("Wendouree to Melbourne", "via Ballarat"))
+    c.showPage()
+    table(c, 520, None, SIDE_BY_SIDE, title=("Melbourne to Ballarat", "late and weekend"),
+          bars=[(0, "Monday to Friday continued"), (3, "Saturday")], codes={2: "Fri"})
+    c.showPage()
+    c.save()
+
+
+def build_temporary(path):
+    c = canvas.Canvas(str(path), pagesize=landscape(A4))
+    c.setFont("Helvetica-Bold", 26)
+    c.drawString(50, 540, "Ballarat and Ararat lines temporary timetable")
+    table(c, 480, "Monday 30 November to Friday 4 December", TEMP_DOWN,
+          title=("Melbourne to Wendouree", "including Ararat"), modes=["TRAIN", "COACH", "TRAIN", "COACH"])
     c.showPage()
     c.save()
 

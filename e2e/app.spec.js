@@ -85,3 +85,47 @@ test('a matching overall hash skips downloading timetables', async ({
   await expect(page.locator('[data-status]')).toContainText('all up to date');
   expect(fetched).toBe(0);
 });
+
+test("this week's temporary timetable: train to Ballarat, coach to Wendouree", async ({
+  page,
+}) => {
+  const temp = JSON.parse(
+    fs.readFileSync(
+      new URL(
+        '../src/services/fixtures/ballarat-temporary-fixture.json',
+        import.meta.url
+      ),
+      'utf8'
+    )
+  );
+  const both = {
+    hash: 'h2',
+    timetables: [
+      ...index.timetables,
+      {
+        ...index.timetables[0],
+        id: 'temp',
+        title: temp.title,
+        temporary: true,
+        validFrom: '2026-11-30',
+        validTo: '2026-12-06',
+      },
+    ],
+  };
+  await page.route('**/data/index.json', (r) => r.fulfill({ json: both }));
+  await page.route('**/data/timetables/temp.json', (r) =>
+    r.fulfill({ json: temp })
+  );
+  await page.goto('./');
+  await expect(page.locator('[data-upcoming] li').first()).toContainText(
+    'change at Ballarat (coach)'
+  );
+  await page.getByRole('button', { name: /departing now/i }).click();
+  await expect(page.locator('[data-eta]')).toHaveText('19:31');
+  await expect(page.locator('[data-assumption]')).toContainText(
+    'change at Ballarat'
+  );
+  await expect(page.locator('[data-assumption]')).toContainText(
+    'temporary timetable'
+  );
+});

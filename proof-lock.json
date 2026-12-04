@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "f2248efeca4ceb4040fe1e75b7b8e5f1248976df33cac0c42833c090bb7016e6",
+  "rootSha256": "1fcebfd23367f575f77fb6cd6215385096d21a0713ab10cddbb6e41b6895b898",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -36,7 +36,7 @@
     {
       "path": "e2e/app.spec.js",
       "zone": "tests",
-      "sha256": "29bd5b234ce724d05a52de204a028593d36cbe1290249678c07ff1c6e58a68cb"
+      "sha256": "ffca044b8b3ffd2086f2c25b7b7347e0b3756b9c5d2a1146ff4a983343b2b488"
     },
     {
       "path": "e2e/pwa.spec.js",
@@ -61,12 +61,12 @@
     {
       "path": "scraper/tests/make_fixture.py",
       "zone": "tests",
-      "sha256": "d2c0fff4c71f3f6d3bd1c5a7b852a67cabdedb2c12ee54d666ead4008a70bb27"
+      "sha256": "2ade62d74138386268693a072ac58bb9c207f090422b63fcc64e734a82d23b58"
     },
     {
       "path": "scraper/tests/test_parse.py",
       "zone": "tests",
-      "sha256": "9857f4fd700375e82f5637fc129854e2041f03f3c411847283fcc94ce4d75c61"
+      "sha256": "dbdd25262d191c6036b41885fabd352c6426fddc016db16ae0d5f47a4a905068"
     },
     {
       "path": "scraper/tests/test_scrape.py",
@@ -96,12 +96,17 @@
     {
       "path": "src/services/eta-service.test.ts",
       "zone": "tests",
-      "sha256": "5e05181ac8ba856074b1a8775a1fbbeed0f3ba8bad2bf53e2416001cb2ec30fb"
+      "sha256": "33a0fc6cb720d9c70df4b591fe48691a2512974a73e0ca258e0e4e9e03c74654"
     },
     {
       "path": "src/services/fixtures/ballarat-fixture.json",
       "zone": "harness",
-      "sha256": "774af69cd30f8fdc47f99a507d7bb544ed0eb5857a43d84cbfd6639e5e8f7e0b"
+      "sha256": "42f7bb16caa7fea762eaef3d743b050a32723f23965c84f42c21308859715d88"
+    },
+    {
+      "path": "src/services/fixtures/ballarat-temporary-fixture.json",
+      "zone": "harness",
+      "sha256": "fa89a4591c2abc29b8aa52314d7e496ec42ee55f1fa011bf1d63a83526201dd5"
     },
     {
       "path": "tsconfig.json",
@@ -111,7 +116,7 @@
     {
       "path": "uplift.config.json",
       "zone": "harness",
-      "sha256": "d5cce9df93e6c707cc8f531115d9322ee0b8b5bbb3a9916f0892f97f6dbd18d6"
+      "sha256": "4ec2675ae016f21b363e250fad4ad8ae89192523a0706504f1c0fcbcd08a8d24"
     }
   ]
 }

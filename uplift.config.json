@@ -13,7 +13,8 @@
       "playwright.config.js",
       "uplift.config.json",
       "scraper/requirements-dev.txt",
-      "src/services/fixtures/ballarat-fixture.json"
+      "src/services/fixtures/ballarat-fixture.json",
+      "src/services/fixtures/ballarat-temporary-fixture.json"
     ],
     "testRoots": ["src", "scripts", "e2e", "scraper/tests"],
     "testFilePatterns": [".test.ts", ".spec.js", ".py"]

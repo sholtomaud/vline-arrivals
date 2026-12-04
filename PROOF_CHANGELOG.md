@@ -21,3 +21,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** PWA: build script now writes the service worker precache list (package.json#scripts), new e2e/pwa.spec.js for offline use, install shortcut and icons. No existing test weakened.
 - **Previous Attestation:** `3f4dd4c200b79aad45ea85f75c12b911e136a6aa0eb200d07ab9405886ee82e3`
 - **Attestation SHA-256:** `3079bb64ae92d98d7102a96201b36d5a8b502fea85f23acb491a863d6e226670`
+
+## 2026-12-04T07:24:56Z — `ba63616` (PASS)
+
+- **Commit:** `ba63616`
+- **Timestamp:** `2026-12-04T07:24:56Z`
+- **Proof Lock Root SHA-256:** `1fcebfd23367f575f77fb6cd6215385096d21a0713ab10cddbb6e41b6895b898`
+- **Verdict:** `PASS`
+- **Summary:** Parser v2 from the first real scrape: side-by-side day blocks, column day codes, date ranges; ETA: per-service days, temporary timetables win when they cover the trip, one change (train + replacement coach). Fixture JSON regenerated for per-service days and the new temporary fixture sealed; tests only added to existing files (eta-service.test.ts, test_parse.py, app.spec.js), none removed or loosened.
+- **Previous Attestation:** `3079bb64ae92d98d7102a96201b36d5a8b502fea85f23acb491a863d6e226670`
+- **Attestation SHA-256:** `18659e7025a044e4bac2b6cd1d9b02925f43c13ce79b1c42c1134f21fead6a05`

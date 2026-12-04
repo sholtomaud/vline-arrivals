@@ -32,8 +32,10 @@ iPhone SE to the iPhone 16 Pro Max and iPad Pro.
 V/Line has no public real-time feed for regional trains, so the app reasons
 from the timetable:
 
-1. It finds the direct services from your station to your destination that
-   run today, preferring a temporary timetable when one is in force.
+1. It finds the services from your station to your destination that run
+   today: direct ones, and trips with one change (say, a train to Ballarat
+   and a replacement coach on to Wendouree). When a temporary timetable is in
+   force and covers both of your stations, it replaces the regular one.
 2. When you press **I'm departing now**, it assumes you're on the **most recent
    scheduled departure** before that moment. If that was 17:38 and you pressed
    the button at 17:57, the train is taken to be **19 minutes late**.
@@ -70,8 +72,12 @@ next morning).
 
 The parser reads word positions from the PDF: a line with several
 `TRAIN`/`COACH` headings defines the columns, station names on the left
-define the rows, the bar above gives the days ("Monday to Friday") and the
-large heading gives the direction ("Melbourne to Wendouree"). Times like
+define the rows, and the large heading gives the direction ("Melbourne to
+Wendouree"). Days come from the bars above, by position, because real
+timetables put blocks side by side ("Monday to Friday continued" next to
+"Saturday") and add column codes ("Fri", "Tu, W, F"); date ranges such as
+"Monday 30 November to Friday 4 December" are expanded. A PDF that yields no
+tables gets its word layout saved to `data/debug/<id>.txt` for diagnosis. Times like
 `17.26u` keep their flag (`u` pick up only, `d` set down only); `–` means the
 train doesn't stop.
 
@@ -111,7 +117,7 @@ proof-aware circuit breaker allows it.
 
 ## Limitations
 
-- Direct services only; no connections between lines.
+- At most one change, and only within one timetable.
 - "All things being equal": the train is assumed to neither make up nor lose
   more time. It is an estimate, not live tracking — check
   [vline.com.au](https://www.vline.com.au/) for disruptions.

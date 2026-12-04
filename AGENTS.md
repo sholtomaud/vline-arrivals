@@ -18,7 +18,8 @@ There is no server. Everything runs in two places:
 - `src/services/eta-service.ts` — pure logic: day/date filtering, temporary
   timetables replacing regular ones, "departing now" assumption, past-midnight
   services. Unit tests alongside (`*.test.ts`) use
-  `src/services/fixtures/ballarat-fixture.json`.
+  `src/services/fixtures/*.json` (parsed from the mock PDFs in
+  `scraper/tests/make_fixture.py`). Trips may include one change.
 - `src/services/timetable-store.ts` — localStorage, IndexedDB, sync.
 - `src/services/install.ts` — install prompt (Android) / Add to Home Screen
   hint (iOS).
@@ -47,7 +48,8 @@ validFrom, validTo, sha256, stations, tables, parsedAt, sections }] }`.
 `data/timetables/<id>.json`: `{ id, title, tables: [{ direction: {from, to,
 via}, dayLabel, days: {weekdays: [0=Mon…6=Sun], publicHolidays, dates},
 stations: [...], services: [{ mode, note, stops: [[stationIndex, arrive,
-depart, flag], ...] }] }] }`. Times are minutes after midnight of the service
+depart, flag], ...], days?, dayLabel? }] }] }` — a service's own `days`
+override its table's (side-by-side day blocks, column codes). Times are minutes after midnight of the service
 day and keep counting past midnight (00:15 → 1455). Flags: `u` pick up only,
 `d` set down only.
 
@@ -71,7 +73,10 @@ Turn on the local hooks with `git config core.hooksPath .githooks`.
 2. Watch it fail for the reason you expect.
 3. Write the least code that makes it pass; run everything.
 
-A parser bug needs a case in `scraper/tests/make_fixture.py` (or a new
+A PDF that parses to nothing leaves its word layout in `data/debug/<id>.txt`
+on gh-pages; read that first. When you change parsing, bump
+`PARSER_VERSION` in `scraper/parse_pdf.py` so the next scrape re-parses
+everything. A parser bug needs a case in `scraper/tests/make_fixture.py` (or a new
 fixture) that reproduces the real PDF's layout. You cannot reach
 vline.com.au from most sandboxes; ask the person for the PDF if you need it.
 

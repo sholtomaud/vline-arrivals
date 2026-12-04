@@ -225,7 +225,7 @@ export class HomeComponent extends BaseComponent {
       $(this, '[data-eta-place]').textContent = '';
       $(this, '[data-countdown]').textContent = '';
       $(this, '[data-assumption]').textContent =
-        `No direct service from ${t.from} to ${t.home} found in the last three hours or later today.`;
+        `No service from ${t.from} to ${t.home} found in the last three hours or later today.`;
       $(this, '[data-alternatives]').replaceChildren();
       return;
     }
@@ -242,15 +242,23 @@ export class HomeComponent extends BaseComponent {
 
     const boarded = formatTime(est.boardedAt);
     const sched = `the ${formatTime(j.dep)} ${j.mode.toLowerCase()} from ${t.from}`;
+    const change = j.change
+      ? ` It's not direct: change at ${j.change.station} (due ${formatTime(j.change.arr)}) to the ` +
+        `${formatTime(j.change.dep)} ${j.change.mode.toLowerCase()}` +
+        (est.delay > 0 ? `, which we've assumed waits for you.` : '.')
+      : '';
+    const temp = j.temporary
+      ? ` Using the temporary timetable: ${j.source}.`
+      : '';
     $(this, '[data-assumption]').textContent =
-      est.delay > 0
-        ? `You pressed "departing now" at ${boarded}. The last scheduled direct service before then was ${sched}, ` +
+      (est.delay > 0
+        ? `You pressed "departing now" at ${boarded}. The last scheduled service before then was ${sched}, ` +
           `so we've assumed that's your ${j.mode.toLowerCase()} and it's running ${duration(est.delay)} late. ` +
           `It's timetabled to reach ${t.home} at ${formatTime(j.arr)}; add the ${duration(est.delay)} delay and, ` +
-          `all things being equal, you arrive at ${formatTime(est.eta)}.` +
-          (j.temporary ? ` (Using the temporary timetable: ${j.source}.)` : '')
-        : `You're on ${sched}, running on time. It's timetabled to reach ${t.home} at ${formatTime(j.arr)}.` +
-          (j.temporary ? ` (Temporary timetable: ${j.source}.)` : '');
+          `all things being equal, you arrive at ${formatTime(est.eta)}.`
+        : `You're on ${sched}, running on time. It's timetabled to reach ${t.home} at ${formatTime(j.arr)}.`) +
+      change +
+      temp;
 
     // Let the person correct the guess: the service before and after.
     const i = tripList.indexOf(j);
@@ -283,6 +291,9 @@ export class HomeComponent extends BaseComponent {
         $(li, '.arr').textContent = formatTime(j.arr);
         $(li, '.meta').textContent =
           `${duration(j.arr - j.dep)} · in ${duration(j.dep - now)}` +
+          (j.change
+            ? ` · change at ${j.change.station} (${j.change.mode.toLowerCase()})`
+            : '') +
           (j.temporary ? ' · temporary timetable' : '');
         return li;
       })
@@ -290,7 +301,7 @@ export class HomeComponent extends BaseComponent {
     const empty = $<HTMLElement>(this, '[data-empty]');
     empty.hidden = next.length > 0;
     empty.textContent = this.#timetables.length
-      ? `No more direct services from ${this.#settings.from} to ${this.#settings.home} today.`
+      ? `No more services from ${this.#settings.from} to ${this.#settings.home} today.`
       : 'Timetables are still loading.';
   }
 

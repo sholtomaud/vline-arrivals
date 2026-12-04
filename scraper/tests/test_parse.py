@@ -7,8 +7,8 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 
-from make_fixture import build  # noqa: E402
-from parse_pdf import parse_days, parse_pdf  # noqa: E402
+from make_fixture import build, build_temporary  # noqa: E402
+from parse_pdf import parse_dates, parse_days, parse_pdf  # noqa: E402
 from scrape import describe  # noqa: E402
 
 
@@ -29,14 +29,14 @@ class ParsePdf(unittest.TestCase):
         return next((s for s in table["services"][service]["stops"] if s[0] == idx), None)
 
     def test_finds_both_directions(self):
-        self.assertEqual(len(self.tables), 2)
-        down, up = self.tables
+        self.assertEqual(len(self.tables), 3)
+        down, up, _ = self.tables
         self.assertEqual(down["direction"]["from"], "Melbourne")
         self.assertEqual(down["direction"]["to"], "Wendouree")
         self.assertEqual(up["direction"]["to"], "Melbourne")
 
     def test_days(self):
-        down, up = self.tables
+        down, up, _ = self.tables
         self.assertEqual(down["dayLabel"], "Monday to Friday")
         self.assertEqual(down["days"]["weekdays"], [0, 1, 2, 3, 4])
         self.assertEqual(up["days"]["weekdays"], [5])
@@ -76,7 +76,53 @@ class ParsePdf(unittest.TestCase):
         self.assertEqual(self.stop(up, 1, "Southern Cross")[1], 24 * 60 + 3)
 
 
+    def test_side_by_side_day_blocks(self):
+        t = self.tables[2]
+        days = [s["days"]["weekdays"] for s in t["services"]]
+        self.assertEqual(days[0], [0, 1, 2, 3, 4])
+        self.assertEqual(days[1], [0, 1, 2, 3, 4])
+        self.assertEqual(days[2], [4], "the Fri code narrows its column")
+        self.assertEqual(days[3:], [[5], [5], [5]])
+        self.assertEqual(t["services"][3]["dayLabel"], "Saturday")
+
+
+class Temporary(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "temp.pdf"
+            build_temporary(path)
+            cls.tables = parse_pdf(path.read_bytes(), 2026, 11)
+
+    def test_date_range_heading(self):
+        t = self.tables[0]
+        self.assertEqual(t["days"]["dates"], ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"])
+        self.assertEqual(t["direction"]["to"], "Wendouree")
+
+    def test_trains_and_coaches(self):
+        t = self.tables[0]
+        self.assertEqual([s["mode"] for s in t["services"]], ["TRAIN", "COACH", "TRAIN", "COACH"])
+        coach = t["services"][1]
+        self.assertEqual([t["stations"][s[0]] for s in coach["stops"]], ["Ballarat", "Wendouree"])
+
+
 class Helpers(unittest.TestCase):
+    def test_dates(self):
+        self.assertEqual(parse_dates("Monday 14 to Wednesday 16 December", 2026),
+                         ["2026-12-14", "2026-12-15", "2026-12-16"])
+        self.assertEqual(parse_dates("Thu 10 & Fri 11 Dec", 2026), ["2026-12-10", "2026-12-11"])
+        self.assertEqual(parse_dates("Monday 28 December to Sunday 3 January", 2026, 12),
+                         ["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31",
+                          "2027-01-01", "2027-01-02", "2027-01-03"])
+        self.assertEqual(parse_dates("Monday to Friday", 2026), [])
+
+    def test_abbreviations(self):
+        self.assertEqual(parse_days("Mon, Thu")["weekdays"], [0, 3])
+        self.assertEqual(parse_days("Tu, W, F")["weekdays"], [1, 2, 4])
+        self.assertEqual(parse_days("M-F")["weekdays"], [0, 1, 2, 3, 4])
+        self.assertEqual(parse_days("Mon–Thu")["weekdays"], [0, 1, 2, 3])
+        self.assertEqual(parse_days("Tue-Sat")["weekdays"], [1, 2, 3, 4, 5])
+
     def test_parse_days(self):
         self.assertEqual(parse_days("Saturday and Sunday")["weekdays"], [5, 6])
         self.assertEqual(parse_days("Friday to Monday")["weekdays"], [0, 4, 5, 6])
