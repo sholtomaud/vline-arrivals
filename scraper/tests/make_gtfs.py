@@ -84,7 +84,8 @@ COACH = {
     "stops.txt": [
         ["stop_id", "stop_name", "parent_station", "platform_code"],
         ["c1", "Ballarat Railway Station/Lydiard St North (Ballarat Central)", "", ""],
-        ["c2", "Ballarat/Doveton St (Ballarat Central)", "", ""],
+        ["c2", "Ballarat Railway Station/Bay 2 (Ballarat Central)", "", ""],
+        ["c4", "Doveton St/Mair St (Ballarat Central)", "", ""],
         ["c3", "Apollo Bay/Great Ocean Rd (Apollo Bay)", "", ""],
     ],
     "routes.txt": [

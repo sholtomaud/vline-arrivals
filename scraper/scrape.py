@@ -205,7 +205,8 @@ def scrape_gtfs(args, out: Path, old_index: dict) -> tuple[list[dict], dict | No
         })
     meta = {"url": url, "lastModified": stamp, "sha256": sha, "builtOn": today.isoformat(),
             "parserVersion": PARSER_VERSION, "routes": len(entries),
-            "licence": "Department of Transport and Planning, CC BY 4.0"}
+            "licence": "Department of Transport and Planning, CC BY 4.0",
+            "oddNames": dict(sorted(gtfs.ODD_NAMES.items()))}
     print(f"~ GTFS: {len(entries)} routes, {sum(len(e['stations']) for e in entries)} route-stops")
     return entries, meta
 

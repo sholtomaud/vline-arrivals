@@ -52,6 +52,8 @@ def main() -> int:
     if meta:
         print(f"GTFS: {meta['routes']} routes from {meta['url']} "
               f"(modified {meta.get('lastModified')}, built {meta['builtOn']})")
+        for clean, raw in (meta.get("oddNames") or {}).items():
+            print(f"  odd GTFS stop name: {clean!r} from {raw!r}")
     else:
         print("GTFS: none (PDF timetables only)")
     print(f"{len(entries)} timetables; {len(names)} station names offered, {total_bad} invalid, "

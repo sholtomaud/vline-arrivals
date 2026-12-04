@@ -36,6 +36,11 @@ class Names(unittest.TestCase):
         self.assertEqual(gtfs.clean_stop_name("Ballarat Base Hospital"), "Ballarat Base Hospital")
         self.assertEqual(gtfs.clean_stop_name("85 Franklin St (Adelaide)"), "Adelaide")
         self.assertEqual(gtfs.clean_stop_name("63-65 Hade Ave (Inverloch)"), "Inverloch")
+        self.assertEqual(gtfs.clean_stop_name("High St/Hume Hwy (Wodonga)"), "Wodonga")
+        self.assertEqual(gtfs.clean_stop_name("General Store/Main St (Nathalia)"), "Nathalia")
+        self.assertEqual(gtfs.clean_stop_name("Doveton St/Mair St (Ballarat Central)"), "Ballarat Central")
+        self.assertEqual(gtfs.clean_stop_name("Brambuk the National Park and Cultural Centre (Halls Gap)"),
+                         "Halls Gap")
 
 
 class Build(unittest.TestCase):

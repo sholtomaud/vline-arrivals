@@ -71,3 +71,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Journey search across routes with any number of changes (connection scan); address-named coach stops take their town name. New test file changes.test.ts; tests added to this PR's own new files (gtfs-sources.test.ts, test_gtfs.py). No test that exists on main changed.
 - **Previous Attestation:** `9a93fdc04003ed4f21447907d07d5571e02c972163c29e7af26f26fe1b9bcab1`
 - **Attestation SHA-256:** `d2f809af61b70359601e8d30dba16ba95f33a1d2b115682a34562f6d90c0e2f8`
+
+## 2026-12-04T08:22:52Z — `2e13243` (PASS)
+
+- **Commit:** `2e13243`
+- **Timestamp:** `2026-12-04T08:22:52Z`
+- **Proof Lock Root SHA-256:** `66a3c24140025c20a7ec9d14350023bbf8e781ccb2666fa0338dd0817067b273`
+- **Verdict:** `PASS`
+- **Summary:** Coach stops named by their town (GTFS 'Street/Cross Street (Town)'); more name cases in this PR's new test_gtfs.py and fixture make_gtfs.py. No test that exists on main changed.
+- **Previous Attestation:** `d2f809af61b70359601e8d30dba16ba95f33a1d2b115682a34562f6d90c0e2f8`
+- **Attestation SHA-256:** `395c5a38e591901f322427d4b788671f878d56843c7c6b10a9d3b691617590dd`

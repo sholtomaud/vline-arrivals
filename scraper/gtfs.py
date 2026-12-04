@@ -23,22 +23,32 @@ import zipfile
 from datetime import date, timedelta
 
 FOLDERS = {"1": "TRAIN", "5": "COACH"}
+# Cleaned names that still look odd, with the stop name they came from (for the scraper check).
+ODD_NAMES: dict[str, str] = {}
 WEEKDAY_COLUMNS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 
 def clean_stop_name(name: str) -> str:
-    """'Ballarat Railway Station/Lydiard St North (Ballarat Central)' -> 'Ballarat'.
+    """The place a stop is in, as people name it.
 
-    A stop named by street address ('85 Franklin St (Adelaide)') takes its
-    place name from the brackets instead.
+    Stations keep their station name: 'Southern Cross Railway Station
+    (Melbourne City)' -> 'Southern Cross'; a coach bay at a station,
+    'Ballarat Railway Station/Lydiard St North (Ballarat Central)' ->
+    'Ballarat'. Other coach stops are named 'Street/Cross Street (Town)', so
+    they take the town: 'High St/Hume Hwy (Wodonga)' -> 'Wodonga'.
     """
-    suburb = re.search(r"\(([^)]*)\)\s*$", name)
-    if suburb and re.match(r"^\s*\d", name):
-        return suburb[1].strip()
-    n = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()   # trailing "(Suburb)"
-    n = re.split(r"\s*/\s*", n)[0]                       # coach stops: "Town/Street"
-    n = re.sub(r"\s+(railway|train|coach)\s+(station|stop|terminal)$", "", n, flags=re.I)
-    n = re.sub(r"\s+station$", "", n, flags=re.I)
+    bracket = re.search(r"\(([^)]*)\)\s*$", name)
+    town = bracket[1].strip() if bracket else None
+    base = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    parts = [p.strip() for p in re.split(r"\s*/\s*", base) if p.strip()]
+    station = next((p for p in parts if re.search(r"\b(railway|train)?\s*station\b", p, re.I)), None)
+    if station:
+        n = re.sub(r"\s+(railway|train|coach)\s+(station|stop|terminal)$", "", station, flags=re.I)
+        n = re.sub(r"\s+station$", "", n, flags=re.I)
+    elif town:
+        n = town
+    else:
+        n = parts[0] if parts else name
     n = re.sub(r"\s+", " ", n).strip(" -")
     return n or name.strip()
 
@@ -123,7 +133,11 @@ def build_routes(feed: Feed, mode: str, start: date, end: date) -> list[dict]:
     def stop_name(stop_id: str) -> str:
         s = stops.get(stop_id, {})
         parent = stops.get(s.get("parent_station") or "")
-        return clean_stop_name((parent or s).get("stop_name", stop_id))
+        raw = (parent or s).get("stop_name", stop_id)
+        clean = clean_stop_name(raw)
+        if re.search(r"\d", clean) or len(clean) > 40:
+            ODD_NAMES[clean] = raw
+        return clean
 
     def is_replacement(stop_id: str) -> bool:
         return (stops.get(stop_id, {}).get("platform_code") or "").strip().upper() == "R-BUS"
