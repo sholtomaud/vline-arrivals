@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:32:00Z",
+  "generated_at": "2026-12-04T07:40:10Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "readiness": {
     "score": 100,
     "autonomy": "autonomous-ready",
-    "passed": 23,
+    "passed": 24,
     "improve": 0,
     "missing": 0,
-    "waiting": 3,
+    "waiting": 2,
     "total": 26,
     "blockers": [],
     "groups": [
@@ -34,7 +34,7 @@
       {
         "group": "Agent operating model",
         "score": 100,
-        "passed": 2,
+        "passed": 3,
         "total": 3
       },
       {
@@ -130,7 +130,7 @@
       "impact": "high",
       "blocks_autonomy": true,
       "status": "pass",
-      "evidence": "Found 10 automated test file(s) across 108 repository files.",
+      "evidence": "Found 12 automated test file(s) across 111 repository files.",
       "why": "Autonomous edits without automated tests cannot be verified deterministically.",
       "recommendation": "",
       "verify_command": "npm test",
@@ -359,8 +359,8 @@
       "kind": "habit",
       "impact": "low",
       "blocks_autonomy": false,
-      "status": "waiting",
-      "evidence": "Waiting for PR/commit attribution history (requires GitHub API mode).",
+      "status": "pass",
+      "evidence": "Detected 1 agent-attributed PR(s) or issue resolution(s).",
       "why": "Measures whether AI agents actually reduce backlog and maintain quality over time.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.pulls --repo .",

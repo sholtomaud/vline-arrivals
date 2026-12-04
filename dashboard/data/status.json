@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:32:00Z",
+  "generated_at": "2026-12-04T07:40:10Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47289622530",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47291051868",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 100,
@@ -22,8 +22,8 @@
       "Python",
       "TypeScript"
     ],
-    "file_count": 108,
-    "test_file_count": 10,
+    "file_count": 111,
+    "test_file_count": 12,
     "zero_runtime_deps": true
   },
   "issues": {
@@ -39,12 +39,12 @@
   },
   "pulls": {
     "open": 4,
-    "merged": 0,
+    "merged": 1,
     "open_agent_prs": 0,
     "merged_agent_prs": 0,
-    "merged_assisted_prs": 0,
+    "merged_assisted_prs": 1,
     "merged_human_prs": 0,
-    "median_hours_to_merge": null
+    "median_hours_to_merge": 0
   },
   "attribution": {
     "basis": "measured",
@@ -55,29 +55,29 @@
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
     "issues_sampled": 0,
-    "pulls_sampled": 4,
-    "commits_sampled": 4,
+    "pulls_sampled": 5,
+    "commits_sampled": 6,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 15,
-    "passing_runs": 15,
+    "total_runs": 17,
+    "passing_runs": 17,
     "pass_rate": 1,
     "failing_workflows": []
   },
   "delivery": {
     "releases_30d": 0,
     "deployment_frequency_band": "insufficient",
-    "median_lead_time_hours": null,
-    "lead_time_band": "insufficient"
+    "median_lead_time_hours": 0,
+    "lead_time_band": "elite"
   },
   "readiness": {
     "score": 100,
     "autonomy": "autonomous-ready",
-    "passed": 23,
+    "passed": 24,
     "improve": 0,
     "missing": 0,
-    "waiting": 3,
+    "waiting": 2,
     "total": 26,
     "blockers": [],
     "groups": [
@@ -102,7 +102,7 @@
       {
         "group": "Agent operating model",
         "score": 100,
-        "passed": 2,
+        "passed": 3,
         "total": 3
       },
       {
@@ -121,11 +121,11 @@
   },
   "proof": {
     "ok": true,
-    "root_sha256": "c50267bc50bf97a6de6422b5bf50506091583fb9673030659fc505a5965ef635",
-    "locked_files": 22,
+    "root_sha256": "0edc9a0b9033cfdc09f20349a1219626bd399d2c0d9a19abc81b98b445bb1746",
+    "locked_files": 24,
     "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 4
+    "changelog_entries": 5
   },
   "endpoints": {
     "status": "data/status.json",
