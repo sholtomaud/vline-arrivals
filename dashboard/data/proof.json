@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-04T20:58:46Z",
-  "ok": false,
+  "checked_at": "2026-12-05T07:05:19Z",
+  "ok": true,
   "source": "local:proof-lock.json",
-  "root_sha256": "965e6952e1bdd59fb6cb967f2198fc33eb8700afae60891ecd39b3478537b4ba",
-  "locked_files": 31,
+  "root_sha256": "99fe231300897b2ca36e4084dc99f60ee6edc4b59ed46fb593322d387a382a30",
+  "locked_files": 33,
   "harness_files": 12,
-  "test_files": 19,
+  "test_files": 21,
   "metric_floors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -15,17 +15,11 @@
   },
   "added_test_files": [],
   "authorized_changes": [],
-  "violations": [
-    {
-      "code": "modified-harness-file",
-      "path": "scraper/requirements-dev.txt",
-      "message": "Locked harness file \"scraper/requirements-dev.txt\" was modified (expected 26cac03b11c2, got 6a22d41acfe1). Requires \"allow-harness-change\" PR label."
-    }
-  ],
+  "violations": [],
   "changelog": {
     "valid": true,
-    "count": 14,
-    "head_attestation": "a2268a6f2bfd963affa0c3757fe09d885448095faa2e9fdc6321ea546174c3be",
+    "count": 15,
+    "head_attestation": "d9f585ae6c009812460b3dfe2d8b84d034e22b7965fa7b4d44f915cbe882a9af",
     "errors": []
   }
 }

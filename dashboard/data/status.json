@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T20:58:46Z",
+  "generated_at": "2026-12-05T07:05:19Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47423982846",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47492232048",
   "summary": {
-    "autonomy": "supervised",
-    "readiness_score": 97,
-    "proof_seal_ok": false,
-    "blockers_count": 1,
+    "autonomy": "autonomous-ready",
+    "readiness_score": 100,
+    "proof_seal_ok": true,
+    "blockers_count": 0,
     "gate_proceed": false,
-    "gate_reason": "proof-seal-broken"
+    "gate_reason": "no-eligible-issues"
   },
   "repo": {
     "default_branch": "main",
@@ -22,27 +22,27 @@
       "Python",
       "TypeScript"
     ],
-    "file_count": 124,
-    "test_file_count": 19,
+    "file_count": 139,
+    "test_file_count": 21,
     "zero_runtime_deps": true
   },
   "issues": {
-    "open": 0,
-    "closed": 3,
-    "closed_by_agent": 2,
+    "open": 1,
+    "closed": 4,
+    "closed_by_agent": 3,
     "closed_by_human": 0,
     "closed_agent_assisted": 1,
-    "opened_by_agent": 3,
-    "fix_referenced": 3,
-    "doom_loop_ratio_7d": 1,
+    "opened_by_agent": 5,
+    "fix_referenced": 4,
+    "doom_loop_ratio_7d": 1.25,
     "agent_resolution_share": 1
   },
   "pulls": {
-    "open": 0,
-    "merged": 7,
-    "open_agent_prs": 0,
+    "open": 1,
+    "merged": 8,
+    "open_agent_prs": 1,
     "merged_agent_prs": 0,
-    "merged_assisted_prs": 3,
+    "merged_assisted_prs": 4,
     "merged_human_prs": 4,
     "median_hours_to_merge": 0.7
   },
@@ -54,15 +54,15 @@
       "pull requests: author login, body trailers, squash merge commit",
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
-    "issues_sampled": 3,
-    "pulls_sampled": 7,
-    "commits_sampled": 28,
+    "issues_sampled": 5,
+    "pulls_sampled": 9,
+    "commits_sampled": 30,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 40,
-    "passing_runs": 39,
-    "pass_rate": 0.975,
+    "total_runs": 36,
+    "passing_runs": 35,
+    "pass_rate": 0.972,
     "failing_workflows": []
   },
   "delivery": {
@@ -72,21 +72,19 @@
     "lead_time_band": "elite"
   },
   "readiness": {
-    "score": 97,
-    "autonomy": "supervised",
-    "passed": 23,
-    "improve": 1,
+    "score": 100,
+    "autonomy": "autonomous-ready",
+    "passed": 24,
+    "improve": 0,
     "missing": 0,
     "waiting": 2,
     "total": 26,
-    "blockers": [
-      "proof-lock"
-    ],
+    "blockers": [],
     "groups": [
       {
         "group": "Proof integrity",
-        "score": 89,
-        "passed": 4,
+        "score": 100,
+        "passed": 5,
         "total": 5
       },
       {
@@ -122,12 +120,12 @@
     ]
   },
   "proof": {
-    "ok": false,
-    "root_sha256": "965e6952e1bdd59fb6cb967f2198fc33eb8700afae60891ecd39b3478537b4ba",
-    "locked_files": 31,
-    "violations_count": 1,
+    "ok": true,
+    "root_sha256": "99fe231300897b2ca36e4084dc99f60ee6edc4b59ed46fb593322d387a382a30",
+    "locked_files": 33,
+    "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 14
+    "changelog_entries": 15
   },
   "endpoints": {
     "status": "data/status.json",

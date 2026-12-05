@@ -1,24 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T20:58:46Z",
+  "generated_at": "2026-12-05T07:05:19Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "readiness": {
-    "score": 97,
-    "autonomy": "supervised",
-    "passed": 23,
-    "improve": 1,
+    "score": 100,
+    "autonomy": "autonomous-ready",
+    "passed": 24,
+    "improve": 0,
     "missing": 0,
     "waiting": 2,
     "total": 26,
-    "blockers": [
-      "proof-lock"
-    ],
+    "blockers": [],
     "groups": [
       {
         "group": "Proof integrity",
-        "score": 89,
-        "passed": 4,
+        "score": 100,
+        "passed": 5,
         "total": 5
       },
       {
@@ -61,18 +59,12 @@
       "kind": "setup",
       "impact": "high",
       "blocks_autonomy": true,
-      "status": "improve",
-      "evidence": "proof-lock.json exists, but integrity verification failed.",
+      "status": "pass",
+      "evidence": "proof-lock.json is present and cryptographically intact.",
       "why": "Prevents autonomous agents from silently editing or deleting existing tests or weakening verification scripts to force green CI.",
-      "recommendation": "Inspect tamper violations and restore modified tests/harness, or intentionally re-seal with maintainer approval.",
+      "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts proof check --json --repo .",
-      "fixes": [
-        {
-          "path": "",
-          "language": "shell",
-          "content": "node ../agentic-uplift/src/cli.ts proof lock --repo ."
-        }
-      ]
+      "fixes": []
     },
     {
       "id": "pr-tamper-gate",
@@ -138,7 +130,7 @@
       "impact": "high",
       "blocks_autonomy": true,
       "status": "pass",
-      "evidence": "Found 19 automated test file(s) across 124 repository files.",
+      "evidence": "Found 21 automated test file(s) across 139 repository files.",
       "why": "Autonomous edits without automated tests cannot be verified deterministically.",
       "recommendation": "",
       "verify_command": "npm test",
@@ -186,7 +178,7 @@
       "impact": "high",
       "blocks_autonomy": false,
       "status": "pass",
-      "evidence": "Pass rate 98%; failing now: none.",
+      "evidence": "Pass rate 97%; failing now: none.",
       "why": "Agents operating on a red default branch compound failures instead of converging.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.ci --repo .",
@@ -368,7 +360,7 @@
       "impact": "low",
       "blocks_autonomy": false,
       "status": "pass",
-      "evidence": "Detected 6 agent-attributed PR(s) or issue resolution(s).",
+      "evidence": "Detected 8 agent-attributed PR(s) or issue resolution(s).",
       "why": "Measures whether AI agents actually reduce backlog and maintain quality over time.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.pulls --repo .",
@@ -476,15 +468,6 @@
       "check_id": "git-hooks",
       "why": "Blocks LLMs and developers locally from committing or pushing failing or tampered code before CI even runs.",
       "command": "git config core.hooksPath .githooks"
-    },
-    {
-      "id": "proof-seal",
-      "title": "Generate cryptographic proof-lock.json and attest genesis changelog entry",
-      "category": "proof-seal",
-      "status": "required",
-      "check_id": "proof-lock",
-      "why": "Seals Zone A (verification harness & hooks), Zone B (tests), and Zone C (monotonic test floors).",
-      "command": "node ../agentic-uplift/src/cli.ts proof lock --repo . && node ../agentic-uplift/src/cli.ts proof attest --summary \"Initial verified seal\" --repo ."
     },
     {
       "id": "resolver-secret",
