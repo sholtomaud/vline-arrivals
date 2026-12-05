@@ -31,6 +31,10 @@ There is no server. Everything runs in two places:
 - `src/services/share-service.ts` — "Share my ETA": the trip as a link
   (`?trip=1&from=&to=&d=&b=&s=&e=&n=`), read back on the recipient's phone,
   and the message text. No server: keep it that way unless asked.
+- `src/services/favourites.ts` — up to three saved trips, one of which may
+  be the trip the app opens on.
+- `src/services/track.ts` — the trip as a line: stations evenly spaced, the
+  train and coach parts, and where the train is (`trackModel`).
 - `src/services/commute.ts` — learning the commute from trip history (on
   the phone): usual direction by time of day, usual service, and works on
   the days ahead (`worksAhead`, `groupWarnings`).

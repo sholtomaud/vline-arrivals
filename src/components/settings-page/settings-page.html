@@ -4,6 +4,22 @@
   <p class="lede">Saved on this phone only. Nothing here is sent anywhere.</p>
 
   <form data-form class="form" novalidate>
+    <section aria-labelledby="fav-heading">
+      <h2 id="fav-heading">Favourite trips</h2>
+      <p class="help" data-fav-help>
+        Tap <strong>Favourite</strong> under From and To to keep up to three
+        trips one tap away.
+      </p>
+      <fieldset class="choice" data-fav-choice>
+        <legend>Open the app on</legend>
+        <label class="check">
+          <input type="radio" name="opening" value="usual" />
+          <span>Your usual trip for the time of day</span>
+        </label>
+        <div data-fav-rows></div>
+      </fieldset>
+    </section>
+
     <section aria-labelledby="text-heading">
       <h2 id="text-heading">Who to text when you leave</h2>
       <p class="help">
@@ -44,7 +60,10 @@
         </label>
         <label class="check">
           <input type="radio" name="message" value="pickup" />
-          <span>A pick-up time: "Hi Mum, please pick me up at Wendouree station at 19:22"</span>
+          <span
+            >A pick-up time: "Hi Mum, please pick me up at Wendouree station at
+            19:22"</span
+          >
         </label>
       </fieldset>
       <p class="example" data-example></p>
@@ -60,8 +79,9 @@
     <section aria-labelledby="train-heading">
       <h2 id="train-heading">On the train</h2>
       <p class="help">
-        Tap <strong>Follow by GPS</strong> during a trip to see the real delay from where you are. Keep the app open:
-        phones don't let web apps use location in the background.
+        Tap <strong>Follow by GPS</strong> during a trip to see the real delay
+        from where you are. Keep the app open: phones don't let web apps use
+        location in the background.
       </p>
       <label class="check">
         <input type="checkbox" name="alarm" />
