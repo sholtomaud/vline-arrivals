@@ -1,4 +1,4 @@
-import{r as e,t}from"./index-Dw0_MmOT.js";import{f as n,n as r,o as i,r as a,t as o}from"./text-message-B2-6K9QR.js";var s=`<main class="settings" id="main">
+import{r as e,t}from"./index-Co0gnkFI.js";import{f as n,n as r,o as i,r as a,t as o}from"./text-message-C8GdTyxR.js";var s=`<main class="settings" id="main">
   <a href="/" class="back" data-back></a>
   <h1>Settings</h1>
   <p class="lede">Saved on this phone only. Nothing here is sent anywhere.</p>
@@ -44,6 +44,26 @@ import{r as e,t}from"./index-Dw0_MmOT.js";import{f as n,n as r,o as i,r as a,t a
       <label class="field">
         <span>Your first name, used with the live link</span>
         <input name="firstName" autocomplete="given-name" maxlength="30" />
+      </label>
+    </section>
+    <section aria-labelledby="train-heading">
+      <h2 id="train-heading">On the train</h2>
+      <p class="help">
+        Tap <strong>Follow by GPS</strong> during a trip to see the real delay from where you are. Keep the app open:
+        phones don't let web apps use location in the background.
+      </p>
+      <label class="check">
+        <input type="checkbox" name="alarm" />
+        <span>Alarm before my stop (vibrate, sound and a notification)</span>
+      </label>
+      <label class="field field--narrow">
+        <span>How long before</span>
+        <select name="alarmMinutes">
+          <option value="2">2 minutes</option>
+          <option value="3">3 minutes</option>
+          <option value="5">5 minutes</option>
+          <option value="8">8 minutes</option>
+        </select>
       </label>
     </section>
   </form>
@@ -172,5 +192,18 @@ import{r as e,t}from"./index-Dw0_MmOT.js";import{f as n,n as r,o as i,r as a,t a
   min-width: 0;
   box-sizing: border-box;
 }
-`,l=class extends e{static tagName=`settings-page`;constructor(){super(s,c)}init(){let e=this.querySelector(`[data-back]`);e.innerHTML=t.back,e.append(`Back`);let n=this.querySelector(`[data-form]`),r=i();n.contactName.value=r.contactName??``,n.contactTel.value=r.contactTel??``,n.firstName.value=r.name??``,n.includeLink.checked=!!r.includeLink,this.querySelector(`[data-pick-contact]`).hidden=!a(),this.#t(),n.addEventListener(`change`,()=>this.#e()),n.addEventListener(`input`,()=>this.#t()),this.delegate(`click`,`[data-pick-contact]`,async()=>{try{let e=await o();if(!e)return;n.contactName.value=e.name,n.contactTel.value=e.tel,this.#e()}catch{}})}#e(){let e=this.querySelector(`[data-form]`),t=e.contactTel.value.trim().slice(0,20),a=!t||r(t)!==null;e.contactTel.setAttribute(`aria-invalid`,String(!a)),this.querySelector(`[data-tel-error]`).hidden=a;let o=e.firstName.value.trim().slice(0,30),s=e.contactName.value.trim().slice(0,30),c=i(),l={from:c.from,home:c.home,...o?{name:o}:{},...s?{contactName:s}:{},...t&&a?{contactTel:t}:{},...e.includeLink.checked?{includeLink:!0}:{}};n(l),this.querySelector(`[data-saved]`).textContent=`Saved.`,this.#t()}#t(){let e=this.querySelector(`[data-form]`),t=i().home;this.querySelector(`[data-example]`).textContent=`Leaving now 🚆 ETA ${t} 19:22`+(e.includeLink.checked?`
+
+:host .field select {
+  font: 500 1.05rem/1.3 var(--font-ui);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.7rem;
+  min-height: 3rem;
+}
+:host .field--narrow {
+  max-width: 14rem;
+}
+`,l=class extends e{static tagName=`settings-page`;constructor(){super(s,c)}init(){let e=this.querySelector(`[data-back]`);e.innerHTML=t.back,e.append(`Back`);let n=this.querySelector(`[data-form]`),r=i();n.contactName.value=r.contactName??``,n.contactTel.value=r.contactTel??``,n.firstName.value=r.name??``,n.includeLink.checked=!!r.includeLink,n.alarm.checked=r.alarm!==!1,n.alarmMinutes.value=String(r.alarmMinutes??3),this.querySelector(`[data-pick-contact]`).hidden=!a(),this.#t(),n.addEventListener(`change`,()=>this.#e()),n.addEventListener(`input`,()=>this.#t()),this.delegate(`click`,`[data-pick-contact]`,async()=>{try{let e=await o();if(!e)return;n.contactName.value=e.name,n.contactTel.value=e.tel,this.#e()}catch{}})}#e(){let e=this.querySelector(`[data-form]`),t=e.contactTel.value.trim().slice(0,20),a=!t||r(t)!==null;e.contactTel.setAttribute(`aria-invalid`,String(!a)),this.querySelector(`[data-tel-error]`).hidden=a;let o=e.firstName.value.trim().slice(0,30),s=e.contactName.value.trim().slice(0,30),c=i(),l={from:c.from,home:c.home,...o?{name:o}:{},...s?{contactName:s}:{},...t&&a?{contactTel:t}:{},...e.includeLink.checked?{includeLink:!0}:{},...e.alarm.checked?{}:{alarm:!1},...e.alarmMinutes.value===`3`?{}:{alarmMinutes:Number(e.alarmMinutes.value)}};n(l),this.querySelector(`[data-saved]`).textContent=`Saved.`,this.#t()}#t(){let e=this.querySelector(`[data-form]`),t=i().home;this.querySelector(`[data-example]`).textContent=`Leaving now 🚆 ETA ${t} 19:22`+(e.includeLink.checked?`
 https://…/vline-arrivals/?trip=1…`:``)}};customElements.get(l.tagName)||customElements.define(l.tagName,l);export{l as SettingsPage};

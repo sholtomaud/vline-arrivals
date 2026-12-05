@@ -5,7 +5,7 @@
   "lastModified": "2026-12-04T13:01:59.460196",
   "sha256": "20471d23f8221a53d9b0446f0c75c220899bb50609832cae1b24f73ead0836ff",
   "builtOn": "2026-12-05",
-  "parserVersion": 3,
+  "parserVersion": 4,
   "routes": 66,
   "licence": "Department of Transport and Planning, CC BY 4.0",
   "oddNames": {
@@ -13,7 +13,7 @@
    "Tourist Information Centre, Caltex Service": "Tourist Information Centre/249 Sheridan St"
   }
  },
- "hash": "aa57bfd4ea39b587b017846dfd7c0ff503457fe65e626e7566028d143707f0e5",
+ "hash": "5f5a9d500dfa34bcb4a30436b8c95260ba6f2c9909495eacdd17e88510161342",
  "timetables": [
   {
    "id": "gtfs-5-aus-vic-vic-05-V02",
@@ -23,7 +23,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "7193fd482344a6c5b604012bb40bdc75593a164531544f4b5954a4b2b1e6c4d4",
+   "sha256": "9c06b0e7a0cbb84ec77aa9064124675e85e1bc4a36a1afa495e6974bdc1ef758",
    "stations": [
     "Ararat",
     "Ballarat",
@@ -65,7 +65,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "cedffdc7ce6e7943546e2341e2afffc70f02221113833cc0a9faf22cbd1a8cb5",
+   "sha256": "b7838008946234a24d2fdabb510d7485043faf809070488341c69ebd6c574eef",
    "stations": [
     "BP Roadhouse, BP Service",
     "BP Service, Station Rd",
@@ -106,7 +106,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "2e03c8dc01fe23dbf45066ddb09bbe0c834c56deb936b76d14d3016031a6998e",
+   "sha256": "344a7cde01ffa9bc9ddc4fa33b628ae91dd48e2ebb5851d0f39b2e567abe4169",
    "stations": [
     "BP Service, Rochester",
     "Benalla",
@@ -133,7 +133,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "d32cd732d14777e372f9eb71475856d5e7a49a54b010409f333b8c959bb030e4",
+   "sha256": "a92b59a63f9122b63bfe1f51f6f07f05a91f6d70ca4d59f8436edaad90d99894",
    "stations": [
     "Albury",
     "Avenel",
@@ -161,7 +161,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "5027708019fb53cc860514e821cc976e17fc45284ce49b5b278fb45baff2732e",
+   "sha256": "cf6bab6f9b3049e43e2175005d0f40bf2fba27e301498af05bc79f19adb21e67",
    "stations": [
     "Albury",
     "Benalla",
@@ -187,7 +187,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "e99d784f2bffd7b8fe29d7b883e1e143d10d67aec4569c2abe6ed0c064bea21e",
+   "sha256": "23ce1f72944eaa3fc3b3eec6d0df32086189ad91e024a2a9b2b48619f1eaaf06",
    "stations": [
     "Bayley St",
     "General Store, Seymour N",
@@ -208,7 +208,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "8a79757f83c2b961e55e0c3c4e17be311b7454e91243a1a42900cf52fa37f4c3",
+   "sha256": "df5118f467557d70357891fbf017af074d0a88cec566c49a294a04f6f92cb969",
    "stations": [
     "Ararat",
     "Ardeer",
@@ -239,7 +239,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "bca159372d93e89b18a163e98181783ae83837d4f04399a803bf43afdeb41b45",
+   "sha256": "de2a800cedd19b646bc75e466f9f9357779aed8d053fa5ce38ec9e473b393bed",
    "stations": [
     "Ararat",
     "Ardeer",
@@ -272,7 +272,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "b888f88ea9eeb8170e283cf13dd197ff71e11d609d216c49a0dec2dfbdf70f9e",
+   "sha256": "611f74cc34f65a85de5d5409ca879b1d1b06470b82af737eeb6ea31ed3db709a",
    "stations": [
     "Bairnsdale",
     "Bunyip",
@@ -312,7 +312,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "8a9a3317bc76bf7fed6edd551c9b094b97238eedc48b8632869b22285dc8f778",
+   "sha256": "0683037de0ef429fa7f6d43eacb38b6d308bed2a5fbd95d0ea8e34c18e737468",
    "stations": [
     "Bairnsdale",
     "Garfield",
@@ -342,7 +342,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "8171551ea7a2cd8ddbb17d1137005b5cfd80be9619eb1c941ead053e5ab798a2",
+   "sha256": "33f9ccfa03d1cf6bea521920c0dcdd988de783ba19af8a0ba64daec58fecc13e",
    "stations": [
     "BP Roadhouse, Beaufort",
     "Ballarat",
@@ -373,7 +373,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "e7d2c1b6aea76105fae3828aea9faf9fb93e80caec5c9222d221f1a921a939cb",
+   "sha256": "593f42a927624765ed6925143a93ec0491f8cb38aee06b9ac0901df35a8d56de",
    "stations": [
     "Ardeer",
     "Bacchus Marsh",
@@ -402,7 +402,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "892133cc1b106295686230ddac0c4c08e548cc7494f655ed89efb729635ed0df",
+   "sha256": "cd5d2a9a4d4eb4ad93b6a8cccade168c11a7fe9cdab1bf05796a5a9f975dbc38",
    "stations": [
     "Ardeer",
     "Bacchus Marsh",
@@ -433,7 +433,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "6b9871716c4998ca1e82f7f80b74a6bff8239f783bf648488c88cd0123c611f9",
+   "sha256": "5cfabe52f16e0711702151eb2a849be3e99a4233a5a8921b4f9c9b5c2c2826b4",
    "stations": [
     "Axedale Rd",
     "Bendigo-Murchison Rd",
@@ -468,7 +468,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "0fb21971a06a7c261f7e24b602a0218dda1967c1a6970eaac0972c3a08790e77",
+   "sha256": "331b9b41046df22839439acf1f9a814988b9af7433ad87c0a46f4e24d58a213d",
    "stations": [
     "Barmah Hotel",
     "Birdwood Ave",
@@ -511,7 +511,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "5b403be9e3b98ebd518cc2d5045c322a1265a9ad89069cb9d105596f4a159944",
+   "sha256": "5171bfacc0d03124511b5cfa7452170d9707abe0a50581d2b6ea0d25358691f7",
    "stations": [
     "ANZ Bank",
     "Apex Park",
@@ -559,7 +559,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "21f947bbf5481a9359d94a9e450c6cf8bda72745d8be79a0c7928e3cd619f477",
+   "sha256": "d80ae68e1897bdbd33afe0ea72e6c95fa47cd67533e40f55d1107d6d507963b7",
    "stations": [
     "Bendigo",
     "Castlemaine",
@@ -591,7 +591,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "403590c812eb0e00b9b78e209988aef3a33b32a4b5002c1559bb984fba7a3ee5",
+   "sha256": "6219a41bbec5877a9f226c970c7687bdd2eeadaeea6df4eca085132c87535205",
    "stations": [
     "Bendigo",
     "Castlemaine",
@@ -621,7 +621,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "2c25ae3673c1d546e32d77fc4a2ffcd339e713d2198c27dd9450d7bf3785686c",
+   "sha256": "13b153c4e6b750bb57fae914540d42f49c0cecadc37b2beb51d421ab3982f794",
    "stations": [
     "Albury",
     "BP Service, Albury",
@@ -649,7 +649,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "c75bb68fba688ffc6c2d0315e4f56c0fd8c973712e4f91f5e7e0d0941b0f90d5",
+   "sha256": "1cbbb83095c38fbfb7d22981a4414b8af8764fb6f0444914b042de02a631f0ff",
    "stations": [
     "Bailey St, Bairnsdale",
     "Bairnsdale",
@@ -695,7 +695,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "9807740683a6f6f713382799bdf74e121e895b5face1ddd345fb6642352ed0cb",
+   "sha256": "f1a609a03d26bd78dbb5d7a3a0c785eddd555a8808b7fdccbc2ca6be23cb77cf",
    "stations": [
     "Blanche St",
     "High St, Springhurst",
@@ -718,7 +718,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "09d856fd5b652a0605879a7e43858c30f6bc12dd054ab8fbc2de64175ac1fb0f",
+   "sha256": "ad393f79dfa7b06dc99a1ade4c3b795cb0eb57c9bf0a5a97071c1e3298dbd1ea",
    "stations": [
     "Anderson Bus Interchange",
     "Bass School Rd",
@@ -774,7 +774,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "5c220d349ef5ec963e3f6813c5f6653fa512d3fd19ba45867aee956f87fecaa7",
+   "sha256": "adac7eea3877e863f4b98813c90f96f36e9864f9fea48b740b2154027814a474",
    "stations": [
     "CFA, Opposite",
     "Main St, Service",
@@ -797,7 +797,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "f7074b1e73fd4276b3c24aa0947fe269af886d1df11336c3f86c60166fa070e6",
+   "sha256": "db7c84b755a199a15a6df0a3274c7754ca6f9839a9bf3fa4aad5b4093ca5f38b",
    "stations": [
     "Axedale Rd",
     "Bendigo-Murchison Rd",
@@ -837,7 +837,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "3e1bd0ad4791957e58139b11ffed5ba68db27f9bee48be2bc7085d97892b391e",
+   "sha256": "5183c3cea9a282766d196257421fbc0ba4e52036f9f3281a84d3a432e587ffd0",
    "stations": [
     "Bendigo",
     "Bull St",
@@ -861,7 +861,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "83f932b873222203d5b1e45cda6094d339c4a37977f52cd8ce55d773e9dc0ac8",
+   "sha256": "fd369e8cf7dbf60194da1636f4598c62bac0c8b56f7e4dc18d9875ee34a9ab3b",
    "stations": [
     "Bendigo",
     "Castlemaine",
@@ -896,7 +896,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "da4fff4cf17fada56a41d666bb16498ffe215ec8d946e85766c5974cc3d3b426",
+   "sha256": "d93339745ae0c9acfcb30d443437da4353d5afec04016d743f266a9a4c3b27dd",
    "stations": [
     "Bendigo",
     "Caltex Roadhouse, Echuca",
@@ -920,7 +920,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "1fc46739061b308cb601e764eb668e4203c7b3905d1f6ca73104e080031833ca",
+   "sha256": "db02eeeecc124c65f79f120e7f048bf74652e2a2ae50f354d1ba221a784f1582",
    "stations": [
     "Echuca",
     "Fraser St",
@@ -948,7 +948,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "52a7d4c021bd74af96e03487132948ea60b967af666d78b536cf0a5a568b56d6",
+   "sha256": "8c4e7a12c3d5391168eec65ef5b78b68dcd89176b73fde56a6592f7a6087b3e9",
    "stations": [
     "Antique Shop",
     "Ballarat",
@@ -986,7 +986,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "719c4d2738eb8f51776e924c714fe43737a1a541bd21b05d02824ead45ad5c83",
+   "sha256": "94cb3248f7ec7b7524137c62c38d64e4058572844bdf5f16d203a8d26ffe6a9d",
    "stations": [
     "Corio",
     "Deer Park",
@@ -1019,7 +1019,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "8700b68bb065c2495d87b159ab81f171b41477fa3c8211687e88f3abcfb3b030",
+   "sha256": "095887bb011491e2cb3bcb235f43d4b037a69469c1614078e8641133d1651305",
    "stations": [
     "Corio",
     "Deakin University",
@@ -1053,7 +1053,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "b4a79217be9df28227b59858b7368ee5e5539edcf01638442ded3bac64cbb61e",
+   "sha256": "dbe001760ce617559bdf2d13e49d78883d086d62e006cf1d90b5bd889deb0cea",
    "stations": [
     "Big Strawberry Restaurant",
     "Caltex Roadhouse, Cobram",
@@ -1096,7 +1096,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "a2d3ed0fd843e8177bebb1c638c391029230cba122ee99289228735b6e74c38d",
+   "sha256": "d84772accbacc5f831249512f543c4d888b906707c760d159534635d1b4699e3",
    "stations": [
     "Brambuk the National Park and Cultural Centre",
     "Former Pleasant Creek Courthouse",
@@ -1121,7 +1121,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "4d112a55a12c8280b2f48bae8b4eed9286dcb7d12acce22fd0929e8609a3377b",
+   "sha256": "2e5340e90285bd8b12313f3ab1aa04fce9abf3edcf6e2ded5eed48095b44bbf9",
    "stations": [
     "Bailey St, Bairnsdale",
     "Bairnsdale",
@@ -1164,7 +1164,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "9f4b272ba2d4301ac2c289b44053f068f0bdf3c536f9c21d3854246629165a6f",
+   "sha256": "ae7f5d4cf16b8a91381572732d8993d18109748f45e8e6ab2d7dd192b994e85b",
    "stations": [
     "Ardeer",
     "Bacchus Marsh",
@@ -1196,7 +1196,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "8eb7c2f5104892860cb8d6fca6943aa69d069fa859b41b7fe5fdb826c2700445",
+   "sha256": "79c29cb9c40fd16f133e493336b6c8587f78b02f53bc9c4d0d3c979846a1faa9",
    "stations": [
     "Bacchus Marsh",
     "Ballan",
@@ -1219,7 +1219,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "4a81ec3f621d0c8e64056d595a4096914d283c292d64ed83c1c123027be0cb00",
+   "sha256": "f47810922ab26acd9a1254055859f29b5dd8d4e24f8a04ba0a01968060bfa6b2",
    "stations": [
     "Carisbrook General Store",
     "Castlemaine",
@@ -1244,7 +1244,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "9bd1b384c7d2a9867ca350c46ac892d529d7cbeb6d4aeb2cf1457cd46d17df8b",
+   "sha256": "2f2c405b87289361e91b99ea1b736d8acc6920efb76f63325176a3307905a51b",
    "stations": [
     "Albury",
     "Blanche St",
@@ -1293,7 +1293,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "9f947dd57acd441ea4d3281fad80c7d446d14782b2a80dfc45612d7d849d0f33",
+   "sha256": "56285b40e48e9092521f8fefe2362a4bec34078f7cdd2e8f797c7988924f2225",
    "stations": [
     "Acacia Rd",
     "Antique Shop",
@@ -1334,7 +1334,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "c1d65d61597458e7aeda5742a6e15bf41d94d1aed2ff1eb5466647a54c5ea27f",
+   "sha256": "bf7bf8ab55f3b9da8184d0e8785b1163c52eea10685e66c8792ca696acf8dc1b",
    "stations": [
     "BP Store",
     "Ballarat",
@@ -1378,7 +1378,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "b7af62c8a7c985bc61f5da4fe141f45cbe6f5607ac2c5cd0a31432fe912ec6da",
+   "sha256": "b3d6b9f445cb0314993019d21b5228056d13513ac1c48fc993cbe07a148f07d8",
    "stations": [
     "Annuello turn off",
     "Bendigo",
@@ -1420,7 +1420,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "80d394c9b2878779cc2e3b9043cc81271f1ae7b98b6764ee1305dbcd82295d25",
+   "sha256": "acf6c93faeccf68dc281e40c4ddb40529958cd245be2cc948897142e22eafe18",
    "stations": [
     "Alpine Hotel",
     "Bailey St, Wangaratta",
@@ -1447,7 +1447,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "b476dcdef11646f36be417774ed0c0a59663fca4152cbd8ddaee1067faf64c43",
+   "sha256": "bacf18476a0dd7075a0d300015ffca3f40dd09c3185ba52b88dece6b0ed5843c",
    "stations": [
     "BP Roadhouse, Beaufort",
     "Ballarat",
@@ -1480,7 +1480,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "1b92f089e869ce6e4c7a0d443f9d218d05c8ec6915e6e6460aa131e36c669810",
+   "sha256": "d1772adb704c991bfc0d2d1ab9db7629954f2d3e6fceaed02ec1bf5568d4fd72",
    "stations": [
     "Annesley St",
     "General Store, Hamilton I",
@@ -1506,7 +1506,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "540331748e541959eb70fa616e8925ca18d67b358f9b5650225bd8479ff8d237",
+   "sha256": "63503b76e9f444dd6720b9e0924681b062a86067c590e86de95ba0a540fb3024",
    "stations": [
     "Bundoora RMIT",
     "Church St",
@@ -1548,7 +1548,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "042d90908cf4626f9e50dafe88830a986ea93dca4ac757af168b6b169e11e7cf",
+   "sha256": "abc11387e434d424a7f71dc40c5d1fde4d060ac6381434246a3f94055f1c42e7",
    "stations": [
     "Benalla",
     "Melbourne St",
@@ -1571,7 +1571,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "d83583037fb0217edd44cbb28f167abdf81434774af0923a00855ce651a96472",
+   "sha256": "6bb5d178604f3b6d214c9527757cbf2eb53d9b8b1cc1884c3d752eb91cbe444e",
    "stations": [
     "Ararat",
     "Ballarat",
@@ -1607,7 +1607,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "eb3e52fb2293510bdfac9048584a508b55684caab61326e19d02c678895709fd",
+   "sha256": "a7055c782b91a4f3eb8b0a8605db92a6e4d20bef2df837624862ad0a6d722b40",
    "stations": [
     "Ararat",
     "Austin St, Rosebery",
@@ -1645,7 +1645,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "d9e7ee777e9c0686f559efbf8453e6159aa1ac0cd9d7f9e61a114683fed66b00",
+   "sha256": "b3cd8af6c616b5809063bfcfde49b67c822b4e592911c77dfcbd0dd9f882bf19",
    "stations": [
     "Bailey St, Bairnsdale",
     "Bairnsdale",
@@ -1664,7 +1664,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "bf60a3d610d5b029d1fc30374e54f6702aea4fe609a633c288a7be315ae3e23f",
+   "sha256": "7ffd422dea97d0427f3cae32b4491188a93fea4a47f31f35c40c7fa5296c0940",
    "stations": [
     "Austin St, Warrnambool",
     "Casterton Memorial Hospital",
@@ -1703,7 +1703,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "b48bdc0df0c159312f900fb4575fe2abff28cdf1d0ecdec431232be8b2f55283",
+   "sha256": "9083013fd997b971ec884c0cf9647eab6a2c91142df0c863488033eace8e7870",
    "stations": [
     "Boisdale St",
     "General Store, Stratford L",
@@ -1734,7 +1734,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "7c801148c35c9f7fd55d2b9bca24f589ca97e05a8723008a535d6bc5e202b1b9",
+   "sha256": "3834d752895da9cff9d967bb71a96322d16938cbeb362022e18f3a7031308904",
    "stations": [
     "Bendigo",
     "Bridgewater",
@@ -1765,7 +1765,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "b8ad32b9b310310a7edf82be2ab211becf18b9f8391936d273d93ada8592b6e8",
+   "sha256": "a1d9a715ce18781d7c0b638c3c7077cbb3318a3bf39a656c9c87a1e0c5100b00",
    "stations": [
     "Broadford",
     "Broadmeadows",
@@ -1794,7 +1794,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "a9043f00d7793a15e2987ecdfdf44ef662bb9130217342fde5a64f0d049aa855",
+   "sha256": "1f3a52b16461fba1cda8078c1eab5ddf9578fd47a4c50940edeb69ce76757f95",
    "stations": [
     "Bourke St, Kilmore East",
     "Bridges Barracks",
@@ -1826,7 +1826,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "9d2df96b831caafd8681f7e46e13a4315a883b36160d5aeee3914271678f6141",
+   "sha256": "058f3ec9a91584ce7cdfb8f700d986f3f55a633412d9a26e7a65c01693e83193",
    "stations": [
     "Broadford",
     "Broadmeadows",
@@ -1859,7 +1859,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "717c2b29e6a130ada6b523c34307dd75c7241ea59d6eda2ab086b62ab4573a49",
+   "sha256": "0bd8320d3e4f9a7e0428290b0adc141e1a28dd69b8413041efa7512e87f5e895",
    "stations": [
     "Broadford",
     "Broadmeadows",
@@ -1891,7 +1891,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "205c1e03a85439e12f28a060de2b2c45fc5575c83af686684884bead5d7497f6",
+   "sha256": "061a33676e9280c8fbc716acc078bdf6aeb95066fafb1b07115d036f7b681eeb",
    "stations": [
     "Bendigo",
     "Castlemaine",
@@ -1923,7 +1923,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "6d13a7af3636610dde1d376e49fbbf75017c04b91fcbe0ae6ff31446009d4226",
+   "sha256": "982b8d7cdd30b4d987a77fe6630ba7b5ac7b73fadb483828b65a0b401b53faa3",
    "stations": [
     "Barraport East Rd",
     "Bendigo",
@@ -1967,7 +1967,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "7c54c3242970a4621a16ca911b737bb555d575d1475c41d72f7a1f457d807f7e",
+   "sha256": "c0b5bf4f75d60c31f91d32d0061eac29be91875ba839445d98180f484130143b",
    "stations": [
     "Albury",
     "BP Roadhouse, Station Rd",
@@ -2020,7 +2020,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "f156d8a1867e54f61b390fa47a3ea1c02807683455dfddfdad1aef7067885cb9",
+   "sha256": "6314400c10de97b76a6618de8a8410f0c9e4638e989a8f4d597b8259e08c5e8a",
    "stations": [
     "Berwick",
     "Bunyip",
@@ -2057,7 +2057,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "bd39d54acf9ca3e423dcdaac58dcf270e7f2c0ed60ff166138ce32fb676fbd2b",
+   "sha256": "8bb963b27bde2f29bdbb849d7bb35977b8b85f6fbb6fc52202b5235a204ce97a",
    "stations": [
     "Bloomfield Rd",
     "Bunyip",
@@ -2097,7 +2097,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "87e2732ce6a32811ef00800febd5828503b8e1856b496976650c1fa9537d7158",
+   "sha256": "ec6bbd9a49c98b67943bccc4599582fcb5f640620992700ba44ba4dae4df0bf7",
    "stations": [
     "Adiscott Rd",
     "Anglesea Motor Inn",
@@ -2158,7 +2158,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "780e56dde6056339b815f172300ae5f929d5522c346feaabfc273dd1c0a3e5d6",
+   "sha256": "dd880a3e6e9fccac3210dfa99177803e867ab8e68e846ec577772cf24c53c68a",
    "stations": [
     "Ararat",
     "Barkly St",
@@ -2187,7 +2187,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "4ac68cf2b7326c3d3523a2971fb0d38b21388e158d4959973b3bd62a7b479a9c",
+   "sha256": "a3ea978d18687ebec09e69480c71959c46f8a0dc45f164a346c0a70c1be70ece",
    "stations": [
     "Birregurra",
     "Camperdown",
@@ -2225,7 +2225,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "775523b1c36d89300f897e88a21545cfae44d1c341fd8fb8c35f5a6a30abfa4c",
+   "sha256": "ee0c3739643ab8cd0e97fc3339a3cd74c543bd606b8872204eef7117f09f0d84",
    "stations": [
     "Austin St, Birregurra",
     "Birregurra",
@@ -2248,7 +2248,7 @@
    "temporary": false,
    "validFrom": "2026-12-04",
    "validTo": "2027-02-05",
-   "sha256": "dd34d435903ffc494b181c42488503e4e92a3da010038d882c38b55cfe0a4832",
+   "sha256": "4747db5e33df1a82ab535a7786559d0f89bfcafe2301c61688eabf8dc25c49f7",
    "stations": [
     "Alberton Store",
     "Clarence St",
@@ -2331,8 +2331,8 @@
     "Warrenheip Turn Off",
     "Yendon"
    ],
-   "parsedAt": "2026-12-04T07:31:31Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:33Z",
    "fallback": true
   },
   {
@@ -2379,8 +2379,8 @@
     "Tintinara 16.05d 16.05d 16.05d Kyneton",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:31:40Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:44Z",
    "fallback": true
   },
   {
@@ -2400,8 +2400,8 @@
     "Albury",
     "Sydney Terminal"
    ],
-   "parsedAt": "2026-12-04T07:31:41Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:45Z",
    "fallback": true
   },
   {
@@ -2443,8 +2443,8 @@
     "Wodonga",
     "Wodonga TAFE, Univ"
    ],
-   "parsedAt": "2026-12-04T07:30:47Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:40Z",
    "fallback": true
   },
   {
@@ -2469,8 +2469,8 @@
     "Trawool",
     "Yea"
    ],
-   "parsedAt": "2026-12-04T07:31:15Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:12Z",
    "fallback": true
   },
   {
@@ -2518,8 +2518,8 @@
     "Wendouree",
     "Wendouree 09.31 \u2013"
    ],
-   "parsedAt": "2026-12-04T07:30:10Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:01Z",
    "fallback": true
   },
   {
@@ -2553,8 +2553,8 @@
     "WARRNAMBOOL CITY arr 18.05 20.05 SOUTHERN CROSS",
     "Warrnambool 17.50 19.50 Footscray"
    ],
-   "parsedAt": "2026-12-04T07:30:50Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:43Z",
    "fallback": true
   },
   {
@@ -2605,8 +2605,8 @@
     "Wurruk",
     "Yarragon"
    ],
-   "parsedAt": "2026-12-04T07:30:19Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:11Z",
    "fallback": true
   },
   {
@@ -2652,10 +2652,10 @@
     "Sunshine 05.32d",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:29:57Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.93,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:23:47Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "c2e1de74-ce2e-4208-a708-3a4dffe81660",
@@ -2691,8 +2691,8 @@
     "WARRNAMBOOL arr 15.48 15.58 SOUTHERN CROSS",
     "Warrnambool"
    ],
-   "parsedAt": "2026-12-04T07:30:51Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:45Z",
    "fallback": true
   },
   {
@@ -2754,10 +2754,10 @@
     "Talbot",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:30:08Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.98,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:23:59Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "397a2479-e978-4908-9d48-4dca2bae5204",
@@ -2794,9 +2794,9 @@
     "Talbot",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:30:04Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.44,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:23:55Z",
+   "gtfsMatch": null,
    "superseded": false
   },
   {
@@ -2843,10 +2843,10 @@
     "Talbot",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:29:59Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.98,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:23:49Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "608a787d-e13e-4890-a848-210033ebb2dc",
@@ -2893,8 +2893,8 @@
     "Torrumbarry \u2013",
     "Wallan Public Hall"
    ],
-   "parsedAt": "2026-12-04T07:31:00Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:54Z",
    "fallback": true
   },
   {
@@ -2929,8 +2929,8 @@
     "Southern Cross",
     "Torrumbarry"
    ],
-   "parsedAt": "2026-12-04T07:31:01Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:55Z",
    "fallback": true
   },
   {
@@ -2973,8 +2973,8 @@
     "Torrumbarry",
     "Wallan Public Hall"
    ],
-   "parsedAt": "2026-12-04T07:31:02Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:57Z",
    "fallback": true
   },
   {
@@ -3019,8 +3019,8 @@
     "Wallan Public Hall",
     "Zeerust"
    ],
-   "parsedAt": "2026-12-04T07:31:03Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:58Z",
    "fallback": true
   },
   {
@@ -3080,8 +3080,8 @@
     "Waygara",
     "Wonboyn"
    ],
-   "parsedAt": "2026-12-04T07:31:22Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:21Z",
    "fallback": true
   },
   {
@@ -3115,8 +3115,8 @@
     "Wangaratta",
     "Wodonga"
    ],
-   "parsedAt": "2026-12-04T07:31:04Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:59Z",
    "fallback": true
   },
   {
@@ -3152,8 +3152,8 @@
     "Watergardens",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:30:13Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:04Z",
    "fallback": true
   },
   {
@@ -3193,8 +3193,8 @@
     "Wangaratta City",
     "Wangaratta City 07.12u 08.40u 08.52u"
    ],
-   "parsedAt": "2026-12-04T07:31:16Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:14Z",
    "fallback": true
   },
   {
@@ -3222,8 +3222,8 @@
     "Woomargama",
     "Yass"
    ],
-   "parsedAt": "2026-12-04T07:31:17Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:15Z",
    "fallback": true
   },
   {
@@ -3265,8 +3265,8 @@
     "Traralgon",
     "Warragul"
    ],
-   "parsedAt": "2026-12-04T07:31:42Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:46Z",
    "fallback": true
   },
   {
@@ -3332,8 +3332,8 @@
     "Woolsthorpe",
     "Woolsthorpe \u2013"
    ],
-   "parsedAt": "2026-12-04T07:31:32Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:34Z",
    "fallback": true
   },
   {
@@ -3360,8 +3360,8 @@
     "Wangaratta",
     "Wangaratta City"
    ],
-   "parsedAt": "2026-12-04T07:31:18Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:16Z",
    "fallback": true
   },
   {
@@ -3416,8 +3416,8 @@
     "Wonthaggi",
     "Wonthaggi North"
    ],
-   "parsedAt": "2026-12-04T07:31:24Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:23Z",
    "fallback": true
   },
   {
@@ -3440,8 +3440,8 @@
     "Southern Cross",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:31:05Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:01Z",
    "fallback": true
   },
   {
@@ -3465,8 +3465,8 @@
     "Southern Cross",
     "Sunshine"
    ],
-   "parsedAt": "2026-12-04T07:29:52Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:23:40Z",
    "fallback": true
   },
   {
@@ -3510,10 +3510,10 @@
     "Sunshine 07.13d",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:30:07Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.76,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:23:57Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "b8a34e48-d9f6-4ae2-acb3-ed88ce0e5a3b",
@@ -3554,8 +3554,8 @@
     "Toolleen",
     "Wallan Public Hall"
    ],
-   "parsedAt": "2026-12-04T07:31:06Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:02Z",
    "fallback": true
   },
   {
@@ -3582,8 +3582,8 @@
     "St Arnaud (1)",
     "Tarnagulla"
    ],
-   "parsedAt": "2026-12-04T07:31:07Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:03Z",
    "fallback": true
   },
   {
@@ -3641,8 +3641,8 @@
     "Welshmans Reef",
     "Yendon"
    ],
-   "parsedAt": "2026-12-04T07:31:33Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:35Z",
    "fallback": true
   },
   {
@@ -3677,8 +3677,8 @@
     "West Tarneit",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:30:28Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:21Z",
    "fallback": true
   },
   {
@@ -3717,10 +3717,10 @@
     "West Tarneit",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:30:31Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.97,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:24Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "df420e1e-df8a-471f-a274-c747dde01300",
@@ -3755,10 +3755,10 @@
     "West Tarneit",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:30:34Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.94,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:27Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "0bbb439e-26e5-4bb6-a5bf-0f00aeb9a131",
@@ -3792,8 +3792,8 @@
     "Stawell Station",
     "Sunshine"
    ],
-   "parsedAt": "2026-12-04T07:30:53Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:46Z",
    "fallback": true
   },
   {
@@ -3881,8 +3881,8 @@
     "Wurruk \u2013 07.45 08.20",
     "Yarragon"
    ],
-   "parsedAt": "2026-12-04T07:31:26Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:26Z",
    "fallback": true
   },
   {
@@ -3925,8 +3925,8 @@
     "Yarra Glen (2)",
     "Yea"
    ],
-   "parsedAt": "2026-12-04T07:31:19Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:17Z",
    "fallback": true
   },
   {
@@ -3957,8 +3957,8 @@
     "Strangways",
     "Winters Flat"
    ],
-   "parsedAt": "2026-12-04T07:31:08Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:04Z",
    "fallback": true
   },
   {
@@ -4006,8 +4006,8 @@
     "Talbot Station",
     "Winters Flat"
    ],
-   "parsedAt": "2026-12-04T07:30:12Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:02Z",
    "fallback": true
   },
   {
@@ -4062,10 +4062,10 @@
     "Wombah Park",
     "Wye River"
    ],
-   "parsedAt": "2026-12-04T07:31:34Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.9,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:37Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "d32426d3-9f7e-47a9-baab-e56e2b632355",
@@ -4112,8 +4112,8 @@
     "Wombah Park",
     "Wye River"
    ],
-   "parsedAt": "2026-12-04T07:31:37Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:39Z",
    "fallback": true
   },
   {
@@ -4170,8 +4170,8 @@
     "Yarrawonga",
     "Yarroweyah"
    ],
-   "parsedAt": "2026-12-04T07:31:09Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:06Z",
    "fallback": true
   },
   {
@@ -4226,8 +4226,8 @@
     "Welshmans Reef",
     "Wood Wood 15.43"
    ],
-   "parsedAt": "2026-12-04T07:30:54Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:47Z",
    "fallback": true
   },
   {
@@ -4289,8 +4289,8 @@
     "Woomelang",
     "Yendon"
    ],
-   "parsedAt": "2026-12-04T07:31:10Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:07Z",
    "fallback": true
   },
   {
@@ -4331,8 +4331,8 @@
     "Talbot",
     "Talbot Station"
    ],
-   "parsedAt": "2026-12-04T07:30:55Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:48Z",
    "fallback": true
   },
   {
@@ -4418,8 +4418,8 @@
     "Woodend",
     "Woodend 10.24"
    ],
-   "parsedAt": "2026-12-04T07:31:12Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:09Z",
    "fallback": true
   },
   {
@@ -4453,8 +4453,8 @@
     "Tatura",
     "Tongala"
    ],
-   "parsedAt": "2026-12-04T07:30:16Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:08Z",
    "fallback": true
   },
   {
@@ -4500,8 +4500,8 @@
     "Westmere 11.23 21.34 12.03 21.24 BALLARAT",
     "Wickliffe 11.40 21.51 12.20 21.41 Bacchus Marsh"
    ],
-   "parsedAt": "2026-12-04T07:30:56Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:50Z",
    "fallback": true
   },
   {
@@ -4535,8 +4535,8 @@
     "Yambuk (2)",
     "\u2013 Adjacent to"
    ],
-   "parsedAt": "2026-12-04T07:31:38Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:41Z",
    "fallback": true
   },
   {
@@ -4564,8 +4564,8 @@
     "Tungamah",
     "Yarrawonga"
    ],
-   "parsedAt": "2026-12-04T07:31:20Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:18Z",
    "fallback": true
   },
   {
@@ -4627,8 +4627,8 @@
     "Trawalla",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:30:57Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:52Z",
    "fallback": true
   },
   {
@@ -4662,8 +4662,8 @@
     "Trawalla",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:30:59Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:53Z",
    "fallback": true
   },
   {
@@ -4694,8 +4694,8 @@
     "Traralgon",
     "Warragul"
    ],
-   "parsedAt": "2026-12-04T07:31:27Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:27Z",
    "fallback": true
   },
   {
@@ -4741,8 +4741,8 @@
     "Traralgon \u2013 The Rise",
     "Traralgon \u2013 The Rise \u2013"
    ],
-   "parsedAt": "2026-12-04T07:31:28Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:30Z",
    "fallback": true
   },
   {
@@ -4777,8 +4777,8 @@
     "Wedderburn",
     "Wycheproof"
    ],
-   "parsedAt": "2026-12-04T07:31:13Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:10Z",
    "fallback": true
   },
   {
@@ -4813,8 +4813,8 @@
     "Wallan Public Hall",
     "Wandong"
    ],
-   "parsedAt": "2026-12-04T07:30:44Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:37Z",
    "fallback": true
   },
   {
@@ -4870,9 +4870,9 @@
     "Wandong 06.45 07.03b 07.45 08.06b 08.45",
     "Wandong 14.06b 14.45 \u2013 15.06b 15.45"
    ],
-   "parsedAt": "2026-12-04T07:30:46Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.45,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:39Z",
+   "gtfsMatch": null,
    "superseded": false
   },
   {
@@ -4927,8 +4927,8 @@
     "Wunghnu",
     "Yarroweyah"
    ],
-   "parsedAt": "2026-12-04T07:30:49Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:42Z",
    "fallback": true
   },
   {
@@ -5034,8 +5034,8 @@
     "Woodend",
     "Woodend 10.24"
    ],
-   "parsedAt": "2026-12-04T07:30:18Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:09Z",
    "fallback": true
   },
   {
@@ -5078,8 +5078,8 @@
     "Wedderburn",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:31:14Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:11Z",
    "fallback": true
   },
   {
@@ -5115,10 +5115,10 @@
     "Swan Hill",
     "Woodend"
    ],
-   "parsedAt": "2026-12-04T07:30:15Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.92,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:06Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "4aa88aba-eb90-4e7a-9ad1-4b11f1931dea",
@@ -5144,8 +5144,8 @@
     "WANGARATTA dep 05.25",
     "Wangaratta"
    ],
-   "parsedAt": "2026-12-04T07:31:21Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:20Z",
    "fallback": true
   },
   {
@@ -5172,9 +5172,9 @@
     "Tarneit",
     "West Tarneit"
    ],
-   "parsedAt": "2026-12-04T07:30:39Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.4,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:31Z",
+   "gtfsMatch": null,
    "superseded": false
   },
   {
@@ -5220,8 +5220,8 @@
     "Warragul (1)",
     "Yarragon"
    ],
-   "parsedAt": "2026-12-04T07:30:21Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:13Z",
    "fallback": true
   },
   {
@@ -5261,10 +5261,10 @@
     "Warragul",
     "Yarragon"
    ],
-   "parsedAt": "2026-12-04T07:30:23Z",
-   "parserVersion": 3,
-   "gtfsMatch": 0.84,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:15Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "dbfa352e-a583-4326-929f-d45f2d2970cd",
@@ -5306,8 +5306,8 @@
     "Winchelsea",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:30:41Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:33Z",
    "fallback": true
   },
   {
@@ -5365,8 +5365,8 @@
     "Wombah Park",
     "Wye River"
    ],
-   "parsedAt": "2026-12-04T07:31:39Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:42Z",
    "fallback": true
   },
   {
@@ -5409,10 +5409,10 @@
     "Winchelsea",
     "Wyndham Vale"
    ],
-   "parsedAt": "2026-12-04T07:30:42Z",
-   "parserVersion": 3,
-   "gtfsMatch": 1.0,
-   "superseded": true
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:34Z",
+   "gtfsMatch": null,
+   "superseded": false
   },
   {
    "id": "37906cc5-c2d9-48b7-b4ef-5ed168db50e2",
@@ -5445,8 +5445,8 @@
     "Sunshine",
     "Wendouree"
    ],
-   "parsedAt": "2026-12-04T07:29:55Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:23:44Z",
    "fallback": true
   },
   {
@@ -5473,8 +5473,8 @@
     "WYNDHAM VALE arr 00.16 00.36b",
     "West Tarneit \u2013 \u2013"
    ],
-   "parsedAt": "2026-12-04T07:30:37Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:24:29Z",
    "gtfsMatch": null,
    "superseded": false
   },
@@ -5516,8 +5516,8 @@
     "Welshpool",
     "Yarram"
    ],
-   "parsedAt": "2026-12-04T07:31:30Z",
-   "parserVersion": 3,
+   "parserVersion": 4,
+   "parsedAt": "2026-12-05T11:25:31Z",
    "fallback": true
   }
  ]
