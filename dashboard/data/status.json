@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T11:26:07Z",
+  "generated_at": "2026-12-05T11:26:28Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47514185729",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47514469162",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 100,
     "proof_seal_ok": true,
     "blockers_count": 0,
     "gate_proceed": false,
-    "gate_reason": "open-agent-pr-cap"
+    "gate_reason": "no-eligible-issues"
   },
   "repo": {
     "default_branch": "main",
@@ -22,27 +22,27 @@
       "Python",
       "TypeScript"
     ],
-    "file_count": 145,
-    "test_file_count": 25,
+    "file_count": 149,
+    "test_file_count": 28,
     "zero_runtime_deps": true
   },
   "issues": {
-    "open": 3,
-    "closed": 5,
-    "closed_by_agent": 4,
+    "open": 2,
+    "closed": 6,
+    "closed_by_agent": 5,
     "closed_by_human": 0,
     "closed_agent_assisted": 1,
     "opened_by_agent": 6,
-    "fix_referenced": 5,
-    "doom_loop_ratio_7d": 1.6,
+    "fix_referenced": 6,
+    "doom_loop_ratio_7d": 1.33,
     "agent_resolution_share": 1
   },
   "pulls": {
-    "open": 2,
-    "merged": 10,
-    "open_agent_prs": 2,
+    "open": 1,
+    "merged": 11,
+    "open_agent_prs": 1,
     "merged_agent_prs": 0,
-    "merged_assisted_prs": 6,
+    "merged_assisted_prs": 7,
     "merged_human_prs": 4,
     "median_hours_to_merge": 0.7
   },
@@ -56,13 +56,13 @@
     ],
     "issues_sampled": 8,
     "pulls_sampled": 12,
-    "commits_sampled": 33,
+    "commits_sampled": 36,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 34,
-    "passing_runs": 33,
-    "pass_rate": 0.971,
+    "total_runs": 32,
+    "passing_runs": 31,
+    "pass_rate": 0.969,
     "failing_workflows": []
   },
   "delivery": {
@@ -121,11 +121,11 @@
   },
   "proof": {
     "ok": true,
-    "root_sha256": "4432e0eed78b33ff1c5940b9cb1a3501dac05ce0669879d7f95d9af956ad414a",
-    "locked_files": 37,
+    "root_sha256": "ac4c0a26fb9e01c73cad2152092a0086cedef6028a8527b32017dc95e4be47cb",
+    "locked_files": 40,
     "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 16
+    "changelog_entries": 18
   },
   "endpoints": {
     "status": "data/status.json",
