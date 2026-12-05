@@ -211,3 +211,33 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Share and timetable (#23): new tests planned-message.test.ts and e2e/share-planned.spec.js. CHANGED sealed test e2e/planning.spec.js: 'the whole day scrolls, opening at now' is replaced by 'the whole day in the page, from now; earlier services a tap away', because the maintainer asked to drop the timetable's scrolling box. Needs allow-test-change.
 - **Previous Attestation:** `bf02986a0a8d5984255258758cfbd350b227421efebd7a92a286ae58017a0275`
 - **Attestation SHA-256:** `eca13873eca39c7f59d0aeba8c4fd18f9ba54ee8179ce336efe2760f21086c40`
+
+## 2026-12-05T20:21:00Z — `c1eb9c8` (PASS)
+
+- **Commit:** `c1eb9c8`
+- **Timestamp:** `2026-12-05T20:21:00Z`
+- **Proof Lock Root SHA-256:** `f51b6da5440534f7fb164c6d36639de61fae38430c6935010ce7cf6421338c15`
+- **Verdict:** `PASS`
+- **Summary:** Metro (#25): new tests metro.test.ts, e2e/metro.spec.js, scraper/tests/test_gtfs_metro.py and fixture make_gtfs_metro.py added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `eca13873eca39c7f59d0aeba8c4fd18f9ba54ee8179ce336efe2760f21086c40`
+- **Attestation SHA-256:** `5c8abc286ea69bfeb4b7c41d6325e7885af592b94d12641a8866a66d873de845`
+
+## 2026-12-05T20:32:52Z — `9f90019` (PASS)
+
+- **Commit:** `9f90019`
+- **Timestamp:** `2026-12-05T20:32:52Z`
+- **Proof Lock Root SHA-256:** `fe784ccfb3bb203afdf82f9b20de14f018ba321e3f3bffd6cc15eef07f0c627d`
+- **Verdict:** `PASS`
+- **Summary:** Metro (#25, after the live check): metro.test.ts and e2e/metro.spec.js (both new in this PR) extended for per-line downloads and the change rule. No test from main changed.
+- **Previous Attestation:** `5c8abc286ea69bfeb4b7c41d6325e7885af592b94d12641a8866a66d873de845`
+- **Attestation SHA-256:** `507b4beb10c22f57f3ef63f3ad3a66c7edf66c476f1c8b98ef07a39638acbc91`
+
+## 2026-12-05T20:48:10Z — `3ff0ea7` (PASS)
+
+- **Commit:** `3ff0ea7`
+- **Timestamp:** `2026-12-05T20:48:10Z`
+- **Proof Lock Root SHA-256:** `58b67350b2c1783719be5beb48ea2b6deeff88da19a5dbcf5880fd0bd753e814`
+- **Verdict:** `PASS`
+- **Summary:** Restores the sealed fixtures ballarat-fixture.json and ballarat-temporary-fixture.json (and the two GTFS fixtures) byte for byte from main: a formatter had rewritten them by mistake. No test or harness content changed.
+- **Previous Attestation:** `507b4beb10c22f57f3ef63f3ad3a66c7edf66c476f1c8b98ef07a39638acbc91`
+- **Attestation SHA-256:** `3d7f1447a1c13db3cf1222c955bb8c56787c654c97346b0ccaecdac75285841e`

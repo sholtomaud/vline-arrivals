@@ -1,5 +1,9 @@
 import { BaseComponent } from '../../core/base-component.ts';
-import { loadSettings, saveSettings } from '../../services/timetable-store.ts';
+import {
+  loadCatalogue,
+  loadSettings,
+  saveSettings,
+} from '../../services/timetable-store.ts';
 import {
   chooseContact,
   cleanTel,
@@ -37,6 +41,24 @@ export class SettingsPage extends BaseComponent {
       ) as HTMLInputElement
     ).checked = true;
     form.alarm.checked = s.alarm !== false;
+    const metro = s.metro ?? 'lines';
+    for (const r of this.querySelectorAll<HTMLInputElement>(
+      'input[name="metro"]'
+    )) {
+      r.checked = r.value === metro;
+      // Saved on its own, so other settings never change it.
+      r.addEventListener('change', (e: Event) => {
+        e.stopPropagation();
+        saveSettings({ ...loadSettings(), metro: r.value as 'lines' });
+        (this.querySelector('[data-saved]') as HTMLElement).textContent =
+          'Saved.';
+      });
+    }
+    loadCatalogue().then(({ packs }) => {
+      const bytes = packs.metro?.bytes;
+      (this.querySelector('[data-metro-size]') as HTMLElement).textContent =
+        bytes ? ` (about ${(bytes / 1e6).toFixed(1)} MB)` : '';
+    });
     form.alarmMinutes.value = String(s.alarmMinutes ?? 3);
     (this.querySelector('[data-pick-contact]') as HTMLElement).hidden =
       !contactPicker();
@@ -98,7 +120,14 @@ export class SettingsPage extends BaseComponent {
       current.favourites,
       opening && opening !== 'usual' ? Number(opening) : null
     );
-    saveSettings({ ...next, ...(list.length ? { favourites: list } : {}) });
+    saveSettings({
+      ...next,
+      ...(list.length ? { favourites: list } : {}),
+      ...(current.metro ? { metro: current.metro } : {}),
+      ...(current.metroStations
+        ? { metroStations: current.metroStations }
+        : {}),
+    });
     (this.querySelector('[data-saved]') as HTMLElement).textContent = 'Saved.';
     this.#example();
   }
