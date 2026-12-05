@@ -32,7 +32,7 @@ from datetime import date, timedelta
 import pdfplumber
 
 # Bump when parsing changes, so the next scrape re-parses every timetable once.
-PARSER_VERSION = 3
+PARSER_VERSION = 4  # 4: GTFS station coordinates, platforms, booking flags
 
 SERVICE_WORDS = {"TRAIN", "COACH", "BUS"}
 TIME_RE = re.compile(r"^(\d{1,2})[.:](\d{2})([a-zA-Z*]*)$")

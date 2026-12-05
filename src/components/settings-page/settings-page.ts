@@ -26,6 +26,8 @@ export class SettingsPage extends BaseComponent {
     form.contactTel.value = s.contactTel ?? '';
     form.firstName.value = s.name ?? '';
     form.includeLink.checked = !!s.includeLink;
+    form.alarm.checked = s.alarm !== false;
+    form.alarmMinutes.value = String(s.alarmMinutes ?? 3);
     (this.querySelector('[data-pick-contact]') as HTMLElement).hidden =
       !contactPicker();
     this.#example();
@@ -61,6 +63,10 @@ export class SettingsPage extends BaseComponent {
       ...(contactName ? { contactName } : {}),
       ...(tel && telOk ? { contactTel: tel } : {}),
       ...(form.includeLink.checked ? { includeLink: true } : {}),
+      ...(form.alarm.checked ? {} : { alarm: false }),
+      ...(form.alarmMinutes.value !== '3'
+        ? { alarmMinutes: Number(form.alarmMinutes.value) }
+        : {}),
     };
     saveSettings(next);
     (this.querySelector('[data-saved]') as HTMLElement).textContent = 'Saved.';

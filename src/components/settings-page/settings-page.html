@@ -46,6 +46,26 @@
         <input name="firstName" autocomplete="given-name" maxlength="30" />
       </label>
     </section>
+    <section aria-labelledby="train-heading">
+      <h2 id="train-heading">On the train</h2>
+      <p class="help">
+        Tap <strong>Follow by GPS</strong> during a trip to see the real delay from where you are. Keep the app open:
+        phones don't let web apps use location in the background.
+      </p>
+      <label class="check">
+        <input type="checkbox" name="alarm" />
+        <span>Alarm before my stop (vibrate, sound and a notification)</span>
+      </label>
+      <label class="field field--narrow">
+        <span>How long before</span>
+        <select name="alarmMinutes">
+          <option value="2">2 minutes</option>
+          <option value="3">3 minutes</option>
+          <option value="5">5 minutes</option>
+          <option value="8">8 minutes</option>
+        </select>
+      </label>
+    </section>
   </form>
 
   <p class="saved" data-saved role="status"></p>

@@ -6,8 +6,11 @@
  * service that runs past midnight keeps counting (00.15 → 1455).
  */
 
-/** [stationIndex, arrive, depart, flag] — flag is e.g. "u" (pick up only). */
-export type Stop = [number, number | null, number | null, string];
+/**
+ * [stationIndex, arrive, depart, flag, platform?]. Flag: "u" pick up only,
+ * "d" set down only, "b" book or phone ahead to board; "" otherwise.
+ */
+export type Stop = [number, number | null, number | null, string, string?];
 
 export interface Days {
   weekdays: number[];
@@ -34,6 +37,8 @@ export interface Table {
   services: Service[];
   /** GTFS: service calendar id → the dates (YYYY-MM-DD) it runs. */
   calendars?: Record<string, string[]>;
+  /** GTFS: [lat, lon] of each station, in the same order as `stations`. */
+  coords?: ([number, number] | null)[];
 }
 
 export interface IndexEntry {
@@ -84,6 +89,20 @@ export interface Journey {
   change?: Change;
   /** Every change, in order. */
   changes?: Change[];
+  /** The platform it leaves from, when the timetable says. */
+  platform?: string;
+  /** A service on the way must be booked (or phoned) ahead. */
+  booking?: boolean;
+  /** Every stop on the way, with its time and (GTFS) coordinates, for following it by GPS. */
+  path?: PathPoint[];
+}
+
+export interface PathPoint {
+  name: string;
+  /** Timetabled time there (minutes). */
+  t: number;
+  lat?: number;
+  lon?: number;
 }
 
 export interface Clock {
@@ -174,22 +193,37 @@ interface Connection {
   /** Can you get on at `from` / off at `to`? */
   board: boolean;
   alight: boolean;
+  /** Getting on at `from` needs booking ahead. */
+  book: boolean;
+  platform?: string;
+  fromPt: PathPoint;
+  toPt: PathPoint;
 }
 
 interface Network {
   connections: Connection[];
+  /** Each trip's connections in order. */
+  byTrip: Connection[][];
   trips: { mode: string; note: string | null; entry?: IndexEntry }[];
   names: Map<string, string>;
 }
 
 function network(items: ReturnType<typeof running>): Network {
   const connections: Connection[] = [];
+  const byTrip: Connection[][] = [];
   const trips: Network['trips'] = [];
   const names = new Map<string, string>();
   for (const { table, service, entry } of items) {
     const trip =
       trips.push({ mode: service.mode, note: service.note, entry }) - 1;
+    byTrip.push([]);
     const stops = service.stops;
+    const point = (idx: number, t: number): PathPoint => {
+      const c = table.coords?.[idx];
+      return c
+        ? { name: table.stations[idx], t, lat: c[0], lon: c[1] }
+        : { name: table.stations[idx], t };
+    };
     for (let k = 0; k + 1 < stops.length; k++) {
       const a = stops[k];
       const b = stops[k + 1];
@@ -200,7 +234,7 @@ function network(items: ReturnType<typeof running>): Network {
       const to = table.stations[b[0]];
       if (!names.has(norm(from))) names.set(norm(from), from);
       if (!names.has(norm(to))) names.set(norm(to), to);
-      connections.push({
+      const c: Connection = {
         from: norm(from),
         to: norm(to),
         dep,
@@ -208,11 +242,17 @@ function network(items: ReturnType<typeof running>): Network {
         trip,
         board: a[3] !== 'd',
         alight: b[3] !== 'u',
-      });
+        book: a[3] === 'b',
+        ...(a[4] ? { platform: a[4] } : {}),
+        fromPt: point(a[0], dep),
+        toPt: point(b[0], arr),
+      };
+      connections.push(c);
+      byTrip[trip].push(c);
     }
   }
   connections.sort((x, y) => x.dep - y.dep || x.arr - y.arr);
-  return { connections, trips, names };
+  return { connections, byTrip, trips, names };
 }
 
 interface Ride {
@@ -290,11 +330,23 @@ function search(
       mode: net.trips[r.trip].mode,
       source: net.trips[r.trip].entry?.title,
     }));
+    const path: PathPoint[] = [];
+    for (const r of rides) {
+      const conns = net.byTrip[r.trip];
+      const i = conns.indexOf(r.board);
+      const k = conns.indexOf(r.alight);
+      if (!path.length || path[path.length - 1].name !== r.board.fromPt.name)
+        path.push(r.board.fromPt);
+      for (const c of conns.slice(i, k + 1)) path.push(c.toPt);
+    }
     out.push({
       dep: rides[0].board.dep,
       arr: rides[rides.length - 1].alight.arr,
       mode: first.mode,
       note: first.note,
+      path,
+      ...(rides[0].board.platform ? { platform: rides[0].board.platform } : {}),
+      ...(rides.some((r) => r.board.book) ? { booking: true } : {}),
       source: first.entry?.title ?? '',
       temporary: rides.some((r) => net.trips[r.trip].entry?.temporary ?? false),
       ...(changes.length ? { change: changes[0], changes } : {}),

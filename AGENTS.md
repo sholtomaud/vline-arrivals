@@ -31,6 +31,9 @@ There is no server. Everything runs in two places:
 - `src/services/share-service.ts` — "Share my ETA": the trip as a link
   (`?trip=1&from=&to=&d=&b=&s=&e=&n=`), read back on the recipient's phone,
   and the message text. No server: keep it that way unless asked.
+- `src/services/tracker.ts` — following a trip by GPS: matches a position to
+  a journey's `path` (stops with times and GTFS coordinates) to get the
+  delay, ETA and distance to go. Location never leaves the phone.
 - `src/services/text-message.ts` — "Text Mum: ETA": the short text, the
   `sms:` link (`?&body=` works on Android and iOS) and the Contact Picker
   (only where `navigator.contacts` exists). The contact lives in settings on
@@ -62,9 +65,11 @@ validFrom, validTo, sha256, stations, tables, parsedAt, sections }] }`.
 `data/timetables/<id>.json`: `{ id, title, tables: [{ direction: {from, to,
 via}, dayLabel, days: {weekdays: [0=Mon…6=Sun], publicHolidays, dates},
 stations: [...], services: [{ mode, note, stops: [[stationIndex, arrive,
-depart, flag], ...], days?, dayLabel? }] }] }` — a service's own `days`
+depart, flag, platform?], ...], days?, dayLabel? }] }] }` (flag `b`:
+book or phone ahead to board) — a service's own `days`
 override its table's (side-by-side day blocks, column codes). GTFS tables
-also have `calendars` (service id → dates) and each service a `cal`; index
+also have `calendars` (service id → dates), `coords` ([lat, lon] per
+station) and each service a `cal`; index
 entries have `source` (`gtfs`/`pdf`), `fallback` and `superseded`; phones
 don't download `fallback`/`superseded` PDFs while GTFS data exists.
 
