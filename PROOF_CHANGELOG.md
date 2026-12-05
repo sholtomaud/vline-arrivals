@@ -231,3 +231,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Metro (#25, after the live check): metro.test.ts and e2e/metro.spec.js (both new in this PR) extended for per-line downloads and the change rule. No test from main changed.
 - **Previous Attestation:** `5c8abc286ea69bfeb4b7c41d6325e7885af592b94d12641a8866a66d873de845`
 - **Attestation SHA-256:** `507b4beb10c22f57f3ef63f3ad3a66c7edf66c476f1c8b98ef07a39638acbc91`
+
+## 2026-12-05T20:48:10Z — `3ff0ea7` (PASS)
+
+- **Commit:** `3ff0ea7`
+- **Timestamp:** `2026-12-05T20:48:10Z`
+- **Proof Lock Root SHA-256:** `58b67350b2c1783719be5beb48ea2b6deeff88da19a5dbcf5880fd0bd753e814`
+- **Verdict:** `PASS`
+- **Summary:** Restores the sealed fixtures ballarat-fixture.json and ballarat-temporary-fixture.json (and the two GTFS fixtures) byte for byte from main: a formatter had rewritten them by mistake. No test or harness content changed.
+- **Previous Attestation:** `507b4beb10c22f57f3ef63f3ad3a66c7edf66c476f1c8b98ef07a39638acbc91`
+- **Attestation SHA-256:** `3d7f1447a1c13db3cf1222c955bb8c56787c654c97346b0ccaecdac75285841e`
