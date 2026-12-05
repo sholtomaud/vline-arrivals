@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T20:09:54Z",
+  "generated_at": "2026-12-05T20:40:49Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47563745366",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47566797405",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 100,
     "proof_seal_ok": true,
     "blockers_count": 0,
     "gate_proceed": false,
-    "gate_reason": "no-eligible-issues"
+    "gate_reason": "open-agent-pr-cap"
   },
   "repo": {
     "default_branch": "main",
@@ -38,9 +38,9 @@
     "agent_resolution_share": 1
   },
   "pulls": {
-    "open": 0,
+    "open": 2,
     "merged": 14,
-    "open_agent_prs": 0,
+    "open_agent_prs": 2,
     "merged_agent_prs": 0,
     "merged_assisted_prs": 10,
     "merged_human_prs": 4,
@@ -55,13 +55,13 @@
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
     "issues_sampled": 14,
-    "pulls_sampled": 14,
+    "pulls_sampled": 16,
     "commits_sampled": 42,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 36,
-    "passing_runs": 36,
+    "total_runs": 37,
+    "passing_runs": 37,
     "pass_rate": 1,
     "failing_workflows": []
   },
