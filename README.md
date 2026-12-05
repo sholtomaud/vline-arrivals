@@ -61,6 +61,21 @@ next morning).
 The app is designed for one hand on a phone, works offline, and is checked
 for accessibility on every change (axe, WCAG 2.2 AA; Lighthouse 100).
 
+## On the train
+
+- **Follow by GPS** (on the board during a trip): the app matches your
+  position to the timetable, works out which service you're on and how late
+  it really is, and keeps the ETA (and the text to Mum) up to date. It all
+  happens on the phone; your location isn't sent anywhere. If "Departing
+  now" guessed the wrong service, GPS corrects it.
+- **Stop alarm:** a few minutes before your stop (3 by default, in
+  Settings) the phone vibrates, beeps and shows a notification, and the
+  screen stays awake while you're following. Keep the app open: phones don't
+  let web apps use location in the background.
+- **Arrived:** at your station, one tap texts "Arrived at Wendouree 🚆".
+- **Platform numbers** where the timetable has them, and a note (with
+  V/Line's number) when a coach has to be booked ahead.
+
 ## Text Mum: ETA 19:36
 
 In **Settings**, save someone to text when you leave: their name and mobile

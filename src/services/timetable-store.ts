@@ -26,6 +26,9 @@ export interface Settings {
   contactTel?: string;
   /** Add a live link to messages you send (off: just the text). */
   includeLink?: boolean;
+  /** While following by GPS, alarm before your stop (default on) and how many minutes before. */
+  alarm?: boolean;
+  alarmMinutes?: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {

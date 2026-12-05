@@ -34,6 +34,7 @@ import {
   type SharedTrip,
 } from '../../services/share-service.ts';
 import { smsHref, textMessage } from '../../services/text-message.ts';
+import { follow, type Live } from '../../services/tracker.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
 import template from './home-page.html?raw';
@@ -60,6 +61,15 @@ export class HomeComponent extends BaseComponent {
   /** Your current estimate, for sending it. */
   #current: { trip: SavedTrip; est: Estimate } | null = null;
   #timer?: number;
+
+  // Following by GPS (only while the app is open: no background location on the web).
+  #watch: number | null = null;
+  #wakeLock: { release(): Promise<void> } | null = null;
+  #live: (Live & { dep: number }) | null = null;
+  #gpsNote = '';
+  #alarmFired = false;
+  #arrivedShown = false;
+  #audio: AudioContext | null = null;
 
   constructor() {
     super(template, style);
@@ -104,11 +114,18 @@ export class HomeComponent extends BaseComponent {
       this.#selected = this.#selected === dep ? null : dep;
       this.#render();
     });
-    this.delegate('click', '[data-clear]', () => {
-      this.#trip = null;
-      saveTrip(null);
-      this.#render();
+    this.delegate('click', '[data-clear]', () => this.#endTrip());
+    this.delegate('click', '[data-arrived-end]', () => this.#endTrip());
+    this.delegate('click', '[data-track]', () =>
+      this.#watch === null ? this.#startTracking() : this.#stopTracking()
+    );
+    this.delegate('click', '[data-alarm-ok]', () => {
+      $<HTMLElement>(this, '[data-alarm]').hidden = true;
+      navigator.vibrate?.(0);
     });
+    this.delegate('click', '[data-arrived-send]', () =>
+      this.#shareText(`Arrived at ${this.#trip?.home ?? ''} 🚆`)
+    );
     this.delegate('click', '[data-send]', () => this.#send());
     this.delegate('click', '[data-share]', () => this.#send());
     this.delegate('click', '[data-how-link]', (e) => {
@@ -151,12 +168,15 @@ export class HomeComponent extends BaseComponent {
   }
 
   connected() {
+    document.addEventListener('visibilitychange', this.#onVisible);
     this.#timer = window.setInterval(() => this.#render(), 20_000);
     addEventListener('online', this.#onConnectivity);
     addEventListener('offline', this.#onConnectivity);
   }
 
   disconnectedCallback() {
+    this.#stopTracking();
+    document.removeEventListener('visibilitychange', this.#onVisible);
     window.clearInterval(this.#timer);
     removeEventListener('online', this.#onConnectivity);
     removeEventListener('offline', this.#onConnectivity);
@@ -195,12 +215,220 @@ export class HomeComponent extends BaseComponent {
       ...(dep !== undefined ? { dep, onboard: true } : {}),
     };
     this.#selected = null;
+    this.#live = null;
+    this.#gpsNote = '';
+    this.#alarmFired = false;
+    this.#arrivedShown = false;
     saveTrip(this.#trip);
     this.#render();
     $<HTMLElement>(this, '[data-board]').scrollIntoView({
       behavior: 'smooth',
       block: 'nearest',
     });
+  }
+
+  #endTrip() {
+    this.#stopTracking();
+    this.#trip = null;
+    this.#live = null;
+    this.#alarmFired = false;
+    this.#arrivedShown = false;
+    saveTrip(null);
+    $<HTMLElement>(this, '[data-alarm]').hidden = true;
+    $<HTMLElement>(this, '[data-arrived]').hidden = true;
+    this.#render();
+  }
+
+  #onVisible = () => {
+    if (document.visibilityState === 'visible' && this.#watch !== null)
+      this.#keepAwake();
+  };
+
+  #keepAwake() {
+    const wl = (
+      navigator as Navigator & {
+        wakeLock?: {
+          request(type: 'screen'): Promise<{ release(): Promise<void> }>;
+        };
+      }
+    ).wakeLock;
+    wl?.request('screen')
+      .then((lock) => (this.#wakeLock = lock))
+      .catch(() => {});
+  }
+
+  #startTracking() {
+    if (!navigator.geolocation) {
+      this.#gpsNote = "This phone's browser can't share its location.";
+      this.#render();
+      return;
+    }
+    this.#keepAwake();
+    // Sound and notifications need a tap first: this is it.
+    try {
+      this.#audio ??= new AudioContext();
+    } catch {
+      /* no Web Audio */
+    }
+    if (
+      this.#settings.alarm !== false &&
+      'Notification' in window &&
+      Notification.permission === 'default'
+    ) {
+      Notification.requestPermission().catch(() => {});
+    }
+    this.#gpsNote = 'Waiting for your position…';
+    this.#watch = navigator.geolocation.watchPosition(
+      (p) => this.#onFix({ lat: p.coords.latitude, lon: p.coords.longitude }),
+      (err) => {
+        this.#gpsNote =
+          err.code === err.PERMISSION_DENIED
+            ? 'Location is off for this app. Allow it in your browser settings to follow by GPS.'
+            : "Can't get a position right now.";
+        if (err.code === err.PERMISSION_DENIED) this.#stopTracking(false);
+        this.#render();
+      },
+      { enableHighAccuracy: true, maximumAge: 10_000, timeout: 30_000 }
+    );
+    this.#render();
+  }
+
+  #stopTracking(clearNote = true) {
+    if (this.#watch !== null) navigator.geolocation.clearWatch(this.#watch);
+    this.#watch = null;
+    this.#wakeLock?.release().catch(() => {});
+    this.#wakeLock = null;
+    this.#live = null;
+    if (clearNote) this.#gpsNote = '';
+    if (this.isConnected) this.#render();
+  }
+
+  #onFix(pos: { lat: number; lon: number }) {
+    const t = this.#trip;
+    const clock = melbourneClock(new Date());
+    const day = t && this.#tripDay(t.date, clock);
+    if (!t || !day) return;
+    const list = this.#journeys(t.from, t.home, day.clock);
+    const est = this.#estimate(t, list);
+    let journey = est?.journey;
+    let live = journey ? follow(journey, pos, day.now) : null;
+    if ((!live || live.early > 5) && !t.onboard) {
+      // "Departing now" guessed a service; GPS can tell which one you're really on.
+      const found = list
+        .filter((j) => j.dep <= day.now && day.now - j.dep <= 180)
+        .map((j) => ({ j, l: follow(j, pos, day.now) }))
+        .filter(
+          (x): x is { j: Journey; l: Live } => x.l !== null && x.l.early <= 5
+        )
+        .sort((a, b) => a.l.delay - b.l.delay)[0];
+      if (found) {
+        journey = found.j;
+        live = found.l;
+        this.#trip = { ...t, dep: found.j.dep };
+        saveTrip(this.#trip);
+      }
+    }
+    if (!live || !journey) {
+      this.#live = null;
+      this.#gpsNote = journey?.path?.some((p) => p.lat !== undefined)
+        ? `Not on the line of the ${formatTime(journey.dep)} yet.`
+        : "This service's timetable has no map positions, so it can't be followed by GPS.";
+      this.#render();
+      return;
+    }
+    this.#live = { ...live, dep: journey.dep };
+    this.#gpsNote = '';
+    const minutes = this.#settings.alarmMinutes ?? 3;
+    if (
+      this.#settings.alarm !== false &&
+      !this.#alarmFired &&
+      (live.minutesLeft <= minutes || live.kmToGo < 2)
+    ) {
+      this.#alarmFired = true;
+      this.#soundAlarm(t.home, Math.max(0, live.minutesLeft));
+    }
+    if (!this.#arrivedShown && live.kmToGo < 0.6 && live.minutesLeft <= 2) {
+      this.#arrivedShown = true;
+      this.#showArrived(t.home);
+    }
+    this.#render();
+  }
+
+  #soundAlarm(home: string, minutes: number) {
+    const text =
+      minutes > 0
+        ? `${home} is next. About ${duration(minutes)}.`
+        : `${home} is next.`;
+    $(this, '[data-alarm-text]').textContent = text;
+    $<HTMLElement>(this, '[data-alarm]').hidden = false;
+    navigator.vibrate?.([500, 200, 500, 200, 900]);
+    const ctx = this.#audio;
+    if (ctx) {
+      ctx.resume().catch(() => {});
+      [0, 0.45, 0.9].forEach((at) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + at);
+        gain.gain.exponentialRampToValueAtTime(
+          0.4,
+          ctx.currentTime + at + 0.02
+        );
+        gain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          ctx.currentTime + at + 0.35
+        );
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(ctx.currentTime + at);
+        osc.stop(ctx.currentTime + at + 0.4);
+      });
+    }
+    if ('Notification' in window && Notification.permission === 'granted') {
+      const options = {
+        body: text,
+        tag: 'stop-alarm',
+        requireInteraction: true,
+      } as NotificationOptions;
+      const reg = navigator.serviceWorker?.controller
+        ? navigator.serviceWorker.ready
+        : null;
+      (reg
+        ? reg.then((r) => r.showNotification('Your stop is next', options))
+        : Promise.reject()
+      ).catch(() => {
+        try {
+          new Notification('Your stop is next', options);
+        } catch {
+          /* notifications not allowed here */
+        }
+      });
+    }
+  }
+
+  #showArrived(home: string) {
+    $(this, '[data-arrived-title]').textContent = `Arrived at ${home}?`;
+    const text = $<HTMLAnchorElement>(this, '[data-arrived-text]');
+    const send = $<HTMLButtonElement>(this, '[data-arrived-send]');
+    const href = this.#settings.contactTel
+      ? smsHref(this.#settings.contactTel, `Arrived at ${home} 🚆`)
+      : null;
+    text.hidden = !href;
+    send.hidden = !!href;
+    if (href) {
+      text.href = href;
+      text.innerHTML = icons.message;
+      text.append(`Text ${this.#settings.contactName || 'them'}: arrived`);
+    }
+    $<HTMLElement>(this, '[data-arrived]').hidden = false;
+  }
+
+  async #shareText(text: string) {
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else await navigator.clipboard.writeText(text);
+    } catch {
+      /* closed the share sheet */
+    }
   }
 
   /** Opens the share sheet (or copies) with your ETA: the text, plus a live link if turned on. */
@@ -287,13 +515,17 @@ export class HomeComponent extends BaseComponent {
       this.#trip = null;
       saveTrip(null);
     }
-    const tripEst =
+    let tripEst =
       this.#trip && day
         ? this.#estimate(
             this.#trip,
             this.#journeys(t!.from, t!.home, day.clock)
           )
         : null;
+    // Following by GPS: the delay where you actually are replaces the guess.
+    if (tripEst && this.#live && this.#live.dep === tripEst.journey.dep) {
+      tripEst = { ...tripEst, delay: this.#live.delay, eta: this.#live.eta };
+    }
     const selected =
       this.#selected !== null
         ? list.find((j) => j.dep === this.#selected)
@@ -327,6 +559,23 @@ export class HomeComponent extends BaseComponent {
     const legs = $(this, '[data-legs]');
     const how = $(this, '[data-assumption]');
     $<HTMLElement>(this, '[data-clear]').hidden = !(t && tripEst) || !!selected;
+    const track = $<HTMLButtonElement>(this, '[data-track]');
+    const liveLine = $<HTMLElement>(this, '[data-live]');
+    const tracking = this.#watch !== null;
+    const followable = !!tripEst?.journey.path?.some(
+      (p) => p.lat !== undefined
+    );
+    track.hidden = !(t && tripEst && !selected && (followable || tracking));
+    track.textContent = tracking ? 'Stop following' : 'Follow by GPS';
+    liveLine.hidden = !(
+      t &&
+      tripEst &&
+      !selected &&
+      (tracking || this.#gpsNote)
+    );
+    liveLine.textContent = this.#live
+      ? `Following by GPS, near ${this.#live.near}`
+      : this.#gpsNote;
     chip.hidden = true;
     chip.className = 'chip';
 
@@ -369,6 +618,7 @@ export class HomeComponent extends BaseComponent {
       const j = tripEst.journey;
       title.textContent = `On the ${formatTime(j.dep)} ${j.mode.toLowerCase()}`;
       chip.hidden = false;
+      const gps = this.#live && this.#live.dep === j.dep;
       if (tripEst.delay > 0) {
         chip.textContent = `${duration(tripEst.delay)} late`;
         chip.classList.add('chip--late');
@@ -379,13 +629,16 @@ export class HomeComponent extends BaseComponent {
       show(j, tripEst.eta, t.home, nowOnTripDay);
       const sched = `the ${formatTime(j.dep)} ${j.mode.toLowerCase()} from ${t.from}`;
       how.textContent =
-        (t.onboard
-          ? `You said you're on ${sched}, so it's taken to be running on time. It's timetabled to reach ${t.home} at ${formatTime(j.arr)}.`
-          : tripEst.delay > 0
-            ? `You pressed "Departing now" at ${formatTime(tripEst.boardedAt)}. The last service before then was ${sched}, ` +
-              `so we've assumed that's yours and it's running ${duration(tripEst.delay)} late. It's timetabled to reach ` +
-              `${t.home} at ${formatTime(j.arr)}; add the delay and, all things being equal, you arrive at ${formatTime(tripEst.eta)}.`
-            : `You're on ${sched}, running on time. It's timetabled to reach ${t.home} at ${formatTime(j.arr)}.`) +
+        (gps
+          ? `Following you by GPS on ${sched}: from where you are, it's ${tripEst.delay > 0 ? `running ${duration(tripEst.delay)} late` : 'on time'}. ` +
+            `It's timetabled to reach ${t.home} at ${formatTime(j.arr)}, so you should arrive at ${formatTime(tripEst.eta)}.`
+          : t.onboard
+            ? `You said you're on ${sched}, so it's taken to be running on time. It's timetabled to reach ${t.home} at ${formatTime(j.arr)}.`
+            : tripEst.delay > 0
+              ? `You pressed "Departing now" at ${formatTime(tripEst.boardedAt)}. The last service before then was ${sched}, ` +
+                `so we've assumed that's yours and it's running ${duration(tripEst.delay)} late. It's timetabled to reach ` +
+                `${t.home} at ${formatTime(j.arr)}; add the delay and, all things being equal, you arrive at ${formatTime(tripEst.eta)}.`
+              : `You're on ${sched}, running on time. It's timetabled to reach ${t.home} at ${formatTime(j.arr)}.`) +
         changeSentence(j, tripEst.delay > 0) +
         temporarySentence(j) +
         ' On a different service? Tap it in Departures.';
@@ -458,6 +711,8 @@ export class HomeComponent extends BaseComponent {
         const text = document.createElement('span');
         text.textContent =
           `${duration(j.arr - j.dep)}, ${cs.length ? `change at ${cs.map((c) => c.station).join(', ')}` : 'direct'}` +
+          (j.platform ? `, platform ${j.platform}` : '') +
+          (j.booking ? ', book ahead' : '') +
           (j.temporary ? ', changed timetable' : '');
         const note = document.createElement('span');
         note.className = 'dep-note';
@@ -512,11 +767,8 @@ export class HomeComponent extends BaseComponent {
       if (href) {
         text.href = href;
         text.innerHTML = icons.message;
+        // Visible text and spoken name are the same, for voice control.
         text.append(
-          `Text ${this.#settings.contactName || 'them'} ${formatTime(est.eta)}`
-        );
-        text.setAttribute(
-          'aria-label',
           `Text ${this.#settings.contactName || 'them'}: ETA ${formatTime(est.eta)}`
         );
         text.hidden = false;
@@ -613,6 +865,8 @@ function legsHtml(j: Journey): string {
   const esc = (s: string) =>
     s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const parts = [`<span>${modeIcon(j.mode)}</span>`];
+  if (j.platform)
+    parts.unshift(`<span class="platform">Platform ${esc(j.platform)}</span>`);
   for (const c of cs) {
     parts.push(
       `<span>change at ${esc(c.station)} for the ${formatTime(c.dep)} ${esc(c.mode.toLowerCase())}</span>`,
@@ -620,6 +874,11 @@ function legsHtml(j: Journey): string {
     );
   }
   if (!cs.length) parts.push('<span>direct</span>');
+  if (j.booking) {
+    parts.push(
+      '<span class="booking">Book this coach ahead: <a href="tel:1800800007">1800 800 007</a> (V/Line)</span>'
+    );
+  }
   return parts.join('');
 }
 

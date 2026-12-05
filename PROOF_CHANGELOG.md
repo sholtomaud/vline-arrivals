@@ -151,3 +151,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Redesign (#11). Browser tests app/gtfs/pwa/share/text.spec.js rewritten for the new layout with the same scenarios and expected times (pickers are comboboxes; 'Actually on the' chips became tappable departures and 'I'm on the HH:MM'; name/contact/link moved to Settings; sending is text-only by default, the link test now turns the setting on; wording 'on this phone'). New tests: a11y.spec.js (axe, every state, light and dark), station-groups.test.ts, a text test for 'On the 17:58'. Harness: scraper/requirements-dev.txt re-sealed after Dependabot's reportlab 5.1.2 bump (#2) merged without a seal.
 - **Previous Attestation:** `a2268a6f2bfd963affa0c3757fe09d885448095faa2e9fdc6321ea546174c3be`
 - **Attestation SHA-256:** `d9f585ae6c009812460b3dfe2d8b84d034e22b7965fa7b4d44f915cbe882a9af`
+
+## 2026-12-05T06:32:08Z — `6494daa` (PASS)
+
+- **Commit:** `6494daa`
+- **Timestamp:** `2026-12-05T06:32:08Z`
+- **Proof Lock Root SHA-256:** `4432e0eed78b33ff1c5940b9cb1a3501dac05ce0669879d7f95d9af956ad414a`
+- **Verdict:** `PASS`
+- **Summary:** On the train (#13): new tests tracker.test.ts, e2e/onboard.spec.js, scraper/tests/test_gtfs_onboard.py and fixture builder make_gtfs_onboard.py (+ gtfs-onboard-fixture.json) added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `d9f585ae6c009812460b3dfe2d8b84d034e22b7965fa7b4d44f915cbe882a9af`
+- **Attestation SHA-256:** `175a94410bb0c28d9837dcaec76515f7a8e9905d06358821a5e3f0c8ee1c96dc`
