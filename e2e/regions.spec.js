@@ -113,10 +113,15 @@ test("a phone in Brisbane starts in South East Queensland, on Brisbane's clock",
   await expect(page.locator('[data-credit-vic]')).toBeHidden();
   await accessible(page, 'South East Queensland');
 
+  // Not V/Line's name in Queensland.
+  await expect(page.locator('[data-brand]')).toHaveText('Train Arrivals');
   await page.goto('./settings');
   await expect(page.getByRole('combobox', { name: 'Trains in' })).toHaveValue(
     'seq'
   );
+  await expect(
+    page.getByRole('radio', { name: /^Your ETA/ })
+  ).toHaveAccessibleName('Your ETA: "Leaving now 🚆 ETA Roma Street 19:22"');
   // Metro is Victoria's.
   await expect(page.getByRole('group', { name: /Metro trains/ })).toBeHidden();
   await accessible(page, 'Settings in South East Queensland');
@@ -145,6 +150,7 @@ test('switching region keeps each region its own trip', async ({ page }) => {
   await expect(page.locator('[data-board-title]')).toHaveText(
     'Next train 08:20'
   );
+  await expect(page.locator('[data-brand]')).toHaveText('V/Line Arrivals');
 
   await page.goto('./settings');
   await page.getByRole('combobox', { name: 'Trains in' }).selectOption('seq');

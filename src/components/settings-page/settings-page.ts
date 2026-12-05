@@ -44,6 +44,7 @@ export class SettingsPage extends BaseComponent {
     ).checked = true;
     form.alarm.checked = s.alarm !== false;
     this.#setupRegion(form);
+    this.#exampleHome();
     const metro = s.metro ?? 'lines';
     for (const r of this.querySelectorAll<HTMLInputElement>(
       'input[name="metro"]'
@@ -153,6 +154,7 @@ export class SettingsPage extends BaseComponent {
       select.value = region.id;
       networks.hidden = region.id !== 'vic';
       status.textContent = `${how}${region.name}.`;
+      this.#exampleHome();
     };
     // Saved on its own, so other settings never change it.
     select.addEventListener('change', (e) => {
@@ -178,6 +180,14 @@ export class SettingsPage extends BaseComponent {
         { maximumAge: 0, timeout: 15_000 }
       );
     });
+  }
+
+  /** The examples name your own station (or the region's usual one). */
+  #exampleHome() {
+    const home =
+      loadSettings().home || currentRegion().trip?.to || 'your station';
+    for (const el of this.querySelectorAll('[data-example-home]'))
+      el.textContent = home;
   }
 
   #renderFavourites() {

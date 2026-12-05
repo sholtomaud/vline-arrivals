@@ -271,3 +271,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Regions (#28): test_regions.py (new in this PR) gains Perth's regional stop names from the live feed. No test from main changed.
 - **Previous Attestation:** `a60973fb8276d8a9a7b10edcb1d9af0faa9e1b0468b00a21760109bdc859c133`
 - **Attestation SHA-256:** `7f37893ffc903247b48900d4ccde6256323a2373ebb62597e30d34b0618aea5e`
+
+## 2026-12-05T21:00:30Z — `9e9382b` (PASS)
+
+- **Commit:** `9e9382b`
+- **Timestamp:** `2026-12-05T21:00:30Z`
+- **Proof Lock Root SHA-256:** `864e84af86c605d3f080a1ed2a1f792f0e0ad1c0a79a5fa7f703e9d4528484f8`
+- **Verdict:** `PASS`
+- **Summary:** Regions (#28): e2e/regions.spec.js (new in this PR) checks the brand name and the Settings examples per region. No test from main changed.
+- **Previous Attestation:** `7f37893ffc903247b48900d4ccde6256323a2373ebb62597e30d34b0618aea5e`
+- **Attestation SHA-256:** `0e3b80700224aff428327041579ce510797d679a2937f36263a122e9955553ce`

@@ -26,9 +26,12 @@ function phoneZone(): string {
 }
 
 export function applyRegion(region: Region) {
+  const changed = current.id !== region.id;
   current = region;
   setZone(region.timezone);
   setDataRegion(region.id, region.data);
+  if (changed && typeof dispatchEvent === 'function')
+    dispatchEvent(new Event('regionchange'));
 }
 
 /** On start: the chosen region, or the guess (remembered, with that region's own first trip). */

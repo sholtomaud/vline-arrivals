@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "df42026d6f41dc4e9824b43b9e7a12933e66d1569c0c277873ae55515ee1dffb",
+  "rootSha256": "864e84af86c605d3f080a1ed2a1f792f0e0ad1c0a79a5fa7f703e9d4528484f8",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -86,7 +86,7 @@
     {
       "path": "e2e/regions.spec.js",
       "zone": "tests",
-      "sha256": "1840f2999ca23c559ccde3305600a71030ef8805e84e462d282ae33e58e91ebc"
+      "sha256": "38d2631685449a622db276104fd6a901a3dc594832f23c4d86bf5b7ea50c9e45"
     },
     {
       "path": "e2e/share-planned.spec.js",
