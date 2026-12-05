@@ -211,3 +211,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Share and timetable (#23): new tests planned-message.test.ts and e2e/share-planned.spec.js. CHANGED sealed test e2e/planning.spec.js: 'the whole day scrolls, opening at now' is replaced by 'the whole day in the page, from now; earlier services a tap away', because the maintainer asked to drop the timetable's scrolling box. Needs allow-test-change.
 - **Previous Attestation:** `bf02986a0a8d5984255258758cfbd350b227421efebd7a92a286ae58017a0275`
 - **Attestation SHA-256:** `eca13873eca39c7f59d0aeba8c4fd18f9ba54ee8179ce336efe2760f21086c40`
+
+## 2026-12-05T20:21:00Z — `c1eb9c8` (PASS)
+
+- **Commit:** `c1eb9c8`
+- **Timestamp:** `2026-12-05T20:21:00Z`
+- **Proof Lock Root SHA-256:** `f51b6da5440534f7fb164c6d36639de61fae38430c6935010ce7cf6421338c15`
+- **Verdict:** `PASS`
+- **Summary:** Metro (#25): new tests metro.test.ts, e2e/metro.spec.js, scraper/tests/test_gtfs_metro.py and fixture make_gtfs_metro.py added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `eca13873eca39c7f59d0aeba8c4fd18f9ba54ee8179ce336efe2760f21086c40`
+- **Attestation SHA-256:** `5c8abc286ea69bfeb4b7c41d6325e7885af592b94d12641a8866a66d873de845`

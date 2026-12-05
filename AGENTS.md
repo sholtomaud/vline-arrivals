@@ -9,7 +9,7 @@ There is no server. Everything runs in two places:
 
 | Where | What |
 | --- | --- |
-| GitHub Actions (`deploy.yml`, weekly) | `scraper/scrape.py --gtfs` converts Victoria's GTFS Schedule feed (`scraper/gtfs.py`, regional train and coach folders) into one JSON file per route, and still scrapes V/Line's PDFs (`scraper/parse_pdf.py`) as a fallback, marking regular PDFs `fallback` and temporary ones `superseded` when GTFS already has their departures. Everything goes into `data/` on the `gh-pages` branch. |
+| GitHub Actions (`deploy.yml`, weekly) | `scraper/scrape.py --gtfs` converts Victoria's GTFS Schedule feed (`scraper/gtfs.py`, regional train and coach folders, and Metro trains as an optional pack) into one JSON file per route, and still scrapes V/Line's PDFs (`scraper/parse_pdf.py`) as a fallback, marking regular PDFs `fallback` and temporary ones `superseded` when GTFS already has their departures. Everything goes into `data/` on the `gh-pages` branch. |
 | The browser | `src/services/timetable-store.ts` syncs `data/` into IndexedDB (skipping everything when `index.json`'s overall `hash` is unchanged); defaults live in localStorage, mirrored to IndexedDB. `src/services/eta-service.ts` works out the estimate. |
 
 ## 2. Layout
@@ -79,6 +79,12 @@ also have `calendars` (service id → dates), `coords` ([lat, lon] per
 station) and each service a `cal`; index
 entries have `source` (`gtfs`/`pdf`), `fallback` and `superseded`; phones
 don't download `fallback`/`superseded` PDFs while GTFS data exists.
+
+Packs: an index entry with `pack` (e.g. `"metro"`, from GTFS folder 2) is
+optional. Phones download it only when Settings turns it on, or when a picked
+station is only in that pack (`src/services/packs.ts`: `packsFor`,
+`wantedEntries`). `index.packs` gives each pack's `routes` and `bytes`. All
+entries, downloaded or not, are kept as the catalogue for the station pickers.
 
 Stop names (`scraper/gtfs.py`): stations keep their name, other stops take
 the town in brackets or their landmark name, and a name used more than 3 km

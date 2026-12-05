@@ -4,6 +4,8 @@ The Department of Transport and Planning publishes one weekly gtfs.zip for
 all of Victoria (CC BY 4.0), with a folder per mode. We keep:
 
   1  Regional Train (V/Line trains, including bus replacement trips)
+  2  Metropolitan Train (Metro, an optional pack the app downloads only when
+     a trip needs it: first and last mile)
   5  Regional Coach (V/Line coaches)
 
 Each folder may hold the GTFS text files directly or a nested
@@ -23,7 +25,9 @@ import re
 import zipfile
 from datetime import date, timedelta
 
-FOLDERS = {"1": "TRAIN", "5": "COACH"}
+FOLDERS = {"1": "TRAIN", "2": "METRO", "5": "COACH"}
+# Folders the app downloads only when asked for (see AGENTS.md, "Packs").
+PACKS = {"2": "metro"}
 # Cleaned names that still look odd, with the stop name they came from (for the scraper check).
 ODD_NAMES: dict[str, str] = {}
 WEEKDAY_COLUMNS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
@@ -300,7 +304,8 @@ def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places |
         table["calendars"][sid] = calendars[sid]
         table["services"].append({
             "mode": "COACH" if replacement or mode == "COACH" else "TRAIN",
-            "note": "Replacement coach" if replacement and mode == "TRAIN" else None,
+            "note": None if not replacement or mode == "COACH"
+            else "Replacement bus" if mode == "METRO" else "Replacement coach",
             "cal": sid,
             "stops": stops_out,
         })
@@ -326,8 +331,9 @@ def build(zip_bytes: bytes, start: date, end: date) -> list[dict]:
             stations = sorted({s for t in route["tables"] for s in t["stations"]})
             out.append({
                 "id": f"gtfs-{folder}-{rid}",
-                "title": route["title"] + (" (coach)" if mode == "COACH" else ""),
+                "title": route["title"] + (" (coach)" if mode == "COACH" else " (Metro)" if mode == "METRO" else ""),
                 "mode": mode,
+                **({"pack": PACKS[folder]} if folder in PACKS else {}),
                 "tables": route["tables"],
                 "stations": stations,
             })

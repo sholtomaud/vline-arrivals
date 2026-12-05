@@ -9,6 +9,7 @@
  *   index's overall hash matches the one stored, nothing else is fetched.
  */
 import type { IndexEntry, Timetable, Table } from './eta-service.ts';
+import { wantedEntries } from './packs.ts';
 import type { Favourite } from './favourites.ts';
 import type { SharedTrip } from './share-service.ts';
 import type { TripRecord } from './commute.ts';
@@ -36,6 +37,8 @@ export interface Settings {
   alarmMinutes?: number;
   /** Up to three saved trips; one may be the trip the app opens on. */
   favourites?: Favourite[];
+  /** Metro trains: true on, false off; unset: turned on when a trip needs them. */
+  metro?: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -180,7 +183,20 @@ export async function loadSyncedAt(): Promise<string | undefined> {
   ).catch(() => undefined);
 }
 
-export interface SyncResult {
+/** Every published timetable (downloaded or not) and the optional packs, saved by the last sync. */
+export interface Catalogue {
+  entries: IndexEntry[];
+  packs: Record<string, { routes: number; bytes: number }>;
+}
+
+export async function loadCatalogue(): Promise<Catalogue> {
+  const saved = await tx<Catalogue | undefined>('meta', 'readonly', (s) =>
+    s.get('catalogue')
+  ).catch(() => undefined);
+  return saved ?? { entries: [], packs: {} };
+}
+
+export interface SyncResult extends Catalogue {
   timetables: Timetable[];
   downloaded: number;
   removed: number;
@@ -188,43 +204,66 @@ export interface SyncResult {
 }
 
 /**
- * Brings IndexedDB in line with the published data/index.json.
+ * Brings IndexedDB in line with the published data/index.json: everything
+ * except optional packs, plus the `packs` asked for (see packs.ts).
  * `fetchImpl` is injectable for tests.
  */
 export async function sync(
+  packs: string[] = [],
   fetchImpl: typeof fetch = fetch.bind(globalThis)
 ): Promise<SyncResult> {
   const local = await loadTimetables();
-  let index: { hash?: string; timetables: IndexEntry[] };
+  let index: {
+    hash?: string;
+    timetables: IndexEntry[];
+    packs?: Catalogue['packs'];
+  };
   try {
     const res = await fetchImpl('data/index.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(String(res.status));
     index = await res.json();
   } catch {
-    return { timetables: local, downloaded: 0, removed: 0, offline: true };
+    const known = await loadCatalogue();
+    return {
+      ...known,
+      timetables: local,
+      downloaded: 0,
+      removed: 0,
+      offline: true,
+    };
   }
-  // One comparison covers everything: same overall hash, nothing to fetch.
-  const knownHash = await tx<string | undefined>('meta', 'readonly', (s) =>
+  const catalogue: Catalogue = {
+    entries: index.timetables,
+    packs: index.packs ?? {},
+  };
+  await tx('meta', 'readwrite', (s) => s.put(catalogue, 'catalogue')).catch(
+    () => {}
+  );
+  // One comparison covers everything: same data and packs, nothing to fetch.
+  const version = `${index.hash}|${[...packs].sort().join(',')}`;
+  const knownVersion = await tx<string | undefined>('meta', 'readonly', (s) =>
     s.get('indexHash')
   ).catch(() => undefined);
-  if (index.hash && index.hash === knownHash && local.length) {
+  if (index.hash && version === knownVersion && local.length) {
     await tx('meta', 'readwrite', (s) =>
       s.put(new Date().toISOString(), 'syncedAt')
     ).catch(() => {});
-    return { timetables: local, downloaded: 0, removed: 0, offline: false };
+    return {
+      ...catalogue,
+      timetables: local,
+      downloaded: 0,
+      removed: 0,
+      offline: false,
+    };
   }
-  // With GTFS data, PDFs that won't be used aren't downloaded (regular ones,
-  // and temporary ones GTFS already covers); the index says which.
-  const hasGtfs = index.timetables.some((e) => e.source === 'gtfs');
-  index.timetables = index.timetables.filter(
-    (e) => !hasGtfs || !(e.fallback || e.superseded)
-  );
+  const wantedList = wantedEntries(index.timetables, packs);
   const have = new Map(local.map((t) => [t.entry.id, t]));
-  const wanted = new Set(index.timetables.map((e) => e.id));
+  const wanted = new Set(wantedList.map((e) => e.id));
   let downloaded = 0;
+  let failed = 0;
   const fresh: Timetable[] = [];
   await Promise.all(
-    index.timetables.map(async (entry) => {
+    wantedList.map(async (entry) => {
       const cached = have.get(entry.id);
       if (cached && cached.entry.sha256 === entry.sha256) {
         fresh.push({ entry, tables: cached.tables }); // metadata may have changed
@@ -236,6 +275,7 @@ export async function sync(
         fresh.push({ entry, tables: body.tables });
         downloaded++;
       } catch {
+        failed++;
         if (cached) fresh.push(cached);
       }
     })
@@ -245,8 +285,16 @@ export async function sync(
     for (const t of local) if (!wanted.has(t.entry.id)) s.delete(t.entry.id);
     for (const t of fresh) s.put(t);
   });
-  await tx('meta', 'readwrite', (s) =>
-    s.put(new Date().toISOString(), 'syncedAt')
-  ).catch(() => {});
-  return { timetables: fresh, downloaded, removed, offline: false };
+  await tx('meta', 'readwrite', (s) => {
+    s.put(new Date().toISOString(), 'syncedAt');
+    // Only remembered when complete, so a failed download is retried next time.
+    if (!failed && index.hash) s.put(version, 'indexHash');
+  }).catch(() => {});
+  return {
+    ...catalogue,
+    timetables: fresh,
+    downloaded,
+    removed,
+    offline: false,
+  };
 }

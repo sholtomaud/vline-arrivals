@@ -1,5 +1,9 @@
 import { BaseComponent } from '../../core/base-component.ts';
-import { loadSettings, saveSettings } from '../../services/timetable-store.ts';
+import {
+  loadCatalogue,
+  loadSettings,
+  saveSettings,
+} from '../../services/timetable-store.ts';
 import {
   chooseContact,
   cleanTel,
@@ -37,6 +41,22 @@ export class SettingsPage extends BaseComponent {
       ) as HTMLInputElement
     ).checked = true;
     form.alarm.checked = s.alarm !== false;
+    form.metro.checked = s.metro === true;
+    loadCatalogue().then(({ packs }) => {
+      const bytes = packs.metro?.bytes;
+      (this.querySelector('[data-metro-size]') as HTMLElement).textContent =
+        bytes ? `About ${(bytes / 1e6).toFixed(1)} MB.` : '';
+    });
+    // Saved on its own: on, off, or (never touched) on when a trip needs it.
+    form.metro.addEventListener('change', (e: Event) => {
+      e.stopPropagation();
+      saveSettings({
+        ...loadSettings(),
+        metro: (e.target as HTMLInputElement).checked,
+      });
+      (this.querySelector('[data-saved]') as HTMLElement).textContent =
+        'Saved.';
+    });
     form.alarmMinutes.value = String(s.alarmMinutes ?? 3);
     (this.querySelector('[data-pick-contact]') as HTMLElement).hidden =
       !contactPicker();
@@ -98,7 +118,11 @@ export class SettingsPage extends BaseComponent {
       current.favourites,
       opening && opening !== 'usual' ? Number(opening) : null
     );
-    saveSettings({ ...next, ...(list.length ? { favourites: list } : {}) });
+    saveSettings({
+      ...next,
+      ...(list.length ? { favourites: list } : {}),
+      ...(current.metro !== undefined ? { metro: current.metro } : {}),
+    });
     (this.querySelector('[data-saved]') as HTMLElement).textContent = 'Saved.';
     this.#example();
   }

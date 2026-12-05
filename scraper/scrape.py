@@ -202,6 +202,7 @@ def scrape_gtfs(args, out: Path, old_index: dict) -> tuple[list[dict], dict | No
             "id": r["id"], "title": r["title"], "url": url, "source": "gtfs", "temporary": False,
             "validFrom": start.isoformat(), "validTo": end.isoformat(), "sha256": file_sha,
             "stations": r["stations"], "tables": len(r["tables"]), "sections": [r["mode"].title()],
+            **({"pack": r["pack"]} if r.get("pack") else {}),
         })
     meta = {"url": url, "lastModified": stamp, "sha256": sha, "builtOn": today.isoformat(),
             "parserVersion": PARSER_VERSION, "routes": len(entries),
@@ -345,6 +346,15 @@ def main() -> int:
     index = {"source": INDEX_URL, "hash": overall, "timetables": entries}
     if gtfs_meta:
         index = {"source": INDEX_URL, "gtfs": gtfs_meta, "hash": overall, "timetables": entries}
+    # Optional packs, with their download size, so Settings can say what turning one on costs.
+    packs: dict[str, dict] = {}
+    for e in entries:
+        if e.get("pack"):
+            p = packs.setdefault(e["pack"], {"routes": 0, "bytes": 0})
+            p["routes"] += 1
+            p["bytes"] += (out / "timetables" / f"{e['id']}.json").stat().st_size
+    if packs:
+        index["packs"] = packs
     changed = removed or index != old_index
     if changed:
         index_path.write_text(json.dumps(index, indent=1))

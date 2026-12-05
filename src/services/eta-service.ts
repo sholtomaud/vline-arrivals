@@ -58,6 +58,8 @@ export interface IndexEntry {
   fallback?: boolean;
   /** A temporary PDF timetable whose services GTFS already has. */
   superseded?: boolean;
+  /** An optional pack (e.g. 'metro'), downloaded only when needed (see packs.ts). */
+  pack?: string;
 }
 
 export interface Timetable {
@@ -513,17 +515,31 @@ export function stationGroups(entries: IndexEntry[]): StationOption[] {
     }));
   }
   const train = new Map<string, string>();
+  const metro = new Map<string, string>();
   const coach = new Map<string, string>();
   for (const e of gtfs) {
-    const target = e.sections?.includes('Coach') ? coach : train;
+    const target = e.sections?.includes('Coach')
+      ? coach
+      : e.sections?.includes('Metro')
+        ? metro
+        : train;
     for (const s of e.stations ?? [])
       if (!target.has(norm(s))) target.set(norm(s), s);
   }
-  for (const key of train.keys()) coach.delete(key);
+  // Each station once, in the first group it's in: V/Line train, Metro, coach.
+  for (const key of train.keys()) {
+    metro.delete(key);
+    coach.delete(key);
+  }
+  for (const key of metro.keys()) coach.delete(key);
   return [
     ...sorted(train.values()).map((name) => ({
       name,
       group: 'V/Line train stations',
+    })),
+    ...sorted(metro.values()).map((name) => ({
+      name,
+      group: 'Metro train stations',
     })),
     ...sorted(coach.values()).map((name) => ({
       name,

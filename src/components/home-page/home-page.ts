@@ -11,6 +11,7 @@ import {
   upcoming,
   type Clock,
   type Estimate,
+  type IndexEntry,
   type Journey,
   type Timetable,
 } from '../../services/eta-service.ts';
@@ -19,6 +20,7 @@ import {
   loadSettings,
   loadShared,
   loadSyncedAt,
+  loadCatalogue,
   loadTimetables,
   loadTrip,
   recoverSettings,
@@ -57,6 +59,7 @@ import {
   MAX_FAVOURITES,
   toggleFavourite,
 } from '../../services/favourites.ts';
+import { packsFor } from '../../services/packs.ts';
 import { trackModel } from '../../services/track.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
@@ -76,6 +79,8 @@ export class HomeComponent extends BaseComponent {
   query: Record<string, string> = {};
 
   #timetables: Timetable[] = [];
+  /** Every published timetable, downloaded or not: the station pickers offer them all. */
+  #entries: IndexEntry[] = [];
   #settings = loadSettings();
   #trip: SavedTrip | null = loadTrip();
   #shared: SharedTrip | null = loadShared();
@@ -240,13 +245,17 @@ export class HomeComponent extends BaseComponent {
     // Offline first: calculate from what is on the phone straight away,
     // then bring the timetables up to date if the network allows.
     this.#timetables = await loadTimetables();
+    this.#entries = (await loadCatalogue()).entries;
     this.#render();
     if (this.query.depart === '1') {
       history.replaceState(null, '', location.pathname);
       if (this.#timetables.length) this.#startTrip();
     }
-    const result = await sync();
+    this.#needPacks();
+    const result = await sync(this.#packs());
     this.#timetables = result.timetables;
+    this.#entries = result.entries;
+    if (this.#needPacks()) await this.#syncPacks();
     if (this.query.depart === '1' && !this.#trip && this.#timetables.length)
       this.#startTrip();
     this.#status(result);
@@ -276,8 +285,9 @@ export class HomeComponent extends BaseComponent {
   #onConnectivity = () => {
     this.#showOffline();
     if (navigator.onLine) {
-      sync().then((r) => {
+      sync(this.#packs()).then((r) => {
         this.#timetables = r.timetables;
+        this.#entries = r.entries;
         this.#status(r);
         this.#render();
       });
@@ -293,6 +303,42 @@ export class HomeComponent extends BaseComponent {
     };
     this.#selected = null;
     saveSettings(this.#settings);
+    this.#render();
+    if (this.#needPacks()) void this.#syncPacks();
+  }
+
+  /** The optional packs to keep on the phone (see packs.ts). */
+  #packs(): string[] {
+    return this.#settings.metro ? ['metro'] : [];
+  }
+
+  /**
+   * Whether the trip needs a pack that isn't on: if Metro was never turned
+   * off, it is turned on (true: download it now); if it was, the screen says so.
+   */
+  #needPacks(): boolean {
+    const { from, home } = this.#settings;
+    const missing = packsFor(this.#entries, [from, home]).filter(
+      (p) => !this.#packs().includes(p)
+    );
+    if (!missing.includes('metro')) return false;
+    const station = packsFor(this.#entries, [from]).length ? from : home;
+    const note = $<HTMLElement>(this, '[data-commute-note]');
+    note.hidden = false;
+    if (this.#settings.metro === false) {
+      note.textContent = `${station} needs Metro trains, which are turned off in Settings.`;
+      return false;
+    }
+    this.#settings = { ...this.#settings, metro: true };
+    saveSettings(this.#settings);
+    note.textContent = `Added Metro trains, for ${station}.`;
+    return true;
+  }
+
+  async #syncPacks() {
+    const r = await sync(this.#packs());
+    this.#timetables = r.timetables;
+    this.#entries = r.entries;
     this.#render();
   }
 
@@ -631,7 +677,11 @@ export class HomeComponent extends BaseComponent {
   #render() {
     const clock = melbourneClock(new Date());
     const { from, home } = this.#settings;
-    const options = stationGroups(this.#timetables.map((t) => t.entry));
+    const options = stationGroups(
+      this.#entries.length
+        ? this.#entries
+        : this.#timetables.map((t) => t.entry)
+    );
     this.#from.options = options;
     this.#home.options = options;
 
