@@ -9,6 +9,7 @@
  *   index's overall hash matches the one stored, nothing else is fetched.
  */
 import type { IndexEntry, Timetable, Table } from './eta-service.ts';
+import { wantedEntries } from './packs.ts';
 import type { Favourite } from './favourites.ts';
 import type { SharedTrip } from './share-service.ts';
 import type { TripRecord } from './commute.ts';
@@ -36,6 +37,14 @@ export interface Settings {
   alarmMinutes?: number;
   /** Up to three saved trips; one may be the trip the app opens on. */
   favourites?: Favourite[];
+  /** Metro trains: just the lines your trips use (the default), all of them, or none. */
+  metro?: 'lines' | 'all' | 'off';
+  /** Metro stations you've picked, whose lines are kept on the phone. */
+  metroStations?: string[];
+  /** The chosen region (regions.ts); unset: guessed from the phone's time zone. */
+  region?: string;
+  /** Each other region's last trip, for coming back to it. */
+  trips?: Record<string, { from: string; home: string }>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -43,9 +52,21 @@ export const DEFAULT_SETTINGS: Settings = {
   home: 'Wendouree',
 };
 
-function open(): Promise<IDBDatabase> {
+/** The region whose timetables are in use (see regions.ts): its data path and database. */
+let REGION = { id: 'vic', data: 'data/' };
+
+export function setDataRegion(id: string, data: string) {
+  REGION = { id, data };
+}
+
+/** Victoria keeps the original database; other regions have their own. */
+function regionDb(): string {
+  return REGION.id === 'vic' ? DB : `${DB}-${REGION.id}`;
+}
+
+function open(name: string): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB, 1);
+    const req = indexedDB.open(name, 1);
     req.onupgradeneeded = () => {
       req.result.createObjectStore('timetables', { keyPath: 'entry.id' });
       req.result.createObjectStore('meta');
@@ -55,12 +76,14 @@ function open(): Promise<IDBDatabase> {
   });
 }
 
+/** A transaction on the region's database, or on `name` (settings live in the main one). */
 function tx<T>(
   store: string,
   mode: IDBTransactionMode,
-  fn: (s: IDBObjectStore) => IDBRequest<T> | void
+  fn: (s: IDBObjectStore) => IDBRequest<T> | void,
+  name = regionDb()
 ): Promise<T> {
-  return open().then(
+  return open(name).then(
     (db) =>
       new Promise<T>((resolve, reject) => {
         const t = db.transaction(store, mode);
@@ -91,7 +114,7 @@ export async function saveSettings(settings: Settings): Promise<void> {
   } catch {
     /* private mode: IndexedDB copy below still works */
   }
-  await tx('meta', 'readwrite', (s) => s.put(settings, 'settings')).catch(
+  await tx('meta', 'readwrite', (s) => s.put(settings, 'settings'), DB).catch(
     () => {}
   );
 }
@@ -99,8 +122,11 @@ export async function saveSettings(settings: Settings): Promise<void> {
 /** Restores defaults from IndexedDB if localStorage was cleared. */
 export async function recoverSettings(): Promise<Settings | null> {
   if (localStorage.getItem(SETTINGS_KEY)) return null;
-  const saved = await tx<Settings | undefined>('meta', 'readonly', (s) =>
-    s.get('settings')
+  const saved = await tx<Settings | undefined>(
+    'meta',
+    'readonly',
+    (s) => s.get('settings'),
+    DB
   ).catch(() => undefined);
   if (!saved) return null;
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(saved));
@@ -180,7 +206,20 @@ export async function loadSyncedAt(): Promise<string | undefined> {
   ).catch(() => undefined);
 }
 
-export interface SyncResult {
+/** Every published timetable (downloaded or not) and the optional packs, saved by the last sync. */
+export interface Catalogue {
+  entries: IndexEntry[];
+  packs: Record<string, { routes: number; bytes: number }>;
+}
+
+export async function loadCatalogue(): Promise<Catalogue> {
+  const saved = await tx<Catalogue | undefined>('meta', 'readonly', (s) =>
+    s.get('catalogue')
+  ).catch(() => undefined);
+  return saved ?? { entries: [], packs: {} };
+}
+
+export interface SyncResult extends Catalogue {
   timetables: Timetable[];
   downloaded: number;
   removed: number;
@@ -188,54 +227,84 @@ export interface SyncResult {
 }
 
 /**
- * Brings IndexedDB in line with the published data/index.json.
+ * Brings IndexedDB in line with the published data/index.json: everything
+ * except optional packs, plus the `packs` asked for (see packs.ts).
  * `fetchImpl` is injectable for tests.
  */
 export async function sync(
+  want: { packs?: string[]; lines?: string[] } = {},
   fetchImpl: typeof fetch = fetch.bind(globalThis)
 ): Promise<SyncResult> {
+  const packs = want.packs ?? [];
+  const lines = want.lines ?? [];
   const local = await loadTimetables();
-  let index: { hash?: string; timetables: IndexEntry[] };
+  let index: {
+    hash?: string;
+    timetables: IndexEntry[];
+    packs?: Catalogue['packs'];
+  };
   try {
-    const res = await fetchImpl('data/index.json', { cache: 'no-cache' });
+    const res = await fetchImpl(`${REGION.data}index.json`, {
+      cache: 'no-cache',
+    });
     if (!res.ok) throw new Error(String(res.status));
     index = await res.json();
   } catch {
-    return { timetables: local, downloaded: 0, removed: 0, offline: true };
+    const known = await loadCatalogue();
+    return {
+      ...known,
+      timetables: local,
+      downloaded: 0,
+      removed: 0,
+      offline: true,
+    };
   }
-  // One comparison covers everything: same overall hash, nothing to fetch.
-  const knownHash = await tx<string | undefined>('meta', 'readonly', (s) =>
+  const catalogue: Catalogue = {
+    entries: index.timetables,
+    packs: index.packs ?? {},
+  };
+  await tx('meta', 'readwrite', (s) => s.put(catalogue, 'catalogue')).catch(
+    () => {}
+  );
+  // One comparison covers everything: same data and packs, nothing to fetch.
+  const version = `${index.hash}|${[...packs].sort().join(',')}|${[...lines].sort().join(',')}`;
+  const knownVersion = await tx<string | undefined>('meta', 'readonly', (s) =>
     s.get('indexHash')
   ).catch(() => undefined);
-  if (index.hash && index.hash === knownHash && local.length) {
+  if (index.hash && version === knownVersion && local.length) {
     await tx('meta', 'readwrite', (s) =>
       s.put(new Date().toISOString(), 'syncedAt')
     ).catch(() => {});
-    return { timetables: local, downloaded: 0, removed: 0, offline: false };
+    return {
+      ...catalogue,
+      timetables: local,
+      downloaded: 0,
+      removed: 0,
+      offline: false,
+    };
   }
-  // With GTFS data, PDFs that won't be used aren't downloaded (regular ones,
-  // and temporary ones GTFS already covers); the index says which.
-  const hasGtfs = index.timetables.some((e) => e.source === 'gtfs');
-  index.timetables = index.timetables.filter(
-    (e) => !hasGtfs || !(e.fallback || e.superseded)
-  );
+  const wantedList = wantedEntries(index.timetables, packs, lines);
   const have = new Map(local.map((t) => [t.entry.id, t]));
-  const wanted = new Set(index.timetables.map((e) => e.id));
+  const wanted = new Set(wantedList.map((e) => e.id));
   let downloaded = 0;
+  let failed = 0;
   const fresh: Timetable[] = [];
   await Promise.all(
-    index.timetables.map(async (entry) => {
+    wantedList.map(async (entry) => {
       const cached = have.get(entry.id);
       if (cached && cached.entry.sha256 === entry.sha256) {
         fresh.push({ entry, tables: cached.tables }); // metadata may have changed
         return;
       }
       try {
-        const res = await fetchImpl(`data/timetables/${entry.id}.json`);
+        const res = await fetchImpl(
+          `${REGION.data}timetables/${entry.id}.json`
+        );
         const body: { tables: Table[] } = await res.json();
         fresh.push({ entry, tables: body.tables });
         downloaded++;
       } catch {
+        failed++;
         if (cached) fresh.push(cached);
       }
     })
@@ -245,8 +314,16 @@ export async function sync(
     for (const t of local) if (!wanted.has(t.entry.id)) s.delete(t.entry.id);
     for (const t of fresh) s.put(t);
   });
-  await tx('meta', 'readwrite', (s) =>
-    s.put(new Date().toISOString(), 'syncedAt')
-  ).catch(() => {});
-  return { timetables: fresh, downloaded, removed, offline: false };
+  await tx('meta', 'readwrite', (s) => {
+    s.put(new Date().toISOString(), 'syncedAt');
+    // Only remembered when complete, so a failed download is retried next time.
+    if (!failed && index.hash) s.put(version, 'indexHash');
+  }).catch(() => {});
+  return {
+    ...catalogue,
+    timetables: fresh,
+    downloaded,
+    removed,
+    offline: false,
+  };
 }

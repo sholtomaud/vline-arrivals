@@ -1,5 +1,9 @@
 import { BaseComponent } from '../../core/base-component.ts';
-import { loadSettings, saveSettings } from '../../services/timetable-store.ts';
+import {
+  loadCatalogue,
+  loadSettings,
+  saveSettings,
+} from '../../services/timetable-store.ts';
 import {
   chooseContact,
   cleanTel,
@@ -10,6 +14,8 @@ import {
   removeFavourite,
   setDefault,
 } from '../../services/favourites.ts';
+import { moveToRegion, currentRegion } from '../../services/region-setup.ts';
+import { addRegionUrl, REGIONS, regionAt } from '../../services/regions.ts';
 import { icons } from '../icons.ts';
 import template from './settings-page.html?raw';
 import style from './settings-page.css?raw';
@@ -37,6 +43,26 @@ export class SettingsPage extends BaseComponent {
       ) as HTMLInputElement
     ).checked = true;
     form.alarm.checked = s.alarm !== false;
+    this.#setupRegion(form);
+    this.#exampleHome();
+    const metro = s.metro ?? 'lines';
+    for (const r of this.querySelectorAll<HTMLInputElement>(
+      'input[name="metro"]'
+    )) {
+      r.checked = r.value === metro;
+      // Saved on its own, so other settings never change it.
+      r.addEventListener('change', (e: Event) => {
+        e.stopPropagation();
+        saveSettings({ ...loadSettings(), metro: r.value as 'lines' });
+        (this.querySelector('[data-saved]') as HTMLElement).textContent =
+          'Saved.';
+      });
+    }
+    loadCatalogue().then(({ packs }) => {
+      const bytes = packs.metro?.bytes;
+      (this.querySelector('[data-metro-size]') as HTMLElement).textContent =
+        bytes ? ` (about ${(bytes / 1e6).toFixed(1)} MB)` : '';
+    });
     form.alarmMinutes.value = String(s.alarmMinutes ?? 3);
     (this.querySelector('[data-pick-contact]') as HTMLElement).hidden =
       !contactPicker();
@@ -98,9 +124,70 @@ export class SettingsPage extends BaseComponent {
       current.favourites,
       opening && opening !== 'usual' ? Number(opening) : null
     );
-    saveSettings({ ...next, ...(list.length ? { favourites: list } : {}) });
+    saveSettings({
+      ...next,
+      ...(list.length ? { favourites: list } : {}),
+      ...(current.metro ? { metro: current.metro } : {}),
+      ...(current.region ? { region: current.region } : {}),
+      ...(current.trips ? { trips: current.trips } : {}),
+      ...(current.metroStations
+        ? { metroStations: current.metroStations }
+        : {}),
+    });
     (this.querySelector('[data-saved]') as HTMLElement).textContent = 'Saved.';
     this.#example();
+  }
+
+  #setupRegion(form: HTMLFormElement) {
+    const select = form.region as HTMLSelectElement;
+    select.replaceChildren(
+      ...REGIONS.map((r) => new Option(`${r.name} (${r.network})`, r.id))
+    );
+    select.value = currentRegion().id;
+    (this.querySelector('[data-add-region]') as HTMLAnchorElement).href =
+      addRegionUrl();
+    const status = this.querySelector('[data-locate-status]') as HTMLElement;
+    const networks = this.querySelector('[data-networks]') as HTMLElement;
+    networks.hidden = currentRegion().id !== 'vic';
+    const move = (id: string, how: string) => {
+      const region = moveToRegion(id);
+      select.value = region.id;
+      networks.hidden = region.id !== 'vic';
+      status.textContent = `${how}${region.name}.`;
+      this.#exampleHome();
+    };
+    // Saved on its own, so other settings never change it.
+    select.addEventListener('change', (e) => {
+      e.stopPropagation();
+      move(select.value, 'Now showing ');
+    });
+    const locate = this.querySelector('[data-locate]') as HTMLButtonElement;
+    locate.hidden = !('geolocation' in navigator);
+    locate.addEventListener('click', () => {
+      status.textContent = 'Finding where you are…';
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          const region = regionAt(REGIONS, coords.latitude, coords.longitude);
+          if (region) move(region.id, "You're in ");
+          else
+            status.textContent =
+              'No region covers where you are yet. Ask for it below.';
+        },
+        () => {
+          status.textContent =
+            "Couldn't get your location. Choose your region from the list.";
+        },
+        { maximumAge: 0, timeout: 15_000 }
+      );
+    });
+  }
+
+  /** The examples name your own station (or the region's usual one). */
+  #exampleHome() {
+    const home =
+      loadSettings().home || currentRegion().trip?.to || 'your station';
+    for (const el of this.querySelectorAll('[data-example-home]'))
+      el.textContent = home;
   }
 
   #renderFavourites() {

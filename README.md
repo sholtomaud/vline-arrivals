@@ -131,6 +131,23 @@ your ETA, if their app hasn't loaded timetables yet). It doesn't touch their
 own defaults, and stays until they dismiss it or the trip is over. Without a
 share sheet (most desktops), the message and link are copied instead.
 
+## Regions
+
+The app covers more than Victoria. On first open it picks the region your
+phone's time zone is in; **Settings › Region** lets you choose another, or
+**Use my location** to pick the one you're in (your location stays on the
+phone). Each region has its own timetables, clock and last trip.
+
+| Region | Trains | Timetables |
+|---|---|---|
+| Victoria | V/Line (and Metro, optional) | Victoria's GTFS Schedule, V/Line PDFs as a fallback |
+| South East Queensland | Queensland Rail | Translink's SEQ GTFS feed |
+| Perth | Perth trains | PTA timetable data, available free of charge from www.transperth.wa.gov.au |
+
+Only feeds that need no API key are used, so the weekly build needs no
+secrets. To add a network, use **Ask for another region** in Settings (a
+pre-filled GitHub issue), or add it to `src/regions.json` with its GTFS link.
+
 ## Where the timetables come from
 
 1. **Victoria's GTFS Schedule feed** (Department of Transport and Planning,
@@ -140,6 +157,12 @@ share sheet (most desktops), the message and link are copied instead.
    tidied ("Ballarat Railway Station (Ballarat Central)" → "Ballarat"); a
    landmark name used in different places gets the nearest town
    ("General Store, Nathalia"), so one name always means one place.
+   **Melbourne's Metro trains** come from the same feed as an optional pack.
+   Phones download only the Metro lines your trips use (picking Werribee
+   adds the Werribee line), or all of them if you choose that in Settings.
+   Journeys then change between Metro and V/Line at shared stations
+   (Footscray, Southern Cross, …). A change is only suggested if it gets you
+   there sooner or lets you leave at least 10 minutes later.
 2. **V/Line's PDF timetables, as a fallback.** They're still scraped every
    week. A regular PDF is only used if there's no GTFS data; a temporary PDF
    (works, events) is only used if GTFS doesn't already contain its
@@ -221,9 +244,8 @@ proof-aware circuit breaker allows it.
 
 ## Limitations
 
-- Journeys can change between any V/Line trains and coaches, but Melbourne's
-  Metro trains and buses aren't included, so a trip that needs a Metro train
-  (for example to Pakenham during Gippsland works) won't be found.
+- Journeys can change between V/Line trains and coaches, and Metro trains
+  when that pack is on, but not Melbourne's trams or buses.
 - "All things being equal": the train is assumed to neither make up nor lose
   more time. It is an estimate, not live tracking — check
   [vline.com.au](https://www.vline.com.au/) for disruptions.

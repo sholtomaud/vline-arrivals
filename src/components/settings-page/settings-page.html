@@ -4,6 +4,25 @@
   <p class="lede">Saved on this phone only. Nothing here is sent anywhere.</p>
 
   <form data-form class="form" novalidate>
+    <section aria-labelledby="region-heading">
+      <h2 id="region-heading">Region</h2>
+      <label class="field">
+        <span>Trains in</span>
+        <select name="region" data-region></select>
+      </label>
+      <button type="button" class="button button--quiet" data-locate>
+        Use my location
+      </button>
+      <p class="help" data-locate-status role="status"></p>
+      <p class="help">
+        Your location stays on this phone.
+        <a data-add-region target="_blank" rel="noopener"
+          >Ask for another region</a
+        >
+        (opens GitHub).
+      </p>
+    </section>
+
     <section aria-labelledby="fav-heading">
       <h2 id="fav-heading">Favourite trips</h2>
       <p class="help" data-fav-help>
@@ -56,13 +75,16 @@
         <legend class="sr-only">Message</legend>
         <label class="check">
           <input type="radio" name="message" value="eta" />
-          <span>Your ETA: "Leaving now 🚆 ETA Wendouree 19:22"</span>
+          <span
+            >Your ETA: "Leaving now 🚆 ETA
+            <span data-example-home>Wendouree</span> 19:22"</span
+          >
         </label>
         <label class="check">
           <input type="radio" name="message" value="pickup" />
           <span
-            >A pick-up time: "Hi Mum, please pick me up at Wendouree station at
-            19:22"</span
+            >A pick-up time: "Hi Mum, please pick me up at
+            <span data-example-home>Wendouree</span> station at 19:22"</span
           >
         </label>
       </fieldset>
@@ -96,6 +118,29 @@
           <option value="8">8 minutes</option>
         </select>
       </label>
+    </section>
+
+    <section aria-labelledby="networks-heading" data-networks>
+      <h2 id="networks-heading">Networks</h2>
+      <fieldset class="choice" aria-describedby="metro-help">
+        <legend>Metro trains (Melbourne)</legend>
+        <p class="help" id="metro-help">
+          For trips that start or end on Metro. A Metro line is added when you
+          pick one of its stations.
+        </p>
+        <label class="check">
+          <input type="radio" name="metro" value="lines" />
+          <span>Only the lines my trips use</span>
+        </label>
+        <label class="check">
+          <input type="radio" name="metro" value="all" />
+          <span>All lines<span data-metro-size></span></span>
+        </label>
+        <label class="check">
+          <input type="radio" name="metro" value="off" />
+          <span>Off</span>
+        </label>
+      </fieldset>
     </section>
   </form>
 

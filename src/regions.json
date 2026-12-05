@@ -1,0 +1,43 @@
+{
+  "regions": [
+    {
+      "id": "vic",
+      "name": "Victoria",
+      "network": "V/Line",
+      "timezone": "Australia/Melbourne",
+      "area": [-39.2, 140.9, -33.9, 150.1],
+      "data": "data/",
+      "labels": {
+        "Train": "V/Line train stations",
+        "Metro": "Metro train stations",
+        "Coach": "V/Line coach stops"
+      },
+      "credit": "Victoria's GTFS Schedule (Department of Transport and Planning, CC BY 4.0), with V/Line's PDF timetables as a fallback",
+      "trip": { "from": "Southern Cross", "to": "Wendouree" }
+    },
+    {
+      "id": "seq",
+      "name": "South East Queensland",
+      "network": "Queensland Rail",
+      "timezone": "Australia/Brisbane",
+      "area": [-28.4, 151.8, -26.0, 153.7],
+      "data": "data/regions/seq/",
+      "gtfs": "https://gtfsrt.api.translink.com.au/GTFS/SEQ_GTFS.zip",
+      "routeTypes": [2],
+      "labels": { "Train": "Train stations" },
+      "credit": "Translink's South East Queensland GTFS feed (Queensland Government open data)"
+    },
+    {
+      "id": "perth",
+      "name": "Perth",
+      "network": "Perth trains",
+      "timezone": "Australia/Perth",
+      "area": [-32.9, 115.5, -31.3, 116.4],
+      "data": "data/regions/perth/",
+      "gtfs": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
+      "routeTypes": [2],
+      "labels": { "Train": "Train stations" },
+      "credit": "Public Transport Authority of WA timetable data. This data is available free of charge from www.transperth.wa.gov.au"
+    }
+  ]
+}

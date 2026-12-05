@@ -11,6 +11,7 @@ import {
   upcoming,
   type Clock,
   type Estimate,
+  type IndexEntry,
   type Journey,
   type Timetable,
 } from '../../services/eta-service.ts';
@@ -19,6 +20,7 @@ import {
   loadSettings,
   loadShared,
   loadSyncedAt,
+  loadCatalogue,
   loadTimetables,
   loadTrip,
   recoverSettings,
@@ -57,6 +59,8 @@ import {
   MAX_FAVOURITES,
   toggleFavourite,
 } from '../../services/favourites.ts';
+import { packLinesFor, packsFor } from '../../services/packs.ts';
+import { currentRegion } from '../../services/region-setup.ts';
 import { trackModel } from '../../services/track.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
@@ -76,6 +80,8 @@ export class HomeComponent extends BaseComponent {
   query: Record<string, string> = {};
 
   #timetables: Timetable[] = [];
+  /** Every published timetable, downloaded or not: the station pickers offer them all. */
+  #entries: IndexEntry[] = [];
   #settings = loadSettings();
   #trip: SavedTrip | null = loadTrip();
   #shared: SharedTrip | null = loadShared();
@@ -127,6 +133,14 @@ export class HomeComponent extends BaseComponent {
   async init() {
     $(this, '[data-swap]').innerHTML = icons.swap;
     $(this, '[data-share]').innerHTML = icons.share;
+    // Who the timetables come from, as the region's publisher asks.
+    const region = currentRegion();
+    if (region.id !== 'vic') {
+      const credit = $<HTMLElement>(this, '[data-credit]');
+      credit.textContent = `${region.name} (${region.network}). Timetables: ${region.credit}, checked weekly and kept on this phone for offline use. Estimates assume your service keeps its delay.`;
+      credit.hidden = false;
+      $<HTMLElement>(this, '[data-credit-vic]').hidden = true;
+    }
     $(this, '[data-fav-save]').insertAdjacentHTML('afterbegin', icons.star);
     this.#from.value = this.#settings.from;
     this.#home.value = this.#settings.home;
@@ -240,13 +254,17 @@ export class HomeComponent extends BaseComponent {
     // Offline first: calculate from what is on the phone straight away,
     // then bring the timetables up to date if the network allows.
     this.#timetables = await loadTimetables();
+    this.#entries = (await loadCatalogue()).entries;
     this.#render();
     if (this.query.depart === '1') {
       history.replaceState(null, '', location.pathname);
       if (this.#timetables.length) this.#startTrip();
     }
-    const result = await sync();
+    this.#needPacks();
+    const result = await sync(this.#want());
     this.#timetables = result.timetables;
+    this.#entries = result.entries;
+    if (this.#needPacks()) await this.#syncPacks();
     if (this.query.depart === '1' && !this.#trip && this.#timetables.length)
       this.#startTrip();
     this.#status(result);
@@ -276,8 +294,9 @@ export class HomeComponent extends BaseComponent {
   #onConnectivity = () => {
     this.#showOffline();
     if (navigator.onLine) {
-      sync().then((r) => {
+      sync(this.#want()).then((r) => {
         this.#timetables = r.timetables;
+        this.#entries = r.entries;
         this.#status(r);
         this.#render();
       });
@@ -293,6 +312,56 @@ export class HomeComponent extends BaseComponent {
     };
     this.#selected = null;
     saveSettings(this.#settings);
+    this.#render();
+    if (this.#needPacks()) void this.#syncPacks();
+  }
+
+  /** The optional packs and pack lines to keep on the phone (see packs.ts). */
+  #want(): { packs: string[]; lines: string[] } {
+    const mode = this.#settings.metro ?? 'lines';
+    if (mode === 'all') return { packs: ['metro'], lines: [] };
+    if (mode === 'off') return { packs: [], lines: [] };
+    return {
+      packs: [],
+      lines: packLinesFor(this.#entries, this.#settings.metroStations ?? []),
+    };
+  }
+
+  /**
+   * Whether the trip needs Metro lines that aren't on the phone yet. Unless
+   * Metro is off (then the screen says so), they're added: true means
+   * download them now.
+   */
+  #needPacks(): boolean {
+    const { from, home } = this.#settings;
+    const metroOnly = [from, home].filter((s) =>
+      packsFor(this.#entries, [s]).includes('metro')
+    );
+    const mode = this.#settings.metro ?? 'lines';
+    if (!metroOnly.length || mode === 'all') return false;
+    const note = $<HTMLElement>(this, '[data-commute-note]');
+    if (mode === 'off') {
+      note.textContent = `${metroOnly[0]} needs Metro trains, which are turned off in Settings.`;
+      note.hidden = false;
+      return false;
+    }
+    const known = this.#settings.metroStations ?? [];
+    const added = metroOnly.filter(
+      (s) => !known.some((k) => norm(k) === norm(s))
+    );
+    if (!added.length) return false;
+    this.#settings = { ...this.#settings, metroStations: [...known, ...added] };
+    saveSettings(this.#settings);
+    const lines = packLinesFor(this.#entries, added).length;
+    note.textContent = `Added the Metro line${lines === 1 ? '' : 's'} for ${added.join(' and ')}.`;
+    note.hidden = false;
+    return true;
+  }
+
+  async #syncPacks() {
+    const r = await sync(this.#want());
+    this.#timetables = r.timetables;
+    this.#entries = r.entries;
     this.#render();
   }
 
@@ -631,7 +700,12 @@ export class HomeComponent extends BaseComponent {
   #render() {
     const clock = melbourneClock(new Date());
     const { from, home } = this.#settings;
-    const options = stationGroups(this.#timetables.map((t) => t.entry));
+    const options = stationGroups(
+      this.#entries.length
+        ? this.#entries
+        : this.#timetables.map((t) => t.entry),
+      currentRegion().labels
+    );
     this.#from.options = options;
     this.#home.options = options;
 

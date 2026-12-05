@@ -67,8 +67,23 @@ jobs:
         env:
           FULL: ${{ inputs.full && '--full' || '' }}
         run: |
-          "${{ runner.temp }}/venv/bin/python" -I scraper/scrape.py --gtfs \
-            --out "${{ runner.temp }}/pages-site/data" $FULL
+          set -uo pipefail
+          py="${{ runner.temp }}/venv/bin/python"
+          site="${{ runner.temp }}/pages-site/data"
+          changed=false
+          # Victoria (GTFS + V/Line PDFs), then every other region in src/regions.json.
+          # A region that fails keeps its last good data and doesn't stop the others.
+          for id in vic $(jq -r '.regions[] | select(.id != "vic") | .id' src/regions.json); do
+            out="$site"; extra=(--gtfs)
+            if [ "$id" != vic ]; then out="$site/regions/$id"; extra=(--region "$id"); fi
+            result="$(mktemp)"
+            if GITHUB_OUTPUT="$result" "$py" -I scraper/scrape.py "${extra[@]}" --out "$out" $FULL; then
+              grep -q '^changed=true' "$result" && changed=true
+            else
+              echo "::warning::Timetables for $id failed; keeping the last good copy"
+            fi
+          done
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
       - name: Decide whether to deploy
         id: decide
