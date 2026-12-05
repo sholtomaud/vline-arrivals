@@ -241,3 +241,43 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Restores the sealed fixtures ballarat-fixture.json and ballarat-temporary-fixture.json (and the two GTFS fixtures) byte for byte from main: a formatter had rewritten them by mistake. No test or harness content changed.
 - **Previous Attestation:** `507b4beb10c22f57f3ef63f3ad3a66c7edf66c476f1c8b98ef07a39638acbc91`
 - **Attestation SHA-256:** `3d7f1447a1c13db3cf1222c955bb8c56787c654c97346b0ccaecdac75285841e`
+
+## 2026-12-05T20:48:37Z — `dafbfbf` (PASS)
+
+- **Commit:** `dafbfbf`
+- **Timestamp:** `2026-12-05T20:48:37Z`
+- **Proof Lock Root SHA-256:** `cab4f4249cdea8f2b604ff830d7b051770ca7cbc51b2d8e625e310cdbff86245`
+- **Verdict:** `PASS`
+- **Summary:** Regions (#28), merged with #29's fixture fix: new tests regions.test.ts, e2e/regions.spec.js, scraper/tests/test_regions.py and fixture make_gtfs_flat.py added to the seal. No existing test or harness file changed; fixtures as on main.
+- **Previous Attestation:** `3d7f1447a1c13db3cf1222c955bb8c56787c654c97346b0ccaecdac75285841e`
+- **Attestation SHA-256:** `5017e9d120e15ddc7983aefd5528a79ad7547d687798fe1623c3f2533cd03a44`
+
+## 2026-12-05T20:49:52Z — `57ad952` (PASS)
+
+- **Commit:** `57ad952`
+- **Timestamp:** `2026-12-05T20:49:52Z`
+- **Proof Lock Root SHA-256:** `e237cd1dbc058004b7d489fa11eb3ad47dd0ccc60dd2d0dff87822cea5ee2149`
+- **Verdict:** `PASS`
+- **Summary:** Regions (#28, after the live check): test_regions.py (new in this PR) gains padded-CSV and three-week-window tests. No test from main changed.
+- **Previous Attestation:** `5017e9d120e15ddc7983aefd5528a79ad7547d687798fe1623c3f2533cd03a44`
+- **Attestation SHA-256:** `a60973fb8276d8a9a7b10edcb1d9af0faa9e1b0468b00a21760109bdc859c133`
+
+## 2026-12-05T20:57:12Z — `f8b39c0` (PASS)
+
+- **Commit:** `f8b39c0`
+- **Timestamp:** `2026-12-05T20:57:12Z`
+- **Proof Lock Root SHA-256:** `df42026d6f41dc4e9824b43b9e7a12933e66d1569c0c277873ae55515ee1dffb`
+- **Verdict:** `PASS`
+- **Summary:** Regions (#28): test_regions.py (new in this PR) gains Perth's regional stop names from the live feed. No test from main changed.
+- **Previous Attestation:** `a60973fb8276d8a9a7b10edcb1d9af0faa9e1b0468b00a21760109bdc859c133`
+- **Attestation SHA-256:** `7f37893ffc903247b48900d4ccde6256323a2373ebb62597e30d34b0618aea5e`
+
+## 2026-12-05T21:00:30Z — `9e9382b` (PASS)
+
+- **Commit:** `9e9382b`
+- **Timestamp:** `2026-12-05T21:00:30Z`
+- **Proof Lock Root SHA-256:** `864e84af86c605d3f080a1ed2a1f792f0e0ad1c0a79a5fa7f703e9d4528484f8`
+- **Verdict:** `PASS`
+- **Summary:** Regions (#28): e2e/regions.spec.js (new in this PR) checks the brand name and the Settings examples per region. No test from main changed.
+- **Previous Attestation:** `7f37893ffc903247b48900d4ccde6256323a2373ebb62597e30d34b0618aea5e`
+- **Attestation SHA-256:** `0e3b80700224aff428327041579ce510797d679a2937f36263a122e9955553ce`

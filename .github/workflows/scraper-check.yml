@@ -11,6 +11,7 @@ on:
     paths:
       - 'scraper/**'
       - 'scripts/eta-report.ts'
+      - 'src/regions.json'
       - 'src/services/eta-service.ts'
       - '.github/workflows/scraper-check.yml'
   workflow_dispatch:
@@ -38,6 +39,10 @@ jobs:
         run: |
           "${{ runner.temp }}/venv/bin/python" -I scraper/scrape.py --gtfs --full \
             --out "${{ runner.temp }}/data" --dump-words "${{ runner.temp }}/words"
+          for id in $(jq -r '.regions[] | select(.id != "vic") | .id' src/regions.json); do
+            "${{ runner.temp }}/venv/bin/python" -I scraper/scrape.py --region "$id" --full \
+              --out "${{ runner.temp }}/data/regions/$id" || echo "::warning::$id failed"
+          done
 
       - name: Upload data and word positions
         if: always()
@@ -60,6 +65,11 @@ jobs:
           "${{ runner.temp }}/venv/bin/python" -I scraper/check_data.py "${{ runner.temp }}/data" > check.txt 2>&1
           status=$?
           node scripts/eta-report.ts "${{ runner.temp }}/data" > trips.txt 2>&1
+          for dir in "${{ runner.temp }}"/data/regions/*/; do
+            [ -f "$dir/index.json" ] || continue
+            echo; echo "=== Region $(basename "$dir") ==="
+            "${{ runner.temp }}/venv/bin/python" -I scraper/check_data.py "$dir" || status=1
+          done >> check.txt 2>&1
           {
             echo "## Scraper check: $([ $status = 0 ] && echo 'passed ✅' || echo 'failed ❌')"
             echo

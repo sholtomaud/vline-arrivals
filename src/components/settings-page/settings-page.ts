@@ -14,6 +14,8 @@ import {
   removeFavourite,
   setDefault,
 } from '../../services/favourites.ts';
+import { moveToRegion, currentRegion } from '../../services/region-setup.ts';
+import { addRegionUrl, REGIONS, regionAt } from '../../services/regions.ts';
 import { icons } from '../icons.ts';
 import template from './settings-page.html?raw';
 import style from './settings-page.css?raw';
@@ -41,6 +43,8 @@ export class SettingsPage extends BaseComponent {
       ) as HTMLInputElement
     ).checked = true;
     form.alarm.checked = s.alarm !== false;
+    this.#setupRegion(form);
+    this.#exampleHome();
     const metro = s.metro ?? 'lines';
     for (const r of this.querySelectorAll<HTMLInputElement>(
       'input[name="metro"]'
@@ -124,12 +128,66 @@ export class SettingsPage extends BaseComponent {
       ...next,
       ...(list.length ? { favourites: list } : {}),
       ...(current.metro ? { metro: current.metro } : {}),
+      ...(current.region ? { region: current.region } : {}),
+      ...(current.trips ? { trips: current.trips } : {}),
       ...(current.metroStations
         ? { metroStations: current.metroStations }
         : {}),
     });
     (this.querySelector('[data-saved]') as HTMLElement).textContent = 'Saved.';
     this.#example();
+  }
+
+  #setupRegion(form: HTMLFormElement) {
+    const select = form.region as HTMLSelectElement;
+    select.replaceChildren(
+      ...REGIONS.map((r) => new Option(`${r.name} (${r.network})`, r.id))
+    );
+    select.value = currentRegion().id;
+    (this.querySelector('[data-add-region]') as HTMLAnchorElement).href =
+      addRegionUrl();
+    const status = this.querySelector('[data-locate-status]') as HTMLElement;
+    const networks = this.querySelector('[data-networks]') as HTMLElement;
+    networks.hidden = currentRegion().id !== 'vic';
+    const move = (id: string, how: string) => {
+      const region = moveToRegion(id);
+      select.value = region.id;
+      networks.hidden = region.id !== 'vic';
+      status.textContent = `${how}${region.name}.`;
+      this.#exampleHome();
+    };
+    // Saved on its own, so other settings never change it.
+    select.addEventListener('change', (e) => {
+      e.stopPropagation();
+      move(select.value, 'Now showing ');
+    });
+    const locate = this.querySelector('[data-locate]') as HTMLButtonElement;
+    locate.hidden = !('geolocation' in navigator);
+    locate.addEventListener('click', () => {
+      status.textContent = 'Finding where you are…';
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          const region = regionAt(REGIONS, coords.latitude, coords.longitude);
+          if (region) move(region.id, "You're in ");
+          else
+            status.textContent =
+              'No region covers where you are yet. Ask for it below.';
+        },
+        () => {
+          status.textContent =
+            "Couldn't get your location. Choose your region from the list.";
+        },
+        { maximumAge: 0, timeout: 15_000 }
+      );
+    });
+  }
+
+  /** The examples name your own station (or the region's usual one). */
+  #exampleHome() {
+    const home =
+      loadSettings().home || currentRegion().trip?.to || 'your station';
+    for (const el of this.querySelectorAll('[data-example-home]'))
+      el.textContent = home;
   }
 
   #renderFavourites() {

@@ -2,8 +2,11 @@ import './styles/global.css';
 import { Router } from './core/router/router.ts';
 import './components/nav-page/nav-page.ts';
 import { listenForInstall } from './services/install.ts';
+import { startRegion } from './services/region-setup.ts';
 
 listenForInstall();
+// Before anything is drawn: the region's clock and timetables.
+startRegion();
 
 const router = Router.getInstance();
 router.notFound = 'not-found-page';

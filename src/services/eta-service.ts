@@ -116,7 +116,16 @@ export interface Clock {
   minutes: number;
 }
 
-const ZONE = 'Australia/Melbourne';
+let ZONE = 'Australia/Melbourne';
+
+/** The region's time zone: every clock in the app follows it (see regions.ts). */
+export function setZone(timeZone: string) {
+  ZONE = timeZone;
+}
+
+export function currentZone(): string {
+  return ZONE;
+}
 const DAY = 24 * 60;
 
 /** The date, weekday and time of day in Melbourne at `when`. */
@@ -520,7 +529,16 @@ export interface StationOption {
  * first, then stops only coaches serve. Without GTFS data, the PDF names as
  * one group.
  */
-export function stationGroups(entries: IndexEntry[]): StationOption[] {
+const VLINE_LABELS: Record<string, string> = {
+  Train: 'V/Line train stations',
+  Metro: 'Metro train stations',
+  Coach: 'V/Line coach stops',
+};
+
+export function stationGroups(
+  entries: IndexEntry[],
+  labels: Record<string, string> = VLINE_LABELS
+): StationOption[] {
   const gtfs = entries.filter((e) => e.source === 'gtfs');
   const sorted = (names: Iterable<string>) =>
     [...names].sort((a, b) => a.localeCompare(b));
@@ -551,15 +569,15 @@ export function stationGroups(entries: IndexEntry[]): StationOption[] {
   return [
     ...sorted(train.values()).map((name) => ({
       name,
-      group: 'V/Line train stations',
+      group: labels.Train ?? VLINE_LABELS.Train,
     })),
     ...sorted(metro.values()).map((name) => ({
       name,
-      group: 'Metro train stations',
+      group: labels.Metro ?? VLINE_LABELS.Metro,
     })),
     ...sorted(coach.values()).map((name) => ({
       name,
-      group: 'V/Line coach stops',
+      group: labels.Coach ?? VLINE_LABELS.Coach,
     })),
   ];
 }

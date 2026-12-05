@@ -4,6 +4,7 @@ import {
   promptInstall,
   type InstallMode,
 } from '../../services/install.ts';
+import { currentRegion } from '../../services/region-setup.ts';
 import { icons } from '../icons.ts';
 import template from './nav-page.html?raw';
 import style from './nav-page.css?raw';
@@ -20,6 +21,8 @@ export class NavComponent extends BaseComponent {
   init() {
     (this.querySelector('[data-settings]') as HTMLElement).innerHTML =
       icons.settings;
+    this.#brand();
+    addEventListener('regionchange', () => this.#brand());
     this.delegate('click', '[data-install]', () => promptInstall());
     this.delegate('click', '[data-dismiss]', () => {
       try {
@@ -48,6 +51,14 @@ export class NavComponent extends BaseComponent {
   }
 
   // The store outlives the nav: subscribe on every connect.
+  /** V/Line's name only in Victoria. */
+  #brand() {
+    const name =
+      currentRegion().id === 'vic' ? 'V/Line Arrivals' : 'Train Arrivals';
+    (this.querySelector('[data-brand]') as HTMLElement).textContent = name;
+    document.title = name;
+  }
+
   connected() {
     installStore.addEventListener('change', this.#onChange);
     this.#show(installStore.getState().mode);

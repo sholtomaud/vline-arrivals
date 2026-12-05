@@ -35,6 +35,15 @@ There is no server. Everything runs in two places:
   be the trip the app opens on.
 - `src/services/track.ts` — the trip as a line: stations evenly spaced, the
   train and coach parts, and where the train is (`trackModel`).
+- `src/regions.json` — the regions: id, name, network, time zone, area
+  `[south, west, north, east]`, data path, station group labels, credit,
+  and (except Victoria) the GTFS link and route types. Read by the scraper
+  (`scrape.py --region ID`) and bundled into the app.
+- `src/services/regions.ts` — choosing a region (time zone guess, area,
+  per-region trips); `region-setup.ts` applies it at start-up: the clock
+  (`setZone` in eta-service.ts) and the data path and database
+  (`setDataRegion` in timetable-store.ts; Victoria keeps the original
+  database, others get `vline-arrivals-<id>`).
 - `src/services/commute.ts` — learning the commute from trip history (on
   the phone): usual direction by time of day, usual service, and works on
   the days ahead (`worksAhead`, `groupWarnings`).
@@ -79,6 +88,13 @@ also have `calendars` (service id → dates), `coords` ([lat, lon] per
 station) and each service a `cal`; index
 entries have `source` (`gtfs`/`pdf`), `fallback` and `superseded`; phones
 don't download `fallback`/`superseded` PDFs while GTFS data exists.
+
+Regions: `scrape.py --region ID --out data/regions/ID` builds another
+region from its flat GTFS zip (`gtfs.build_flat`: rail route types only,
+no PDFs); `deploy.yml` does every region in `src/regions.json` weekly, and a
+region that fails keeps its last good data. To add a region: an open feed
+(no API key), its area and time zone, and a credit line in its licence's
+words; check the scraper-check report's station names before merging.
 
 Packs: an index entry with `pack` (e.g. `"metro"`, from GTFS folder 2) is
 optional. Phones download only the pack lines that serve stations you've
