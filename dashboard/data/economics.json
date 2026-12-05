@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T07:05:19Z",
+  "generated_at": "2026-12-05T08:00:15Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "price_table": {
@@ -283,9 +283,9 @@
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 4,
+      "prs": 5,
       "conventional_title": 1,
-      "links_issue": 0.75,
+      "links_issue": 0.8,
       "attributed": 1,
       "touches_tests": 1,
       "ci_green_first_push": null

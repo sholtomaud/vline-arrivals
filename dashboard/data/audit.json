@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T07:05:19Z",
+  "generated_at": "2026-12-05T08:00:15Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "readiness": {
@@ -360,7 +360,7 @@
       "impact": "low",
       "blocks_autonomy": false,
       "status": "pass",
-      "evidence": "Detected 8 agent-attributed PR(s) or issue resolution(s).",
+      "evidence": "Detected 9 agent-attributed PR(s) or issue resolution(s).",
       "why": "Measures whether AI agents actually reduce backlog and maintain quality over time.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.pulls --repo .",
