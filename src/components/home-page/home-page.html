@@ -12,8 +12,12 @@
     <h2 class="arrived-title" id="arrived-title" data-arrived-title>Arrived</h2>
     <div class="arrived-actions">
       <a class="act act--go" data-arrived-text href="sms:" hidden></a>
-      <button type="button" class="act act--go" data-arrived-send hidden>Send "Arrived"</button>
-      <button type="button" class="act act--quiet" data-arrived-end>End trip</button>
+      <button type="button" class="act act--go" data-arrived-send hidden>
+        Send "Arrived"
+      </button>
+      <button type="button" class="act act--quiet" data-arrived-end>
+        End trip
+      </button>
     </div>
   </section>
 
@@ -48,23 +52,42 @@
     <station-picker data-label="To" data-name="home"></station-picker>
   </section>
 
+  <div class="favs" role="group" aria-label="Favourite trips">
+    <div class="fav-list" data-fav-list></div>
+    <button type="button" class="fav-save" data-fav-save aria-pressed="false">
+      <span>Favourite</span>
+    </button>
+  </div>
+
   <section class="board" data-board aria-labelledby="board-title">
     <div class="board-head">
       <h2 class="board-title" id="board-title" data-board-title>
         Next service
       </h2>
-      <p class="chip" data-chip hidden></p>
+      <div class="board-status">
+        <p class="chip" data-chip hidden></p>
+        <p class="updated" data-updated hidden></p>
+      </div>
     </div>
-    <p class="board-time" aria-live="polite"><span data-eta>--:--</span></p>
-    <p class="board-where">
-      <span data-eta-place></span> <span data-countdown></span>
+    <p class="board-time" aria-live="polite">
+      <span class="eta-label" aria-hidden="true">eta</span
+      ><span class="sr-only">Arriving </span><span data-eta>--:--</span>
     </p>
+    <p class="board-where">
+      <span data-eta-place></span> <span data-countdown></span
+      ><span class="secs" data-seconds aria-hidden="true"></span>
+    </p>
+    <div class="line" data-line hidden></div>
     <p class="board-legs" data-legs></p>
     <p class="board-live" data-live hidden></p>
     <div class="board-foot">
       <a href="#how" class="board-link" data-how-link>How we worked this out</a>
-      <button type="button" class="board-link" data-track hidden>Follow by GPS</button>
-      <button type="button" class="board-link" data-clear hidden>End trip</button>
+      <button type="button" class="board-link" data-track hidden>
+        Follow by GPS
+      </button>
+      <button type="button" class="board-link" data-clear hidden>
+        End trip
+      </button>
     </div>
   </section>
 
@@ -76,10 +99,21 @@
   <section class="departures" aria-labelledby="dep-title">
     <div class="dep-head">
       <h2 class="section-title" id="dep-title" data-dep-title>Departures</h2>
-      <button type="button" class="now-button" data-now hidden>Back to now</button>
+      <button type="button" class="now-button" data-now hidden>
+        Back to now
+      </button>
     </div>
-    <p class="hint" id="dep-hint">Today's services. Scroll for earlier and later; tap one to see when it gets you there.</p>
-    <div class="dep-scroll" data-dep-scroll tabindex="0" role="region" aria-label="Today's departures">
+    <p class="hint" id="dep-hint">
+      Today's services. Scroll for earlier and later; tap one to see when it
+      gets you there.
+    </p>
+    <div
+      class="dep-scroll"
+      data-dep-scroll
+      tabindex="0"
+      role="region"
+      aria-label="Today's departures"
+    >
       <ol data-upcoming class="dep-list" aria-describedby="dep-hint"></ol>
     </div>
     <p class="hint" data-empty hidden></p>

@@ -9,6 +9,7 @@
  *   index's overall hash matches the one stored, nothing else is fetched.
  */
 import type { IndexEntry, Timetable, Table } from './eta-service.ts';
+import type { Favourite } from './favourites.ts';
 import type { SharedTrip } from './share-service.ts';
 import type { TripRecord } from './commute.ts';
 
@@ -33,6 +34,8 @@ export interface Settings {
   /** While following by GPS, alarm before your stop (default on) and how many minutes before. */
   alarm?: boolean;
   alarmMinutes?: number;
+  /** Up to three saved trips; one may be the trip the app opens on. */
+  favourites?: Favourite[];
 }
 
 export const DEFAULT_SETTINGS: Settings = {

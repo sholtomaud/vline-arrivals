@@ -5,6 +5,11 @@ import {
   cleanTel,
   contactPicker,
 } from '../../services/text-message.ts';
+import {
+  favourites,
+  removeFavourite,
+  setDefault,
+} from '../../services/favourites.ts';
 import { icons } from '../icons.ts';
 import template from './settings-page.html?raw';
 import style from './settings-page.css?raw';
@@ -36,8 +41,20 @@ export class SettingsPage extends BaseComponent {
     (this.querySelector('[data-pick-contact]') as HTMLElement).hidden =
       !contactPicker();
     this.#example();
+    this.#renderFavourites();
 
     form.addEventListener('change', () => this.#save());
+    this.delegate('click', '[data-fav-remove]', (_e, el) => {
+      const current = loadSettings();
+      const list = removeFavourite(current.favourites, Number(el.dataset.i));
+      saveSettings({ ...current, favourites: list });
+      this.#renderFavourites();
+      (this.querySelector('[data-saved]') as HTMLElement).textContent =
+        'Removed.';
+      (
+        this.querySelector('input[name="opening"]:checked') as HTMLElement
+      )?.focus();
+    });
     form.addEventListener('input', () => this.#example());
     this.delegate('click', '[data-pick-contact]', async () => {
       try {
@@ -74,9 +91,53 @@ export class SettingsPage extends BaseComponent {
         ? { alarmMinutes: Number(form.alarmMinutes.value) }
         : {}),
     };
-    saveSettings(next);
+    const opening = (
+      this.querySelector('input[name="opening"]:checked') as HTMLInputElement
+    )?.value;
+    const list = setDefault(
+      current.favourites,
+      opening && opening !== 'usual' ? Number(opening) : null
+    );
+    saveSettings({ ...next, ...(list.length ? { favourites: list } : {}) });
     (this.querySelector('[data-saved]') as HTMLElement).textContent = 'Saved.';
     this.#example();
+  }
+
+  #renderFavourites() {
+    const list = favourites(loadSettings().favourites);
+    (this.querySelector('[data-fav-choice]') as HTMLElement).hidden =
+      list.length === 0;
+    const rows = list.map((f, i) => {
+      const row = document.createElement('div');
+      row.className = 'fav-row';
+      const label = document.createElement('label');
+      label.className = 'check';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'opening';
+      radio.value = String(i);
+      radio.checked = !!f.default;
+      const text = document.createElement('span');
+      text.textContent = `${f.from} to ${f.to}`;
+      label.append(radio, text);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'button button--quiet';
+      remove.dataset.favRemove = '';
+      remove.dataset.i = String(i);
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', `Remove ${f.from} to ${f.to}`);
+      row.append(label, remove);
+      return row;
+    });
+    (this.querySelector('[data-fav-rows]') as HTMLElement).replaceChildren(
+      ...rows
+    );
+    (
+      this.querySelector(
+        'input[name="opening"][value="usual"]'
+      ) as HTMLInputElement
+    ).checked = !list.some((f) => f.default);
   }
 
   #style(): 'eta' | 'pickup' {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "ac4c0a26fb9e01c73cad2152092a0086cedef6028a8527b32017dc95e4be47cb",
+  "rootSha256": "c15b3ca483b58771bba744d99781eaa07c96e77ada016cd907ebd49736d60389",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -42,6 +42,16 @@
       "path": "e2e/app.spec.js",
       "zone": "tests",
       "sha256": "9b4e4579ed1cdb1581d3d959e06ddf0558ec19610ed9c090aed8e0b7f52199d3"
+    },
+    {
+      "path": "e2e/board.spec.js",
+      "zone": "tests",
+      "sha256": "8b0886c30cb470413fa40fd3b33bd130bbf653cbd3154c2b89ff5086a535fa6d"
+    },
+    {
+      "path": "e2e/gps-board.spec.js",
+      "zone": "tests",
+      "sha256": "9280f09c707296a667ef4ecd0707a9ffed5efab8e95be4af2cda5ed13bb118d6"
     },
     {
       "path": "e2e/gtfs.spec.js",
@@ -159,6 +169,11 @@
       "sha256": "33a0fc6cb720d9c70df4b591fe48691a2512974a73e0ca258e0e4e9e03c74654"
     },
     {
+      "path": "src/services/favourites.test.ts",
+      "zone": "tests",
+      "sha256": "4778d8cbebf7c435d049543881c7544c33a77a68e578223b0dea59179531653f"
+    },
+    {
       "path": "src/services/fixtures/ballarat-fixture.json",
       "zone": "harness",
       "sha256": "42f7bb16caa7fea762eaef3d743b050a32723f23965c84f42c21308859715d88"
@@ -192,6 +207,11 @@
       "path": "src/services/text-message.test.ts",
       "zone": "tests",
       "sha256": "3eea4f689abd410e503f592c92bb9fbb5f6bc43f23953babc15b25ac6a4cbf8e"
+    },
+    {
+      "path": "src/services/track.test.ts",
+      "zone": "tests",
+      "sha256": "f7ae11017886b408b2d3e8d6f2f604c32d49881a84574e70d1f5c53e8d7d4909"
     },
     {
       "path": "src/services/tracker.test.ts",

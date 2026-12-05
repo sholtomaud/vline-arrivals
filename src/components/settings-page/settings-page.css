@@ -147,3 +147,30 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
 }
+:host .fav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+:host .fav-row .check {
+  margin-bottom: 0;
+}
+:host .fav-row + .fav-row,
+:host .check + [data-fav-rows] {
+  margin-top: 0.25rem;
+}
+:host .button--quiet {
+  min-height: 2.75rem;
+  font-size: 1rem;
+  border-width: 1.5px;
+  border-color: var(--rule);
+}
+:host [data-fav-choice][hidden] {
+  display: none;
+}
+:host [data-fav-choice] legend {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  padding: 0;
+}

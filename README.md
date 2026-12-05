@@ -50,6 +50,13 @@ next morning).
 
 - **From / To** are type-ahead lists of every V/Line train station and coach
   stop, grouped by network. Your choice is saved as the default.
+- **Favourite** (under From and To) keeps up to three trips one tap away.
+  In Settings, choose one for the app to open on, instead of your usual trip
+  for the time of day.
+- **The board** shows the arrival time ("eta 19:15") with a countdown to the
+  second, and the trip as a line from left to right: every station, the
+  changes and any coach part (dashed), and, once you're on it, where the
+  train is.
 - **Departures** is the whole day's timetable in its own scrolling panel,
   opened at now: scroll up for earlier services, down for later ones (**Back
   to now** returns). Tap one to see when it gets you home; then **I'm on the
@@ -83,7 +90,9 @@ for accessibility on every change (axe, WCAG 2.2 AA; Lighthouse 100).
   position to the timetable, works out which service you're on and how late
   it really is, and keeps the ETA (and the text to Mum) up to date. It all
   happens on the phone; your location isn't sent anywhere. If "Departing
-  now" guessed the wrong service, GPS corrects it.
+  now" guessed the wrong service, GPS corrects it. "Updated 18:37:20" beside
+  the delay shows when your position last came in (amber after a minute
+  without one), and the train on the line moves to where you are.
 - **Stop alarm:** a few minutes before your stop (3 by default, in
   Settings) the phone vibrates, beeps and shows a notification, and the
   screen stays awake while you're following. Keep the app open: phones don't

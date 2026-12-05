@@ -181,3 +181,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Pick-up message (#16, review): pickup.test.ts and e2e/planning.spec.js, both new in this PR, now expect the politer 'Hi Mum, please pick me up at …'; one test added for no contact name. Nothing from main changed.
 - **Previous Attestation:** `5f3ac84410d230360b06f0c082db3143c5984ef2b89c87892acbdf22cba0132e`
 - **Attestation SHA-256:** `31e1e1e7e2132635d433796b62c45a07971b77c2d412d4b94e5566f170f30cc1`
+
+## 2026-12-05T07:42:11Z — `09d2697` (PASS)
+
+- **Commit:** `09d2697`
+- **Timestamp:** `2026-12-05T07:42:11Z`
+- **Proof Lock Root SHA-256:** `c15b3ca483b58771bba744d99781eaa07c96e77ada016cd907ebd49736d60389`
+- **Verdict:** `PASS`
+- **Summary:** Board (#18): new tests favourites.test.ts, track.test.ts, e2e/board.spec.js and e2e/gps-board.spec.js added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `31e1e1e7e2132635d433796b62c45a07971b77c2d412d4b94e5566f170f30cc1`
+- **Attestation SHA-256:** `5b3c07e45cf8e51f8b07916bbc7b6c3f6e09e8249eb162cf1e1b8904953c8d8d`

@@ -46,6 +46,14 @@ import {
   worksAhead,
   type TripRecord,
 } from '../../services/commute.ts';
+import {
+  defaultFavourite,
+  favourites,
+  isFavourite,
+  MAX_FAVOURITES,
+  toggleFavourite,
+} from '../../services/favourites.ts';
+import { trackModel } from '../../services/track.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
 import template from './home-page.html?raw';
@@ -72,6 +80,12 @@ export class HomeComponent extends BaseComponent {
   /** Your current estimate, for sending it. */
   #current: { trip: SavedTrip; est: Estimate } | null = null;
   #timer?: number;
+  /** Ticks the countdown every second. */
+  #ticker?: number;
+  /** When the board's arrival is (ms since 1970), for the countdown; null: none shown. */
+  #arriveAt: number | null = null;
+  /** When the last GPS position came in (ms), for "Updated 16:45:12". */
+  #fixAt: number | null = null;
 
   // Following by GPS (only while the app is open: no background location on the web).
   #watch: number | null = null;
@@ -105,6 +119,7 @@ export class HomeComponent extends BaseComponent {
   async init() {
     $(this, '[data-swap]').innerHTML = icons.swap;
     $(this, '[data-share]').innerHTML = icons.share;
+    $(this, '[data-fav-save]').insertAdjacentHTML('afterbegin', icons.star);
     this.#from.value = this.#settings.from;
     this.#home.value = this.#settings.home;
 
@@ -126,6 +141,12 @@ export class HomeComponent extends BaseComponent {
       this.#saveStations();
     });
     this.delegate('click', '[data-depart]', () => this.#startTrip());
+    this.delegate('click', '[data-fav]', (_e, el) => {
+      this.#from.value = el.dataset.from ?? '';
+      this.#home.value = el.dataset.to ?? '';
+      this.#saveStations();
+    });
+    this.delegate('click', '[data-fav-save]', () => this.#toggleFavourite());
     this.delegate('click', '[data-now]', () => this.#scrollToNow(true));
     $<HTMLElement>(this, '[data-dep-scroll]').addEventListener(
       'scroll',
@@ -176,8 +197,19 @@ export class HomeComponent extends BaseComponent {
       this.#home.value = recovered.home;
     }
 
-    // Your usual trip at this time of day (to the city in the morning, home later).
-    if (!this.#trip && !incoming && this.query.depart !== '1') {
+    // The favourite you chose to open on; otherwise your usual trip at this
+    // time of day (to the city in the morning, home later).
+    const opening = defaultFavourite(this.#settings.favourites);
+    if (!this.#trip && !incoming && this.query.depart !== '1' && opening) {
+      this.#settings = {
+        ...this.#settings,
+        from: opening.from,
+        home: opening.to,
+      };
+      this.#from.value = opening.from;
+      this.#home.value = opening.to;
+      saveSettings(this.#settings);
+    } else if (!this.#trip && !incoming && this.query.depart !== '1') {
       const clock = melbourneClock(new Date());
       const usual = usualDirection(this.#history, clock);
       if (
@@ -219,6 +251,9 @@ export class HomeComponent extends BaseComponent {
   connected() {
     document.addEventListener('visibilitychange', this.#onVisible);
     this.#timer = window.setInterval(() => this.#render(), 20_000);
+    this.#ticker = window.setInterval(() => {
+      if (!document.hidden) this.#tick();
+    }, 1000);
     addEventListener('online', this.#onConnectivity);
     addEventListener('offline', this.#onConnectivity);
   }
@@ -227,6 +262,7 @@ export class HomeComponent extends BaseComponent {
     this.#stopTracking();
     document.removeEventListener('visibilitychange', this.#onVisible);
     window.clearInterval(this.#timer);
+    window.clearInterval(this.#ticker);
     removeEventListener('online', this.#onConnectivity);
     removeEventListener('offline', this.#onConnectivity);
   }
@@ -266,6 +302,7 @@ export class HomeComponent extends BaseComponent {
     };
     this.#selected = null;
     this.#live = null;
+    this.#fixAt = null;
     this.#gpsNote = '';
     this.#alarmFired = false;
     this.#arrivedShown = false;
@@ -295,6 +332,7 @@ export class HomeComponent extends BaseComponent {
     this.#stopTracking();
     this.#trip = null;
     this.#live = null;
+    this.#fixAt = null;
     this.#alarmFired = false;
     this.#arrivedShown = false;
     saveTrip(null);
@@ -363,6 +401,7 @@ export class HomeComponent extends BaseComponent {
     this.#wakeLock?.release().catch(() => {});
     this.#wakeLock = null;
     this.#live = null;
+    this.#fixAt = null;
     if (clearNote) this.#gpsNote = '';
     if (this.isConnected) this.#render();
   }
@@ -394,6 +433,7 @@ export class HomeComponent extends BaseComponent {
     }
     if (!live || !journey) {
       this.#live = null;
+      this.#fixAt = null;
       this.#gpsNote = journey?.path?.some((p) => p.lat !== undefined)
         ? `Not on the line of the ${formatTime(journey.dep)} yet.`
         : "This service's timetable has no map positions, so it can't be followed by GPS.";
@@ -401,6 +441,7 @@ export class HomeComponent extends BaseComponent {
       return;
     }
     this.#live = { ...live, dep: journey.dep };
+    this.#fixAt = Date.now();
     this.#gpsNote = '';
     const minutes = this.#settings.alarmMinutes ?? 3;
     if (
@@ -577,6 +618,7 @@ export class HomeComponent extends BaseComponent {
     this.#home.options = options;
 
     this.#renderShared(clock);
+    this.#renderFavourites();
 
     const list = this.#journeys(from, home, clock);
     const t = this.#trip;
@@ -682,25 +724,28 @@ export class HomeComponent extends BaseComponent {
       : this.#gpsNote;
     chip.hidden = true;
     chip.className = 'chip';
+    // "Updated 16:45:12": GPS positions are coming in for this trip.
+    const following =
+      t && tripEst && !selected && this.#live?.dep === tripEst.journey.dep;
+    $<HTMLElement>(this, '[data-updated]').hidden = !(following && this.#fixAt);
 
     const show = (
       j: Journey | undefined,
       eta: number | undefined,
       to: string,
-      now: number
+      now: number,
+      on?: { delay: number; gps: boolean }
     ) => {
       $(this, '[data-eta]').textContent =
         eta === undefined ? '--:--' : formatTime(eta);
       $(this, '[data-eta-place]').textContent = j ? `at ${to}` : '';
-      const left = eta === undefined ? 0 : Math.round(eta - now);
-      $(this, '[data-countdown]').textContent =
-        eta === undefined
-          ? ''
-          : left > 0
-            ? `in ${duration(left)}`
-            : left > -30
-              ? 'due now'
-              : 'arrived';
+      // To the second: the clock's minutes plus this minute's seconds
+      // (Melbourne is a whole number of minutes from UTC).
+      const exact = now + new Date().getSeconds() / 60;
+      this.#arriveAt =
+        eta === undefined ? null : Date.now() + (eta - exact) * 60_000;
+      this.#tick();
+      this.#renderLine(j, on && { now: exact, ...on });
       legs.innerHTML = j ? legsHtml(j) : '';
     };
 
@@ -732,7 +777,10 @@ export class HomeComponent extends BaseComponent {
         chip.textContent = 'On time';
         chip.classList.add('chip--ontime');
       }
-      show(j, tripEst.eta, t.home, nowOnTripDay);
+      show(j, tripEst.eta, t.home, nowOnTripDay, {
+        delay: tripEst.delay,
+        gps: !!gps,
+      });
       const sched = `the ${formatTime(j.dep)} ${j.mode.toLowerCase()} from ${t.from}`;
       how.textContent =
         (gps
@@ -780,6 +828,170 @@ export class HomeComponent extends BaseComponent {
         ? `No more services from ${this.#settings.from} to ${this.#settings.home} today.`
         : 'Timetables are still loading.';
     }
+  }
+
+  /** Every second: the countdown, and how long ago GPS last updated. */
+  #tick() {
+    const countdown = $(this, '[data-countdown]');
+    const secs = $(this, '[data-seconds]');
+    if (this.#arriveAt === null) {
+      countdown.textContent = '';
+      secs.textContent = '';
+    } else {
+      const left = Math.round((this.#arriveAt - Date.now()) / 1000);
+      const min = Math.floor(left / 60);
+      const s = String(left % 60).padStart(2, '0');
+      countdown.textContent =
+        left <= 0
+          ? left > -30 * 60
+            ? 'due now'
+            : 'arrived'
+          : min === 0
+            ? `in ${left} s`
+            : `in ${min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`}`;
+      secs.textContent = left > 0 && min > 0 ? ` ${s} s` : '';
+    }
+    const updated = $<HTMLElement>(this, '[data-updated]');
+    if (!updated.hidden && this.#fixAt) {
+      updated.textContent = `Updated ${clockTime(this.#fixAt)}`;
+      updated.classList.toggle(
+        'updated--stale',
+        Date.now() - this.#fixAt > 60_000
+      );
+    }
+  }
+
+  /** The trip on a line, left to right, with the train on it when you're aboard. */
+  #renderLine(
+    j: Journey | undefined,
+    on?: { now: number; delay: number; gps: boolean }
+  ) {
+    const box = $<HTMLElement>(this, '[data-line]');
+    const m = j ? trackModel(j, on?.now, on?.delay ?? 0) : null;
+    box.hidden = !m;
+    if (!m || !j) {
+      box.replaceChildren();
+      return;
+    }
+    const el = (tag: string, cls: string, text?: string) => {
+      const e = document.createElement(tag);
+      e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const at = (e: HTMLElement, name: string, x: number) => {
+      e.style.setProperty(name, `${(x * 100).toFixed(2)}%`);
+      return e;
+    };
+    const draw = el('div', 'line-draw');
+    draw.setAttribute('aria-hidden', 'true');
+    const changes = m.stops.filter((s) => s.kind === 'change');
+    if (changes.length) {
+      const top = el('div', 'line-labels line-labels--top');
+      for (const s of changes)
+        top.append(at(el('span', 'line-label', s.name), '--x', s.x));
+      draw.append(top);
+    }
+    const rail = el('div', 'line-rail');
+    for (const g of m.segments) {
+      const seg = el('span', `line-seg line-seg--${g.mode.toLowerCase()}`);
+      at(seg, '--x0', g.x0);
+      at(seg, '--x1', g.x1);
+      rail.append(seg);
+    }
+    if (m.at !== undefined)
+      rail.append(at(el('span', 'line-done'), '--x1', m.at));
+    for (const s of m.stops)
+      rail.append(
+        at(
+          el(
+            'span',
+            `line-stop line-stop--${s.kind}${s.passed ? ' is-passed' : ''}`
+          ),
+          '--x',
+          s.x
+        )
+      );
+    if (m.at !== undefined) {
+      const seg =
+        m.segments.find((g) => m.at! >= g.x0 && m.at! <= g.x1) ?? m.segments[0];
+      const train = el(
+        'span',
+        `line-train${on?.gps ? ' line-train--gps' : ''}`
+      );
+      train.innerHTML = modeIcon(seg.mode);
+      rail.append(at(train, '--x', m.at));
+    }
+    draw.append(rail);
+    const ends = el('div', 'line-labels line-labels--ends');
+    ends.append(
+      el('span', 'line-end', m.stops[0].name),
+      el('span', 'line-end', m.stops[m.stops.length - 1].name)
+    );
+    draw.append(ends);
+
+    const caption = el('p', 'line-caption');
+    const icons = el('span', 'line-modes');
+    icons.innerHTML = [j.mode, ...changesOf(j).map((c) => c.mode)]
+      .map(modeIcon)
+      .join('');
+    caption.append(
+      icons,
+      el(
+        'span',
+        'sr-only',
+        `${m.stops[0].name} to ${m.stops[m.stops.length - 1].name}: `
+      ),
+      el('span', '', m.summary + (on?.gps ? ' (GPS)' : ''))
+    );
+    box.replaceChildren(draw, caption);
+  }
+
+  #renderFavourites() {
+    const list = favourites(this.#settings.favourites);
+    const here = { from: this.#settings.from, to: this.#settings.home };
+    const sr = (text: string) => {
+      const s = document.createElement('span');
+      s.className = 'sr-only';
+      s.textContent = text;
+      return s;
+    };
+    $(this, '[data-fav-list]').replaceChildren(
+      ...list.map((f) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fav';
+        b.dataset.fav = '';
+        b.dataset.from = f.from;
+        b.dataset.to = f.to;
+        b.setAttribute('aria-pressed', String(isFavourite([f], here)));
+        const arrow = document.createElement('span');
+        arrow.className = 'fav-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        b.append(f.from, arrow, sr(' to '), f.to);
+        return b;
+      })
+    );
+    $(this, '[data-fav-save]').setAttribute(
+      'aria-pressed',
+      String(isFavourite(list, here))
+    );
+  }
+
+  #toggleFavourite() {
+    const here = { from: this.#settings.from, to: this.#settings.home };
+    const r = toggleFavourite(this.#settings.favourites, here);
+    const note = $<HTMLElement>(this, '[data-commute-note]');
+    if (r.full) {
+      note.textContent = `You can keep ${MAX_FAVOURITES} favourite trips. Remove one in Settings to save this one.`;
+      note.hidden = false;
+      return;
+    }
+    note.hidden = true;
+    this.#settings = { ...this.#settings, favourites: r.list };
+    saveSettings(this.#settings);
+    this.#renderFavourites();
   }
 
   #renderDepartures(list: Journey[], now: number, current?: Journey) {
@@ -1034,16 +1246,15 @@ function legsHtml(j: Journey): string {
   const cs = changesOf(j);
   const esc = (s: string) =>
     s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  const parts = [`<span>${modeIcon(j.mode)}</span>`];
+  // The line drawing above shows the route and modes; this says the details.
+  const parts: string[] = [];
   if (j.platform)
-    parts.unshift(`<span class="platform">Platform ${esc(j.platform)}</span>`);
+    parts.push(`<span class="platform">Platform ${esc(j.platform)}</span>`);
   for (const c of cs) {
     parts.push(
-      `<span>change at ${esc(c.station)} for the ${formatTime(c.dep)} ${esc(c.mode.toLowerCase())}</span>`,
-      `<span>${modeIcon(c.mode)}</span>`
+      `<span>change at ${esc(c.station)} for the ${formatTime(c.dep)} ${esc(c.mode.toLowerCase())}</span>`
     );
   }
-  if (!cs.length) parts.push('<span>direct</span>');
   if (j.booking) {
     parts.push(
       '<span class="booking">Book this coach ahead: <a href="tel:1800800007">1800 800 007</a> (V/Line)</span>'
@@ -1071,6 +1282,17 @@ function changeSentence(j: Journey, delayed = false): string {
 
 function temporarySentence(j: Journey): string {
   return j.temporary ? ` This uses a changed timetable: ${j.source}.` : '';
+}
+
+/** "16:45:12" in Melbourne. */
+function clockTime(ms: number): string {
+  return new Date(ms).toLocaleTimeString('en-AU', {
+    timeZone: 'Australia/Melbourne',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  });
 }
 
 function when(iso: string | undefined): string {
