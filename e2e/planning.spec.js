@@ -82,29 +82,42 @@ async function accessible(page, state) {
   ).toEqual([]);
 }
 
-test('the whole day scrolls, opening at now', async ({ page }) => {
+test('the whole day in the page, from now; earlier services a tap away', async ({
+  page,
+}) => {
   await serveLine(page);
   await page.clock.setFixedTime(at('2026-12-04', '12:05'));
   await page.goto('./');
-  const box = page.locator('[data-dep-scroll]');
   await expect(page.locator('[data-now-line]')).toHaveText('Now, 12:05');
-  await expect(page.locator('.dep')).toHaveCount(54);
-  // Opened at now: the last service that left is at the top, earlier ones above it.
-  await expect(
-    page.locator('.dep', { hasText: '12:00' }).first()
-  ).toBeInViewport();
-  expect(await box.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
-  await expect(page.getByRole('button', { name: 'Back to now' })).toBeHidden();
+  // From the last service that left (12:00) to the end of the day.
+  await expect(page.locator('.dep:visible')).toHaveCount(33);
+  await expect(page.locator('.dep:visible').first()).toContainText('12:00');
+  // No box of its own to scroll: the page scrolls.
+  const nested = await page.locator('[data-upcoming]').evaluate((el) => {
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const o = getComputedStyle(e).overflowY;
+      if (o === 'auto' || o === 'scroll') return true;
+    }
+    return false;
+  });
+  expect(nested).toBe(false);
+  const last = page.locator('.dep', { hasText: '22:40' }).first();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
   await accessible(page, 'timetable');
 
-  await box.evaluate((el) => el.scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(
-    page.locator('.dep', { hasText: '05:00' }).first()
-  ).toBeInViewport();
-  await expect(page.getByRole('button', { name: 'Back to now' })).toBeVisible();
-  await page.getByRole('button', { name: 'Back to now' }).click();
-  await expect(page.locator('[data-now-line]')).toBeInViewport();
-  await expect(page.getByRole('button', { name: 'Back to now' })).toBeHidden();
+  const earlier = page.getByRole('button', {
+    name: 'Show 21 earlier services',
+  });
+  await expect(earlier).toHaveAttribute('aria-expanded', 'false');
+  await earlier.click();
+  const hide = page.getByRole('button', { name: 'Hide earlier services' });
+  await expect(hide).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.dep:visible')).toHaveCount(54);
+  await expect(page.locator('.dep:visible').first()).toContainText('05:00');
+  await accessible(page, 'timetable with earlier services');
+  await hide.click();
+  await expect(page.locator('.dep:visible')).toHaveCount(33);
 });
 
 test('your usual direction for the time of day', async ({ page, context }) => {

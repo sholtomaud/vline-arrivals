@@ -407,34 +407,6 @@
 }
 
 /* The day's timetable, in its own scrolling panel opened at now. */
-:host .dep-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-:host .now-button {
-  min-height: 2.75rem;
-  padding: 0 0.9rem;
-  font: 600 1rem/1 var(--font-board);
-  color: var(--ink);
-  background: var(--sheet);
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  cursor: pointer;
-}
-:host .dep-scroll {
-  max-height: min(58vh, 34rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scroll-behavior: smooth;
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  background: var(--paper);
-}
-:host .dep-scroll .dep-list {
-  border-top: 0;
-}
 :host .dep-now-line {
   list-style: none;
   padding: 0.2rem 0.35rem;
@@ -475,9 +447,6 @@
   margin: 0;
   font-size: 0.9rem;
   color: var(--ink-soft);
-}
-:host .dep-scroll[hidden] {
-  display: none;
 }
 
 /* Favourite trips: one tap to switch. */
@@ -746,4 +715,49 @@
 }
 :host .dep-clock {
   display: block;
+}
+
+/* The timetable lives in the page; earlier services fold away above it. */
+:host .dep-panel {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+:host .dep-panel[hidden] {
+  display: none;
+}
+:host .dep-panel .dep-list {
+  border-top: 0;
+}
+:host .earlier-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font: 600 1.05rem/1 var(--font-board);
+  color: var(--line);
+  background: var(--sheet);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+:host .earlier-button::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-left: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  transform: translateY(0.15rem) rotate(45deg);
+}
+:host .earlier-button[aria-expanded='true']::before {
+  transform: translateY(-0.15rem) rotate(225deg);
+}
+:host .earlier-button[hidden] {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :host .earlier-button {
+    color: var(--on-line-soft);
+  }
 }

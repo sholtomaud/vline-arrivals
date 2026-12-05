@@ -57,11 +57,12 @@ next morning).
   second, and the trip as a line from left to right: every station, the
   changes and any coach part (dashed), and, once you're on it, where the
   train is.
-- **Departures** is the whole day's timetable in its own scrolling panel,
-  opened at now: scroll up for earlier services, down for later ones (**Back
-  to now** returns). Tap one to see when it gets you home; then **I'm on the
-  15:25** starts the trip on that service, on time, even if it has already
-  left.
+- **Departures** is today's timetable, in the page: from the last service
+  that left to the end of the day, with **Show earlier services** above it.
+  Tap one to see when it gets you home; then **I'm on the 15:25** starts the
+  trip on that service, on time, even if it has already left. The small share
+  button sends that service ("Catching the 17:58 🚆 ETA Wendouree 19:23")
+  without starting a trip.
 - **Departing now** starts the trip on the last service before now, assumed
   to be running late by however long ago it was due (see below).
 - **How we worked this out**, at the bottom, explains the estimate.
