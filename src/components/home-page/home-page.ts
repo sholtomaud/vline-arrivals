@@ -59,7 +59,7 @@ import {
   MAX_FAVOURITES,
   toggleFavourite,
 } from '../../services/favourites.ts';
-import { packsFor } from '../../services/packs.ts';
+import { packLinesFor, packsFor } from '../../services/packs.ts';
 import { trackModel } from '../../services/track.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
@@ -252,7 +252,7 @@ export class HomeComponent extends BaseComponent {
       if (this.#timetables.length) this.#startTrip();
     }
     this.#needPacks();
-    const result = await sync(this.#packs());
+    const result = await sync(this.#want());
     this.#timetables = result.timetables;
     this.#entries = result.entries;
     if (this.#needPacks()) await this.#syncPacks();
@@ -285,7 +285,7 @@ export class HomeComponent extends BaseComponent {
   #onConnectivity = () => {
     this.#showOffline();
     if (navigator.onLine) {
-      sync(this.#packs()).then((r) => {
+      sync(this.#want()).then((r) => {
         this.#timetables = r.timetables;
         this.#entries = r.entries;
         this.#status(r);
@@ -307,36 +307,50 @@ export class HomeComponent extends BaseComponent {
     if (this.#needPacks()) void this.#syncPacks();
   }
 
-  /** The optional packs to keep on the phone (see packs.ts). */
-  #packs(): string[] {
-    return this.#settings.metro ? ['metro'] : [];
+  /** The optional packs and pack lines to keep on the phone (see packs.ts). */
+  #want(): { packs: string[]; lines: string[] } {
+    const mode = this.#settings.metro ?? 'lines';
+    if (mode === 'all') return { packs: ['metro'], lines: [] };
+    if (mode === 'off') return { packs: [], lines: [] };
+    return {
+      packs: [],
+      lines: packLinesFor(this.#entries, this.#settings.metroStations ?? []),
+    };
   }
 
   /**
-   * Whether the trip needs a pack that isn't on: if Metro was never turned
-   * off, it is turned on (true: download it now); if it was, the screen says so.
+   * Whether the trip needs Metro lines that aren't on the phone yet. Unless
+   * Metro is off (then the screen says so), they're added: true means
+   * download them now.
    */
   #needPacks(): boolean {
     const { from, home } = this.#settings;
-    const missing = packsFor(this.#entries, [from, home]).filter(
-      (p) => !this.#packs().includes(p)
+    const metroOnly = [from, home].filter((s) =>
+      packsFor(this.#entries, [s]).includes('metro')
     );
-    if (!missing.includes('metro')) return false;
-    const station = packsFor(this.#entries, [from]).length ? from : home;
+    const mode = this.#settings.metro ?? 'lines';
+    if (!metroOnly.length || mode === 'all') return false;
     const note = $<HTMLElement>(this, '[data-commute-note]');
-    note.hidden = false;
-    if (this.#settings.metro === false) {
-      note.textContent = `${station} needs Metro trains, which are turned off in Settings.`;
+    if (mode === 'off') {
+      note.textContent = `${metroOnly[0]} needs Metro trains, which are turned off in Settings.`;
+      note.hidden = false;
       return false;
     }
-    this.#settings = { ...this.#settings, metro: true };
+    const known = this.#settings.metroStations ?? [];
+    const added = metroOnly.filter(
+      (s) => !known.some((k) => norm(k) === norm(s))
+    );
+    if (!added.length) return false;
+    this.#settings = { ...this.#settings, metroStations: [...known, ...added] };
     saveSettings(this.#settings);
-    note.textContent = `Added Metro trains, for ${station}.`;
+    const lines = packLinesFor(this.#entries, added).length;
+    note.textContent = `Added the Metro line${lines === 1 ? '' : 's'} for ${added.join(' and ')}.`;
+    note.hidden = false;
     return true;
   }
 
   async #syncPacks() {
-    const r = await sync(this.#packs());
+    const r = await sync(this.#want());
     this.#timetables = r.timetables;
     this.#entries = r.entries;
     this.#render();

@@ -7,7 +7,7 @@ import {
   type Table,
   type Timetable,
 } from './eta-service.ts';
-import { packsFor, wantedEntries } from './packs.ts';
+import { packLinesFor, packsFor, wantedEntries } from './packs.ts';
 
 const entry = (
   id: string,
@@ -63,6 +63,25 @@ test('a trip needs the Metro pack only for a Metro-only station', () => {
   assert.deepEqual(packsFor(all, ['wendouree', 'FLINDERS STREET']), ['metro']);
   assert.deepEqual(packsFor(all, ['Southern Cross', 'Wendouree']), []);
   assert.deepEqual(packsFor(all, ['Footscray', '']), []);
+});
+
+const metro2 = entry(
+  'm2',
+  ['Metro'],
+  ['Frankston', 'Flinders Street', 'Southern Cross'],
+  { pack: 'metro' }
+);
+
+test('only the Metro lines a trip uses', () => {
+  const lines = [...all, metro2];
+  assert.deepEqual(packLinesFor(lines, ['Werribee', 'Wendouree']), ['m']);
+  assert.deepEqual(packLinesFor(lines, ['Frankston', 'Werribee']), ['m', 'm2']);
+  // Stations V/Line already serves need no Metro line.
+  assert.deepEqual(packLinesFor(lines, ['Southern Cross', 'Footscray']), []);
+  assert.deepEqual(
+    wantedEntries(lines, [], ['m2']).map((e) => e.id),
+    ['v', 'c', 'm2']
+  );
 });
 
 test('what to download: no packs unless asked for, no PDFs GTFS replaces', () => {
@@ -135,4 +154,42 @@ test('first mile on Metro: Werribee to Wendouree, with one change', () => {
   assert.equal(j.change?.station, 'Southern Cross');
   assert.equal(j.change?.dep, 1058);
   assert.equal(j.change?.mode, 'TRAIN');
+});
+
+test('no Metro hop just to leave a few minutes later for the same arrival', () => {
+  // The direct V/Line train leaves Southern Cross 17:46 and passes Flinders
+  // Street 17:52; a Metro train leaves 17:48 and reaches Flinders Street 17:52.
+  const timetables: Timetable[] = [
+    {
+      entry: vline,
+      tables: [
+        table(
+          ['Southern Cross', 'Flinders Street', 'Traralgon'],
+          [
+            [0, 1066, 1066, ''],
+            [1, 1072, 1072, ''],
+            [2, 1213, 1213, ''],
+          ]
+        ),
+      ],
+    },
+    {
+      entry: metro,
+      tables: [
+        table(
+          ['Southern Cross', 'Flinders Street'],
+          [
+            [0, 1068, 1068, ''],
+            [1, 1072, 1072, ''],
+          ]
+        ),
+      ],
+    },
+  ];
+  const clock = { date: '2026-12-07', weekday: 0, minutes: 1000 };
+  const list = journeysOn(timetables, 'Southern Cross', 'Traralgon', clock);
+  assert.deepEqual(
+    list.map((j) => [j.dep, j.arr, j.changes?.length ?? 0]),
+    [[1066, 1213, 0]]
+  );
 });

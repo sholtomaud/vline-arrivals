@@ -33,6 +33,13 @@ const metro = {
   title: 'Werribee (Metro)',
   tables: [table(METRO, [0, 17, 24, 28], every(5 * 60 + 2, 10, 110))],
 };
+const frankston = {
+  id: 'gtfs-2-FKN',
+  title: 'Frankston (Metro)',
+  tables: [
+    table(['Frankston', 'Flinders Street'], [0, 60], every(6 * 60, 10, 60)),
+  ],
+};
 const entry = (t, stations, extra = {}) => ({
   id: t.id,
   title: t.title,
@@ -61,7 +68,9 @@ async function serve(page) {
   await page.route('**/data/timetables/*.json', (r) => {
     const id = r.request().url().split('/').pop().replace('.json', '');
     asked.push(id);
-    r.fulfill({ json: id === metro.id ? metro : vline });
+    r.fulfill({
+      json: { [metro.id]: metro, [frankston.id]: frankston }[id] ?? vline,
+    });
   });
   return asked;
 }
@@ -106,7 +115,7 @@ test('Metro for the first mile: downloaded only when a trip needs it', async ({
 
   // Picking it brings Metro in, and says so.
   await expect(page.locator('[data-commute-note]')).toHaveText(
-    'Added Metro trains, for Werribee.'
+    'Added the Metro line for Werribee.'
   );
   await expect.poll(() => asked).toContain('gtfs-2-WER');
   // The 17:02 from Werribee reaches Footscray at 17:19 for the 17:28: Wendouree
@@ -123,25 +132,45 @@ test('Metro for the first mile: downloaded only when a trip needs it', async ({
   ]);
   await accessible(page, 'Metro trip');
 
-  // Settings: on, with what it costs; turning it off removes it.
+  // Settings: just the lines your trips use, or all of them (with the size), or off.
   await page.goto('./settings');
-  const box = page.getByRole('checkbox', { name: /Metro trains/ });
-  await expect(box).toBeChecked();
-  await expect(page.locator('[data-metro-size]')).toHaveText('About 4.2 MB.');
+  const metroChoice = page.getByRole('group', {
+    name: 'Metro trains (Melbourne)',
+  });
+  await expect(
+    metroChoice.getByRole('radio', { name: 'Only the lines my trips use' })
+  ).toBeChecked();
+  await expect(
+    metroChoice.getByRole('radio', { name: 'All lines (about 4.2 MB)' })
+  ).not.toBeChecked();
   await accessible(page, 'Settings with Metro');
-  await box.uncheck();
+  await metroChoice.getByRole('radio', { name: 'Off' }).check();
   await page.goto('./');
   await expect(page.locator('[data-commute-note]')).toHaveText(
     'Werribee needs Metro trains, which are turned off in Settings.'
   );
 });
 
-test('Settings can turn Metro on for every trip', async ({ page }) => {
+test('only the lines a trip uses; Settings can download them all', async ({
+  page,
+}) => {
   const asked = await serve(page);
+  index.timetables.push(
+    entry(frankston, ['Frankston', 'Flinders Street'], { pack: 'metro' })
+  );
   await page.clock.setFixedTime(at('16:50'));
-  await page.goto('./settings');
-  await page.getByRole('checkbox', { name: /Metro trains/ }).check();
   await page.goto('./');
-  await expect(page.locator('.dep').first()).toBeVisible();
+  await page.getByRole('combobox', { name: 'From' }).fill('Werribee');
+  await page.getByRole('option', { name: 'Werribee', exact: true }).click();
   await expect.poll(() => asked).toContain('gtfs-2-WER');
+  expect(asked).not.toContain('gtfs-2-FKN');
+
+  await page.goto('./settings');
+  await page
+    .getByRole('group', { name: 'Metro trains (Melbourne)' })
+    .getByRole('radio', { name: /All lines/ })
+    .check();
+  await page.goto('./');
+  await expect.poll(() => asked).toContain('gtfs-2-FKN');
+  index.timetables.pop();
 });

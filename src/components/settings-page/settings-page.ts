@@ -41,21 +41,23 @@ export class SettingsPage extends BaseComponent {
       ) as HTMLInputElement
     ).checked = true;
     form.alarm.checked = s.alarm !== false;
-    form.metro.checked = s.metro === true;
+    const metro = s.metro ?? 'lines';
+    for (const r of this.querySelectorAll<HTMLInputElement>(
+      'input[name="metro"]'
+    )) {
+      r.checked = r.value === metro;
+      // Saved on its own, so other settings never change it.
+      r.addEventListener('change', (e: Event) => {
+        e.stopPropagation();
+        saveSettings({ ...loadSettings(), metro: r.value as 'lines' });
+        (this.querySelector('[data-saved]') as HTMLElement).textContent =
+          'Saved.';
+      });
+    }
     loadCatalogue().then(({ packs }) => {
       const bytes = packs.metro?.bytes;
       (this.querySelector('[data-metro-size]') as HTMLElement).textContent =
-        bytes ? `About ${(bytes / 1e6).toFixed(1)} MB.` : '';
-    });
-    // Saved on its own: on, off, or (never touched) on when a trip needs it.
-    form.metro.addEventListener('change', (e: Event) => {
-      e.stopPropagation();
-      saveSettings({
-        ...loadSettings(),
-        metro: (e.target as HTMLInputElement).checked,
-      });
-      (this.querySelector('[data-saved]') as HTMLElement).textContent =
-        'Saved.';
+        bytes ? ` (about ${(bytes / 1e6).toFixed(1)} MB)` : '';
     });
     form.alarmMinutes.value = String(s.alarmMinutes ?? 3);
     (this.querySelector('[data-pick-contact]') as HTMLElement).hidden =
@@ -121,7 +123,10 @@ export class SettingsPage extends BaseComponent {
     saveSettings({
       ...next,
       ...(list.length ? { favourites: list } : {}),
-      ...(current.metro !== undefined ? { metro: current.metro } : {}),
+      ...(current.metro ? { metro: current.metro } : {}),
+      ...(current.metroStations
+        ? { metroStations: current.metroStations }
+        : {}),
     });
     (this.querySelector('[data-saved]') as HTMLElement).textContent = 'Saved.';
     this.#example();

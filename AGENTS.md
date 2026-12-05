@@ -81,9 +81,9 @@ entries have `source` (`gtfs`/`pdf`), `fallback` and `superseded`; phones
 don't download `fallback`/`superseded` PDFs while GTFS data exists.
 
 Packs: an index entry with `pack` (e.g. `"metro"`, from GTFS folder 2) is
-optional. Phones download it only when Settings turns it on, or when a picked
-station is only in that pack (`src/services/packs.ts`: `packsFor`,
-`wantedEntries`). `index.packs` gives each pack's `routes` and `bytes`. All
+optional. Phones download only the pack lines that serve stations you've
+picked and nothing else serves, or the whole pack if Settings says so
+(`src/services/packs.ts`: `packsFor`, `packLinesFor`, `wantedEntries`). `index.packs` gives each pack's `routes` and `bytes`. All
 entries, downloaded or not, are kept as the catalogue for the station pickers.
 
 Stop names (`scraper/gtfs.py`): stations keep their name, other stops take

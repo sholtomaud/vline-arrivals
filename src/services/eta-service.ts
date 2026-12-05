@@ -354,7 +354,7 @@ function search(
       ...(changes.length ? { change: changes[0], changes } : {}),
     });
   }
-  // Keep a journey only if nothing leaving no earlier gets there no later.
+  // One journey per departure and arrival: the one with fewest changes.
   const unique = new Map<string, Journey>();
   for (const j of out) {
     const key = `${j.dep}-${j.arr}`;
@@ -362,7 +362,20 @@ function search(
     if (!prev || (j.changes?.length ?? 0) < (prev.changes?.length ?? 0))
       unique.set(key, j);
   }
-  const list = [...unique.values()];
+  // An extra change has to be worth it: not just leaving a few minutes later
+  // (a frequent Metro train to catch the same V/Line one further on).
+  const changesIn = (j: Journey) => j.changes?.length ?? 0;
+  const all = [...unique.values()];
+  const list = all.filter(
+    (j) =>
+      !all.some(
+        (k) =>
+          changesIn(k) < changesIn(j) &&
+          k.arr <= j.arr &&
+          j.dep - k.dep <= CHANGE_WORTH
+      )
+  );
+  // Keep a journey only if nothing leaving no earlier gets there no later.
   return list
     .filter(
       (j) =>
@@ -376,6 +389,9 @@ function search(
     )
     .sort((x, y) => x.dep - y.dep || x.arr - y.arr);
 }
+
+/** Minutes later you must be able to leave to make an extra change worth it. */
+const CHANGE_WORTH = 10;
 
 /** Does this timetable have both stations in tables running that day? */
 function covers(t: Timetable, from: string, to: string, clock: Clock): boolean {

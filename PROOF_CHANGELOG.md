@@ -221,3 +221,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Metro (#25): new tests metro.test.ts, e2e/metro.spec.js, scraper/tests/test_gtfs_metro.py and fixture make_gtfs_metro.py added to the seal. No existing test or harness file changed.
 - **Previous Attestation:** `eca13873eca39c7f59d0aeba8c4fd18f9ba54ee8179ce336efe2760f21086c40`
 - **Attestation SHA-256:** `5c8abc286ea69bfeb4b7c41d6325e7885af592b94d12641a8866a66d873de845`
+
+## 2026-12-05T20:32:52Z — `9f90019` (PASS)
+
+- **Commit:** `9f90019`
+- **Timestamp:** `2026-12-05T20:32:52Z`
+- **Proof Lock Root SHA-256:** `fe784ccfb3bb203afdf82f9b20de14f018ba321e3f3bffd6cc15eef07f0c627d`
+- **Verdict:** `PASS`
+- **Summary:** Metro (#25, after the live check): metro.test.ts and e2e/metro.spec.js (both new in this PR) extended for per-line downloads and the change rule. No test from main changed.
+- **Previous Attestation:** `5c8abc286ea69bfeb4b7c41d6325e7885af592b94d12641a8866a66d873de845`
+- **Attestation SHA-256:** `507b4beb10c22f57f3ef63f3ad3a66c7edf66c476f1c8b98ef07a39638acbc91`

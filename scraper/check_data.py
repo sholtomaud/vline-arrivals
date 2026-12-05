@@ -62,8 +62,17 @@ def main() -> int:
                    if (data / "timetables" / f"{e['id']}.json").exists()) // 1024
     used = [e for e in entries if e.get("source") == "gtfs" or (e.get("temporary") and not e.get("superseded"))] \
         if gtfs else entries
+    base = [e for e in used if not e.get("pack")]
     print(f"Download for a new phone: index {(data / 'index.json').stat().st_size // 1024} kB + "
-          f"timetables {kb(entries)} kB (of which GTFS {kb(gtfs)} kB, in use {kb(used)} kB)")
+          f"timetables {kb(base)} kB (all published: {kb(entries)} kB, of which GTFS {kb(gtfs)} kB)")
+    packs: dict[str, list] = {}
+    for e in entries:
+        if e.get("pack"):
+            packs.setdefault(e["pack"], []).append(e)
+    for name, es in sorted(packs.items()):
+        sizes = sorted(((kb([e]), e["title"]) for e in es), reverse=True)
+        print(f"Optional pack {name!r}: {len(es)} lines, {kb(es)} kB in all; largest: "
+              + ", ".join(f"{t} {k} kB" for k, t in sizes[:3]))
     print(f"{len(entries)} timetables; {len(names)} station names offered, {total_bad} invalid, "
           f"{len(empty)} timetables with no tables")
     for title, names_ in sorted(bad.items()):

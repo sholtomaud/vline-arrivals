@@ -37,8 +37,10 @@ export interface Settings {
   alarmMinutes?: number;
   /** Up to three saved trips; one may be the trip the app opens on. */
   favourites?: Favourite[];
-  /** Metro trains: true on, false off; unset: turned on when a trip needs them. */
-  metro?: boolean;
+  /** Metro trains: just the lines your trips use (the default), all of them, or none. */
+  metro?: 'lines' | 'all' | 'off';
+  /** Metro stations you've picked, whose lines are kept on the phone. */
+  metroStations?: string[];
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -209,9 +211,11 @@ export interface SyncResult extends Catalogue {
  * `fetchImpl` is injectable for tests.
  */
 export async function sync(
-  packs: string[] = [],
+  want: { packs?: string[]; lines?: string[] } = {},
   fetchImpl: typeof fetch = fetch.bind(globalThis)
 ): Promise<SyncResult> {
+  const packs = want.packs ?? [];
+  const lines = want.lines ?? [];
   const local = await loadTimetables();
   let index: {
     hash?: string;
@@ -240,7 +244,7 @@ export async function sync(
     () => {}
   );
   // One comparison covers everything: same data and packs, nothing to fetch.
-  const version = `${index.hash}|${[...packs].sort().join(',')}`;
+  const version = `${index.hash}|${[...packs].sort().join(',')}|${[...lines].sort().join(',')}`;
   const knownVersion = await tx<string | undefined>('meta', 'readonly', (s) =>
     s.get('indexHash')
   ).catch(() => undefined);
@@ -256,7 +260,7 @@ export async function sync(
       offline: false,
     };
   }
-  const wantedList = wantedEntries(index.timetables, packs);
+  const wantedList = wantedEntries(index.timetables, packs, lines);
   const have = new Map(local.map((t) => [t.entry.id, t]));
   const wanted = new Set(wantedList.map((e) => e.id));
   let downloaded = 0;

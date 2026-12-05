@@ -8,15 +8,19 @@ import { norm, type IndexEntry } from './eta-service.ts';
 
 /**
  * The entries to keep on the phone: everything not in a pack, plus the packs
- * asked for. With GTFS data, PDFs that won't be used (regular ones, and
+ * asked for and single `lines` (entry ids) from other packs. With GTFS data, PDFs that won't be used (regular ones, and
  * temporary ones GTFS already covers) are left out.
  */
-export function wantedEntries(entries: IndexEntry[], packs: string[]) {
+export function wantedEntries(
+  entries: IndexEntry[],
+  packs: string[],
+  lines: string[] = []
+) {
   const hasGtfs = entries.some((e) => e.source === 'gtfs');
   return entries.filter(
     (e) =>
       !(hasGtfs && (e.fallback || e.superseded)) &&
-      (!e.pack || packs.includes(e.pack))
+      (!e.pack || packs.includes(e.pack) || lines.includes(e.id))
   );
 }
 
@@ -34,4 +38,25 @@ export function packsFor(entries: IndexEntry[], stations: string[]): string[] {
         out.add(e.pack);
   }
   return [...out].sort();
+}
+
+/**
+ * Just the pack lines (entry ids) these stations need: every line from a
+ * pack that stops at a station nothing else serves. Lines into the city
+ * share stations, so one line per end is enough to change between them.
+ */
+export function packLinesFor(
+  entries: IndexEntry[],
+  stations: string[]
+): string[] {
+  const always = new Set(
+    entries.filter((e) => !e.pack).flatMap((e) => (e.stations ?? []).map(norm))
+  );
+  const keys = stations.map(norm).filter((k) => k && !always.has(k));
+  return entries
+    .filter(
+      (e) => e.pack && (e.stations ?? []).some((x) => keys.includes(norm(x)))
+    )
+    .map((e) => e.id)
+    .sort();
 }

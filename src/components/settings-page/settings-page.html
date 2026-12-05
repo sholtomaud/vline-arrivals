@@ -100,15 +100,25 @@
 
     <section aria-labelledby="networks-heading">
       <h2 id="networks-heading">Networks</h2>
-      <label class="check">
-        <input type="checkbox" name="metro" aria-describedby="metro-help" />
-        <span>Metro trains (Melbourne)</span>
-      </label>
-      <p class="help" id="metro-help">
-        For trips that start or end on Metro, or change to it. Turned on by
-        itself when you pick a Metro station.
-        <span data-metro-size></span>
-      </p>
+      <fieldset class="choice" aria-describedby="metro-help">
+        <legend>Metro trains (Melbourne)</legend>
+        <p class="help" id="metro-help">
+          For trips that start or end on Metro. A Metro line is added when you
+          pick one of its stations.
+        </p>
+        <label class="check">
+          <input type="radio" name="metro" value="lines" />
+          <span>Only the lines my trips use</span>
+        </label>
+        <label class="check">
+          <input type="radio" name="metro" value="all" />
+          <span>All lines<span data-metro-size></span></span>
+        </label>
+        <label class="check">
+          <input type="radio" name="metro" value="off" />
+          <span>Off</span>
+        </label>
+      </fieldset>
     </section>
   </form>
 
