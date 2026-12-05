@@ -1,94 +1,117 @@
-<main class="page">
-  <p data-offline class="offline" role="status" hidden></p>
+<main class="home" id="main">
+  <h1 class="sr-only">When you'll get home</h1>
 
-  <section data-shared class="card shared space-y-2" hidden aria-live="polite">
-    <p class="eyebrow" data-shared-title>Shared trip</p>
-    <p class="eta"><span data-shared-eta>--:--</span> <span class="eta-place" data-shared-place></span></p>
-    <p class="countdown" data-shared-countdown></p>
-    <p class="detail" data-shared-detail></p>
-    <button type="button" data-shared-dismiss class="link">Dismiss</button>
+  <p data-offline class="notice" role="status" hidden></p>
+
+  <section
+    data-shared
+    class="board board--shared"
+    hidden
+    aria-labelledby="shared-title"
+    aria-live="polite"
+  >
+    <h2 class="board-title" id="shared-title" data-shared-title>Shared trip</h2>
+    <p class="board-time"><span data-shared-eta>--:--</span></p>
+    <p class="board-where">
+      <span data-shared-place></span> <span data-shared-countdown></span>
+    </p>
+    <p class="board-detail" data-shared-detail></p>
+    <button type="button" data-shared-dismiss class="board-link">
+      Dismiss
+    </button>
   </section>
 
-  <section data-result class="card result space-y-3" hidden aria-live="polite">
-    <p class="eyebrow" data-result-label>Estimated arrival</p>
-    <p class="eta"><span data-eta>--:--</span> <span class="eta-place" data-eta-place></span></p>
-    <p class="countdown" data-countdown></p>
-    <div class="assumption" role="note">
-      <strong>Assumption</strong>
-      <p data-assumption></p>
+  <section class="trip" aria-label="Your trip">
+    <station-picker data-label="From" data-name="from"></station-picker>
+    <button
+      type="button"
+      class="swap"
+      data-swap
+      aria-label="Swap From and To"
+    ></button>
+    <station-picker data-label="To" data-name="home"></station-picker>
+  </section>
+
+  <section class="board" data-board aria-labelledby="board-title">
+    <div class="board-head">
+      <h2 class="board-title" id="board-title" data-board-title>
+        Next service
+      </h2>
+      <p class="chip" data-chip hidden></p>
     </div>
-    <div class="flex flex-wrap gap-2" data-alternatives></div>
-    <button type="button" data-clear class="link">Clear this trip</button>
+    <p class="board-time" aria-live="polite"><span data-eta>--:--</span></p>
+    <p class="board-where">
+      <span data-eta-place></span> <span data-countdown></span>
+    </p>
+    <p class="board-legs" data-legs></p>
+    <div class="board-foot">
+      <a href="#how" class="board-link" data-how-link>How we worked this out</a>
+      <button type="button" class="board-link" data-clear hidden>
+        End trip
+      </button>
+    </div>
   </section>
 
-  <section class="card space-y-4" aria-labelledby="trip-heading">
-    <h1 id="trip-heading" class="text-xl font-bold">Your trip</h1>
-    <form data-trip class="trip-form">
-      <label class="field">
-        <span>From</span>
-        <input name="from" list="stations" autocomplete="off" enterkeyhint="next" required />
-      </label>
-      <label class="field">
-        <span>Home</span>
-        <input name="home" list="stations" autocomplete="off" enterkeyhint="done" required />
-      </label>
-      <button type="button" data-swap class="swap" aria-label="Swap stations" title="Swap">⇅</button>
-      <label class="field name">
-        <span>Your first name <em>(optional, shown when you share your ETA)</em></span>
-        <input name="firstName" autocomplete="given-name" maxlength="30" enterkeyhint="done" />
-      </label>
-      <fieldset class="contact">
-        <legend>Text someone when you leave <em>(optional, kept on this phone only)</em></legend>
-        <div class="contact-row">
-          <label class="field">
-            <span>Name</span>
-            <input name="contactName" autocomplete="off" maxlength="30" placeholder="Mum" />
-          </label>
-          <label class="field">
-            <span>Mobile</span>
-            <input name="contactTel" type="tel" inputmode="tel" autocomplete="off" maxlength="20" />
-          </label>
-        </div>
-        <button type="button" data-pick-contact class="chip" hidden>📇 Choose contact</button>
-      </fieldset>
-      <datalist id="stations"></datalist>
-    </form>
-    <p class="hint" data-saved>Saved on this device as your defaults.</p>
-  </section>
-
-  <section class="card space-y-3" aria-labelledby="next-heading">
-    <h2 id="next-heading" class="text-lg font-semibold">Next services</h2>
-    <ol data-upcoming class="upcoming"></ol>
+  <section class="departures" aria-labelledby="dep-title">
+    <h2 class="section-title" id="dep-title" data-dep-title>Departures</h2>
+    <p class="hint" id="dep-hint">
+      Tap a service to see when it gets you there.
+    </p>
+    <ol data-upcoming class="dep-list" aria-describedby="dep-hint"></ol>
     <p class="hint" data-empty hidden></p>
   </section>
 
-  <footer class="hint space-y-1">
+  <details class="how" id="how" data-how>
+    <summary>How we worked this out</summary>
+    <p data-assumption></p>
+  </details>
+
+  <footer class="foot">
     <p data-status>Loading timetables…</p>
     <p>
-      Timetables come from Victoria's GTFS Schedule data (Department of Transport and Planning,
-      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>),
-      checked weekly, with V/Line's PDF timetables as a fallback. They're kept on this device so the app works
-      offline. Estimates assume your train keeps its delay and makes no further time up or loses more. Not
-      affiliated with V/Line or the Department; check
-      <a href="https://www.vline.com.au/" target="_blank" rel="noopener">vline.com.au</a> for disruptions.
+      Timetables: Victoria's GTFS Schedule (Department of Transport and
+      Planning,
+      <a
+        href="https://creativecommons.org/licenses/by/4.0/"
+        target="_blank"
+        rel="noopener"
+        >CC BY 4.0</a
+      >), checked weekly, with V/Line's PDF timetables as a fallback, kept on
+      this phone for offline use. Estimates assume your service keeps its delay.
+      Not affiliated with V/Line; check
+      <a href="https://www.vline.com.au/" target="_blank" rel="noopener"
+        >vline.com.au</a
+      >
+      for disruptions.
     </p>
   </footer>
 
-  <div class="action-bar">
+  <div class="action-bar" role="region" aria-label="Actions">
     <p data-share-status class="share-status" role="status" hidden></p>
     <div class="actions">
-      <a data-text class="text" hidden>💬 Text</a>
-      <button type="button" data-share class="share" hidden>📤 Share my ETA</button>
-      <button type="button" data-depart class="depart">🚆 I'm departing now</button>
+      <a data-text class="act act--go" href="sms:" hidden></a>
+      <button type="button" data-send class="act act--go" hidden></button>
+      <button
+        type="button"
+        data-share
+        class="act act--icon"
+        hidden
+        aria-label="Send with another app"
+      ></button>
+      <button type="button" data-onboard class="act act--quiet" hidden></button>
+      <button type="button" data-depart class="act act--main">
+        Departing now
+      </button>
     </div>
   </div>
 </main>
 
 <template data-row>
   <li>
-    <span class="dep"></span>
-    <span class="arrow">→</span>
-    <span class="arr"></span>
-    <span class="meta"></span>
+    <button type="button" class="dep" aria-pressed="false">
+      <span class="dep-time"></span>
+      <span class="dep-mid"></span>
+      <span class="dep-arr"></span>
+    </button>
   </li>
 </template>

@@ -61,15 +61,16 @@ test('GTFS data: fallback PDFs are not downloaded and pickers list official name
   await page.clock.setFixedTime(new Date('2026-12-02T06:57:00Z'));
   await page.goto('./');
   await expect(page.locator('[data-status]')).toContainText(
-    '2 timetables on this device'
+    '2 timetables on this phone'
   );
   expect(fetched.sort()).toEqual(routes.map((r) => r.id).sort());
-  const options = await page.$$eval('#stations option', (os) =>
-    os.map((o) => o.value)
-  );
+  await page.getByRole('combobox', { name: 'To' }).click();
+  await expect(page.getByRole('option', { name: 'Wendouree' })).toBeVisible();
+  const options = await page.getByRole('option').allTextContents();
+  await page.keyboard.press('Escape');
   expect(options).toContain('Wendouree');
   expect(options.some((o) => /\d|\barr\b/.test(o))).toBe(false);
-  await page.getByRole('button', { name: /departing now/i }).click();
+  await page.getByRole('button', { name: 'Departing now' }).click();
   await expect(page.locator('[data-eta]')).toHaveText('19:36');
   await expect(page.locator('[data-assumption]')).toContainText(
     'change at Ballarat'

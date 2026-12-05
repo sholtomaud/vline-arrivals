@@ -4,6 +4,7 @@ import {
   promptInstall,
   type InstallMode,
 } from '../../services/install.ts';
+import { icons } from '../icons.ts';
 import template from './nav-page.html?raw';
 import style from './nav-page.css?raw';
 
@@ -17,6 +18,8 @@ export class NavComponent extends BaseComponent {
   }
 
   init() {
+    (this.querySelector('[data-settings]') as HTMLElement).innerHTML =
+      icons.settings;
     this.delegate('click', '[data-install]', () => promptInstall());
     this.delegate('click', '[data-dismiss]', () => {
       try {

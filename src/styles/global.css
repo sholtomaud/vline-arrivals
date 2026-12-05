@@ -1,42 +1,102 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
+/* Barlow and Barlow Condensed (SIL OFL 1.1, public/fonts/OFL.txt), self-hosted so they work offline. */
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/barlow-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/barlow-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+}
+
+/*
+ * Design tokens: a station departure board. Line purple for the board and
+ * actions, white condensed lettering on it, signal amber only for delays,
+ * a cool paper page everywhere else.
+ */
 :root {
-  /* Boba Minimal / Professional Design System Tokens */
-  --boba-primary: #0f172a;
-  --boba-secondary: #475569;
-  --boba-accent: #334155;
-  --boba-accent-hover: #1e293b;
-  --boba-bg: #ffffff;
-  --boba-surface: #f8fafc;
-  --boba-border: #e2e8f0;
-  --boba-text: #0f172a;
-  --boba-text-muted: #64748b;
-  --boba-code-bg: #0f172a;
-  --boba-nav-bg: rgba(255, 255, 255, 0.9);
+  --ink: #1f1a2b;
+  --ink-soft: #564f66;
+  --paper: #f4f3f7;
+  --sheet: #ffffff;
+  --rule: #d8d3e1;
+  --line: #5e2470;
+  --line-deep: #47195a;
+  --on-line: #ffffff;
+  --on-line-soft: #e2d4ea;
+  --amber: #f5b700;
+  --amber-ink: #7a5300;
+  --go: #0a7a3f;
+  --focus: #1a73e8;
+  --font-ui: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-board: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --radius: 10px;
+
+  /* The Boba template's names, mapped onto the tokens. */
+  --boba-bg: var(--paper);
+  --boba-surface: var(--sheet);
+  --boba-border: var(--rule);
+  --boba-text: var(--ink);
+  --boba-text-muted: var(--ink-soft);
+  --boba-nav-bg: var(--line);
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --boba-primary: #f8fafc;
-    --boba-secondary: #94a3b8;
-    --boba-accent: #475569;
-    --boba-accent-hover: #64748b;
-    --boba-bg: #0b0f17;
-    --boba-surface: #111827;
-    --boba-border: #1e293b;
-    --boba-text: #f1f5f9;
-    --boba-text-muted: #94a3b8;
-    --boba-code-bg: #0f172a;
-    --boba-nav-bg: rgba(11, 15, 23, 0.9);
+    --ink: #f1edf7;
+    --ink-soft: #c4bad3;
+    --paper: #15111d;
+    --sheet: #1f1929;
+    --rule: #3a3149;
+    --line: #6c2c80;
+    --line-deep: #2a1236;
+    --on-line-soft: #e6d8ee;
+    --amber-ink: #f5c84a;
+    --go: #4cc27f;
+    --focus: #8ab4f8;
   }
 }
 
 body {
   background-color: var(--boba-bg);
   color: var(--boba-text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
   padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

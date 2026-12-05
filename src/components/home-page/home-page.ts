@@ -1,12 +1,12 @@
 import { BaseComponent } from '../../core/base-component.ts';
 import {
-  allStations,
   changesInBrief,
   changesOf,
   departingNow,
   formatTime,
   journeysAround,
   melbourneClock,
+  stationGroups,
   upcoming,
   type Clock,
   type Estimate,
@@ -33,29 +33,31 @@ import {
   tripUrl,
   type SharedTrip,
 } from '../../services/share-service.ts';
-import {
-  chooseContact,
-  contactPicker,
-  smsHref,
-  textMessage,
-} from '../../services/text-message.ts';
+import { smsHref, textMessage } from '../../services/text-message.ts';
+import { icons, modeIcon } from '../icons.ts';
+import { StationPicker } from '../station-picker/station-picker.ts';
 import template from './home-page.html?raw';
 import style from './home-page.css?raw';
 
 const $ = <T extends Element>(root: ParentNode, sel: string) =>
   root.querySelector(sel) as T;
 
+/** How long ago a departure can be and still be offered ("I'm on the 15:25"). */
+const RECENT = 60;
+
 export class HomeComponent extends BaseComponent {
   static tagName = 'home-page';
 
-  /** Set by the router: the URL's query string (?depart=1 from the home-screen shortcut). */
+  /** Set by the router: the URL's query string (?depart=1 from the home-screen shortcut, ?trip=1 shared links). */
   query: Record<string, string> = {};
 
   #timetables: Timetable[] = [];
   #settings = loadSettings();
   #trip: SavedTrip | null = loadTrip();
   #shared: SharedTrip | null = loadShared();
-  /** Your current estimate, for "Share my ETA". */
+  /** A departure tapped in the list (minutes on today's service day), for planning or "I'm on it". */
+  #selected: number | null = null;
+  /** Your current estimate, for sending it. */
   #current: { trip: SavedTrip; est: Estimate } | null = null;
   #timer?: number;
 
@@ -63,16 +65,19 @@ export class HomeComponent extends BaseComponent {
     super(template, style);
   }
 
-  async init() {
-    const form = $<HTMLFormElement>(this, '[data-trip]');
-    form.from.value = this.#settings.from;
-    form.home.value = this.#settings.home;
-    form.firstName.value = this.#settings.name ?? '';
-    form.contactName.value = this.#settings.contactName ?? '';
-    form.contactTel.value = this.#settings.contactTel ?? '';
-    $<HTMLElement>(this, '[data-pick-contact]').hidden = !contactPicker();
+  get #from() {
+    return $<StationPicker>(this, 'station-picker[data-name="from"]');
+  }
+  get #home() {
+    return $<StationPicker>(this, 'station-picker[data-name="home"]');
+  }
 
-    // A trip someone shared with you: keep it, and tidy the address bar.
+  async init() {
+    $(this, '[data-swap]').innerHTML = icons.swap;
+    $(this, '[data-share]').innerHTML = icons.share;
+    this.#from.value = this.#settings.from;
+    this.#home.value = this.#settings.home;
+
     const incoming = readTrip(this.query);
     if (incoming) {
       this.#shared = incoming;
@@ -80,27 +85,23 @@ export class HomeComponent extends BaseComponent {
       history.replaceState(null, '', location.pathname);
     }
 
-    form.addEventListener('change', () => this.#saveForm());
+    this.addEventListener('change', (e) => {
+      if (e.target instanceof StationPicker) this.#saveStations();
+    });
     this.delegate('click', '[data-swap]', () => {
-      [form.from.value, form.home.value] = [form.home.value, form.from.value];
-      this.#saveForm();
+      [this.#from.value, this.#home.value] = [
+        this.#home.value,
+        this.#from.value,
+      ];
+      this.#saveStations();
     });
-    this.delegate('click', '[data-depart]', () => this.#departNow());
-    this.delegate('click', '[data-share]', () => this.#share());
-    this.delegate('click', '[data-pick-contact]', async () => {
-      try {
-        const picked = await chooseContact();
-        if (!picked) return;
-        form.contactName.value = picked.name;
-        form.contactTel.value = picked.tel;
-        this.#saveForm();
-      } catch {
-        /* closed the picker */
-      }
-    });
-    this.delegate('click', '[data-shared-dismiss]', () => {
-      this.#shared = null;
-      saveShared(null);
+    this.delegate('click', '[data-depart]', () => this.#startTrip());
+    this.delegate('click', '[data-onboard]', (_e, el) =>
+      this.#startTrip(Number(el.dataset.dep))
+    );
+    this.delegate('click', '.dep', (_e, el) => {
+      const dep = Number(el.dataset.dep);
+      this.#selected = this.#selected === dep ? null : dep;
       this.#render();
     });
     this.delegate('click', '[data-clear]', () => {
@@ -108,72 +109,45 @@ export class HomeComponent extends BaseComponent {
       saveTrip(null);
       this.#render();
     });
-    this.delegate('click', '[data-pick]', (_e, el) => {
-      if (!this.#trip) return;
-      this.#trip = { ...this.#trip, dep: Number(el.dataset.pick) };
-      saveTrip(this.#trip);
+    this.delegate('click', '[data-send]', () => this.#send());
+    this.delegate('click', '[data-share]', () => this.#send());
+    this.delegate('click', '[data-how-link]', (e) => {
+      e.preventDefault();
+      const how = $<HTMLDetailsElement>(this, '[data-how]');
+      how.open = true;
+      how.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (how.querySelector('summary') as HTMLElement).focus({
+        preventScroll: true,
+      });
+    });
+    this.delegate('click', '[data-shared-dismiss]', () => {
+      this.#shared = null;
+      saveShared(null);
       this.#render();
     });
 
     const recovered = await recoverSettings();
     if (recovered) {
       this.#settings = recovered;
-      form.from.value = recovered.from;
-      form.home.value = recovered.home;
-      form.firstName.value = recovered.name ?? '';
-      form.contactName.value = recovered.contactName ?? '';
-      form.contactTel.value = recovered.contactTel ?? '';
+      this.#from.value = recovered.from;
+      this.#home.value = recovered.home;
     }
 
-    // Offline first: calculate from what is on the device straight away,
+    // Offline first: calculate from what is on the phone straight away,
     // then bring the timetables up to date if the network allows.
     this.#timetables = await loadTimetables();
     this.#render();
     if (this.query.depart === '1') {
       history.replaceState(null, '', location.pathname);
-      if (this.#timetables.length) this.#departNow();
+      if (this.#timetables.length) this.#startTrip();
     }
     const result = await sync();
     this.#timetables = result.timetables;
     if (this.query.depart === '1' && !this.#trip && this.#timetables.length)
-      this.#departNow();
+      this.#startTrip();
     this.#status(result);
     this.#render();
     this.#showOffline();
-  }
-
-  #onConnectivity = () => {
-    this.#showOffline();
-    if (navigator.onLine) {
-      sync().then((r) => {
-        this.#timetables = r.timetables;
-        this.#status(r);
-        this.#render();
-      });
-    }
-  };
-
-  async #showOffline() {
-    const banner = $<HTMLElement>(this, '[data-offline]');
-    if (navigator.onLine) {
-      banner.hidden = true;
-      return;
-    }
-    const at = await loadSyncedAt();
-    const when = at
-      ? new Date(at).toLocaleString('en-AU', {
-          timeZone: 'Australia/Melbourne',
-          weekday: 'short',
-          day: 'numeric',
-          month: 'short',
-          hour: 'numeric',
-          minute: '2-digit',
-        })
-      : 'never';
-    banner.textContent = this.#timetables.length
-      ? `You're offline. Estimates use the ${this.#timetables.length} timetable${this.#timetables.length === 1 ? '' : 's'} saved on this device (last checked ${when}).`
-      : "You're offline and no timetables are saved yet. Open the app once with a connection.";
-    banner.hidden = false;
   }
 
   connected() {
@@ -188,41 +162,58 @@ export class HomeComponent extends BaseComponent {
     removeEventListener('offline', this.#onConnectivity);
   }
 
-  #saveForm() {
-    const form = $<HTMLFormElement>(this, '[data-trip]');
-    const name = form.firstName.value.trim().slice(0, 30);
-    const contactName = form.contactName.value.trim().slice(0, 30);
-    const contactTel = form.contactTel.value.trim().slice(0, 20);
+  #onConnectivity = () => {
+    this.#showOffline();
+    if (navigator.onLine) {
+      sync().then((r) => {
+        this.#timetables = r.timetables;
+        this.#status(r);
+        this.#render();
+      });
+    }
+  };
+
+  #saveStations() {
     this.#settings = {
-      from: form.from.value.trim(),
-      home: form.home.value.trim(),
-      ...(name ? { name } : {}),
-      ...(contactName ? { contactName } : {}),
-      ...(contactTel ? { contactTel } : {}),
+      ...this.#settings,
+      from: this.#from.value.trim(),
+      home: this.#home.value.trim(),
     };
+    this.#selected = null;
     saveSettings(this.#settings);
-    const saved = $<HTMLElement>(this, '[data-saved]');
-    saved.textContent = `Saved: ${this.#settings.from} → ${this.#settings.home} is your default.`;
     this.#render();
   }
 
-  #departNow() {
+  /** "Departing now" (no `dep`), or "I'm on the 17:58" (`dep`). */
+  #startTrip(dep?: number) {
     const clock = melbourneClock(new Date());
     this.#trip = {
-      ...this.#settings,
+      from: this.#settings.from,
+      home: this.#settings.home,
       date: clock.date,
       boardedAt: clock.minutes,
+      ...(dep !== undefined ? { dep, onboard: true } : {}),
     };
+    this.#selected = null;
     saveTrip(this.#trip);
     this.#render();
+    $<HTMLElement>(this, '[data-board]').scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+    });
   }
 
-  async #share() {
+  /** Opens the share sheet (or copies) with your ETA: the text, plus a live link if turned on. */
+  async #send() {
     if (!this.#current) return;
     const { trip, est } = this.#current;
-    const name = this.#settings.name;
-    const url = tripUrl(document.baseURI, toShared(trip, est, name));
-    const text = shareText(trip.from, trip.home, est, name);
+    const { name, includeLink } = this.#settings;
+    const url = includeLink
+      ? tripUrl(document.baseURI, toShared(trip, est, name))
+      : undefined;
+    const text = includeLink
+      ? shareText(trip.from, trip.home, est, name)
+      : textMessage(trip.home, est, trip.onboard);
     const status = $<HTMLElement>(this, '[data-share-status]');
     const say = (msg: string) => {
       status.textContent = msg;
@@ -231,21 +222,18 @@ export class HomeComponent extends BaseComponent {
     };
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'My ETA', text, url });
+        await navigator.share(url ? { text, url } : { text });
         return;
       }
-      await navigator.clipboard.writeText(`${text}\n${url}`);
-      say('Copied. Paste it into a message to whoever is waiting for you.');
+      await navigator.clipboard.writeText(url ? `${text}\n${url}` : text);
+      say('Copied. Paste it into a message.');
     } catch (err) {
-      if ((err as Error).name === 'AbortError') return; // closed the share sheet
-      say(`${text} ${url}`); // last resort: show it to copy by hand
+      if ((err as Error).name === 'AbortError') return;
+      say(url ? `${text} ${url}` : text);
     }
   }
 
-  /**
-   * The clock for a trip's service day, or null once the trip is over: a
-   * trip from yesterday is kept until 6am, as late trains run past midnight.
-   */
+  /** The clock for a trip's service day, or null once it's over (yesterday's trips last until 6am). */
   #tripDay(date: string, clock: Clock): { clock: Clock; now: number } | null {
     if (date === clock.date) return { clock, now: clock.minutes };
     if (date === shiftDate(clock.date, -1) && clock.minutes <= 6 * 60) {
@@ -259,6 +247,288 @@ export class HomeComponent extends BaseComponent {
       };
     }
     return null;
+  }
+
+  #journeys(from: string, home: string, clock: Clock) {
+    return journeysAround(this.#timetables, from, home, clock);
+  }
+
+  #estimate(trip: SavedTrip, list: Journey[]): Estimate | null {
+    if (trip.dep !== undefined) {
+      const journey = list.find((j) => j.dep === trip.dep);
+      if (journey) {
+        const delay = trip.onboard
+          ? 0
+          : Math.max(0, trip.boardedAt - journey.dep);
+        return {
+          journey,
+          delay,
+          eta: journey.arr + delay,
+          boardedAt: trip.boardedAt,
+        };
+      }
+    }
+    return departingNow(list, trip.boardedAt);
+  }
+
+  #render() {
+    const clock = melbourneClock(new Date());
+    const { from, home } = this.#settings;
+    const options = stationGroups(this.#timetables.map((t) => t.entry));
+    this.#from.options = options;
+    this.#home.options = options;
+
+    this.#renderShared(clock);
+
+    const list = this.#journeys(from, home, clock);
+    const t = this.#trip;
+    const day = t && this.#tripDay(t.date, clock);
+    if (t && !day) {
+      this.#trip = null;
+      saveTrip(null);
+    }
+    const tripEst =
+      this.#trip && day
+        ? this.#estimate(
+            this.#trip,
+            this.#journeys(t!.from, t!.home, day.clock)
+          )
+        : null;
+    const selected =
+      this.#selected !== null
+        ? list.find((j) => j.dep === this.#selected)
+        : undefined;
+    if (this.#selected !== null && !selected) this.#selected = null;
+    const next = upcoming(list, clock.minutes, 1)[0];
+
+    this.#current =
+      this.#trip && tripEst ? { trip: this.#trip, est: tripEst } : null;
+    this.#renderBoard(
+      clock,
+      day?.now ?? clock.minutes,
+      tripEst,
+      selected,
+      next
+    );
+    this.#renderDepartures(list, clock.minutes, tripEst?.journey);
+    this.#renderActions(tripEst, selected, next);
+  }
+
+  #renderBoard(
+    clock: Clock,
+    nowOnTripDay: number,
+    tripEst: Estimate | null,
+    selected?: Journey,
+    next?: Journey
+  ) {
+    const t = this.#trip;
+    const title = $(this, '[data-board-title]');
+    const chip = $<HTMLElement>(this, '[data-chip]');
+    const legs = $(this, '[data-legs]');
+    const how = $(this, '[data-assumption]');
+    $<HTMLElement>(this, '[data-clear]').hidden = !(t && tripEst) || !!selected;
+    chip.hidden = true;
+    chip.className = 'chip';
+
+    const show = (
+      j: Journey | undefined,
+      eta: number | undefined,
+      to: string,
+      now: number
+    ) => {
+      $(this, '[data-eta]').textContent =
+        eta === undefined ? '--:--' : formatTime(eta);
+      $(this, '[data-eta-place]').textContent = j ? `at ${to}` : '';
+      const left = eta === undefined ? 0 : Math.round(eta - now);
+      $(this, '[data-countdown]').textContent =
+        eta === undefined
+          ? ''
+          : left > 0
+            ? `in ${duration(left)}`
+            : left > -30
+              ? 'due now'
+              : 'arrived';
+      legs.innerHTML = j ? legsHtml(j) : '';
+    };
+
+    if (selected) {
+      const left = selected.dep < clock.minutes;
+      title.textContent = left
+        ? `If you're on the ${formatTime(selected.dep)}`
+        : `If you catch the ${formatTime(selected.dep)}`;
+      show(selected, selected.arr, this.#settings.home, clock.minutes);
+      how.textContent =
+        `The ${formatTime(selected.dep)} ${selected.mode.toLowerCase()} from ${this.#settings.from} is timetabled to ` +
+        `reach ${this.#settings.home} at ${formatTime(selected.arr)}. This assumes it runs on time.` +
+        changeSentence(selected) +
+        temporarySentence(selected);
+      return;
+    }
+
+    if (t && tripEst) {
+      const j = tripEst.journey;
+      title.textContent = `On the ${formatTime(j.dep)} ${j.mode.toLowerCase()}`;
+      chip.hidden = false;
+      if (tripEst.delay > 0) {
+        chip.textContent = `${duration(tripEst.delay)} late`;
+        chip.classList.add('chip--late');
+      } else {
+        chip.textContent = 'On time';
+        chip.classList.add('chip--ontime');
+      }
+      show(j, tripEst.eta, t.home, nowOnTripDay);
+      const sched = `the ${formatTime(j.dep)} ${j.mode.toLowerCase()} from ${t.from}`;
+      how.textContent =
+        (t.onboard
+          ? `You said you're on ${sched}, so it's taken to be running on time. It's timetabled to reach ${t.home} at ${formatTime(j.arr)}.`
+          : tripEst.delay > 0
+            ? `You pressed "Departing now" at ${formatTime(tripEst.boardedAt)}. The last service before then was ${sched}, ` +
+              `so we've assumed that's yours and it's running ${duration(tripEst.delay)} late. It's timetabled to reach ` +
+              `${t.home} at ${formatTime(j.arr)}; add the delay and, all things being equal, you arrive at ${formatTime(tripEst.eta)}.`
+            : `You're on ${sched}, running on time. It's timetabled to reach ${t.home} at ${formatTime(j.arr)}.`) +
+        changeSentence(j, tripEst.delay > 0) +
+        temporarySentence(j) +
+        ' On a different service? Tap it in Departures.';
+      return;
+    }
+
+    if (t && !tripEst) {
+      title.textContent = 'No service found';
+      show(undefined, undefined, t.home, clock.minutes);
+      how.textContent = `No service from ${t.from} to ${t.home} in the last three hours or later today.`;
+      $<HTMLElement>(this, '[data-clear]').hidden = false;
+      return;
+    }
+
+    if (next) {
+      title.textContent = `Next ${next.mode.toLowerCase()} ${formatTime(next.dep)}`;
+      show(next, next.arr, this.#settings.home, clock.minutes);
+      how.textContent =
+        `The next service from ${this.#settings.from} leaves at ${formatTime(next.dep)} and is timetabled to reach ` +
+        `${this.#settings.home} at ${formatTime(next.arr)}. Press "Departing now" when you leave, or tap the service you're on.` +
+        changeSentence(next) +
+        temporarySentence(next);
+    } else {
+      title.textContent = 'No more services today';
+      show(undefined, undefined, this.#settings.home, clock.minutes);
+      how.textContent = this.#timetables.length
+        ? `No more services from ${this.#settings.from} to ${this.#settings.home} today.`
+        : 'Timetables are still loading.';
+    }
+  }
+
+  #renderDepartures(list: Journey[], now: number, current?: Journey) {
+    $(this, '[data-dep-title]').textContent =
+      `Departures to ${this.#settings.home}`;
+    const ol = $<HTMLOListElement>(this, '[data-upcoming]');
+    const row = $<HTMLTemplateElement>(this, 'template[data-row]');
+    const recent = list
+      .filter((j) => j.dep < now && now - j.dep <= RECENT)
+      .slice(-2);
+    const shown = [...recent, ...upcoming(list, now, 8)];
+    ol.replaceChildren(
+      ...shown.map((j) => {
+        const li = row.content.firstElementChild!.cloneNode(
+          true
+        ) as HTMLElement;
+        const button = $<HTMLButtonElement>(li, '.dep');
+        button.dataset.dep = String(j.dep);
+        const isSelected =
+          this.#selected === j.dep ||
+          (this.#selected === null && current?.dep === j.dep);
+        button.setAttribute('aria-pressed', String(isSelected));
+        if (j.dep < now) button.classList.add('dep-past');
+        const sr = (text: string) => {
+          const span = document.createElement('span');
+          span.className = 'sr-only';
+          span.textContent = text;
+          return span;
+        };
+        $(li, '.dep-time').append(sr('Departs '), formatTime(j.dep));
+        $(li, '.dep-arr').append(sr(', arrives '), formatTime(j.arr));
+        const mid = $<HTMLElement>(li, '.dep-mid');
+        const when =
+          j.dep < now
+            ? `left ${duration(now - j.dep)} ago`
+            : `in ${duration(j.dep - now)}`;
+        const cs = changesOf(j);
+        mid.innerHTML = [j.mode, ...cs.map((c) => c.mode)]
+          .map(modeIcon)
+          .join('');
+        const text = document.createElement('span');
+        text.textContent =
+          `${duration(j.arr - j.dep)}, ${cs.length ? `change at ${cs.map((c) => c.station).join(', ')}` : 'direct'}` +
+          (j.temporary ? ', changed timetable' : '');
+        const note = document.createElement('span');
+        note.className = 'dep-note';
+        note.textContent = when;
+        mid.prepend(sr(`, ${j.mode.toLowerCase()}, `));
+        mid.append(text, sr(', '), note);
+        return li;
+      })
+    );
+    const empty = $<HTMLElement>(this, '[data-empty]');
+    empty.hidden = shown.length > 0;
+    empty.textContent = this.#timetables.length
+      ? `No more services from ${this.#settings.from} to ${this.#settings.home} today.`
+      : 'Timetables are loading.';
+  }
+
+  #renderActions(tripEst: Estimate | null, selected?: Journey, next?: Journey) {
+    const text = $<HTMLAnchorElement>(this, '[data-text]');
+    const send = $<HTMLButtonElement>(this, '[data-send]');
+    const share = $<HTMLButtonElement>(this, '[data-share]');
+    const onboard = $<HTMLButtonElement>(this, '[data-onboard]');
+    const depart = $<HTMLButtonElement>(this, '[data-depart]');
+    for (const el of [text, send, share, onboard]) el.hidden = true;
+    depart.hidden = false;
+    depart.className = 'act act--main';
+    depart.disabled = !this.#timetables.length;
+
+    const offerOnboard = (j: Journey | undefined, main: boolean) => {
+      if (!j) return;
+      onboard.hidden = false;
+      onboard.dataset.dep = String(j.dep);
+      onboard.textContent = `I'm on the ${formatTime(j.dep)}`;
+      onboard.className = main ? 'act act--main' : 'act act--quiet';
+    };
+
+    if (selected) {
+      offerOnboard(selected, true);
+      depart.className = 'act act--quiet';
+      return;
+    }
+    if (this.#current && tripEst) {
+      depart.hidden = true;
+      const { trip, est } = this.#current;
+      const href = this.#settings.contactTel
+        ? smsHref(
+            this.#settings.contactTel,
+            this.#settings.includeLink
+              ? `${textMessage(trip.home, est, trip.onboard)}\n${tripUrl(document.baseURI, toShared(trip, est, this.#settings.name))}`
+              : textMessage(trip.home, est, trip.onboard)
+          )
+        : null;
+      if (href) {
+        text.href = href;
+        text.innerHTML = icons.message;
+        text.append(
+          `Text ${this.#settings.contactName || 'them'} ${formatTime(est.eta)}`
+        );
+        text.setAttribute(
+          'aria-label',
+          `Text ${this.#settings.contactName || 'them'}: ETA ${formatTime(est.eta)}`
+        );
+        text.hidden = false;
+        share.hidden = false;
+      } else {
+        send.hidden = false;
+        send.innerHTML = icons.share;
+        send.append(`Send my ETA ${formatTime(est.eta)}`);
+      }
+      return;
+    }
+    offerOnboard(next, false);
   }
 
   #renderShared(clock: Clock) {
@@ -290,10 +560,10 @@ export class HomeComponent extends BaseComponent {
     const left = Math.round(eta - day.now);
     $(this, '[data-shared-countdown]').textContent =
       left > 0
-        ? `About ${duration(left)} from now.`
+        ? `in ${duration(left)}`
         : left > -30
-          ? 'Should be there by now.'
-          : 'Arrived.';
+          ? 'should be there by now'
+          : 'arrived';
     $(this, '[data-shared-detail]').textContent =
       `${who} pressed "departing now" at ${formatTime(s.boardedAt)} on the ${formatTime(s.dep)} from ${s.from}` +
       (delay > 0
@@ -309,186 +579,81 @@ export class HomeComponent extends BaseComponent {
     card.hidden = false;
   }
 
-  #journeys(from: string, home: string, clock: Clock) {
-    return journeysAround(this.#timetables, from, home, clock);
-  }
-
-  #estimate(trip: SavedTrip, list: Journey[]): Estimate | null {
-    if (trip.dep !== undefined) {
-      const journey = list.find((j) => j.dep === trip.dep);
-      if (journey) {
-        const delay = Math.max(0, trip.boardedAt - journey.dep);
-        return {
-          journey,
-          delay,
-          eta: journey.arr + delay,
-          boardedAt: trip.boardedAt,
-        };
-      }
-    }
-    return departingNow(list, trip.boardedAt);
-  }
-
-  #render() {
-    const clock = melbourneClock(new Date());
-    const { from, home } = this.#settings;
-
-    const datalist = $<HTMLDataListElement>(this, '#stations');
-    const names = allStations(this.#timetables.map((t) => t.entry));
-    if (datalist.options.length !== names.length) {
-      datalist.replaceChildren(
-        ...names.map((n) =>
-          Object.assign(document.createElement('option'), { value: n })
-        )
-      );
-    }
-
-    const list = this.#journeys(from, home, clock);
-    this.#renderUpcoming(list, clock.minutes);
-    $<HTMLButtonElement>(this, '[data-depart]').disabled = !list.length;
-
-    this.#renderShared(clock);
-
-    const panel = $<HTMLElement>(this, '[data-result]');
-    const shareButton = $<HTMLButtonElement>(this, '[data-share]');
-    this.#current = null;
-    shareButton.hidden = true;
-    const textLink = $<HTMLAnchorElement>(this, '[data-text]');
-    textLink.hidden = true;
-    const t = this.#trip;
-    const day = t && this.#tripDay(t.date, clock);
-    if (t && !day) {
-      this.#trip = null;
-      saveTrip(null);
-    }
-    if (!t || !day) {
-      panel.hidden = true;
+  async #showOffline() {
+    const banner = $<HTMLElement>(this, '[data-offline]');
+    if (navigator.onLine) {
+      banner.hidden = true;
       return;
     }
-    const tripClock = day.clock;
-    const nowOnTripDay = day.now;
-    const tripList = this.#journeys(t.from, t.home, tripClock);
-    const est = this.#estimate(t, tripList);
-    panel.hidden = false;
-    if (!est) {
-      $(this, '[data-eta]').textContent = '--:--';
-      $(this, '[data-eta-place]').textContent = '';
-      $(this, '[data-countdown]').textContent = '';
-      $(this, '[data-assumption]').textContent =
-        `No service from ${t.from} to ${t.home} found in the last three hours or later today.`;
-      $(this, '[data-alternatives]').replaceChildren();
-      return;
-    }
-    this.#current = { trip: t, est };
-    shareButton.hidden = false;
-    const href = this.#settings.contactTel
-      ? smsHref(this.#settings.contactTel, textMessage(t.home, est))
-      : null;
-    if (href) {
-      textLink.href = href;
-      textLink.textContent = `💬 Text ${this.#settings.contactName || 'them'}: ETA ${formatTime(est.eta)}`;
-      textLink.hidden = false;
-    }
-    const j = est.journey;
-    $(this, '[data-eta]').textContent = formatTime(est.eta);
-    $(this, '[data-eta-place]').textContent = `at ${t.home}`;
-    const left = Math.round(est.eta - nowOnTripDay);
-    $(this, '[data-countdown]').textContent =
-      left > 0
-        ? `About ${duration(left)} from now.`
-        : left > -30
-          ? 'You should be there by now.'
-          : 'Arrived.';
-
-    const boarded = formatTime(est.boardedAt);
-    const sched = `the ${formatTime(j.dep)} ${j.mode.toLowerCase()} from ${t.from}`;
-    const cs = changesOf(j);
-    const change = cs.length
-      ? ` It's not direct: change ` +
-        cs
-          .map(
-            (c) =>
-              `at ${c.station} (due ${formatTime(c.arr)}) to the ${formatTime(c.dep)} ${c.mode.toLowerCase()}`
-          )
-          .join(', then ') +
-        (est.delay > 0
-          ? `; we've assumed ${cs.length > 1 ? 'they wait' : 'it waits'} for you.`
-          : '.')
-      : '';
-    const temp = j.temporary
-      ? ` Using the temporary timetable: ${j.source}.`
-      : '';
-    $(this, '[data-assumption]').textContent =
-      (est.delay > 0
-        ? `You pressed "departing now" at ${boarded}. The last scheduled service before then was ${sched}, ` +
-          `so we've assumed that's your ${j.mode.toLowerCase()} and it's running ${duration(est.delay)} late. ` +
-          `It's timetabled to reach ${t.home} at ${formatTime(j.arr)}; add the ${duration(est.delay)} delay and, ` +
-          `all things being equal, you arrive at ${formatTime(est.eta)}.`
-        : `You're on ${sched}, running on time. It's timetabled to reach ${t.home} at ${formatTime(j.arr)}.`) +
-      change +
-      temp;
-
-    // Let the person correct the guess: the service before and after.
-    const i = tripList.indexOf(j);
-    const alts = [tripList[i - 1], tripList[i + 1]].filter(
-      (a): a is Journey =>
-        !!a && t.boardedAt - a.dep <= 180 && a.dep - t.boardedAt <= 30
-    );
-    $(this, '[data-alternatives]').replaceChildren(
-      ...alts.map((a) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chip';
-        b.dataset.pick = String(a.dep);
-        b.textContent = `Actually on the ${formatTime(a.dep)}`;
-        return b;
-      })
-    );
+    const at = await loadSyncedAt();
+    const n = this.#timetables.length;
+    banner.textContent = n
+      ? `Offline. Using the ${n} timetable${n === 1 ? '' : 's'} saved on this phone (last checked ${when(at)}).`
+      : 'Offline, and no timetables are saved yet. Open the app once with a connection.';
+    banner.hidden = false;
   }
 
-  #renderUpcoming(list: Journey[], now: number) {
-    const ol = $<HTMLOListElement>(this, '[data-upcoming]');
-    const row = $<HTMLTemplateElement>(this, 'template[data-row]');
-    const next = upcoming(list, now, 6);
-    ol.replaceChildren(
-      ...next.map((j) => {
-        const li = row.content.firstElementChild!.cloneNode(
-          true
-        ) as HTMLElement;
-        $(li, '.dep').textContent = formatTime(j.dep);
-        $(li, '.arr').textContent = formatTime(j.arr);
-        $(li, '.meta').textContent =
-          `${duration(j.arr - j.dep)} · in ${duration(j.dep - now)}` +
-          (changesOf(j).length === 1
-            ? ` · change at ${j.change!.station} (${j.change!.mode.toLowerCase()})`
-            : changesOf(j).length > 1
-              ? ` · ${changesOf(j).length} changes: ${changesOf(j)
-                  .map((c) => c.station)
-                  .join(', ')}`
-              : '') +
-          (j.temporary ? ' · temporary timetable' : '');
-        return li;
-      })
-    );
-    const empty = $<HTMLElement>(this, '[data-empty]');
-    empty.hidden = next.length > 0;
-    empty.textContent = this.#timetables.length
-      ? `No more services from ${this.#settings.from} to ${this.#settings.home} today.`
-      : 'Timetables are still loading.';
-  }
-
-  #status(r: {
+  async #status(r: {
     timetables: Timetable[];
     downloaded: number;
     offline: boolean;
   }) {
-    const temp = r.timetables.filter((t) => t.entry.temporary).length;
+    const n = r.timetables.length;
+    const at = await loadSyncedAt();
     $(this, '[data-status]').textContent = r.offline
-      ? `Offline: using ${r.timetables.length} saved timetables.`
-      : `${r.timetables.length} timetable${r.timetables.length === 1 ? '' : 's'} on this device` +
+      ? `Offline: ${n} timetable${n === 1 ? '' : 's'} saved on this phone.`
+      : `${n} timetable${n === 1 ? '' : 's'} on this phone` +
         (r.downloaded ? `, ${r.downloaded} just updated` : ', all up to date') +
-        (temp ? ` (${temp} temporary).` : '.');
+        `. Checked ${when(at)}.`;
   }
+}
+
+function legsHtml(j: Journey): string {
+  const cs = changesOf(j);
+  const esc = (s: string) =>
+    s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const parts = [`<span>${modeIcon(j.mode)}</span>`];
+  for (const c of cs) {
+    parts.push(
+      `<span>change at ${esc(c.station)} for the ${formatTime(c.dep)} ${esc(c.mode.toLowerCase())}</span>`,
+      `<span>${modeIcon(c.mode)}</span>`
+    );
+  }
+  if (!cs.length) parts.push('<span>direct</span>');
+  return parts.join('');
+}
+
+function changeSentence(j: Journey, delayed = false): string {
+  const cs = changesOf(j);
+  if (!cs.length) return '';
+  return (
+    ` It's not direct: change ` +
+    cs
+      .map(
+        (c) =>
+          `at ${c.station} (due ${formatTime(c.arr)}) to the ${formatTime(c.dep)} ${c.mode.toLowerCase()}`
+      )
+      .join(', then ') +
+    (delayed
+      ? `; we've assumed ${cs.length > 1 ? 'they wait' : 'it waits'} for you.`
+      : '.')
+  );
+}
+
+function temporarySentence(j: Journey): string {
+  return j.temporary ? ` This uses a changed timetable: ${j.source}.` : '';
+}
+
+function when(iso: string | undefined): string {
+  if (!iso) return 'never';
+  return new Date(iso).toLocaleString('en-AU', {
+    timeZone: 'Australia/Melbourne',
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
 }
 
 function shiftDate(date: string, days: number): string {

@@ -33,38 +33,49 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+async function saveContact(page, name, tel) {
+  await page.goto('./settings');
+  await page.getByLabel('Name', { exact: true }).fill(name);
+  await page.getByLabel('Mobile number').fill(tel);
+  await page.getByLabel('Mobile number').dispatchEvent('change');
+  await expect(page.getByText('Saved.')).toBeVisible();
+  await page.goto('./');
+}
+
 test('one tap opens Messages to the saved person with the ETA', async ({
   page,
 }) => {
-  await page.goto('./');
-  await expect(
-    page.getByRole('button', { name: 'Choose contact' })
-  ).toBeHidden(); // no picker in desktop Chromium
-  await page.locator('input[name=contactName]').fill('Mum');
-  await page.locator('input[name=contactTel]').fill('0412 345 678');
-  await page.locator('input[name=contactTel]').dispatchEvent('change');
-  const text = page.locator('[data-text]');
-  await expect(text).toBeHidden(); // only once a trip is under way
-  await page.getByRole('button', { name: /departing now/i }).click();
+  await saveContact(page, 'Mum', '0412 345 678');
+  const text = page.getByRole('link', { name: 'Text Mum: ETA 19:22' });
+  await expect(page.locator('[data-text]')).toBeHidden(); // only once a trip is under way
+  await page.getByRole('button', { name: 'Departing now' }).click();
   await expect(text).toBeVisible();
-  await expect(text).toHaveText('💬 Text Mum: ETA 19:22');
   await expect(text).toHaveAttribute(
     'href',
     'sms:0412345678?&body=Leaving%20now%20%F0%9F%9A%86%20ETA%20Wendouree%2019%3A22'
   );
-  // Saved as a default.
+  // Saved as a default; the trip too.
   await page.reload();
-  await expect(page.locator('input[name=contactName]')).toHaveValue('Mum');
-  await expect(text).toHaveText('💬 Text Mum: ETA 19:22');
+  await expect(text).toBeVisible();
+});
+
+test('on a service you chose, the text says which one', async ({ page }) => {
+  await saveContact(page, 'Mum', '0412 345 678');
+  await page.locator('.dep', { hasText: '17:58' }).click();
+  await page.getByRole('button', { name: "I'm on the 17:58" }).click();
+  await expect(
+    page.getByRole('link', { name: 'Text Mum: ETA 19:27' })
+  ).toHaveAttribute(
+    'href',
+    'sms:0412345678?&body=On%20the%2017%3A58%20%F0%9F%9A%86%20ETA%20Wendouree%2019%3A27'
+  );
 });
 
 test('without a number there is no text button', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: /departing now/i }).click();
+  await page.getByRole('button', { name: 'Departing now' }).click();
   await expect(page.locator('[data-text]')).toBeHidden();
-  await expect(
-    page.getByRole('button', { name: /share my eta/i })
-  ).toBeVisible();
+  await expect(page.getByRole('button', { name: /Send my ETA/ })).toBeVisible();
 });
 
 test('the contact picker fills in the person (Chrome on Android)', async ({
@@ -79,13 +90,12 @@ test('the contact picker fills in the person (Chrome on Android)', async ({
       },
     });
   });
+  await page.goto('./settings');
+  await page.getByRole('button', { name: 'Choose from contacts' }).click();
+  await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Jane');
+  await expect(page.getByLabel('Mobile number')).toHaveValue('+61 412 345 678');
   await page.goto('./');
-  await page.getByRole('button', { name: 'Choose contact' }).click();
-  await expect(page.locator('input[name=contactName]')).toHaveValue('Jane');
-  await expect(page.locator('input[name=contactTel]')).toHaveValue(
-    '+61 412 345 678'
-  );
-  await page.getByRole('button', { name: /departing now/i }).click();
+  await page.getByRole('button', { name: 'Departing now' }).click();
   await expect(page.locator('[data-text]')).toHaveAttribute(
     'href',
     /^sms:\+61412345678\?&body=/

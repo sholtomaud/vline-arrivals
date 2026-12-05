@@ -45,6 +45,8 @@ export interface IndexEntry {
   validTo: string | null;
   sha256: string;
   stations?: string[];
+  /** For GTFS routes, the mode: ['Train'] or ['Coach']. */
+  sections?: string[];
   /** Where the timetable came from: Victoria's GTFS feed, or a V/Line PDF. */
   source?: 'gtfs' | 'pdf';
   /** A regular PDF timetable, only used when there is no GTFS data. */
@@ -436,6 +438,66 @@ export function departingNow(
   return next
     ? { journey: next, delay: 0, eta: next.arr, boardedAt: now }
     : null;
+}
+
+export interface StationOption {
+  name: string;
+  group: string;
+}
+
+/**
+ * Station names for the pickers, grouped by network: V/Line train stations
+ * first, then stops only coaches serve. Without GTFS data, the PDF names as
+ * one group.
+ */
+export function stationGroups(entries: IndexEntry[]): StationOption[] {
+  const gtfs = entries.filter((e) => e.source === 'gtfs');
+  const sorted = (names: Iterable<string>) =>
+    [...names].sort((a, b) => a.localeCompare(b));
+  if (!gtfs.length) {
+    return sorted(new Set(allStations(entries))).map((name) => ({
+      name,
+      group: 'Stations',
+    }));
+  }
+  const train = new Map<string, string>();
+  const coach = new Map<string, string>();
+  for (const e of gtfs) {
+    const target = e.sections?.includes('Coach') ? coach : train;
+    for (const s of e.stations ?? [])
+      if (!target.has(norm(s))) target.set(norm(s), s);
+  }
+  for (const key of train.keys()) coach.delete(key);
+  return [
+    ...sorted(train.values()).map((name) => ({
+      name,
+      group: 'V/Line train stations',
+    })),
+    ...sorted(coach.values()).map((name) => ({
+      name,
+      group: 'V/Line coach stops',
+    })),
+  ];
+}
+
+/** Type-ahead matches: names starting with the text, then a word starting with it, then containing it. */
+export function matchStations(
+  options: StationOption[],
+  text: string
+): StationOption[] {
+  const q = text.trim().toLowerCase();
+  if (!q) return options;
+  const rank = (name: string) => {
+    const n = name.toLowerCase();
+    if (n.startsWith(q)) return 0;
+    if (n.split(/[\s,/-]+/).some((w) => w.startsWith(q))) return 1;
+    return n.includes(q) ? 2 : 3;
+  };
+  return options
+    .map((o) => ({ o, r: rank(o.name) }))
+    .filter((x) => x.r < 3)
+    .sort((a, b) => a.r - b.r || a.o.name.localeCompare(b.o.name))
+    .map((x) => x.o);
 }
 
 /** A journey's changes, in order. */

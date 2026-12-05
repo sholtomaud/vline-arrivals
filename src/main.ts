@@ -8,6 +8,7 @@ listenForInstall();
 const router = Router.getInstance();
 router.notFound = 'not-found-page';
 router.registerRoute({ path: '/', component: 'home-page' });
+router.registerRoute({ path: '/settings', component: 'settings-page' });
 router.start();
 
 // Offline support (production builds only, so it never caches dev modules).

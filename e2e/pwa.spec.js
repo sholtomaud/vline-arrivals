@@ -54,9 +54,9 @@ test('works offline from the last timetables it loaded', async ({
 
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator('[data-offline]')).toContainText("You're offline");
+  await expect(page.locator('[data-offline]')).toContainText('Offline.');
   await expect(page.locator('[data-offline]')).toContainText(
-    '1 timetable saved on this device'
+    '1 timetable saved on this phone'
   );
   await page.getByRole('button', { name: /departing now/i }).click();
   await expect(page.locator('[data-eta]')).toHaveText('19:22');

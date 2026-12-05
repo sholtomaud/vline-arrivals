@@ -4,11 +4,23 @@
       <img src="favicon.svg" alt="" width="28" height="28" />
       <span>V/Line Arrivals</span>
     </a>
-    <button type="button" data-install class="install" hidden>Install app</button>
+    <div class="nav-actions">
+      <button type="button" data-install class="install" hidden>
+        Install app
+      </button>
+      <a
+        href="/settings"
+        class="settings"
+        data-settings
+        aria-label="Settings"
+      ></a>
+    </div>
   </div>
   <p data-ios-hint class="ios-hint" hidden>
-    Install on iPhone: tap <strong>Share</strong> <span aria-hidden="true">⎋</span> then
-    <strong>Add to Home Screen</strong>.
-    <button type="button" data-dismiss class="dismiss" aria-label="Dismiss">✕</button>
+    Install on iPhone: tap <strong>Share</strong>
+    <span aria-hidden="true">⎋</span> then <strong>Add to Home Screen</strong>.
+    <button type="button" data-dismiss class="dismiss" aria-label="Dismiss">
+      ✕
+    </button>
   </p>
 </header>

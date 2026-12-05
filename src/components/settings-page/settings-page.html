@@ -1,0 +1,52 @@
+<main class="settings" id="main">
+  <a href="/" class="back" data-back></a>
+  <h1>Settings</h1>
+  <p class="lede">Saved on this phone only. Nothing here is sent anywhere.</p>
+
+  <form data-form class="form" novalidate>
+    <section aria-labelledby="text-heading">
+      <h2 id="text-heading">Who to text when you leave</h2>
+      <p class="help">
+        The text button opens Messages with your ETA ready; you tap Send.
+      </p>
+      <div class="row">
+        <label class="field">
+          <span>Name</span>
+          <input name="contactName" autocomplete="off" maxlength="30" />
+        </label>
+        <label class="field">
+          <span>Mobile number</span>
+          <input
+            name="contactTel"
+            type="tel"
+            inputmode="tel"
+            autocomplete="off"
+            maxlength="20"
+            aria-describedby="tel-error"
+          />
+        </label>
+      </div>
+      <p class="error" id="tel-error" data-tel-error hidden>
+        That doesn't look like a phone number.
+      </p>
+      <button type="button" data-pick-contact class="button" hidden>
+        Choose from contacts
+      </button>
+    </section>
+
+    <section aria-labelledby="message-heading">
+      <h2 id="message-heading">What you send</h2>
+      <p class="example" data-example></p>
+      <label class="check">
+        <input type="checkbox" name="includeLink" />
+        <span>Add a live link, so they can follow the trip in this app</span>
+      </label>
+      <label class="field">
+        <span>Your first name, used with the live link</span>
+        <input name="firstName" autocomplete="given-name" maxlength="30" />
+      </label>
+    </section>
+  </form>
+
+  <p class="saved" data-saved role="status"></p>
+</main>
