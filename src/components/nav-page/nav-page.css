@@ -5,7 +5,7 @@
   z-index: 50;
 }
 :host .nav {
-  background: #7b2c83;
+  background: var(--line);
   color: #fff;
   /* The installed app draws under the iOS status bar (black-translucent). */
   padding-top: env(safe-area-inset-top);
@@ -14,7 +14,8 @@
   max-width: 36rem;
   margin: 0 auto;
   height: 3.25rem;
-  padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+  padding: 0 max(1rem, env(safe-area-inset-right)) 0
+    max(1rem, env(safe-area-inset-left));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -23,9 +24,30 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
+  min-height: 2.75rem;
+  font: 600 1.3rem/1 var(--font-board);
+  color: #ffffff;
+  text-decoration: none;
+}
+:host .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+:host .settings {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #ffffff;
+  border-radius: 999px;
+}
+:host .settings .icon {
+  width: 24px;
+  height: 24px;
+}
+:host .nav :focus-visible {
+  outline-color: #ffffff;
 }
 :host .brand img {
   border-radius: 7px;
@@ -38,7 +60,7 @@
   min-height: 2.25rem;
   border-radius: 999px;
   background: #fff;
-  color: #7b2c83;
+  color: var(--line);
   border: 0;
   cursor: pointer;
 }

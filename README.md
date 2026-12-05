@@ -46,20 +46,37 @@ from the timetable:
 The trip is remembered on the device until you clear it (or until the
 next morning).
 
+## Using it
+
+- **From / To** are type-ahead lists of every V/Line train station and coach
+  stop, grouped by network. Your choice is saved as the default.
+- **Departures** lists the next services (and the last two that have left).
+  Tap one to see when it gets you home; then **I'm on the 15:25** starts the
+  trip on that service, on time, even if it has already left.
+- **Departing now** starts the trip on the last service before now, assumed
+  to be running late by however long ago it was due (see below).
+- **How we worked this out**, at the bottom, explains the estimate.
+- **Settings** (top right): who to text, and whether to add a live link.
+
+The app is designed for one hand on a phone, works offline, and is checked
+for accessibility on every change (axe, WCAG 2.2 AA; Lighthouse 100).
+
 ## Text Mum: ETA 19:36
 
-Save someone to text when you leave: their name and mobile number, kept on
-your phone only. On Android (Chrome), **Choose contact** opens the phone's own
+In **Settings**, save someone to text when you leave: their name and mobile
+number, kept on your phone only. On Android (Chrome), **Choose contact** opens the phone's own
 contact picker, which hands the app just that one name and number; on iPhone
 you type the number once. After **I'm departing now**, the bottom bar shows
 **💬 Text Mum: ETA 19:36**: one tap opens Messages addressed to them with
-"Leaving now 🚆 ETA Wendouree 19:36" ready, and you tap Send. (A web app can't
-send a text by itself.)
+"Leaving now 🚆 ETA Wendouree 19:36" ready (or "On the 17:58 🚆 …" when you
+said which service), and you tap Send. (A web app can't send a text by
+itself.) Without a saved person, **Send my ETA** opens the share sheet with
+the same text. Messages are just the text by default; a live link (below) is
+an option in Settings.
 
-## Share my ETA
+## Live link (optional)
 
-After pressing **I'm departing now**, tap **Share my ETA**. Your phone's share
-sheet opens with a message and a link, for example:
+Turn on **Add a live link** in Settings and messages carry a link, for example:
 
 > 🚆 Sam is on the 17:38 from Southern Cross, running about 19 min late.
 > ETA Wendouree 19:22, all things being equal.

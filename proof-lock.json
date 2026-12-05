@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "965e6952e1bdd59fb6cb967f2198fc33eb8700afae60891ecd39b3478537b4ba",
+  "rootSha256": "99fe231300897b2ca36e4084dc99f60ee6edc4b59ed46fb593322d387a382a30",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -34,29 +34,34 @@
       "sha256": "6f2902b1358608ac043bf737bc5561045efd1b46698e0dc96b543931756a11de"
     },
     {
+      "path": "e2e/a11y.spec.js",
+      "zone": "tests",
+      "sha256": "b36466480626454016598d4975718e9f61f43fde95db1cdb682fe547caf9f06c"
+    },
+    {
       "path": "e2e/app.spec.js",
       "zone": "tests",
-      "sha256": "ffca044b8b3ffd2086f2c25b7b7347e0b3756b9c5d2a1146ff4a983343b2b488"
+      "sha256": "9b4e4579ed1cdb1581d3d959e06ddf0558ec19610ed9c090aed8e0b7f52199d3"
     },
     {
       "path": "e2e/gtfs.spec.js",
       "zone": "tests",
-      "sha256": "beda445d267b2ae6a629af79be0a3e085d359f95b998c0c298e9e4fc7d31853f"
+      "sha256": "4af326a73ab99bbc878b72d672b6fccfbbea8241ab1cd62026dc17fa0b0dd208"
     },
     {
       "path": "e2e/pwa.spec.js",
       "zone": "tests",
-      "sha256": "d29dee3e02a5d4d2efb67167a77a4d456ee38a6153ae268864272f09b48d0253"
+      "sha256": "8b567f767d8b2cbc727d8a23f2b23b1b0b755d94fe7f08c60af720f1a103da24"
     },
     {
       "path": "e2e/share.spec.js",
       "zone": "tests",
-      "sha256": "33338ad2c74371719cf3106211864cd29e1345f297a55352eef4906f96b396a8"
+      "sha256": "280fd3af8c16270d3d2c16d0f570c843243b8e001b388c12cd763cc0a2de07b0"
     },
     {
       "path": "e2e/text.spec.js",
       "zone": "tests",
-      "sha256": "becebaf174a4ebb48bd59cbd57507bf8b2f95eda87f082666a9c846d926e7da7"
+      "sha256": "ea391a2c2d1b0b6779595fade86093ded9f75352992dea844e1db906fab8f8a8"
     },
     {
       "path": "package.json#scripts",
@@ -71,7 +76,7 @@
     {
       "path": "scraper/requirements-dev.txt",
       "zone": "harness",
-      "sha256": "26cac03b11c2abe166a5e57d39d052832cc0d57222466c04337a66abbb978958"
+      "sha256": "6a22d41acfe1562ed36cae11b21c00fceb2bd74b282e4e9e89b7efdf711a40de"
     },
     {
       "path": "scraper/tests/make_fixture.py",
@@ -147,6 +152,11 @@
       "path": "src/services/share-service.test.ts",
       "zone": "tests",
       "sha256": "919e4244998691fb573ae9e03e0026e070a9e2fcd225e95870b87d45e77cdaa8"
+    },
+    {
+      "path": "src/services/station-groups.test.ts",
+      "zone": "tests",
+      "sha256": "ea90b3f8b314a3e9a7467d6afa7e533ef228060a78d4447cade7fd124a072477"
     },
     {
       "path": "src/services/text-message.test.ts",

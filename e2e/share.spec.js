@@ -34,7 +34,7 @@ async function withData(context) {
   );
 }
 
-async function shareFromSender(browser) {
+async function shareFromSender(browser, { link = true } = {}) {
   const sender = await browser.newContext();
   await withData(sender);
   // Capture what the phone's share sheet would receive.
@@ -45,20 +45,29 @@ async function shareFromSender(browser) {
   });
   const page = await sender.newPage();
   await page.clock.setFixedTime(FRIDAY_1757);
+  await page.goto('./settings');
+  await page.getByLabel('Your first name, used with the live link').fill('Sam');
+  await page
+    .getByLabel('Your first name, used with the live link')
+    .dispatchEvent('change');
+  if (link) await page.getByLabel('Add a live link', { exact: false }).check();
   await page.goto('./');
-  await page.locator('input[name=firstName]').fill('Sam');
-  await page.locator('input[name=firstName]').dispatchEvent('change');
-  await expect(
-    page.getByRole('button', { name: /share my eta/i })
-  ).toBeHidden();
-  await page.getByRole('button', { name: /departing now/i }).click();
-  await page.getByRole('button', { name: /share my eta/i }).click();
+  await expect(page.getByRole('button', { name: /Send my ETA/ })).toBeHidden();
+  await page.getByRole('button', { name: 'Departing now' }).click();
+  await page.getByRole('button', { name: /Send my ETA/ }).click();
   const shared = await page.evaluate(() => window.__shared);
   await sender.close();
   return shared;
 }
 
-test('the sender shares a message and a link with the estimate', async ({
+test('by default the message is just the text, no link', async ({
+  browser,
+}) => {
+  const shared = await shareFromSender(browser, { link: false });
+  expect(shared).toEqual({ text: 'Leaving now 🚆 ETA Wendouree 19:22' });
+});
+
+test('with the live link on, the sender shares a message and a link', async ({
   browser,
 }) => {
   const shared = await shareFromSender(browser);
@@ -77,24 +86,21 @@ test('the recipient sees the trip, recalculated on their own phone', async ({
   await withData(recipient);
   const page = await recipient.newPage();
   await page.clock.setFixedTime(FRIDAY_1830);
-  await page.goto(
-    new URL(shared.url).pathname.replace(/^.*\//, './') +
-      new URL(shared.url).search
-  );
+  await page.goto('./' + new URL(shared.url).search);
   const card = page.locator('[data-shared]');
   await expect(card).toBeVisible();
   await expect(page.locator('[data-shared-title]')).toHaveText("Sam's trip");
   await expect(page.locator('[data-shared-eta]')).toHaveText('19:22');
-  await expect(page.locator('[data-shared-countdown]')).toHaveText(
-    'About 52 min from now.'
-  );
+  await expect(page.locator('[data-shared-countdown]')).toHaveText('in 52 min');
   await expect(page.locator('[data-shared-detail]')).toContainText(
     '19 min late'
   );
   await expect(page).not.toHaveURL(/trip=1/);
-  // It's their trip, not the recipient's own: no estimate of their own, defaults untouched.
-  await expect(page.locator('[data-result]')).toBeHidden();
-  await expect(page.locator('input[name=firstName]')).toHaveValue('');
+  // It's their trip, not the recipient's own: no trip of their own, settings untouched.
+  await expect(page.locator('[data-clear]')).toBeHidden();
+  expect(
+    await page.evaluate(() => localStorage.getItem('vline-arrivals:settings'))
+  ).toBeNull();
 
   // Still there after closing and reopening the app, until dismissed.
   await page.reload();
@@ -140,11 +146,10 @@ test('without a share sheet, the message is copied instead', async ({
   const page = await context.newPage();
   await page.clock.setFixedTime(FRIDAY_1757);
   await page.goto('./');
-  await page.getByRole('button', { name: /departing now/i }).click();
-  await page.getByRole('button', { name: /share my eta/i }).click();
+  await page.getByRole('button', { name: 'Departing now' }).click();
+  await page.getByRole('button', { name: /Send my ETA/ }).click();
   await expect(page.locator('[data-share-status]')).toContainText('Copied');
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain("🚆 I'm on the 17:38 from Southern Cross");
-  expect(copied).toContain('trip=1');
+  expect(copied).toBe('Leaving now 🚆 ETA Wendouree 19:22');
   await context.close();
 });

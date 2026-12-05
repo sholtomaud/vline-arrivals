@@ -5,9 +5,16 @@
  */
 import { formatTime, type Estimate } from './eta-service.ts';
 
-/** "Leaving now 🚆 ETA Wendouree 19:36" */
-export function textMessage(home: string, est: Estimate): string {
-  return `Leaving now 🚆 ETA ${home} ${formatTime(est.eta)}`;
+/** "Leaving now 🚆 ETA Wendouree 19:36", or "On the 17:58 🚆 ETA …" when you said which service. */
+export function textMessage(
+  home: string,
+  est: Estimate,
+  onboard = false
+): string {
+  const lead = onboard
+    ? `On the ${formatTime(est.journey.dep)}`
+    : 'Leaving now';
+  return `${lead} 🚆 ETA ${home} ${formatTime(est.eta)}`;
 }
 
 /** A number a dialler accepts (digits, a leading +), or null if it can't be a phone number. */

@@ -14,7 +14,14 @@ There is no server. Everything runs in two places:
 
 ## 2. Layout
 
-- `src/components/home-page/` — the one page (`.html`, `.css`, `.ts`).
+- `src/components/home-page/` — the main screen: trip pickers, the ETA
+  board, tappable departures, the collapsed explanation, the action bar.
+- `src/components/station-picker/` — the accessible type-ahead (ARIA 1.2
+  combobox) used for From and To.
+- `src/components/settings-page/` — `/settings`: who to text, live link.
+- `src/components/icons.ts` — drawn pictograms (train, coach, …).
+- `src/styles/global.css` — design tokens (colours, Barlow fonts in
+  `public/fonts`, self-hosted for offline use) and dark mode.
 - `src/services/eta-service.ts` — pure logic: day/date filtering, temporary
   timetables replacing regular ones, "departing now" assumption, past-midnight
   services. Unit tests alongside (`*.test.ts`) use
@@ -140,6 +147,10 @@ node ../agentic-uplift/src/cli.ts proof check --repo . --base origin/main
 
 - Don't add runtime dependencies to the browser app; the scraper's only
   runtime dependency is `pdfplumber`.
+- Accessibility is a requirement: `e2e/a11y.spec.js` runs axe (WCAG 2.2 AA
+  and best practice) on every state in light and dark mode and must stay at
+  zero violations; Lighthouse accessibility must stay at 100. Use the design
+  tokens; don't add colours that haven't been contrast-checked.
 - Mobile first: design for a 360–440px wide phone held in one hand; keep the
   main action in the bottom bar, touch targets at least 44px, inputs at least
   16px, and respect `env(safe-area-inset-*)`.

@@ -141,3 +141,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Text Mum: ETA (#9): new tests text-message.test.ts and e2e/text.spec.js added to the seal; no existing test or harness file changed.
 - **Previous Attestation:** `b6d60eb381147dd5042354161531b641f7b1f67d23dc9629831c20b83d5b579b`
 - **Attestation SHA-256:** `a2268a6f2bfd963affa0c3757fe09d885448095faa2e9fdc6321ea546174c3be`
+
+## 2026-12-05T06:19:16Z — `085c2a8` (PASS)
+
+- **Commit:** `085c2a8`
+- **Timestamp:** `2026-12-05T06:19:16Z`
+- **Proof Lock Root SHA-256:** `99fe231300897b2ca36e4084dc99f60ee6edc4b59ed46fb593322d387a382a30`
+- **Verdict:** `PASS`
+- **Summary:** Redesign (#11). Browser tests app/gtfs/pwa/share/text.spec.js rewritten for the new layout with the same scenarios and expected times (pickers are comboboxes; 'Actually on the' chips became tappable departures and 'I'm on the HH:MM'; name/contact/link moved to Settings; sending is text-only by default, the link test now turns the setting on; wording 'on this phone'). New tests: a11y.spec.js (axe, every state, light and dark), station-groups.test.ts, a text test for 'On the 17:58'. Harness: scraper/requirements-dev.txt re-sealed after Dependabot's reportlab 5.1.2 bump (#2) merged without a seal.
+- **Previous Attestation:** `a2268a6f2bfd963affa0c3757fe09d885448095faa2e9fdc6321ea546174c3be`
+- **Attestation SHA-256:** `d9f585ae6c009812460b3dfe2d8b84d034e22b7965fa7b4d44f915cbe882a9af`

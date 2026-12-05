@@ -24,6 +24,8 @@ export interface Settings {
   /** Who to text when you leave, and their mobile number. */
   contactName?: string;
   contactTel?: string;
+  /** Add a live link to messages you send (off: just the text). */
+  includeLink?: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -103,6 +105,8 @@ export interface SavedTrip {
   boardedAt: number;
   /** Set when you picked a different service than the one assumed. */
   dep?: number;
+  /** "I'm on the 17:58": you're on it and it's taken to be on time. */
+  onboard?: boolean;
 }
 
 export function loadTrip(): SavedTrip | null {
