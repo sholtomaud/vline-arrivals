@@ -4,6 +4,25 @@
   <p class="lede">Saved on this phone only. Nothing here is sent anywhere.</p>
 
   <form data-form class="form" novalidate>
+    <section aria-labelledby="region-heading">
+      <h2 id="region-heading">Region</h2>
+      <label class="field">
+        <span>Trains in</span>
+        <select name="region" data-region></select>
+      </label>
+      <button type="button" class="button button--quiet" data-locate>
+        Use my location
+      </button>
+      <p class="help" data-locate-status role="status"></p>
+      <p class="help">
+        Your location stays on this phone.
+        <a data-add-region target="_blank" rel="noopener"
+          >Ask for another region</a
+        >
+        (opens GitHub).
+      </p>
+    </section>
+
     <section aria-labelledby="fav-heading">
       <h2 id="fav-heading">Favourite trips</h2>
       <p class="help" data-fav-help>
@@ -98,7 +117,7 @@
       </label>
     </section>
 
-    <section aria-labelledby="networks-heading">
+    <section aria-labelledby="networks-heading" data-networks>
       <h2 id="networks-heading">Networks</h2>
       <fieldset class="choice" aria-describedby="metro-help">
         <legend>Metro trains (Melbourne)</legend>

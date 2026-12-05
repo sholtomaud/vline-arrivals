@@ -131,6 +131,23 @@ your ETA, if their app hasn't loaded timetables yet). It doesn't touch their
 own defaults, and stays until they dismiss it or the trip is over. Without a
 share sheet (most desktops), the message and link are copied instead.
 
+## Regions
+
+The app covers more than Victoria. On first open it picks the region your
+phone's time zone is in; **Settings › Region** lets you choose another, or
+**Use my location** to pick the one you're in (your location stays on the
+phone). Each region has its own timetables, clock and last trip.
+
+| Region | Trains | Timetables |
+|---|---|---|
+| Victoria | V/Line (and Metro, optional) | Victoria's GTFS Schedule, V/Line PDFs as a fallback |
+| South East Queensland | Queensland Rail | Translink's SEQ GTFS feed |
+| Perth | Perth trains | PTA timetable data, available free of charge from www.transperth.wa.gov.au |
+
+Only feeds that need no API key are used, so the weekly build needs no
+secrets. To add a network, use **Ask for another region** in Settings (a
+pre-filled GitHub issue), or add it to `src/regions.json` with its GTFS link.
+
 ## Where the timetables come from
 
 1. **Victoria's GTFS Schedule feed** (Department of Transport and Planning,

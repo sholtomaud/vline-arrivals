@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "fe784ccfb3bb203afdf82f9b20de14f018ba321e3f3bffd6cc15eef07f0c627d",
+  "rootSha256": "44627a56f056c555526108e8ae6ae9f94d3f8a14a8edf4f393731f6c7a6eda16",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -84,6 +84,11 @@
       "sha256": "8b567f767d8b2cbc727d8a23f2b23b1b0b755d94fe7f08c60af720f1a103da24"
     },
     {
+      "path": "e2e/regions.spec.js",
+      "zone": "tests",
+      "sha256": "1840f2999ca23c559ccde3305600a71030ef8805e84e462d282ae33e58e91ebc"
+    },
+    {
       "path": "e2e/share-planned.spec.js",
       "zone": "tests",
       "sha256": "8b38852cf1b70c8a397f1e5cd5694fc232a926036077137669141081372a3fe7"
@@ -119,6 +124,11 @@
       "sha256": "98409475866df49640ae21c7efbc80583dd3baff4c8665e962fbf4857a57b683"
     },
     {
+      "path": "scraper/tests/make_gtfs_flat.py",
+      "zone": "tests",
+      "sha256": "4773f18409fda63fb3825f60a5db082ac5676a8c5d51d5a84feb46879550d6f2"
+    },
+    {
       "path": "scraper/tests/make_gtfs_metro.py",
       "zone": "tests",
       "sha256": "7e9aaf9528df85b5ae2f5bc3d8a2166fcaeac99561e0b1767102a0c176e6524f"
@@ -152,6 +162,11 @@
       "path": "scraper/tests/test_parse.py",
       "zone": "tests",
       "sha256": "c6a6506682a1c7755f7bc103b475426ddc3be4ac25bc0d1b1cafdeae0b1003eb"
+    },
+    {
+      "path": "scraper/tests/test_regions.py",
+      "zone": "tests",
+      "sha256": "8f80b8592df0b29f5bdca91af56204a906018f839cd483a56bca995dff8670c6"
     },
     {
       "path": "scraper/tests/test_scrape.py",
@@ -227,6 +242,11 @@
       "path": "src/services/planned-message.test.ts",
       "zone": "tests",
       "sha256": "927ea7d63ac59bce5ad8b725af7e5a2ad9d1282aec16afd168b3e9b315a0027b"
+    },
+    {
+      "path": "src/services/regions.test.ts",
+      "zone": "tests",
+      "sha256": "1b27b07ca2ad1f6dd08485e02cd7ff35c7a11fc763251d65961a051daf412d86"
     },
     {
       "path": "src/services/share-service.test.ts",

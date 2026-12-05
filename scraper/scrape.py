@@ -212,6 +212,49 @@ def scrape_gtfs(args, out: Path, old_index: dict) -> tuple[list[dict], dict | No
     return entries, meta
 
 
+REGIONS_FILE = Path(__file__).resolve().parent.parent / "src" / "regions.json"
+
+
+def load_regions() -> list[dict]:
+    """The networks the app covers (src/regions.json, also bundled into the app); Victoria first."""
+    return json.loads(REGIONS_FILE.read_text())["regions"]
+
+
+def scrape_region(args, out: Path, old_index: dict, region: dict) -> tuple[list[dict], dict | None]:
+    """Another region's GTFS feed (rail only); the previous data if anything fails."""
+    old_meta = old_index.get("gtfs")
+    old_entries = old_index.get("timetables", [])
+    today = date.fromisoformat(args.today) if args.today else date.today()
+    url = args.gtfs_zip or region["gtfs"]
+    try:
+        data = Path(args.gtfs_zip).read_bytes() if args.gtfs_zip else fetch(url)
+        sha = hashlib.sha256(data).hexdigest()
+        if (old_meta and old_meta.get("sha256") == sha and old_meta.get("builtOn") == today.isoformat()
+                and old_meta.get("parserVersion") == PARSER_VERSION and not args.full):
+            return old_entries, old_meta
+        start, end = today - timedelta(days=1), today + timedelta(days=GTFS_DAYS)
+        routes = gtfs.build_flat(data, start, end, region["id"], region.get("routeTypes"))
+    except Exception as exc:
+        print(f"! {region['id']} GTFS failed ({exc}); keeping the last good copy", file=sys.stderr)
+        return old_entries, old_meta
+    if not routes:
+        print(f"! {region['id']} GTFS produced no routes; keeping the last good copy", file=sys.stderr)
+        return old_entries, old_meta
+    entries = []
+    for r in routes:
+        file_sha = gtfs.write_route(out / "timetables" / f"{r['id']}.json", r)
+        entries.append({
+            "id": r["id"], "title": r["title"], "url": url, "source": "gtfs", "temporary": False,
+            "validFrom": start.isoformat(), "validTo": end.isoformat(), "sha256": file_sha,
+            "stations": r["stations"], "tables": len(r["tables"]), "sections": ["Train"],
+        })
+    meta = {"url": url, "sha256": sha, "builtOn": today.isoformat(), "parserVersion": PARSER_VERSION,
+            "routes": len(entries), "licence": region["credit"],
+            "oddNames": dict(sorted(gtfs.ODD_NAMES.items()))}
+    print(f"~ {region['id']} GTFS: {len(entries)} routes, {sum(len(e['stations']) for e in entries)} route-stops")
+    return entries, meta
+
+
 def mark_pdf_fallbacks(out: Path, pdf_entries: list[dict], gtfs_entries: list[dict]) -> None:
     """With GTFS data: regular PDFs are fallback only; temporary ones unless GTFS already has them."""
     if not gtfs_entries:
@@ -322,6 +365,7 @@ def main() -> int:
     ap.add_argument("--gtfs", action="store_true", help="use Victoria's GTFS Schedule as the main source")
     ap.add_argument("--gtfs-zip", metavar="FILE", help="use this local gtfs.zip instead of downloading (implies --gtfs)")
     ap.add_argument("--today", metavar="YYYY-MM-DD", help="date to publish GTFS service dates from (default: today)")
+    ap.add_argument("--region", default="vic", help="a region from src/regions.json (default: vic)")
     args = ap.parse_args()
     out = Path(args.out)
     (out / "timetables").mkdir(parents=True, exist_ok=True)
@@ -329,9 +373,18 @@ def main() -> int:
     old_index = json.loads(index_path.read_text()) if index_path.exists() else {}
     old = {e["id"]: e for e in old_index.get("timetables", [])}
 
-    gtfs_entries, gtfs_meta = scrape_gtfs(args, out, old_index) if (args.gtfs or args.gtfs_zip) else ([], None)
-    pdf_entries, failures, downloads, parses = scrape_pdfs(args, out, old)
-    mark_pdf_fallbacks(out, pdf_entries, gtfs_entries)
+    region = next((r for r in load_regions() if r["id"] == args.region), None)
+    if region is None:
+        print(f"! unknown region {args.region!r}", file=sys.stderr)
+        return 2
+    if region["id"] != "vic":
+        # Other regions: their GTFS feed only (V/Line's PDFs are Victoria's).
+        gtfs_entries, gtfs_meta = scrape_region(args, out, old_index, region)
+        pdf_entries, failures, downloads, parses = [], 0, 0, 0
+    else:
+        gtfs_entries, gtfs_meta = scrape_gtfs(args, out, old_index) if (args.gtfs or args.gtfs_zip) else ([], None)
+        pdf_entries, failures, downloads, parses = scrape_pdfs(args, out, old)
+        mark_pdf_fallbacks(out, pdf_entries, gtfs_entries)
     entries = sorted([*gtfs_entries, *pdf_entries], key=lambda e: (e.get("source") != "gtfs", e["title"]))
 
     live = {e["id"] for e in entries}
@@ -355,6 +408,8 @@ def main() -> int:
             p["bytes"] += (out / "timetables" / f"{e['id']}.json").stat().st_size
     if packs:
         index["packs"] = packs
+    if region["id"] != "vic":
+        index = {"region": region["id"], "source": region["gtfs"], **{k: v for k, v in index.items() if k != "source"}}
     changed = removed or index != old_index
     if changed:
         index_path.write_text(json.dumps(index, indent=1))

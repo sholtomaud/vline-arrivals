@@ -35,7 +35,7 @@ WEEKDAY_COLUMNS = ["monday", "tuesday", "wednesday", "thursday", "friday", "satu
 
 def has_place(name: str) -> bool:
     """Does a GTFS stop name say where it is (a station, or a town in brackets)?"""
-    return bool(re.search(r"\(([^)]*)\)\s*$", name) or re.search(r"\bstation\b", name, re.I))
+    return bool(re.search(r"\(([^)]*)\)\s*$", name) or re.search(r"\b(station|stn)\b", name, re.I))
 
 
 def clean_stop_name(name: str) -> str:
@@ -50,11 +50,13 @@ def clean_stop_name(name: str) -> str:
     bracket = re.search(r"\(([^)]*)\)\s*$", name)
     town = bracket[1].strip() if bracket else None
     base = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    # Other networks name the platform too: "Roma Street station, platform 6", "Perth Stn Platform 7".
+    base = re.sub(r",?\s+platform\s+\w+$", "", base, flags=re.I)
     parts = [p.strip() for p in re.split(r"\s*/\s*", base) if p.strip()]
-    station = next((p for p in parts if re.search(r"\b(railway|train)?\s*station\b", p, re.I)), None)
+    station = next((p for p in parts if re.search(r"\b(railway|train)?\s*(station|stn)\b", p, re.I)), None)
     if station:
         n = re.sub(r"\s+(railway|train|coach)\s+(station|stop|terminal)$", "", station, flags=re.I)
-        n = re.sub(r"\s+station$", "", n, flags=re.I)
+        n = re.sub(r"\s+(station|stn)$", "", n, flags=re.I)
     elif town:
         n = town
     else:
@@ -214,8 +216,8 @@ def _cluster(points: list[tuple[float, float]], km: float) -> list[int]:
 
 
 def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places | None = None,
-                 folder: str = "_") -> list[dict]:
-    """One timetable per route: {route_id, title, tables}."""
+                 folder: str = "_", route_types: set[str] | None = None) -> list[dict]:
+    """One timetable per route: {route_id, title, tables}; only `route_types` if given."""
     calendars = service_dates(feed, start, end)
     stops = {r["stop_id"]: r for r in feed.rows("stops.txt")}
     places = places or Places({folder: feed})
@@ -236,8 +238,11 @@ def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places |
     routes = {r["route_id"]: r for r in feed.rows("routes.txt")}
     trips = {}
     for r in feed.rows("trips.txt"):
-        if r["service_id"] in calendars:
-            trips[r["trip_id"]] = r
+        if r["service_id"] not in calendars:
+            continue
+        if route_types and (routes.get(r["route_id"], {}).get("route_type") or "").strip() not in route_types:
+            continue
+        trips[r["trip_id"]] = r
     times: dict[str, list[dict]] = {}
     for r in feed.rows("stop_times.txt"):
         if r["trip_id"] in trips:
@@ -337,6 +342,41 @@ def build(zip_bytes: bytes, start: date, end: date) -> list[dict]:
                 "tables": route["tables"],
                 "stations": stations,
             })
+    return out
+
+
+def open_flat(zip_bytes: bytes) -> Feed:
+    """A feed with its text files at the top of the zip (or in one nested zip)."""
+    outer = zipfile.ZipFile(io.BytesIO(zip_bytes))
+    names = outer.namelist()
+    if not any(n.rsplit("/", 1)[-1] == "stops.txt" for n in names):
+        nested = [n for n in names if n.lower().endswith(".zip")]
+        if nested:
+            outer = zipfile.ZipFile(io.BytesIO(outer.read(nested[0])))
+            names = outer.namelist()
+    return Feed({n.rsplit("/", 1)[-1]: outer.read(n) for n in names if n.endswith(".txt")})
+
+
+# Rail in GTFS: 2, and the extended railway types 100-117.
+RAIL = [2, *range(100, 118)]
+
+
+def build_flat(zip_bytes: bytes, start: date, end: date, region: str,
+               route_types: list[int] | None = None) -> list[dict]:
+    """Another network's routes (rail by default): [{id, title, mode, tables, stations}]."""
+    feed = open_flat(zip_bytes)
+    places = Places({"_": feed})
+    types = {str(t) for t in (route_types or RAIL)}
+    out = []
+    for route in build_routes(feed, "TRAIN", start, end, places, "_", types):
+        rid = re.sub(r"[^A-Za-z0-9_-]+", "-", route["route_id"]).strip("-")
+        out.append({
+            "id": f"gtfs-{region}-{rid}",
+            "title": route["title"],
+            "mode": "TRAIN",
+            "tables": route["tables"],
+            "stations": sorted({s for t in route["tables"] for s in t["stations"]}),
+        })
     return out
 
 

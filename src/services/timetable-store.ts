@@ -41,6 +41,10 @@ export interface Settings {
   metro?: 'lines' | 'all' | 'off';
   /** Metro stations you've picked, whose lines are kept on the phone. */
   metroStations?: string[];
+  /** The chosen region (regions.ts); unset: guessed from the phone's time zone. */
+  region?: string;
+  /** Each other region's last trip, for coming back to it. */
+  trips?: Record<string, { from: string; home: string }>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -48,9 +52,21 @@ export const DEFAULT_SETTINGS: Settings = {
   home: 'Wendouree',
 };
 
-function open(): Promise<IDBDatabase> {
+/** The region whose timetables are in use (see regions.ts): its data path and database. */
+let REGION = { id: 'vic', data: 'data/' };
+
+export function setDataRegion(id: string, data: string) {
+  REGION = { id, data };
+}
+
+/** Victoria keeps the original database; other regions have their own. */
+function regionDb(): string {
+  return REGION.id === 'vic' ? DB : `${DB}-${REGION.id}`;
+}
+
+function open(name: string): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB, 1);
+    const req = indexedDB.open(name, 1);
     req.onupgradeneeded = () => {
       req.result.createObjectStore('timetables', { keyPath: 'entry.id' });
       req.result.createObjectStore('meta');
@@ -60,12 +76,14 @@ function open(): Promise<IDBDatabase> {
   });
 }
 
+/** A transaction on the region's database, or on `name` (settings live in the main one). */
 function tx<T>(
   store: string,
   mode: IDBTransactionMode,
-  fn: (s: IDBObjectStore) => IDBRequest<T> | void
+  fn: (s: IDBObjectStore) => IDBRequest<T> | void,
+  name = regionDb()
 ): Promise<T> {
-  return open().then(
+  return open(name).then(
     (db) =>
       new Promise<T>((resolve, reject) => {
         const t = db.transaction(store, mode);
@@ -96,7 +114,7 @@ export async function saveSettings(settings: Settings): Promise<void> {
   } catch {
     /* private mode: IndexedDB copy below still works */
   }
-  await tx('meta', 'readwrite', (s) => s.put(settings, 'settings')).catch(
+  await tx('meta', 'readwrite', (s) => s.put(settings, 'settings'), DB).catch(
     () => {}
   );
 }
@@ -104,8 +122,11 @@ export async function saveSettings(settings: Settings): Promise<void> {
 /** Restores defaults from IndexedDB if localStorage was cleared. */
 export async function recoverSettings(): Promise<Settings | null> {
   if (localStorage.getItem(SETTINGS_KEY)) return null;
-  const saved = await tx<Settings | undefined>('meta', 'readonly', (s) =>
-    s.get('settings')
+  const saved = await tx<Settings | undefined>(
+    'meta',
+    'readonly',
+    (s) => s.get('settings'),
+    DB
   ).catch(() => undefined);
   if (!saved) return null;
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(saved));
@@ -223,7 +244,9 @@ export async function sync(
     packs?: Catalogue['packs'];
   };
   try {
-    const res = await fetchImpl('data/index.json', { cache: 'no-cache' });
+    const res = await fetchImpl(`${REGION.data}index.json`, {
+      cache: 'no-cache',
+    });
     if (!res.ok) throw new Error(String(res.status));
     index = await res.json();
   } catch {
@@ -274,7 +297,9 @@ export async function sync(
         return;
       }
       try {
-        const res = await fetchImpl(`data/timetables/${entry.id}.json`);
+        const res = await fetchImpl(
+          `${REGION.data}timetables/${entry.id}.json`
+        );
         const body: { tables: Table[] } = await res.json();
         fresh.push({ entry, tables: body.tables });
         downloaded++;

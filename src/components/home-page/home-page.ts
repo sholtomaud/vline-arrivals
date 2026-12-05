@@ -60,6 +60,7 @@ import {
   toggleFavourite,
 } from '../../services/favourites.ts';
 import { packLinesFor, packsFor } from '../../services/packs.ts';
+import { currentRegion } from '../../services/region-setup.ts';
 import { trackModel } from '../../services/track.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
@@ -132,6 +133,14 @@ export class HomeComponent extends BaseComponent {
   async init() {
     $(this, '[data-swap]').innerHTML = icons.swap;
     $(this, '[data-share]').innerHTML = icons.share;
+    // Who the timetables come from, as the region's publisher asks.
+    const region = currentRegion();
+    if (region.id !== 'vic') {
+      const credit = $<HTMLElement>(this, '[data-credit]');
+      credit.textContent = `${region.name} (${region.network}). Timetables: ${region.credit}, checked weekly and kept on this phone for offline use. Estimates assume your service keeps its delay.`;
+      credit.hidden = false;
+      $<HTMLElement>(this, '[data-credit-vic]').hidden = true;
+    }
     $(this, '[data-fav-save]').insertAdjacentHTML('afterbegin', icons.star);
     this.#from.value = this.#settings.from;
     this.#home.value = this.#settings.home;
@@ -694,7 +703,8 @@ export class HomeComponent extends BaseComponent {
     const options = stationGroups(
       this.#entries.length
         ? this.#entries
-        : this.#timetables.map((t) => t.entry)
+        : this.#timetables.map((t) => t.entry),
+      currentRegion().labels
     );
     this.#from.options = options;
     this.#home.options = options;
