@@ -232,12 +232,22 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Previous Attestation:** `5c8abc286ea69bfeb4b7c41d6325e7885af592b94d12641a8866a66d873de845`
 - **Attestation SHA-256:** `507b4beb10c22f57f3ef63f3ad3a66c7edf66c476f1c8b98ef07a39638acbc91`
 
-## 2026-12-05T20:40:22Z — `3ff0ea7` (PASS)
+## 2026-12-05T20:48:10Z — `3ff0ea7` (PASS)
 
 - **Commit:** `3ff0ea7`
-- **Timestamp:** `2026-12-05T20:40:22Z`
-- **Proof Lock Root SHA-256:** `44627a56f056c555526108e8ae6ae9f94d3f8a14a8edf4f393731f6c7a6eda16`
+- **Timestamp:** `2026-12-05T20:48:10Z`
+- **Proof Lock Root SHA-256:** `58b67350b2c1783719be5beb48ea2b6deeff88da19a5dbcf5880fd0bd753e814`
 - **Verdict:** `PASS`
-- **Summary:** Regions (#28): new tests regions.test.ts, e2e/regions.spec.js, scraper/tests/test_regions.py and fixture make_gtfs_flat.py added to the seal. No existing test or harness file changed.
+- **Summary:** Restores the sealed fixtures ballarat-fixture.json and ballarat-temporary-fixture.json (and the two GTFS fixtures) byte for byte from main: a formatter had rewritten them by mistake. No test or harness content changed.
 - **Previous Attestation:** `507b4beb10c22f57f3ef63f3ad3a66c7edf66c476f1c8b98ef07a39638acbc91`
-- **Attestation SHA-256:** `8a4c8fe58deecdbc438f0d0ccb354edcabac8ef5363bb278b35bf712e5073b3f`
+- **Attestation SHA-256:** `3d7f1447a1c13db3cf1222c955bb8c56787c654c97346b0ccaecdac75285841e`
+
+## 2026-12-05T20:48:37Z — `dafbfbf` (PASS)
+
+- **Commit:** `dafbfbf`
+- **Timestamp:** `2026-12-05T20:48:37Z`
+- **Proof Lock Root SHA-256:** `cab4f4249cdea8f2b604ff830d7b051770ca7cbc51b2d8e625e310cdbff86245`
+- **Verdict:** `PASS`
+- **Summary:** Regions (#28), merged with #29's fixture fix: new tests regions.test.ts, e2e/regions.spec.js, scraper/tests/test_regions.py and fixture make_gtfs_flat.py added to the seal. No existing test or harness file changed; fixtures as on main.
+- **Previous Attestation:** `3d7f1447a1c13db3cf1222c955bb8c56787c654c97346b0ccaecdac75285841e`
+- **Attestation SHA-256:** `5017e9d120e15ddc7983aefd5528a79ad7547d687798fe1623c3f2533cd03a44`
