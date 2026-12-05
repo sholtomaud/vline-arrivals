@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T08:00:15Z",
+  "generated_at": "2026-12-05T11:26:07Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "readiness": {
     "score": 100,
     "autonomy": "autonomous-ready",
-    "passed": 24,
+    "passed": 25,
     "improve": 0,
     "missing": 0,
-    "waiting": 2,
+    "waiting": 1,
     "total": 26,
     "blockers": [],
     "groups": [
@@ -40,7 +40,7 @@
       {
         "group": "Issues and delivery",
         "score": 100,
-        "passed": 2,
+        "passed": 3,
         "total": 3
       },
       {
@@ -130,7 +130,7 @@
       "impact": "high",
       "blocks_autonomy": true,
       "status": "pass",
-      "evidence": "Found 21 automated test file(s) across 139 repository files.",
+      "evidence": "Found 25 automated test file(s) across 145 repository files.",
       "why": "Autonomous edits without automated tests cannot be verified deterministically.",
       "recommendation": "",
       "verify_command": "npm test",
@@ -360,7 +360,7 @@
       "impact": "low",
       "blocks_autonomy": false,
       "status": "pass",
-      "evidence": "Detected 9 agent-attributed PR(s) or issue resolution(s).",
+      "evidence": "Detected 11 agent-attributed PR(s) or issue resolution(s).",
       "why": "Measures whether AI agents actually reduce backlog and maintain quality over time.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.pulls --repo .",
@@ -401,8 +401,8 @@
       "kind": "habit",
       "impact": "medium",
       "blocks_autonomy": false,
-      "status": "waiting",
-      "evidence": "Waiting for at least 5 closed issues to evaluate closure verification rate.",
+      "status": "pass",
+      "evidence": "100% of 5 closed issues reference a fix.",
       "why": "Separates real fixes from silent closures without commits or PRs.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.issues --repo .",

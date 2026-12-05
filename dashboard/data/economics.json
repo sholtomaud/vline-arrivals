@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T08:00:15Z",
+  "generated_at": "2026-12-05T11:26:07Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
   "price_table": {
@@ -222,8 +222,8 @@
     "caveat": "Measured figures are lower-bound observations from the most recent GitHub records. Modeled figures ($, hands-on hours, budgets, savings) are ranges derived from the stated assumptions and price table; tune them in uplift.config.json → costs."
   },
   "sample": {
-    "resolved_issues": 4,
-    "window_days": 1
+    "resolved_issues": 5,
+    "window_days": 2
   },
   "people": {
     "resolved": 0,
@@ -234,8 +234,8 @@
     "agent_run_minutes_median": null
   },
   "agents": {
-    "resolved": 4,
-    "median_elapsed_hours": 1.4,
+    "resolved": 5,
+    "median_elapsed_hours": 1.6,
     "hands_on_hours": {
       "low": 0.25,
       "high": 1
@@ -283,9 +283,9 @@
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 5,
-      "conventional_title": 1,
-      "links_issue": 0.8,
+      "prs": 6,
+      "conventional_title": 0.833,
+      "links_issue": 0.833,
       "attributed": 1,
       "touches_tests": 1,
       "ci_green_first_push": null
@@ -295,17 +295,17 @@
     "human": {
       "budget": 2000,
       "spent": {
-        "low": 95,
-        "high": 380
+        "low": 118.75,
+        "high": 475
       },
       "measured_spent": null,
       "pace_per_day": {
-        "low": 19,
-        "high": 76
+        "low": 23.75,
+        "high": 95
       },
       "projected_month_end": {
-        "low": 589,
-        "high": 2356
+        "low": 736.25,
+        "high": 2945
       },
       "days_elapsed": 5,
       "days_in_month": 31
@@ -313,17 +313,17 @@
     "agentic": {
       "budget": 50,
       "spent": {
-        "low": 6.4,
-        "high": 64
+        "low": 8,
+        "high": 80
       },
       "measured_spent": 0,
       "pace_per_day": {
-        "low": 1.28,
-        "high": 12.8
+        "low": 1.6,
+        "high": 16
       },
       "projected_month_end": {
-        "low": 39.68,
-        "high": 396.8
+        "low": 49.6,
+        "high": 496
       },
       "days_elapsed": 5,
       "days_in_month": 31
@@ -331,16 +331,16 @@
   },
   "savings": {
     "actual_monthly": {
-      "low": 101.4,
-      "high": 444
+      "low": 126.75,
+      "high": 555
     },
     "all_human_counterfactual": {
-      "low": 475,
-      "high": 2470
+      "low": 570,
+      "high": 3040
     },
     "monthly_savings": {
-      "low": 31,
-      "high": 2368.6
+      "low": 15,
+      "high": 2913.25
     }
   },
   "payoff": [
@@ -348,8 +348,8 @@
       "date": "2026-12-05",
       "readiness_score": 100,
       "monthly_savings": {
-        "low": 31,
-        "high": 2368.6
+        "low": 15,
+        "high": 2913.25
       },
       "agent_change_failure_rate": 0
     }

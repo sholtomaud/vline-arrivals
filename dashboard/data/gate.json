@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-05T08:00:15Z",
+  "evaluated_at": "2026-12-05T11:26:07Z",
   "repository": "sholtomaud/vline-arrivals",
   "decision": {
     "proceed": false,
     "reason": "open-agent-pr-cap",
-    "message": "Paused: 3 open agent PR(s) reached cap of 2.",
+    "message": "Paused: 2 open agent PR(s) reached cap of 2.",
     "issue": null
   },
   "constraints": {
     "proof_seal_ok": true,
     "require_proof_seal": true,
-    "open_agent_prs": 3,
+    "open_agent_prs": 2,
     "max_open_agent_prs": 2,
     "ci_failing_now": [],
     "agentic_monthly_spend": 0,

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T08:00:15Z",
+  "generated_at": "2026-12-05T11:26:07Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47496824299",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47514185729",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 100,
@@ -22,27 +22,27 @@
       "Python",
       "TypeScript"
     ],
-    "file_count": 139,
-    "test_file_count": 21,
+    "file_count": 145,
+    "test_file_count": 25,
     "zero_runtime_deps": true
   },
   "issues": {
-    "open": 4,
-    "closed": 4,
-    "closed_by_agent": 3,
+    "open": 3,
+    "closed": 5,
+    "closed_by_agent": 4,
     "closed_by_human": 0,
     "closed_agent_assisted": 1,
     "opened_by_agent": 6,
-    "fix_referenced": 4,
-    "doom_loop_ratio_7d": 2,
+    "fix_referenced": 5,
+    "doom_loop_ratio_7d": 1.6,
     "agent_resolution_share": 1
   },
   "pulls": {
-    "open": 3,
-    "merged": 9,
-    "open_agent_prs": 3,
+    "open": 2,
+    "merged": 10,
+    "open_agent_prs": 2,
     "merged_agent_prs": 0,
-    "merged_assisted_prs": 5,
+    "merged_assisted_prs": 6,
     "merged_human_prs": 4,
     "median_hours_to_merge": 0.7
   },
@@ -56,12 +56,12 @@
     ],
     "issues_sampled": 8,
     "pulls_sampled": 12,
-    "commits_sampled": 30,
+    "commits_sampled": 33,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 35,
-    "passing_runs": 34,
+    "total_runs": 34,
+    "passing_runs": 33,
     "pass_rate": 0.971,
     "failing_workflows": []
   },
@@ -74,10 +74,10 @@
   "readiness": {
     "score": 100,
     "autonomy": "autonomous-ready",
-    "passed": 24,
+    "passed": 25,
     "improve": 0,
     "missing": 0,
-    "waiting": 2,
+    "waiting": 1,
     "total": 26,
     "blockers": [],
     "groups": [
@@ -108,7 +108,7 @@
       {
         "group": "Issues and delivery",
         "score": 100,
-        "passed": 2,
+        "passed": 3,
         "total": 3
       },
       {
@@ -121,11 +121,11 @@
   },
   "proof": {
     "ok": true,
-    "root_sha256": "99fe231300897b2ca36e4084dc99f60ee6edc4b59ed46fb593322d387a382a30",
-    "locked_files": 33,
+    "root_sha256": "4432e0eed78b33ff1c5940b9cb1a3501dac05ce0669879d7f95d9af956ad414a",
+    "locked_files": 37,
     "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 15
+    "changelog_entries": 16
   },
   "endpoints": {
     "status": "data/status.json",
