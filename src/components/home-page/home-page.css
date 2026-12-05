@@ -201,7 +201,7 @@
   color: inherit;
   min-width: 0;
 }
-:host .dep-past .dep-time,
+:host .dep-past .dep-time .dep-clock,
 :host .dep-past .dep-mid {
   opacity: 0.78;
 }
@@ -732,4 +732,18 @@
   :host .line-train--gps {
     animation: none;
   }
+}
+
+/* "Depart" and "Arrive" over the times in the timetable. */
+:host .dep-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  font: 500 0.85rem/1 var(--font-ui);
+  color: var(--ink-soft);
+}
+:host .dep[aria-pressed='true'] .dep-label {
+  color: var(--on-line-soft);
+}
+:host .dep-clock {
+  display: block;
 }
