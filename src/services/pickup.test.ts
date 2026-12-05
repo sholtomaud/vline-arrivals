@@ -17,10 +17,21 @@ const est: Estimate = {
   boardedAt: 1077,
 };
 
-test('the pick-up message names the station and the time', () => {
+test('the pick-up message asks, by name, for the station and the time', () => {
+  assert.equal(
+    textMessage('Wendouree', est, false, 'pickup', 'Mum'),
+    'Hi Mum, please pick me up at Wendouree station at 19:22 🚆'
+  );
+});
+
+test('the pick-up message without a contact name', () => {
   assert.equal(
     textMessage('Wendouree', est, false, 'pickup'),
-    'Pick me up at Wendouree station at 19:22 🚆'
+    'Hi, please pick me up at Wendouree station at 19:22 🚆'
+  );
+  assert.equal(
+    textMessage('Wendouree', est, false, 'pickup', '  '),
+    'Hi, please pick me up at Wendouree station at 19:22 🚆'
   );
 });
 

@@ -213,14 +213,14 @@ test('the pick-up message', async ({ page, context }) => {
   await page.getByLabel('Mobile number').fill('0412 345 678');
   await page.getByLabel(/A pick-up time/).check();
   await expect(page.locator('[data-example]')).toHaveText(
-    'Pick me up at Wendouree station at 19:22 🚆'
+    'Hi Mum, please pick me up at Wendouree station at 19:22 🚆'
   );
   await accessible(page, 'settings with message choice');
   await page.goto('./');
   await page.getByRole('button', { name: 'Departing now' }).click();
   await expect(page.locator('[data-text]')).toHaveAttribute(
     'href',
-    'sms:0412345678?&body=Pick%20me%20up%20at%20Wendouree%20station%20at%2019%3A06%20%F0%9F%9A%86'
+    'sms:0412345678?&body=Hi%20Mum%2C%20please%20pick%20me%20up%20at%20Wendouree%20station%20at%2019%3A06%20%F0%9F%9A%86'
   );
   void context;
 });

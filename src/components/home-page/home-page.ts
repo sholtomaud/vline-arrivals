@@ -505,7 +505,13 @@ export class HomeComponent extends BaseComponent {
       : undefined;
     const text = includeLink
       ? shareText(trip.from, trip.home, est, name)
-      : textMessage(trip.home, est, trip.onboard, this.#settings.message);
+      : textMessage(
+          trip.home,
+          est,
+          trip.onboard,
+          this.#settings.message,
+          this.#settings.contactName
+        );
     const status = $<HTMLElement>(this, '[data-share-status]');
     const say = (msg: string) => {
       status.textContent = msg;
@@ -912,12 +918,19 @@ export class HomeComponent extends BaseComponent {
         ? smsHref(
             this.#settings.contactTel,
             this.#settings.includeLink
-              ? `${textMessage(trip.home, est, trip.onboard, this.#settings.message)}\n${tripUrl(document.baseURI, toShared(trip, est, this.#settings.name))}`
+              ? `${textMessage(
+                  trip.home,
+                  est,
+                  trip.onboard,
+                  this.#settings.message,
+                  this.#settings.contactName
+                )}\n${tripUrl(document.baseURI, toShared(trip, est, this.#settings.name))}`
               : textMessage(
                   trip.home,
                   est,
                   trip.onboard,
-                  this.#settings.message
+                  this.#settings.message,
+                  this.#settings.contactName
                 )
           )
         : null;

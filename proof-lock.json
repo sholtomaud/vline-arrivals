@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "1332a5628925a2dd5f9a96fa8465fcef237f8acff4f30738e14756c34359540f",
+  "rootSha256": "ac4c0a26fb9e01c73cad2152092a0086cedef6028a8527b32017dc95e4be47cb",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -56,7 +56,7 @@
     {
       "path": "e2e/planning.spec.js",
       "zone": "tests",
-      "sha256": "03999afc061f15340ea695160a2e6613498c018ea4a54f91f700420e96fc35da"
+      "sha256": "141e79e5b1905ab6b046d5d86b49bbf8bcb0b3300944bc32263a2fd5c2d1f3b5"
     },
     {
       "path": "e2e/pwa.spec.js",
@@ -176,7 +176,7 @@
     {
       "path": "src/services/pickup.test.ts",
       "zone": "tests",
-      "sha256": "7342fb48bdd6ac81ca6ca34e411416a32f4990dad228c92b7b5d8046f0b58052"
+      "sha256": "ec679310ccc1987237930529a43200bbb73610fd05c65ae88b3c45b126175f95"
     },
     {
       "path": "src/services/share-service.test.ts",

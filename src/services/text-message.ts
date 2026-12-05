@@ -9,17 +9,19 @@ export type MessageStyle = 'eta' | 'pickup';
 
 /**
  * "Leaving now 🚆 ETA Wendouree 19:36" ("On the 17:58 🚆 ETA …" when you said
- * which service), or for whoever is collecting you, "Pick me up at Wendouree
- * station at 19:36 🚆".
+ * which service), or for whoever is collecting you, "Hi Mum, please pick me
+ * up at Wendouree station at 19:36 🚆" (`to`: the contact's name, if set).
  */
 export function textMessage(
   home: string,
   est: Estimate,
   onboard = false,
-  style: MessageStyle = 'eta'
+  style: MessageStyle = 'eta',
+  to?: string
 ): string {
   if (style === 'pickup') {
-    return `Pick me up at ${home} station at ${formatTime(est.eta)} 🚆`;
+    const hi = to?.trim() ? `Hi ${to.trim()}` : 'Hi';
+    return `${hi}, please pick me up at ${home} station at ${formatTime(est.eta)} 🚆`;
   }
   const lead = onboard
     ? `On the ${formatTime(est.journey.dep)}`

@@ -73,8 +73,9 @@ for accessibility on every change (axe, WCAG 2.2 AA; Lighthouse 100).
 - **Changes to your trip** warns up to two weeks ahead when coaches replace
   trains, a trip takes much longer, or there's no service ("Mon 30 Nov to Fri
   4 Dec: coach from Ballarat, about 14 min longer").
-- In Settings you can send a pick-up time instead of an ETA: "Pick me up at
-  Wendouree station at 19:22".
+- In Settings you can ask for a pick-up instead of sending an ETA: "Hi
+  Mum, please pick me up at Wendouree station at 19:22" (the contact's name
+  from Settings).
 
 ## On the train
 

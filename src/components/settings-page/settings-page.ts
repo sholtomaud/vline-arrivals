@@ -91,7 +91,7 @@ export class SettingsPage extends BaseComponent {
     const home = loadSettings().home;
     (this.querySelector('[data-example]') as HTMLElement).textContent =
       (this.#style() === 'pickup'
-        ? `Pick me up at ${home} station at 19:22 🚆`
+        ? `${form.contactName.value.trim() ? `Hi ${form.contactName.value.trim()}` : 'Hi'}, please pick me up at ${home} station at 19:22 🚆`
         : `Leaving now 🚆 ETA ${home} 19:22`) +
       (form.includeLink.checked ? '\nhttps://…/vline-arrivals/?trip=1…' : '');
   }
