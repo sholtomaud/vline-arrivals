@@ -1,4 +1,4 @@
-import{r as e,t}from"./index-DB3ZzWlH.js";import{a as n,b as r,c as i,i as a,l as o,n as s,p as c,s as l}from"./favourites-BVRpKo3T.js";var u=`<main class="settings" id="main">
+import{r as e,t}from"./index-D6C0SZEV.js";import{a as n,b as r,c as i,i as a,l as o,n as s,p as c,s as l}from"./favourites-BVRpKo3T.js";var u=`<main class="settings" id="main">
   <a href="/" class="back" data-back></a>
   <h1>Settings</h1>
   <p class="lede">Saved on this phone only. Nothing here is sent anywhere.</p>
