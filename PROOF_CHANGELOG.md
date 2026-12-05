@@ -251,3 +251,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Regions (#28), merged with #29's fixture fix: new tests regions.test.ts, e2e/regions.spec.js, scraper/tests/test_regions.py and fixture make_gtfs_flat.py added to the seal. No existing test or harness file changed; fixtures as on main.
 - **Previous Attestation:** `3d7f1447a1c13db3cf1222c955bb8c56787c654c97346b0ccaecdac75285841e`
 - **Attestation SHA-256:** `5017e9d120e15ddc7983aefd5528a79ad7547d687798fe1623c3f2533cd03a44`
+
+## 2026-12-05T20:49:52Z — `57ad952` (PASS)
+
+- **Commit:** `57ad952`
+- **Timestamp:** `2026-12-05T20:49:52Z`
+- **Proof Lock Root SHA-256:** `e237cd1dbc058004b7d489fa11eb3ad47dd0ccc60dd2d0dff87822cea5ee2149`
+- **Verdict:** `PASS`
+- **Summary:** Regions (#28, after the live check): test_regions.py (new in this PR) gains padded-CSV and three-week-window tests. No test from main changed.
+- **Previous Attestation:** `5017e9d120e15ddc7983aefd5528a79ad7547d687798fe1623c3f2533cd03a44`
+- **Attestation SHA-256:** `a60973fb8276d8a9a7b10edcb1d9af0faa9e1b0468b00a21760109bdc859c133`

@@ -34,6 +34,9 @@ $GITHUB_OUTPUT when run in GitHub Actions.
 from __future__ import annotations
 
 import argparse
+import io
+import traceback
+import zipfile
 import hashlib
 import json
 import os
@@ -56,6 +59,7 @@ GTFS_CATALOGUE = "https://opendata.transport.vic.gov.au/api/3/action/package_sho
 GTFS_FALLBACK_URL = ("https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/"
                      "resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip")
 GTFS_DAYS = 62  # how far ahead to publish service dates
+REGION_DAYS = 21  # other regions: three weeks (works warnings look two ahead), for size
 UA = "Mozilla/5.0 (compatible; vline-eta-bot/1.0; +https://github.com/)"
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
@@ -226,16 +230,28 @@ def scrape_region(args, out: Path, old_index: dict, region: dict) -> tuple[list[
     old_entries = old_index.get("timetables", [])
     today = date.fromisoformat(args.today) if args.today else date.today()
     url = args.gtfs_zip or region["gtfs"]
+    data = b""
     try:
         data = Path(args.gtfs_zip).read_bytes() if args.gtfs_zip else fetch(url)
         sha = hashlib.sha256(data).hexdigest()
         if (old_meta and old_meta.get("sha256") == sha and old_meta.get("builtOn") == today.isoformat()
                 and old_meta.get("parserVersion") == PARSER_VERSION and not args.full):
             return old_entries, old_meta
-        start, end = today - timedelta(days=1), today + timedelta(days=GTFS_DAYS)
+        start, end = today - timedelta(days=1), today + timedelta(days=REGION_DAYS)
         routes = gtfs.build_flat(data, start, end, region["id"], region.get("routeTypes"))
     except Exception as exc:
-        print(f"! {region['id']} GTFS failed ({exc}); keeping the last good copy", file=sys.stderr)
+        # Say where, so a new feed's quirk can be fixed from the report.
+        where = traceback.extract_tb(exc.__traceback__)[-1]
+        print(f"! {region['id']} GTFS failed ({type(exc).__name__}: {exc} at {Path(where.filename).name}:"
+              f"{where.lineno} {where.line}); keeping the last good copy", file=sys.stderr)
+        if data:  # what the files start with, to see the feed's layout
+            try:
+                z = zipfile.ZipFile(io.BytesIO(data))
+                for n in z.namelist()[:30]:
+                    head = z.read(n)[:200].split(b"\n", 1)[0] if n.endswith(".txt") else b""
+                    print(f"    {n}: {head!r}", file=sys.stderr)
+            except Exception:
+                pass
         return old_entries, old_meta
     if not routes:
         print(f"! {region['id']} GTFS produced no routes; keeping the last good copy", file=sys.stderr)

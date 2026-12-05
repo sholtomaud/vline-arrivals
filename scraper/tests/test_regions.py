@@ -12,9 +12,10 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 
-import gtfs  # noqa: E402
-import scrape  # noqa: E402
-from make_gtfs_flat import build_flat_zip  # noqa: E402
+import gtfs
+import scrape
+from make_gtfs import _csv, _zip
+from make_gtfs_flat import FLAT, build_flat_zip
 
 START, END = date(2026, 11, 29), date(2027, 1, 30)
 
@@ -36,6 +37,16 @@ class FlatFeed(unittest.TestCase):
         self.assertEqual(routes["gtfs-seq-JND"]["stations"], ["Joondalup", "Perth"])
         service = routes["gtfs-seq-IPRS"]["tables"][0]["services"][0]
         self.assertEqual((service["mode"], service["stops"][0][1]), ("TRAIN", 7 * 60 + 10))
+
+
+class PaddedColumns(unittest.TestCase):
+    def test_spaces_after_commas_are_tolerated(self):
+        # Some feeds pad their CSV: "trip_id, arrival_time, stop_id".
+        padded = {name: [[f" {c}" if i else c for i, c in enumerate(row)] for row in rows]
+                  for name, rows in FLAT.items()}
+        routes = gtfs.build_flat(_zip({n: _csv(r) for n, r in padded.items()}), START, END, "perth", [2])
+        self.assertEqual(sorted(r["id"] for r in routes), ["gtfs-perth-IPRS", "gtfs-perth-JND"])
+        self.assertEqual(routes[1]["stations"], ["Joondalup", "Perth"])
 
 
 class RegionScrape(unittest.TestCase):
@@ -61,6 +72,8 @@ class RegionScrape(unittest.TestCase):
         self.assertEqual(sorted(e["id"] for e in index["timetables"]), ["gtfs-seq-IPRS", "gtfs-seq-JND"])
         self.assertTrue(all(e["source"] == "gtfs" and e["sections"] == ["Train"] for e in index["timetables"]))
         self.assertIn("Translink", index["gtfs"]["licence"])
+        # Three weeks ahead for other regions (enough for works warnings, half the size).
+        self.assertEqual(index["timetables"][0]["validTo"], "2026-12-23")
 
     def test_regions_config_is_complete(self):
         regions = scrape.load_regions()

@@ -84,10 +84,14 @@ class Feed:
         self.files = files
 
     def rows(self, name: str):
+        """The file's rows as dicts. Column names and values are trimmed: some
+        feeds pad them ("trip_id, stop_id")."""
         data = self.files.get(name)
         if data is None:
             return iter(())
-        return csv.DictReader(io.TextIOWrapper(io.BytesIO(data), encoding="utf-8-sig"))
+        reader = csv.reader(io.TextIOWrapper(io.BytesIO(data), encoding="utf-8-sig"))
+        header = [h.strip() for h in next(reader, [])]
+        return (dict(zip(header, (v.strip() for v in row))) for row in reader if row)
 
 
 def open_folders(zip_bytes: bytes, folders=FOLDERS) -> dict[str, Feed]:
