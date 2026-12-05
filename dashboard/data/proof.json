@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-05T11:27:24Z",
+  "checked_at": "2026-12-05T19:40:26Z",
   "ok": true,
   "source": "local:proof-lock.json",
-  "root_sha256": "c15b3ca483b58771bba744d99781eaa07c96e77ada016cd907ebd49736d60389",
-  "locked_files": 44,
+  "root_sha256": "c163b289d03a0cf8a152e1da00189ed588a1f44cc9f29a076197966c27423e34",
+  "locked_files": 45,
   "harness_files": 12,
-  "test_files": 32,
+  "test_files": 33,
   "metric_floors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -18,8 +18,8 @@
   "violations": [],
   "changelog": {
     "valid": true,
-    "count": 19,
-    "head_attestation": "5b3c07e45cf8e51f8b07916bbc7b6c3f6e09e8249eb162cf1e1b8904953c8d8d",
+    "count": 20,
+    "head_attestation": "bf02986a0a8d5984255258758cfbd350b227421efebd7a92a286ae58017a0275",
     "errors": []
   }
 }
