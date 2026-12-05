@@ -3,7 +3,7 @@
  * with the number and body filled in. A web app can't send the text itself;
  * the person taps Send. No DOM here, so it is unit-tested with `node --test`.
  */
-import { formatTime, type Estimate } from './eta-service.ts';
+import { formatTime, type Estimate, type Journey } from './eta-service.ts';
 
 export type MessageStyle = 'eta' | 'pickup';
 
@@ -27,6 +27,24 @@ export function textMessage(
     ? `On the ${formatTime(est.journey.dep)}`
     : 'Leaving now';
   return `${lead} 🚆 ETA ${home} ${formatTime(est.eta)}`;
+}
+
+/**
+ * The message for a service you haven't started a trip on: the one on the
+ * board, or one you tapped. "Catching the 17:58 🚆 ETA Wendouree 19:23" (or
+ * "On the …" once it has left), at its timetabled arrival.
+ */
+export function plannedMessage(
+  home: string,
+  j: Journey,
+  now: number,
+  style: MessageStyle = 'eta',
+  to?: string
+): string {
+  const est: Estimate = { journey: j, delay: 0, eta: j.arr, boardedAt: now };
+  if (style === 'pickup') return textMessage(home, est, false, style, to);
+  const lead = j.dep > now ? 'Catching' : 'On';
+  return `${lead} the ${formatTime(j.dep)} 🚆 ETA ${home} ${formatTime(j.arr)}`;
 }
 
 /** A number a dialler accepts (digits, a leading +), or null if it can't be a phone number. */

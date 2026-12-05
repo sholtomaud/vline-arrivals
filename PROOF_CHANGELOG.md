@@ -201,3 +201,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Board labels (#21): new e2e/labels.spec.js added to the seal. No existing test or harness file changed.
 - **Previous Attestation:** `5b3c07e45cf8e51f8b07916bbc7b6c3f6e09e8249eb162cf1e1b8904953c8d8d`
 - **Attestation SHA-256:** `bf02986a0a8d5984255258758cfbd350b227421efebd7a92a286ae58017a0275`
+
+## 2026-12-05T19:58:13Z — `8481782` (PASS)
+
+- **Commit:** `8481782`
+- **Timestamp:** `2026-12-05T19:58:13Z`
+- **Proof Lock Root SHA-256:** `146e552ac88b75e7e3ae8ed609a600be302c8d81ee97337647d67bbc0442f9aa`
+- **Verdict:** `PASS`
+- **Summary:** Share and timetable (#23): new tests planned-message.test.ts and e2e/share-planned.spec.js. CHANGED sealed test e2e/planning.spec.js: 'the whole day scrolls, opening at now' is replaced by 'the whole day in the page, from now; earlier services a tap away', because the maintainer asked to drop the timetable's scrolling box. Needs allow-test-change.
+- **Previous Attestation:** `bf02986a0a8d5984255258758cfbd350b227421efebd7a92a286ae58017a0275`
+- **Attestation SHA-256:** `eca13873eca39c7f59d0aeba8c4fd18f9ba54ee8179ce336efe2760f21086c40`

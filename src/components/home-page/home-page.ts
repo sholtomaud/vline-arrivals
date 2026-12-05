@@ -36,7 +36,11 @@ import {
   tripUrl,
   type SharedTrip,
 } from '../../services/share-service.ts';
-import { smsHref, textMessage } from '../../services/text-message.ts';
+import {
+  plannedMessage,
+  smsHref,
+  textMessage,
+} from '../../services/text-message.ts';
 import { follow, type Live } from '../../services/tracker.ts';
 import {
   groupWarnings,
@@ -79,6 +83,10 @@ export class HomeComponent extends BaseComponent {
   #selected: number | null = null;
   /** Your current estimate, for sending it. */
   #current: { trip: SavedTrip; est: Estimate } | null = null;
+  /** Before a trip: the service the share button sends (on the board, or tapped). */
+  #preview: Journey | null = null;
+  /** The timetable's earlier services are shown. */
+  #earlierOpen = false;
   #timer?: number;
   /** Ticks the countdown every second. */
   #ticker?: number;
@@ -100,8 +108,8 @@ export class HomeComponent extends BaseComponent {
   #history: TripRecord[] = loadHistory();
   #usualDep: number | null = null;
   #worksFor = '';
-  /** The trip and day the timetable was last scrolled to now for. */
-  #scrolledFor = '';
+  /** The trip the earlier-services fold was last reset for. */
+  #earlierFor = '';
   /** The board is asking "On your usual 17:38?". */
   #prompting = false;
 
@@ -147,12 +155,10 @@ export class HomeComponent extends BaseComponent {
       this.#saveStations();
     });
     this.delegate('click', '[data-fav-save]', () => this.#toggleFavourite());
-    this.delegate('click', '[data-now]', () => this.#scrollToNow(true));
-    $<HTMLElement>(this, '[data-dep-scroll]').addEventListener(
-      'scroll',
-      this.#updateNowButton,
-      { passive: true }
-    );
+    this.delegate('click', '[data-earlier]', () => {
+      this.#earlierOpen = !this.#earlierOpen;
+      this.#render();
+    });
     this.delegate('click', '[data-onboard]', (_e, el) =>
       this.#startTrip(Number(el.dataset.dep))
     );
@@ -538,7 +544,19 @@ export class HomeComponent extends BaseComponent {
 
   /** Opens the share sheet (or copies) with your ETA: the text, plus a live link if turned on. */
   async #send() {
-    if (!this.#current) return;
+    if (!this.#current) {
+      if (this.#preview)
+        await this.#shareText(
+          plannedMessage(
+            this.#settings.home,
+            this.#preview,
+            melbourneClock(new Date()).minutes,
+            this.#settings.message,
+            this.#settings.contactName
+          )
+        );
+      return;
+    }
     const { trip, est } = this.#current;
     const { name, includeLink } = this.#settings;
     const url = includeLink
@@ -1008,9 +1026,15 @@ export class HomeComponent extends BaseComponent {
       span.textContent = text;
       return span;
     };
+    // Shown from the last service that left; the ones before it fold away.
+    let lastLeft = -1;
+    shown.forEach((j, i) => {
+      if (j.dep < now) lastLeft = i;
+    });
+    const earlier: HTMLElement[] = [];
     const items: HTMLElement[] = [];
     let nowLine: HTMLElement | null = null;
-    for (const j of shown) {
+    for (const [i, j] of shown.entries()) {
       if (!nowLine && j.dep >= now) {
         nowLine = document.createElement('li');
         nowLine.className = 'dep-now-line';
@@ -1062,19 +1086,33 @@ export class HomeComponent extends BaseComponent {
       note.textContent = when;
       mid.prepend(sr(`, ${j.mode.toLowerCase()}, `));
       mid.append(text, sr(', '), note);
-      items.push(li);
+      (i < lastLeft ? earlier : items).push(li);
+    }
+    if (!nowLine && shown.length) {
+      nowLine = document.createElement('li');
+      nowLine.className = 'dep-now-line';
+      nowLine.dataset.nowLine = '';
+      nowLine.textContent = `Now, ${formatTime(now)}`;
+      items.push(nowLine);
     }
     ol.replaceChildren(...items);
-    // Shown before scrolling: a hidden panel can't scroll.
-    $<HTMLElement>(this, '[data-dep-scroll]').hidden = shown.length === 0;
-
-    // Open at now when the trip or the day changes; otherwise leave the scroll where it is.
-    const key = `${this.#settings.from}|${this.#settings.home}|${melbourneClock(new Date()).date}`;
-    if (key !== this.#scrolledFor && shown.length) {
-      this.#scrolledFor = key;
-      this.#scrollToNow(false);
+    // A new trip starts folded.
+    const key = `${this.#settings.from}|${this.#settings.home}`;
+    if (key !== this.#earlierFor) {
+      this.#earlierFor = key;
+      this.#earlierOpen = false;
     }
-    this.#updateNowButton();
+    const toggle = $<HTMLButtonElement>(this, '[data-earlier]');
+    const fold = $<HTMLOListElement>(this, '[data-earlier-list]');
+    // Only in the page while open, so the first row is always one you can see.
+    fold.replaceChildren(...(this.#earlierOpen ? earlier : []));
+    toggle.hidden = earlier.length === 0;
+    fold.hidden = !(this.#earlierOpen && earlier.length);
+    toggle.setAttribute('aria-expanded', String(!fold.hidden));
+    toggle.textContent = fold.hidden
+      ? `Show ${earlier.length} earlier service${earlier.length === 1 ? '' : 's'}`
+      : 'Hide earlier services';
+    $<HTMLElement>(this, '[data-dep-panel]').hidden = shown.length === 0;
 
     const empty = $<HTMLElement>(this, '[data-empty]');
     empty.hidden = shown.length > 0;
@@ -1083,33 +1121,6 @@ export class HomeComponent extends BaseComponent {
       : 'Timetables are loading.';
   }
 
-  /** Scrolls the timetable so the last service that left sits just above now. */
-  #scrollToNow(smooth: boolean) {
-    const box = $<HTMLElement>(this, '[data-dep-scroll]');
-    const line = box.querySelector<HTMLElement>('[data-now-line]');
-    const before = line?.previousElementSibling as HTMLElement | null;
-    const target = line
-      ? (before ?? line).offsetTop - box.offsetTop
-      : box.scrollHeight;
-    box.scrollTo({
-      top: Math.max(0, target),
-      behavior: smooth ? 'smooth' : 'instant',
-    });
-  }
-
-  #updateNowButton = () => {
-    const box = $<HTMLElement>(this, '[data-dep-scroll]');
-    const line = box.querySelector<HTMLElement>('[data-now-line]');
-    const button = $<HTMLElement>(this, '[data-now]');
-    if (!line) {
-      button.hidden = true;
-      return;
-    }
-    const top = line.offsetTop - box.offsetTop - box.scrollTop;
-    button.hidden =
-      top > -line.offsetHeight && top < box.clientHeight - line.offsetHeight;
-  };
-
   #renderActions(tripEst: Estimate | null, selected?: Journey, next?: Journey) {
     const text = $<HTMLAnchorElement>(this, '[data-text]');
     const send = $<HTMLButtonElement>(this, '[data-send]');
@@ -1117,6 +1128,13 @@ export class HomeComponent extends BaseComponent {
     const onboard = $<HTMLButtonElement>(this, '[data-onboard]');
     const depart = $<HTMLButtonElement>(this, '[data-depart]');
     for (const el of [text, send, share, onboard]) el.hidden = true;
+    this.#preview = null;
+    // Before a trip, the little share button sends the service on show.
+    const offerShare = (j: Journey | undefined) => {
+      if (!j) return;
+      this.#preview = j;
+      share.hidden = false;
+    };
     depart.hidden = false;
     depart.className = 'act act--main';
     depart.disabled = !this.#timetables.length;
@@ -1131,6 +1149,7 @@ export class HomeComponent extends BaseComponent {
 
     if (selected) {
       offerOnboard(selected, true);
+      offerShare(selected);
       depart.className = 'act act--quiet';
       return;
     }
@@ -1174,6 +1193,7 @@ export class HomeComponent extends BaseComponent {
       return;
     }
     offerOnboard(next, false);
+    offerShare(next);
   }
 
   #renderShared(clock: Clock) {
