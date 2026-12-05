@@ -65,12 +65,12 @@
         Next service
       </h2>
       <div class="board-status">
-        <p class="chip" data-chip hidden></p>
         <p class="updated" data-updated hidden></p>
+        <p class="chip" data-chip hidden></p>
       </div>
     </div>
     <p class="board-time" aria-live="polite">
-      <span class="eta-label" aria-hidden="true">eta</span
+      <span class="eta-label" data-eta-label aria-hidden="true">eta</span
       ><span class="sr-only">Arriving </span><span data-eta>--:--</span>
     </p>
     <p class="board-where">
@@ -157,7 +157,8 @@
         aria-label="Send with another app"
       ></button>
       <button type="button" data-onboard class="act act--quiet" hidden></button>
-      <button type="button" data-depart class="act act--main">
+      <!-- Disabled until the timetables are loaded (#renderActions). -->
+      <button type="button" data-depart class="act act--main" disabled>
         Departing now
       </button>
     </div>

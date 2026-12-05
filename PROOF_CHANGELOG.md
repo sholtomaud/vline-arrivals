@@ -191,3 +191,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Board (#18): new tests favourites.test.ts, track.test.ts, e2e/board.spec.js and e2e/gps-board.spec.js added to the seal. No existing test or harness file changed.
 - **Previous Attestation:** `31e1e1e7e2132635d433796b62c45a07971b77c2d412d4b94e5566f170f30cc1`
 - **Attestation SHA-256:** `5b3c07e45cf8e51f8b07916bbc7b6c3f6e09e8249eb162cf1e1b8904953c8d8d`
+
+## 2026-12-05T12:20:04Z — `f510bca` (PASS)
+
+- **Commit:** `f510bca`
+- **Timestamp:** `2026-12-05T12:20:04Z`
+- **Proof Lock Root SHA-256:** `c163b289d03a0cf8a152e1da00189ed588a1f44cc9f29a076197966c27423e34`
+- **Verdict:** `PASS`
+- **Summary:** Board labels (#21): new e2e/labels.spec.js added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `5b3c07e45cf8e51f8b07916bbc7b6c3f6e09e8249eb162cf1e1b8904953c8d8d`
+- **Attestation SHA-256:** `bf02986a0a8d5984255258758cfbd350b227421efebd7a92a286ae58017a0275`

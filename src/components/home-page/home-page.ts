@@ -738,6 +738,7 @@ export class HomeComponent extends BaseComponent {
     ) => {
       $(this, '[data-eta]').textContent =
         eta === undefined ? '--:--' : formatTime(eta);
+      $<HTMLElement>(this, '[data-eta-label]').hidden = eta === undefined;
       $(this, '[data-eta-place]').textContent = j ? `at ${to}` : '';
       // To the second: the clock's minutes plus this minute's seconds
       // (Melbourne is a whole number of minutes from UTC).
@@ -1025,8 +1026,18 @@ export class HomeComponent extends BaseComponent {
         (this.#selected === null && current?.dep === j.dep);
       button.setAttribute('aria-pressed', String(isSelected));
       if (j.dep < now) button.classList.add('dep-past');
-      $(li, '.dep-time').append(sr('Departs '), formatTime(j.dep));
-      $(li, '.dep-arr').append(sr(', arrives '), formatTime(j.arr));
+      // "Depart" and "Arrive" over the times; they also name the row in order.
+      const timed = (label: string, t: number) => {
+        const l = document.createElement('span');
+        l.className = 'dep-label';
+        l.textContent = label;
+        const c = document.createElement('span');
+        c.className = 'dep-clock';
+        c.textContent = formatTime(t);
+        return [l, ' ', c] as const;
+      };
+      $(li, '.dep-time').append(...timed('Depart', j.dep));
+      $(li, '.dep-arr').append(sr(', '), ...timed('Arrive', j.arr));
       const mid = $<HTMLElement>(li, '.dep-mid');
       const when =
         j.dep < now
