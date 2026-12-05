@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "4432e0eed78b33ff1c5940b9cb1a3501dac05ce0669879d7f95d9af956ad414a",
+  "rootSha256": "1332a5628925a2dd5f9a96fa8465fcef237f8acff4f30738e14756c34359540f",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -52,6 +52,11 @@
       "path": "e2e/onboard.spec.js",
       "zone": "tests",
       "sha256": "426f5170a25e9598241a8495f56255b8b456dedecee5b8e6ff06e1b6df1a1578"
+    },
+    {
+      "path": "e2e/planning.spec.js",
+      "zone": "tests",
+      "sha256": "03999afc061f15340ea695160a2e6613498c018ea4a54f91f700420e96fc35da"
     },
     {
       "path": "e2e/pwa.spec.js",
@@ -144,6 +149,11 @@
       "sha256": "b2e0e5193b169e7d2d04d84b56c445b73c3b0056025b3d7b581d18715bb0e722"
     },
     {
+      "path": "src/services/commute.test.ts",
+      "zone": "tests",
+      "sha256": "54d2629532fd7534b44d2d25cc420cf2a18ad7c09c207259c4df2e45164ada8b"
+    },
+    {
       "path": "src/services/eta-service.test.ts",
       "zone": "tests",
       "sha256": "33a0fc6cb720d9c70df4b591fe48691a2512974a73e0ca258e0e4e9e03c74654"
@@ -162,6 +172,11 @@
       "path": "src/services/gtfs-sources.test.ts",
       "zone": "tests",
       "sha256": "9a469ddad165b08d10540ffdcef4ee43e4b2d9183d2056eb84389663d9aa7dce"
+    },
+    {
+      "path": "src/services/pickup.test.ts",
+      "zone": "tests",
+      "sha256": "7342fb48bdd6ac81ca6ca34e411416a32f4990dad228c92b7b5d8046f0b58052"
     },
     {
       "path": "src/services/share-service.test.ts",

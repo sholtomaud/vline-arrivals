@@ -2,6 +2,7 @@ import { BaseComponent } from '../../core/base-component.ts';
 import {
   changesInBrief,
   changesOf,
+  norm,
   departingNow,
   formatTime,
   journeysAround,
@@ -14,12 +15,14 @@ import {
   type Timetable,
 } from '../../services/eta-service.ts';
 import {
+  loadHistory,
   loadSettings,
   loadShared,
   loadSyncedAt,
   loadTimetables,
   loadTrip,
   recoverSettings,
+  saveHistory,
   saveSettings,
   saveShared,
   saveTrip,
@@ -35,6 +38,14 @@ import {
 } from '../../services/share-service.ts';
 import { smsHref, textMessage } from '../../services/text-message.ts';
 import { follow, type Live } from '../../services/tracker.ts';
+import {
+  groupWarnings,
+  remember,
+  usualDirection,
+  usualService,
+  worksAhead,
+  type TripRecord,
+} from '../../services/commute.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
 import template from './home-page.html?raw';
@@ -71,6 +82,15 @@ export class HomeComponent extends BaseComponent {
   #arrivedShown = false;
   #audio: AudioContext | null = null;
 
+  // Your commute, learned on this phone.
+  #history: TripRecord[] = loadHistory();
+  #usualDep: number | null = null;
+  #worksFor = '';
+  /** The trip and day the timetable was last scrolled to now for. */
+  #scrolledFor = '';
+  /** The board is asking "On your usual 17:38?". */
+  #prompting = false;
+
   constructor() {
     super(template, style);
   }
@@ -106,6 +126,12 @@ export class HomeComponent extends BaseComponent {
       this.#saveStations();
     });
     this.delegate('click', '[data-depart]', () => this.#startTrip());
+    this.delegate('click', '[data-now]', () => this.#scrollToNow(true));
+    $<HTMLElement>(this, '[data-dep-scroll]').addEventListener(
+      'scroll',
+      this.#updateNowButton,
+      { passive: true }
+    );
     this.delegate('click', '[data-onboard]', (_e, el) =>
       this.#startTrip(Number(el.dataset.dep))
     );
@@ -148,6 +174,29 @@ export class HomeComponent extends BaseComponent {
       this.#settings = recovered;
       this.#from.value = recovered.from;
       this.#home.value = recovered.home;
+    }
+
+    // Your usual trip at this time of day (to the city in the morning, home later).
+    if (!this.#trip && !incoming && this.query.depart !== '1') {
+      const clock = melbourneClock(new Date());
+      const usual = usualDirection(this.#history, clock);
+      if (
+        usual &&
+        (norm(usual.from) !== norm(this.#settings.from) ||
+          norm(usual.to) !== norm(this.#settings.home))
+      ) {
+        this.#settings = {
+          ...this.#settings,
+          from: usual.from,
+          home: usual.to,
+        };
+        this.#from.value = usual.from;
+        this.#home.value = usual.to;
+        saveSettings(this.#settings);
+        const note = $<HTMLElement>(this, '[data-commute-note]');
+        note.textContent = `Showing your usual ${clock.minutes < 12 * 60 ? 'morning' : 'afternoon and evening'} trip.`;
+        note.hidden = false;
+      }
     }
 
     // Offline first: calculate from what is on the phone straight away,
@@ -194,6 +243,7 @@ export class HomeComponent extends BaseComponent {
   };
 
   #saveStations() {
+    $<HTMLElement>(this, '[data-commute-note]').hidden = true;
     this.#settings = {
       ...this.#settings,
       from: this.#from.value.trim(),
@@ -220,6 +270,20 @@ export class HomeComponent extends BaseComponent {
     this.#alarmFired = false;
     this.#arrivedShown = false;
     saveTrip(this.#trip);
+    // Remember it, to learn your commute.
+    const est = this.#estimate(
+      this.#trip,
+      this.#journeys(this.#trip.from, this.#trip.home, clock)
+    );
+    this.#history = remember(this.#history, {
+      date: clock.date,
+      weekday: clock.weekday,
+      minutes: clock.minutes,
+      from: this.#trip.from,
+      to: this.#trip.home,
+      ...(est ? { dep: est.journey.dep } : {}),
+    });
+    saveHistory(this.#history);
     this.#render();
     $<HTMLElement>(this, '[data-board]').scrollIntoView({
       behavior: 'smooth',
@@ -441,7 +505,7 @@ export class HomeComponent extends BaseComponent {
       : undefined;
     const text = includeLink
       ? shareText(trip.from, trip.home, est, name)
-      : textMessage(trip.home, est, trip.onboard);
+      : textMessage(trip.home, est, trip.onboard, this.#settings.message);
     const status = $<HTMLElement>(this, '[data-share-status]');
     const say = (msg: string) => {
       status.textContent = msg;
@@ -532,6 +596,20 @@ export class HomeComponent extends BaseComponent {
         : undefined;
     if (this.#selected !== null && !selected) this.#selected = null;
     const next = upcoming(list, clock.minutes, 1)[0];
+    this.#usualDep = usualService(this.#history, from, home, clock);
+    // Your usual service is under way and you haven't said anything: ask.
+    const usual = list.find((j) => j.dep === this.#usualDep);
+    const prompt =
+      !this.#trip &&
+      !selected &&
+      usual &&
+      usual.dep <= clock.minutes &&
+      clock.minutes - usual.dep <= 90 &&
+      clock.minutes < usual.arr
+        ? usual
+        : undefined;
+    this.#prompting = !!prompt;
+    this.#scheduleWorks(clock);
 
     this.#current =
       this.#trip && tripEst ? { trip: this.#trip, est: tripEst } : null;
@@ -539,11 +617,31 @@ export class HomeComponent extends BaseComponent {
       clock,
       day?.now ?? clock.minutes,
       tripEst,
-      selected,
+      selected ?? prompt,
       next
     );
     this.#renderDepartures(list, clock.minutes, tripEst?.journey);
-    this.#renderActions(tripEst, selected, next);
+    this.#renderActions(tripEst, selected ?? prompt, next);
+  }
+
+  /** Works on the days ahead: worked out once per trip and day, after the screen is up. */
+  #scheduleWorks(clock: Clock) {
+    const { from, home } = this.#settings;
+    const key = `${from}|${home}|${clock.date}|${this.#timetables.length}`;
+    if (key === this.#worksFor || !this.#timetables.length) return;
+    this.#worksFor = key;
+    window.setTimeout(() => {
+      const warnings = groupWarnings(
+        worksAhead(this.#timetables, from, home, clock, 14)
+      ).slice(0, 4);
+      const section = $<HTMLElement>(this, '[data-works]');
+      $(this, '[data-works-list]').replaceChildren(
+        ...warnings.map((w) =>
+          Object.assign(document.createElement('li'), { textContent: w.text })
+        )
+      );
+      section.hidden = warnings.length === 0;
+    }, 50);
   }
 
   #renderBoard(
@@ -602,9 +700,11 @@ export class HomeComponent extends BaseComponent {
 
     if (selected) {
       const left = selected.dep < clock.minutes;
-      title.textContent = left
-        ? `If you're on the ${formatTime(selected.dep)}`
-        : `If you catch the ${formatTime(selected.dep)}`;
+      title.textContent = this.#prompting
+        ? `On your usual ${formatTime(selected.dep)}?`
+        : left
+          ? `If you're on the ${formatTime(selected.dep)}`
+          : `If you catch the ${formatTime(selected.dep)}`;
       show(selected, selected.arr, this.#settings.home, clock.minutes);
       how.textContent =
         `The ${formatTime(selected.dep)} ${selected.mode.toLowerCase()} from ${this.#settings.from} is timetabled to ` +
@@ -662,7 +762,13 @@ export class HomeComponent extends BaseComponent {
         changeSentence(next) +
         temporarySentence(next);
     } else {
-      title.textContent = 'No more services today';
+      title.textContent = this.#journeys(
+        this.#settings.from,
+        this.#settings.home,
+        clock
+      ).length
+        ? 'No more services today'
+        : 'No services today';
       show(undefined, undefined, this.#settings.home, clock.minutes);
       how.textContent = this.#timetables.length
         ? `No more services from ${this.#settings.from} to ${this.#settings.home} today.`
@@ -675,59 +781,105 @@ export class HomeComponent extends BaseComponent {
       `Departures to ${this.#settings.home}`;
     const ol = $<HTMLOListElement>(this, '[data-upcoming]');
     const row = $<HTMLTemplateElement>(this, 'template[data-row]');
-    const recent = list
-      .filter((j) => j.dep < now && now - j.dep <= RECENT)
-      .slice(-2);
-    const shown = [...recent, ...upcoming(list, now, 8)];
-    ol.replaceChildren(
-      ...shown.map((j) => {
-        const li = row.content.firstElementChild!.cloneNode(
-          true
-        ) as HTMLElement;
-        const button = $<HTMLButtonElement>(li, '.dep');
-        button.dataset.dep = String(j.dep);
-        const isSelected =
-          this.#selected === j.dep ||
-          (this.#selected === null && current?.dep === j.dep);
-        button.setAttribute('aria-pressed', String(isSelected));
-        if (j.dep < now) button.classList.add('dep-past');
-        const sr = (text: string) => {
-          const span = document.createElement('span');
-          span.className = 'sr-only';
-          span.textContent = text;
-          return span;
-        };
-        $(li, '.dep-time').append(sr('Departs '), formatTime(j.dep));
-        $(li, '.dep-arr').append(sr(', arrives '), formatTime(j.arr));
-        const mid = $<HTMLElement>(li, '.dep-mid');
-        const when =
-          j.dep < now
-            ? `left ${duration(now - j.dep)} ago`
-            : `in ${duration(j.dep - now)}`;
-        const cs = changesOf(j);
-        mid.innerHTML = [j.mode, ...cs.map((c) => c.mode)]
-          .map(modeIcon)
-          .join('');
-        const text = document.createElement('span');
-        text.textContent =
-          `${duration(j.arr - j.dep)}, ${cs.length ? `change at ${cs.map((c) => c.station).join(', ')}` : 'direct'}` +
-          (j.platform ? `, platform ${j.platform}` : '') +
-          (j.booking ? ', book ahead' : '') +
-          (j.temporary ? ', changed timetable' : '');
-        const note = document.createElement('span');
-        note.className = 'dep-note';
-        note.textContent = when;
-        mid.prepend(sr(`, ${j.mode.toLowerCase()}, `));
-        mid.append(text, sr(', '), note);
-        return li;
-      })
-    );
+    // The whole day; yesterday's late services only while they're recent.
+    const shown = list.filter((j) => j.dep >= 0 || now - j.dep <= RECENT);
+    const sr = (text: string) => {
+      const span = document.createElement('span');
+      span.className = 'sr-only';
+      span.textContent = text;
+      return span;
+    };
+    const items: HTMLElement[] = [];
+    let nowLine: HTMLElement | null = null;
+    for (const j of shown) {
+      if (!nowLine && j.dep >= now) {
+        nowLine = document.createElement('li');
+        nowLine.className = 'dep-now-line';
+        nowLine.dataset.nowLine = '';
+        nowLine.textContent = `Now, ${formatTime(now)}`;
+        items.push(nowLine);
+      }
+      const li = row.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const button = $<HTMLButtonElement>(li, '.dep');
+      button.dataset.dep = String(j.dep);
+      const isSelected =
+        this.#selected === j.dep ||
+        (this.#selected === null && current?.dep === j.dep);
+      button.setAttribute('aria-pressed', String(isSelected));
+      if (j.dep < now) button.classList.add('dep-past');
+      $(li, '.dep-time').append(sr('Departs '), formatTime(j.dep));
+      $(li, '.dep-arr').append(sr(', arrives '), formatTime(j.arr));
+      const mid = $<HTMLElement>(li, '.dep-mid');
+      const when =
+        j.dep < now
+          ? `left ${duration(now - j.dep)} ago`
+          : `in ${duration(j.dep - now)}`;
+      const cs = changesOf(j);
+      mid.innerHTML = [j.mode, ...cs.map((c) => c.mode)].map(modeIcon).join('');
+      if (this.#usualDep === j.dep) {
+        const tag = document.createElement('span');
+        tag.className = 'dep-tag';
+        tag.textContent = 'your usual';
+        mid.append(tag);
+      }
+      const text = document.createElement('span');
+      text.textContent =
+        `${duration(j.arr - j.dep)}, ${cs.length ? `change at ${cs.map((c) => c.station).join(', ')}` : 'direct'}` +
+        (j.platform ? `, platform ${j.platform}` : '') +
+        (j.booking ? ', book ahead' : '') +
+        (j.temporary ? ', changed timetable' : '');
+      const note = document.createElement('span');
+      note.className = 'dep-note';
+      note.textContent = when;
+      mid.prepend(sr(`, ${j.mode.toLowerCase()}, `));
+      mid.append(text, sr(', '), note);
+      items.push(li);
+    }
+    ol.replaceChildren(...items);
+    // Shown before scrolling: a hidden panel can't scroll.
+    $<HTMLElement>(this, '[data-dep-scroll]').hidden = shown.length === 0;
+
+    // Open at now when the trip or the day changes; otherwise leave the scroll where it is.
+    const key = `${this.#settings.from}|${this.#settings.home}|${melbourneClock(new Date()).date}`;
+    if (key !== this.#scrolledFor && shown.length) {
+      this.#scrolledFor = key;
+      this.#scrollToNow(false);
+    }
+    this.#updateNowButton();
+
     const empty = $<HTMLElement>(this, '[data-empty]');
     empty.hidden = shown.length > 0;
     empty.textContent = this.#timetables.length
-      ? `No more services from ${this.#settings.from} to ${this.#settings.home} today.`
+      ? `No services from ${this.#settings.from} to ${this.#settings.home} today.`
       : 'Timetables are loading.';
   }
+
+  /** Scrolls the timetable so the last service that left sits just above now. */
+  #scrollToNow(smooth: boolean) {
+    const box = $<HTMLElement>(this, '[data-dep-scroll]');
+    const line = box.querySelector<HTMLElement>('[data-now-line]');
+    const before = line?.previousElementSibling as HTMLElement | null;
+    const target = line
+      ? (before ?? line).offsetTop - box.offsetTop
+      : box.scrollHeight;
+    box.scrollTo({
+      top: Math.max(0, target),
+      behavior: smooth ? 'smooth' : 'instant',
+    });
+  }
+
+  #updateNowButton = () => {
+    const box = $<HTMLElement>(this, '[data-dep-scroll]');
+    const line = box.querySelector<HTMLElement>('[data-now-line]');
+    const button = $<HTMLElement>(this, '[data-now]');
+    if (!line) {
+      button.hidden = true;
+      return;
+    }
+    const top = line.offsetTop - box.offsetTop - box.scrollTop;
+    button.hidden =
+      top > -line.offsetHeight && top < box.clientHeight - line.offsetHeight;
+  };
 
   #renderActions(tripEst: Estimate | null, selected?: Journey, next?: Journey) {
     const text = $<HTMLAnchorElement>(this, '[data-text]');
@@ -760,8 +912,13 @@ export class HomeComponent extends BaseComponent {
         ? smsHref(
             this.#settings.contactTel,
             this.#settings.includeLink
-              ? `${textMessage(trip.home, est, trip.onboard)}\n${tripUrl(document.baseURI, toShared(trip, est, this.#settings.name))}`
-              : textMessage(trip.home, est, trip.onboard)
+              ? `${textMessage(trip.home, est, trip.onboard, this.#settings.message)}\n${tripUrl(document.baseURI, toShared(trip, est, this.#settings.name))}`
+              : textMessage(
+                  trip.home,
+                  est,
+                  trip.onboard,
+                  this.#settings.message
+                )
           )
         : null;
       if (href) {
@@ -808,7 +965,7 @@ export class HomeComponent extends BaseComponent {
       ? `${s.name}'s trip`
       : 'Shared trip';
     $(this, '[data-shared-eta]').textContent = formatTime(eta);
-    $(this, '[data-shared-place]').textContent = `at ${s.to}`;
+    $(this, '[data-shared-place]').textContent = `at ${s.to} station`;
     const left = Math.round(eta - day.now);
     $(this, '[data-shared-countdown]').textContent =
       left > 0

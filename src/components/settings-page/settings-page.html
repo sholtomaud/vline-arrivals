@@ -36,6 +36,17 @@
 
     <section aria-labelledby="message-heading">
       <h2 id="message-heading">What you send</h2>
+      <fieldset class="choice">
+        <legend class="sr-only">Message</legend>
+        <label class="check">
+          <input type="radio" name="message" value="eta" />
+          <span>Your ETA: "Leaving now 🚆 ETA Wendouree 19:22"</span>
+        </label>
+        <label class="check">
+          <input type="radio" name="message" value="pickup" />
+          <span>A pick-up time: "Pick me up at Wendouree station at 19:22"</span>
+        </label>
+      </fieldset>
       <p class="example" data-example></p>
       <label class="check">
         <input type="checkbox" name="includeLink" />

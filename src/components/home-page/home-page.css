@@ -405,3 +405,75 @@
   display: flex;
   gap: 0.5rem;
 }
+
+/* The day's timetable, in its own scrolling panel opened at now. */
+:host .dep-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+:host .now-button {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  font: 600 1rem/1 var(--font-board);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+:host .dep-scroll {
+  max-height: min(58vh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+}
+:host .dep-scroll .dep-list {
+  border-top: 0;
+}
+:host .dep-now-line {
+  list-style: none;
+  padding: 0.2rem 0.35rem;
+  font: 600 0.85rem/1.2 var(--font-ui);
+  color: var(--ink);
+  background: var(--sheet);
+  border-bottom: 1px solid var(--rule);
+}
+:host .dep-tag {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  font: 600 0.85rem/1.2 var(--font-board);
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+:host .dep[aria-pressed='true'] .dep-tag {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+/* Works ahead. */
+:host .works {
+  border-left: 4px solid var(--amber);
+  padding: 0.2rem 0 0.2rem 0.8rem;
+}
+:host .works-list {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+:host .works-list li {
+  padding: 0.3rem 0;
+}
+:host .commute-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+:host .dep-scroll[hidden] { display: none; }

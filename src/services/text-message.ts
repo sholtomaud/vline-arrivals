@@ -5,12 +5,22 @@
  */
 import { formatTime, type Estimate } from './eta-service.ts';
 
-/** "Leaving now 🚆 ETA Wendouree 19:36", or "On the 17:58 🚆 ETA …" when you said which service. */
+export type MessageStyle = 'eta' | 'pickup';
+
+/**
+ * "Leaving now 🚆 ETA Wendouree 19:36" ("On the 17:58 🚆 ETA …" when you said
+ * which service), or for whoever is collecting you, "Pick me up at Wendouree
+ * station at 19:36 🚆".
+ */
 export function textMessage(
   home: string,
   est: Estimate,
-  onboard = false
+  onboard = false,
+  style: MessageStyle = 'eta'
 ): string {
+  if (style === 'pickup') {
+    return `Pick me up at ${home} station at ${formatTime(est.eta)} 🚆`;
+  }
   const lead = onboard
     ? `On the ${formatTime(est.journey.dep)}`
     : 'Leaving now';

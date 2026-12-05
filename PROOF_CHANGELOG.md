@@ -161,3 +161,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** On the train (#13): new tests tracker.test.ts, e2e/onboard.spec.js, scraper/tests/test_gtfs_onboard.py and fixture builder make_gtfs_onboard.py (+ gtfs-onboard-fixture.json) added to the seal. No existing test or harness file changed.
 - **Previous Attestation:** `d9f585ae6c009812460b3dfe2d8b84d034e22b7965fa7b4d44f915cbe882a9af`
 - **Attestation SHA-256:** `175a94410bb0c28d9837dcaec76515f7a8e9905d06358821a5e3f0c8ee1c96dc`
+
+## 2026-12-05T07:24:26Z — `d2ce04f` (PASS)
+
+- **Commit:** `d2ce04f`
+- **Timestamp:** `2026-12-05T07:24:26Z`
+- **Proof Lock Root SHA-256:** `1332a5628925a2dd5f9a96fa8465fcef237f8acff4f30738e14756c34359540f`
+- **Verdict:** `PASS`
+- **Summary:** Planning (#16): new tests commute.test.ts, pickup.test.ts and e2e/planning.spec.js added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `175a94410bb0c28d9837dcaec76515f7a8e9905d06358821a5e3f0c8ee1c96dc`
+- **Attestation SHA-256:** `5f3ac84410d230360b06f0c082db3143c5984ef2b89c87892acbdf22cba0132e`
