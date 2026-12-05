@@ -35,6 +35,8 @@
     </button>
   </section>
 
+  <p class="commute-note" data-commute-note role="status" hidden></p>
+
   <section class="trip" aria-label="Your trip">
     <station-picker data-label="From" data-name="from"></station-picker>
     <button
@@ -66,12 +68,20 @@
     </div>
   </section>
 
+  <section class="works" data-works hidden aria-labelledby="works-title">
+    <h2 class="section-title" id="works-title">Changes to your trip</h2>
+    <ul class="works-list" data-works-list></ul>
+  </section>
+
   <section class="departures" aria-labelledby="dep-title">
-    <h2 class="section-title" id="dep-title" data-dep-title>Departures</h2>
-    <p class="hint" id="dep-hint">
-      Tap a service to see when it gets you there.
-    </p>
-    <ol data-upcoming class="dep-list" aria-describedby="dep-hint"></ol>
+    <div class="dep-head">
+      <h2 class="section-title" id="dep-title" data-dep-title>Departures</h2>
+      <button type="button" class="now-button" data-now hidden>Back to now</button>
+    </div>
+    <p class="hint" id="dep-hint">Today's services. Scroll for earlier and later; tap one to see when it gets you there.</p>
+    <div class="dep-scroll" data-dep-scroll tabindex="0" role="region" aria-label="Today's departures">
+      <ol data-upcoming class="dep-list" aria-describedby="dep-hint"></ol>
+    </div>
     <p class="hint" data-empty hidden></p>
   </section>
 

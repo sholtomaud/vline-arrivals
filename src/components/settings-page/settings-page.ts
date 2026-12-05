@@ -26,6 +26,11 @@ export class SettingsPage extends BaseComponent {
     form.contactTel.value = s.contactTel ?? '';
     form.firstName.value = s.name ?? '';
     form.includeLink.checked = !!s.includeLink;
+    (
+      form.querySelector(
+        `input[name="message"][value="${s.message ?? 'eta'}"]`
+      ) as HTMLInputElement
+    ).checked = true;
     form.alarm.checked = s.alarm !== false;
     form.alarmMinutes.value = String(s.alarmMinutes ?? 3);
     (this.querySelector('[data-pick-contact]') as HTMLElement).hidden =
@@ -63,6 +68,7 @@ export class SettingsPage extends BaseComponent {
       ...(contactName ? { contactName } : {}),
       ...(tel && telOk ? { contactTel: tel } : {}),
       ...(form.includeLink.checked ? { includeLink: true } : {}),
+      ...(this.#style() === 'pickup' ? { message: 'pickup' as const } : {}),
       ...(form.alarm.checked ? {} : { alarm: false }),
       ...(form.alarmMinutes.value !== '3'
         ? { alarmMinutes: Number(form.alarmMinutes.value) }
@@ -73,11 +79,20 @@ export class SettingsPage extends BaseComponent {
     this.#example();
   }
 
+  #style(): 'eta' | 'pickup' {
+    const picked = this.querySelector(
+      'input[name="message"]:checked'
+    ) as HTMLInputElement | null;
+    return picked?.value === 'pickup' ? 'pickup' : 'eta';
+  }
+
   #example() {
     const form = this.querySelector('[data-form]') as HTMLFormElement;
     const home = loadSettings().home;
     (this.querySelector('[data-example]') as HTMLElement).textContent =
-      `Leaving now 🚆 ETA ${home} 19:22` +
+      (this.#style() === 'pickup'
+        ? `${form.contactName.value.trim() ? `Hi ${form.contactName.value.trim()}` : 'Hi'}, please pick me up at ${home} station at 19:22 🚆`
+        : `Leaving now 🚆 ETA ${home} 19:22`) +
       (form.includeLink.checked ? '\nhttps://…/vline-arrivals/?trip=1…' : '');
   }
 }

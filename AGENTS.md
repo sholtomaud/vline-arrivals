@@ -31,6 +31,9 @@ There is no server. Everything runs in two places:
 - `src/services/share-service.ts` — "Share my ETA": the trip as a link
   (`?trip=1&from=&to=&d=&b=&s=&e=&n=`), read back on the recipient's phone,
   and the message text. No server: keep it that way unless asked.
+- `src/services/commute.ts` — learning the commute from trip history (on
+  the phone): usual direction by time of day, usual service, and works on
+  the days ahead (`worksAhead`, `groupWarnings`).
 - `src/services/tracker.ts` — following a trip by GPS: matches a position to
   a journey's `path` (stops with times and GTFS coordinates) to get the
   delay, ETA and distance to go. Location never leaves the phone.

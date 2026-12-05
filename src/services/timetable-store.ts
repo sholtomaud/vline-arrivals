@@ -10,11 +10,13 @@
  */
 import type { IndexEntry, Timetable, Table } from './eta-service.ts';
 import type { SharedTrip } from './share-service.ts';
+import type { TripRecord } from './commute.ts';
 
 const DB = 'vline-arrivals';
 const SETTINGS_KEY = 'vline-arrivals:settings';
 const TRIP_KEY = 'vline-arrivals:trip';
 const SHARED_KEY = 'vline-arrivals:shared';
+const HISTORY_KEY = 'vline-arrivals:history';
 
 export interface Settings {
   from: string;
@@ -26,6 +28,8 @@ export interface Settings {
   contactTel?: string;
   /** Add a live link to messages you send (off: just the text). */
   includeLink?: boolean;
+  /** "eta" (default): "Leaving now 🚆 ETA …"; "pickup": "Pick me up at … station at …". */
+  message?: 'eta' | 'pickup';
   /** While following by GPS, alarm before your stop (default on) and how many minutes before. */
   alarm?: boolean;
   alarmMinutes?: number;
@@ -140,6 +144,23 @@ export function saveShared(trip: SharedTrip | null) {
     else localStorage.removeItem(SHARED_KEY);
   } catch {
     /* private mode: the trip still shows for this visit */
+  }
+}
+
+/** Trips you've started, newest last (for learning your commute). */
+export function loadHistory(): TripRecord[] {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY) ?? '[]');
+  } catch {
+    return [];
+  }
+}
+
+export function saveHistory(history: TripRecord[]) {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  } catch {
+    /* full or private: the app works without it */
   }
 }
 

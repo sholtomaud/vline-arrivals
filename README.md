@@ -50,9 +50,11 @@ next morning).
 
 - **From / To** are type-ahead lists of every V/Line train station and coach
   stop, grouped by network. Your choice is saved as the default.
-- **Departures** lists the next services (and the last two that have left).
-  Tap one to see when it gets you home; then **I'm on the 15:25** starts the
-  trip on that service, on time, even if it has already left.
+- **Departures** is the whole day's timetable in its own scrolling panel,
+  opened at now: scroll up for earlier services, down for later ones (**Back
+  to now** returns). Tap one to see when it gets you home; then **I'm on the
+  15:25** starts the trip on that service, on time, even if it has already
+  left.
 - **Departing now** starts the trip on the last service before now, assumed
   to be running late by however long ago it was due (see below).
 - **How we worked this out**, at the bottom, explains the estimate.
@@ -60,6 +62,20 @@ next morning).
 
 The app is designed for one hand on a phone, works offline, and is checked
 for accessibility on every change (axe, WCAG 2.2 AA; Lighthouse 100).
+
+## Your commute
+
+- The app remembers the trips you start (on the phone only) and, after a
+  couple of days, opens on your usual trip for the time of day: to the city
+  in the morning, home in the afternoon and evening.
+- Your usual service is marked in the timetable; while it's under way and
+  you haven't pressed anything, the board asks **On your usual 17:38?**
+- **Changes to your trip** warns up to two weeks ahead when coaches replace
+  trains, a trip takes much longer, or there's no service ("Mon 30 Nov to Fri
+  4 Dec: coach from Ballarat, about 14 min longer").
+- In Settings you can ask for a pick-up instead of sending an ETA: "Hi
+  Mum, please pick me up at Wendouree station at 19:22" (the contact's name
+  from Settings).
 
 ## On the train
 
