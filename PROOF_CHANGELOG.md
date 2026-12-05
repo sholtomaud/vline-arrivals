@@ -261,3 +261,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Regions (#28, after the live check): test_regions.py (new in this PR) gains padded-CSV and three-week-window tests. No test from main changed.
 - **Previous Attestation:** `5017e9d120e15ddc7983aefd5528a79ad7547d687798fe1623c3f2533cd03a44`
 - **Attestation SHA-256:** `a60973fb8276d8a9a7b10edcb1d9af0faa9e1b0468b00a21760109bdc859c133`
+
+## 2026-12-05T20:57:12Z — `f8b39c0` (PASS)
+
+- **Commit:** `f8b39c0`
+- **Timestamp:** `2026-12-05T20:57:12Z`
+- **Proof Lock Root SHA-256:** `df42026d6f41dc4e9824b43b9e7a12933e66d1569c0c277873ae55515ee1dffb`
+- **Verdict:** `PASS`
+- **Summary:** Regions (#28): test_regions.py (new in this PR) gains Perth's regional stop names from the live feed. No test from main changed.
+- **Previous Attestation:** `a60973fb8276d8a9a7b10edcb1d9af0faa9e1b0468b00a21760109bdc859c133`
+- **Attestation SHA-256:** `7f37893ffc903247b48900d4ccde6256323a2373ebb62597e30d34b0618aea5e`

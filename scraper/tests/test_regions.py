@@ -26,6 +26,10 @@ class StationNames(unittest.TestCase):
         self.assertEqual(gtfs.clean_stop_name("Roma Street station"), "Roma Street")
         self.assertEqual(gtfs.clean_stop_name("Perth Stn Platform 7"), "Perth")
         self.assertEqual(gtfs.clean_stop_name("Joondalup Stn"), "Joondalup")
+        # Perth's regional (Transwa) stops, from the live feed.
+        self.assertEqual(gtfs.clean_stop_name("Brunswick Junction Stn Transwa Brunswick Junction"),
+                         "Brunswick Junction")
+        self.assertEqual(gtfs.clean_stop_name("Southern Cross Stn Transwa Southern Cross"), "Southern Cross")
 
 
 class FlatFeed(unittest.TestCase):

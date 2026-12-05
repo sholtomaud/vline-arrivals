@@ -56,7 +56,8 @@ def clean_stop_name(name: str) -> str:
     station = next((p for p in parts if re.search(r"\b(railway|train)?\s*(station|stn)\b", p, re.I)), None)
     if station:
         n = re.sub(r"\s+(railway|train|coach)\s+(station|stop|terminal)$", "", station, flags=re.I)
-        n = re.sub(r"\s+(station|stn)$", "", n, flags=re.I)
+        # Anything after "Stn" is the operator's note: "Brunswick Junction Stn Transwa Brunswick Junction".
+        n = re.sub(r"\s+(station|stn)\b.*$", "", n, flags=re.I)
     elif town:
         n = town
     else:
