@@ -26,7 +26,7 @@
 /* Trip: From, swap, To. */
 :host .trip {
   display: grid;
-  grid-template-columns: 1fr 2.75rem 1fr;
+  grid-template-columns: 1fr 2.6rem 1fr;
   align-items: end;
   gap: 0.4rem;
 }
@@ -322,4 +322,86 @@
   font-size: 0.9rem;
   color: var(--ink-soft);
   word-break: break-word;
+}
+
+/* Following by GPS. */
+:host .board-live {
+  margin: 0.45rem 0 0;
+  font-size: 0.95rem;
+  color: var(--on-line);
+}
+:host .board-live::before {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: #7cf0a8;
+  vertical-align: 0.05rem;
+}
+:host .board-foot {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: 1.25rem;
+  row-gap: 0;
+}
+:host .board-legs a {
+  color: var(--on-line);
+}
+:host .platform {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  font: 600 0.95rem/1.2 var(--font-board);
+  color: var(--on-line);
+}
+:host .booking {
+  width: 100%;
+  color: var(--on-line);
+}
+
+/* The stop alarm: impossible to miss. */
+:host .alarm {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 45;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: var(--amber);
+  color: #241b00;
+}
+:host .alarm-text {
+  margin: 0 0 0.6rem;
+  font: 600 1.6rem/1.15 var(--font-board);
+}
+:host .alarm-ok {
+  min-height: 3rem;
+  padding: 0.5rem 1.1rem;
+  font: 600 1.15rem/1 var(--font-board);
+  color: #241b00;
+  background: #ffffff;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+:host .alarm-ok:focus-visible {
+  outline-color: #241b00;
+}
+
+/* Arrived. */
+:host .arrived {
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: var(--sheet);
+  border: 2px solid var(--go);
+}
+:host .arrived-title {
+  margin: 0 0 0.6rem;
+  font: 600 1.6rem/1.15 var(--font-board);
+}
+:host .arrived-actions {
+  display: flex;
+  gap: 0.5rem;
 }

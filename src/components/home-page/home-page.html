@@ -3,6 +3,20 @@
 
   <p data-offline class="notice" role="status" hidden></p>
 
+  <div class="alarm" data-alarm role="alert" hidden>
+    <p class="alarm-text" data-alarm-text></p>
+    <button type="button" class="alarm-ok" data-alarm-ok>OK, I'm awake</button>
+  </div>
+
+  <section class="arrived" data-arrived hidden aria-labelledby="arrived-title">
+    <h2 class="arrived-title" id="arrived-title" data-arrived-title>Arrived</h2>
+    <div class="arrived-actions">
+      <a class="act act--go" data-arrived-text href="sms:" hidden></a>
+      <button type="button" class="act act--go" data-arrived-send hidden>Send "Arrived"</button>
+      <button type="button" class="act act--quiet" data-arrived-end>End trip</button>
+    </div>
+  </section>
+
   <section
     data-shared
     class="board board--shared"
@@ -44,11 +58,11 @@
       <span data-eta-place></span> <span data-countdown></span>
     </p>
     <p class="board-legs" data-legs></p>
+    <p class="board-live" data-live hidden></p>
     <div class="board-foot">
       <a href="#how" class="board-link" data-how-link>How we worked this out</a>
-      <button type="button" class="board-link" data-clear hidden>
-        End trip
-      </button>
+      <button type="button" class="board-link" data-track hidden>Follow by GPS</button>
+      <button type="button" class="board-link" data-clear hidden>End trip</button>
     </div>
   </section>
 

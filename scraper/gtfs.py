@@ -253,13 +253,14 @@ def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places |
         table = out["tables"].setdefault(direction, {
             "direction": None, "dayLabel": "GTFS calendar",
             "days": {"weekdays": list(range(7)), "publicHolidays": False, "dates": []},
-            "stations": [], "services": [], "calendars": {},
+            "stations": [], "coords": [], "services": [], "calendars": {},
         })
         stops_out: list[list] = []
         replacement = False
         for r in rows:
-            no_pickup = (r.get("pickup_type") or "0").strip() == "1"
-            no_dropoff = (r.get("drop_off_type") or "0").strip() == "1"
+            pickup = (r.get("pickup_type") or "0").strip()
+            dropoff = (r.get("drop_off_type") or "0").strip()
+            no_pickup, no_dropoff = pickup == "1", dropoff == "1"
             if no_pickup and no_dropoff:
                 continue
             arr, dep = minutes(r.get("arrival_time")), minutes(r.get("departure_time"))
@@ -271,15 +272,26 @@ def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places |
             replacement = replacement or is_replacement(r["stop_id"])
             if name not in table["stations"]:
                 table["stations"].append(name)
+                table["coords"].append(None)
             idx = table["stations"].index(name)
+            if table["coords"][idx] is None:
+                where = _coords(stops.get(r["stop_id"], {}))
+                table["coords"][idx] = [round(where[0], 5), round(where[1], 5)] if where else None
+            # d: set down only, u: pick up only, b: phone or book ahead to board (GTFS 2/3).
             flag = "d" if no_pickup else "u" if no_dropoff else ""
+            if not no_pickup and pickup in ("2", "3"):
+                flag = "b"
+            platform = (stops.get(r["stop_id"], {}).get("platform_code") or "").strip()
             if stops_out and stops_out[-1][0] == idx:
                 # Two stops in the same town (coach bays): one stop, first arrival, last departure.
                 stops_out[-1][2] = dep
                 if stops_out[-1][3] != flag:
                     stops_out[-1][3] = ""
                 continue
-            stops_out.append([idx, arr, dep, flag])
+            stop = [idx, arr, dep, flag]
+            if platform and platform.upper() != "R-BUS":
+                stop.append(platform)
+            stops_out.append(stop)
         if len(stops_out) < 2:
             continue
         first, last = table["stations"][stops_out[0][0]], table["stations"][stops_out[-1][0]]
