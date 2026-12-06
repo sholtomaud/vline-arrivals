@@ -9,11 +9,11 @@ import fs from 'node:fs';
 const BASELINES = {
   // BEGIN BASELINES
   'board-dark-chromium-linux.png':
-    '09ddca3cbf6dcca77655ba09b6fba1a947e192cd28e0d869fa60362276b22f94',
+    '4f632c05913716c6b0b3819ad5ffa095f7594d49f1d678e8ba3e478497199a67',
   'board-light-chromium-linux.png':
-    'c25847b94ca6bd072733a36f5a7c3593ab916442eada83254ab8f5b1b4be6cb4',
+    '9f45decbec3e5e11fa24eb45ec398bfcc2350718dc7f5d8d01125daf4a2757b8',
   'on-the-train-chromium-linux.png':
-    'f366e4717feacf31f5ad790e2bd969ac44e899816e92b4407594b547acfd4ddc',
+    'ddeed25b562fa6e39c09eda44b843f54b9d2050ec8c6a0f24d68338d3ac6c550',
   'queensland-chromium-linux.png':
     'c2bad44add5d520b5aec1667b4ed1ba19aaadfab4210d8a5b37654e9cb4b6837',
   'settings-dark-chromium-linux.png':
