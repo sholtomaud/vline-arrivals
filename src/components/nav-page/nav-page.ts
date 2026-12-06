@@ -23,6 +23,7 @@ export class NavComponent extends BaseComponent {
   init() {
     (this.querySelector('[data-settings-icon]') as HTMLElement).innerHTML =
       icons.settings;
+    this.#setupMenu();
     // The region, to switch in one tap (also in Settings).
     const select = this.querySelector(
       '[data-region-select]'
@@ -47,6 +48,32 @@ export class NavComponent extends BaseComponent {
       }
       this.#show(installStore.getState().mode);
     });
+  }
+
+  /** The slide-out menu: a modal dialog, so focus stays in it and Escape closes it. */
+  #setupMenu() {
+    const button = this.querySelector('[data-menu]') as HTMLButtonElement;
+    const drawer = this.querySelector('[data-drawer]') as HTMLDialogElement;
+    const close = () => drawer.close();
+    button.addEventListener('click', () => {
+      drawer.showModal();
+      button.setAttribute('aria-expanded', 'true');
+    });
+    drawer.addEventListener('close', () => {
+      button.setAttribute('aria-expanded', 'false');
+      button.focus();
+    });
+    (this.querySelector('[data-close]') as HTMLElement).addEventListener(
+      'click',
+      close
+    );
+    // A tap outside the panel (on the backdrop) closes it too.
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) close();
+    });
+    // Following a link: the router shows the page; the menu goes away.
+    for (const a of drawer.querySelectorAll('a'))
+      a.addEventListener('click', close);
   }
 
   #onChange = (event: Event) =>

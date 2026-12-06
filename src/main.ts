@@ -12,6 +12,10 @@ const router = Router.getInstance();
 router.notFound = 'not-found-page';
 router.registerRoute({ path: '/', component: 'home-page' });
 router.registerRoute({ path: '/settings', component: 'settings-page' });
+router.registerRoute({ path: '/help', component: 'help-page' });
+router.registerRoute({ path: '/security', component: 'safety-page' });
+// The page's first address, already shared in places.
+router.registerRoute({ path: '/safety', component: 'safety-page' });
 router.start();
 
 // Offline support (production builds only, so it never caches dev modules).

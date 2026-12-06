@@ -179,3 +179,26 @@
   margin-bottom: 0.5rem;
   padding: 0;
 }
+
+:host .more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.25rem;
+}
+:host .more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  color: var(--line);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :host .more a {
+    color: var(--on-line-soft);
+  }
+}

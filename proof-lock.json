@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "095a555ab04b2dfe65ad016e3a61e3b058c56c9fa35a2a382a4cb42aaae79cab",
+  "rootSha256": "fe9b8a996711beba114dbf6357a565cf0e4bddfabdfae7bfa0191e23bf2f787c",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -61,7 +61,12 @@
     {
       "path": "e2e/header.spec.js",
       "zone": "tests",
-      "sha256": "2438d28e32736a7b895e485c1479ce0b92cd454972ec84daaca5750e2d295fc6"
+      "sha256": "a89843dd8f06a65122a38c4828583d8c9b5c00e8414ab52bb9ab09f3080591a7"
+    },
+    {
+      "path": "e2e/help-safety.spec.js",
+      "zone": "tests",
+      "sha256": "8497efa432b5680cad78967c254384bb03ad5bfdbfa6c5e23b7999759b9eb96c"
     },
     {
       "path": "e2e/labels.spec.js",
@@ -116,7 +121,7 @@
     {
       "path": "e2e/visual-baselines.spec.js",
       "zone": "tests",
-      "sha256": "43fc6f6f3352dd427eeab17398c34354915e406345161d8d77c05b0fdf4b81e8"
+      "sha256": "437dbb4bbd7a1f9557ced5eb0cb916010f68101ebfa4e82606a525d356eb093d"
     },
     {
       "path": "e2e/visual.spec.js",
@@ -202,6 +207,11 @@
       "path": "scripts/make_icons.py",
       "zone": "tests",
       "sha256": "1304a3b9f251d823d8a2dad1c4d145b71c62f82ae0b24747c3df7fbefafb1e1d"
+    },
+    {
+      "path": "scripts/safety-report.test.ts",
+      "zone": "tests",
+      "sha256": "b80e56831ca7b9a24e2b58ca4d90b87a381023d995f36ccfd8fcc9f34af82606"
     },
     {
       "path": "src/core/router/router.test.ts",

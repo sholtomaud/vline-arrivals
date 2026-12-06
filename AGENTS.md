@@ -44,6 +44,12 @@ There is no server. Everything runs in two places:
   (`setZone` in eta-service.ts) and the data path and database
   (`setDataRegion` in timetable-store.ts; Victoria keeps the original
   database, others get `vline-arrivals-<id>`).
+- `src/components/help-page`, `src/components/safety-page` — install
+  steps per phone and browser, and what the app keeps, asks for and how
+  it's checked. The Safety page's claims must stay true: if you add a
+  permission, a network connection or stored data, update it (and
+  SECURITY.md). Its build report is `safety.json`, written at deploy by
+  `scripts/safety-report.ts`.
 - `src/services/commute.ts` — learning the commute from trip history (on
   the phone): usual direction by time of day, usual service, and works on
   the days ahead (`worksAhead`, `groupWarnings`).

@@ -321,3 +321,23 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Link preview (#35), merged with main after #34: e2e/social.spec.js (new in this PR) added to main's seal. No existing test or harness file changed.
 - **Previous Attestation:** `e3e4022502ec677c171549c91ac9c179f4f9165966d542c27b6119ffd62a9f4c`
 - **Attestation SHA-256:** `96f7b5270bffd706a77bbfa6de26907b92c2b2578bad2a1001e42d3ce879e8f1`
+
+## 2026-12-06T01:36:55Z — `aa70f6d` (PASS)
+
+- **Commit:** `aa70f6d`
+- **Timestamp:** `2026-12-06T01:36:55Z`
+- **Proof Lock Root SHA-256:** `8988b945fc709a2d69e0d95aff23773316a759b6c61d2e75164d6deb257630ca`
+- **Verdict:** `PASS`
+- **Summary:** Help and App security (#37), merged with main after #34 and #36: new tests e2e/help-safety.spec.js and scripts/safety-report.test.ts. CHANGED sealed test e2e/header.spec.js: the header's Settings button is now a menu (Settings, Help, App security), as the maintainer asked. Needs allow-test-change.
+- **Previous Attestation:** `96f7b5270bffd706a77bbfa6de26907b92c2b2578bad2a1001e42d3ce879e8f1`
+- **Attestation SHA-256:** `50f1336d766b3883f8b22d0535b9926010d8ada7dbcd340ba5efeabc7e4a2b50`
+
+## 2026-12-06T01:40:54Z — `d4735e4` (PASS)
+
+- **Commit:** `d4735e4`
+- **Timestamp:** `2026-12-06T01:40:54Z`
+- **Proof Lock Root SHA-256:** `fe9b8a996711beba114dbf6357a565cf0e4bddfabdfae7bfa0191e23bf2f787c`
+- **Verdict:** `PASS`
+- **Summary:** Help and App security (#37): the seven screenshot reference images remade by the update-screenshots workflow for the menu button and the footer links, and their hashes in the sealed e2e/visual-baselines.spec.js (needs allow-test-change, already applied). Reviewed: same screens, new header and footer.
+- **Previous Attestation:** `50f1336d766b3883f8b22d0535b9926010d8ada7dbcd340ba5efeabc7e4a2b50`
+- **Attestation SHA-256:** `b7bb20d6956893e9f0c12988bd1f52fad36c07eac444f78223f7dbbc2d1b25e9`
