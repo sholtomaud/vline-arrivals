@@ -19,6 +19,22 @@ export const icons = {
       '<rect x="16" y="6.5" width="3.5" height="7" rx="1" fill="var(--icon-cut, #fff)"/>' +
       '<circle cx="7" cy="18.5" r="2" fill="currentColor"/><circle cx="17" cy="18.5" r="2" fill="currentColor"/>'
   ),
+  tram: svg(
+    '<path d="M9 2.5h6M12 2.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>' +
+      '<rect x="6" y="5.5" width="12" height="12.5" rx="2.5" fill="currentColor"/>' +
+      '<rect x="8" y="7.5" width="8" height="4.5" rx="1" fill="var(--icon-cut, #fff)"/>' +
+      '<circle cx="9.3" cy="15" r="1.1" fill="var(--icon-cut, #fff)"/><circle cx="14.7" cy="15" r="1.1" fill="var(--icon-cut, #fff)"/>' +
+      '<path d="M8.5 18.5 7 21.5M15.5 18.5l1.5 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'
+  ),
+  ferry: svg(
+    '<path d="M8 5h8l1 4H7Z" fill="currentColor"/>' +
+      '<path d="M3 11h18l-2.5 6h-13Z" fill="currentColor"/>' +
+      '<path d="M2.5 20.5c1.6 0 1.6-1 3.2-1s1.6 1 3.2 1 1.6-1 3.1-1 1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.1 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>'
+  ),
+  walk: svg(
+    '<circle cx="13" cy="4" r="2" fill="currentColor"/>' +
+      '<path d="M11 8.5 8 11v3.5M11 8.5l2.5 1 2 3 3 .5M11 8.5l-.5 6 3 3 1 4M10.5 14.5 8.5 18l-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+  ),
   swap: svg(
     '<path d="M8 4v15M8 4 4.5 7.5M8 4l3.5 3.5M16 20V5M16 20l-3.5-3.5M16 20l3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
   ),
@@ -39,5 +55,21 @@ export const icons = {
   ),
 };
 
-export const modeIcon = (mode: string) =>
-  mode.toUpperCase() === 'TRAIN' ? icons.train : icons.coach;
+/** Each GTFS mode's pictogram (rail-like modes as a train, road ones as a coach). */
+export const modeIcon = (mode: string) => {
+  switch (mode.toUpperCase()) {
+    case 'COACH':
+    case 'BUS':
+      return icons.coach;
+    case 'TRAM':
+    case 'LIGHT_RAIL':
+    case 'CABLE_CAR':
+      return icons.tram;
+    case 'FERRY':
+      return icons.ferry;
+    case 'WALK':
+      return icons.walk;
+    default:
+      return icons.train;
+  }
+};

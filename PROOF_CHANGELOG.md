@@ -371,3 +371,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Countries (#41): the seven screenshot reference images remade by the update-screenshots workflow for the new header label, and their hashes in the sealed e2e/visual-baselines.spec.js (needs allow-test-change). Reviewed: only the header pill text differs.
 - **Previous Attestation:** `f770bfb3a4d030c263ef83b15c0c5553dfb9c601d091e293f60887d9a84bc6fb`
 - **Attestation SHA-256:** `fd1b6cc66f1a03611b41c4f7f6dd76ef2f1b840111019ed27b89385fe0a4d62b`
+
+## 2026-12-06T04:05:13Z — `53bb216` (PASS)
+
+- **Commit:** `53bb216`
+- **Timestamp:** `2026-12-06T04:05:13Z`
+- **Proof Lock Root SHA-256:** `db9c4f4f753505c5899c3764853916690250b8038a3023cca7d7d6c69b2b48c6`
+- **Verdict:** `PASS`
+- **Summary:** Multi-mode (#42): new tests multimode.test.ts, e2e/multimode.spec.js and scraper/tests/test_modes.py added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `fd1b6cc66f1a03611b41c4f7f6dd76ef2f1b840111019ed27b89385fe0a4d62b`
+- **Attestation SHA-256:** `db30ee122fa7743a1e708ca844218aa31d9ed170afd72fea32563445ad647814`

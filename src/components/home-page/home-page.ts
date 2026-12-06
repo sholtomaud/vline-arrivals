@@ -7,6 +7,7 @@ import {
   formatTime,
   journeysAround,
   melbourneClock,
+  modeName,
   stationGroups,
   upcoming,
   type Clock,
@@ -973,7 +974,7 @@ export class HomeComponent extends BaseComponent {
           : `If you catch the ${formatTime(selected.dep)}`;
       show(selected, selected.arr, this.#settings.home, clock.minutes);
       how.textContent =
-        `The ${formatTime(selected.dep)} ${selected.mode.toLowerCase()} from ${this.#settings.from} is timetabled to ` +
+        `The ${formatTime(selected.dep)} ${modeName(selected.mode)} from ${this.#settings.from} is timetabled to ` +
         `reach ${this.#settings.home} at ${formatTime(selected.arr)}. This assumes it runs on time.` +
         changeSentence(selected) +
         temporarySentence(selected);
@@ -982,7 +983,7 @@ export class HomeComponent extends BaseComponent {
 
     if (t && tripEst) {
       const j = tripEst.journey;
-      title.textContent = `On the ${formatTime(j.dep)} ${j.mode.toLowerCase()}`;
+      title.textContent = `On the ${formatTime(j.dep)} ${modeName(j.mode)}`;
       chip.hidden = false;
       const gps = this.#live && this.#live.dep === j.dep;
       if (tripEst.delay > 0) {
@@ -996,7 +997,7 @@ export class HomeComponent extends BaseComponent {
         delay: tripEst.delay,
         gps: !!gps,
       });
-      const sched = `the ${formatTime(j.dep)} ${j.mode.toLowerCase()} from ${t.from}`;
+      const sched = `the ${formatTime(j.dep)} ${modeName(j.mode)} from ${t.from}`;
       how.textContent =
         (gps
           ? `Following you by GPS on ${sched}: from where you are, it's ${tripEst.delay > 0 ? `running ${duration(tripEst.delay)} late` : 'on time'}. ` +
@@ -1023,7 +1024,7 @@ export class HomeComponent extends BaseComponent {
     }
 
     if (next) {
-      title.textContent = `Next ${next.mode.toLowerCase()} ${formatTime(next.dep)}`;
+      title.textContent = `Next ${modeName(next.mode)} ${formatTime(next.dep)}`;
       show(next, next.arr, this.#settings.home, clock.minutes);
       how.textContent =
         `The next service from ${this.#settings.from} leaves at ${formatTime(next.dep)} and is timetabled to reach ` +
@@ -1147,7 +1148,12 @@ export class HomeComponent extends BaseComponent {
 
     const caption = el('p', 'line-caption');
     const icons = el('span', 'line-modes');
-    icons.innerHTML = [j.mode, ...changesOf(j).map((c) => c.mode)]
+    icons.innerHTML = [
+      j.mode,
+      ...changesOf(j).flatMap((c) =>
+        c.walkFrom ? ['WALK', c.mode] : [c.mode]
+      ),
+    ]
       .map(modeIcon)
       .join('');
     caption.append(
@@ -1280,7 +1286,7 @@ export class HomeComponent extends BaseComponent {
       const note = document.createElement('span');
       note.className = 'dep-note';
       note.textContent = when;
-      mid.prepend(sr(`, ${j.mode.toLowerCase()}, `));
+      mid.prepend(sr(`, ${modeName(j.mode)}, `));
       mid.append(text, sr(', '), note);
       (i < lastLeft ? earlier : items).push(li);
     }
@@ -1479,7 +1485,9 @@ function legsHtml(j: Journey): string {
     parts.push(`<span class="platform">Platform ${esc(j.platform)}</span>`);
   for (const c of cs) {
     parts.push(
-      `<span>change at ${esc(c.station)} for the ${formatTime(c.dep)} ${esc(c.mode.toLowerCase())}</span>`
+      c.walkFrom
+        ? `<span>walk ${c.walk} min from ${esc(c.walkFrom)} to ${esc(c.station)} for the ${formatTime(c.dep)} ${esc(modeName(c.mode))}</span>`
+        : `<span>change at ${esc(c.station)} for the ${formatTime(c.dep)} ${esc(modeName(c.mode))}</span>`
     );
   }
   if (j.booking) {
@@ -1498,7 +1506,7 @@ function changeSentence(j: Journey, delayed = false): string {
     cs
       .map(
         (c) =>
-          `at ${c.station} (due ${formatTime(c.arr)}) to the ${formatTime(c.dep)} ${c.mode.toLowerCase()}`
+          `at ${c.station} (due ${formatTime(c.arr)}) to the ${formatTime(c.dep)} ${modeName(c.mode)}${c.walkFrom ? ` (a ${c.walk} min walk from ${c.walkFrom})` : ''}`
       )
       .join(', then ') +
     (delayed

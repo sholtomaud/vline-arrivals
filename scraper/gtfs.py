@@ -365,6 +365,24 @@ def open_flat(zip_bytes: bytes) -> Feed:
 # Rail in GTFS: 2, and the extended railway types 100-117.
 RAIL = [2, *range(100, 118)]
 
+# GTFS route_type to the app's modes (basic types, then the extended ranges).
+BASIC_MODES = {0: "TRAM", 1: "METRO", 2: "TRAIN", 3: "BUS", 4: "FERRY", 5: "TRAM",
+               6: "CABLE_CAR", 7: "FUNICULAR", 11: "BUS", 12: "MONORAIL"}
+EXTENDED_MODES = [(100, 199, "TRAIN"), (200, 299, "COACH"), (400, 499, "METRO"),
+                  (700, 899, "BUS"), (900, 999, "TRAM"), (1000, 1099, "FERRY"),
+                  (1200, 1299, "FERRY"), (1300, 1399, "CABLE_CAR"), (1400, 1499, "FUNICULAR")]
+
+
+def mode_for(route_type: str) -> str:
+    """The app's mode for a GTFS route_type ("3" -> "BUS"); a train if unknown."""
+    try:
+        t = int(route_type)
+    except (TypeError, ValueError):
+        return "TRAIN"
+    if t in BASIC_MODES:
+        return BASIC_MODES[t]
+    return next((m for lo, hi, m in EXTENDED_MODES if lo <= t <= hi), "TRAIN")
+
 
 def build_flat(zip_bytes: bytes, start: date, end: date, region: str,
                route_types: list[int] | None = None) -> list[dict]:
@@ -372,13 +390,20 @@ def build_flat(zip_bytes: bytes, start: date, end: date, region: str,
     feed = open_flat(zip_bytes)
     places = Places({"_": feed})
     types = {str(t) for t in (route_types or RAIL)}
+    kinds = {r["route_id"]: r.get("route_type", "") for r in feed.rows("routes.txt")}
     out = []
     for route in build_routes(feed, "TRAIN", start, end, places, "_", types):
         rid = re.sub(r"[^A-Za-z0-9_-]+", "-", route["route_id"]).strip("-")
+        mode = mode_for(kinds.get(route["route_id"], ""))
+        # Each service is the route's mode, except replacement buses (marked by build_routes).
+        for t in route["tables"]:
+            for s in t["services"]:
+                if not s.get("note"):
+                    s["mode"] = mode
         out.append({
             "id": f"gtfs-{region}-{rid}",
             "title": route["title"],
-            "mode": "TRAIN",
+            "mode": mode,
             "tables": route["tables"],
             "stations": sorted({s for t in route["tables"] for s in t["stations"]}),
         })

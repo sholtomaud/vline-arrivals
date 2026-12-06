@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "7d089c0860b046a78eb654aa35453dfbb0730e3c371da79c07a22075c17d4970",
+  "rootSha256": "db9c4f4f753505c5899c3764853916690250b8038a3023cca7d7d6c69b2b48c6",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -82,6 +82,11 @@
       "path": "e2e/metro.spec.js",
       "zone": "tests",
       "sha256": "491cfab1655c2835cd20d93ac3e1298363a2b4ed0062f1166072f28600e007df"
+    },
+    {
+      "path": "e2e/multimode.spec.js",
+      "zone": "tests",
+      "sha256": "1a1e59b88c39add081dc773e13c6d7693c077bfbd81490352f94fa1ecb90b55b"
     },
     {
       "path": "e2e/onboard.spec.js",
@@ -194,6 +199,11 @@
       "sha256": "23a0d090ac2e2e61e92020fde048edd059c5e5f2a5308b4acb1995377af957cf"
     },
     {
+      "path": "scraper/tests/test_modes.py",
+      "zone": "tests",
+      "sha256": "62c51ee67caa0570ec0175ad94fd8b49a41b563f0269cbe60362426287f8e1d9"
+    },
+    {
       "path": "scraper/tests/test_parse.py",
       "zone": "tests",
       "sha256": "c6a6506682a1c7755f7bc103b475426ddc3be4ac25bc0d1b1cafdeae0b1003eb"
@@ -277,6 +287,11 @@
       "path": "src/services/metro.test.ts",
       "zone": "tests",
       "sha256": "ea9aedc80c36fb905b57af6a2d4ba9bf7bce13d38b7e4c533ed368ec9dc6387a"
+    },
+    {
+      "path": "src/services/multimode.test.ts",
+      "zone": "tests",
+      "sha256": "eeed04529aeb78a7f6a7ebc5a68cb8d6c4dbf26c56684508c41e3d2c63d8b377"
     },
     {
       "path": "src/services/pickup.test.ts",

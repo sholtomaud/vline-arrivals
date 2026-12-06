@@ -600,12 +600,23 @@
   width: calc(var(--x1) - var(--x0));
   background: rgb(255 255 255 / 0.4);
 }
-:host .line-seg--coach {
+:host .line-seg--coach,
+:host .line-seg--bus {
   background: repeating-linear-gradient(
     90deg,
     rgb(255 255 255 / 0.55) 0 7px,
     transparent 7px 12px
   );
+}
+/* On foot: a dotted line between the two stops. */
+:host .line-seg--walk {
+  height: 4px;
+  background: radial-gradient(
+      circle,
+      rgb(255 255 255 / 0.8) 0 1.6px,
+      transparent 2px
+    )
+    0 50% / 7px 4px repeat-x;
 }
 :host .line-done {
   left: 0;
