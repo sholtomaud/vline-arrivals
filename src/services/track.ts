@@ -8,6 +8,7 @@ import {
   formatTime,
   modeName,
   norm,
+  type Change,
   type Journey,
 } from './eta-service.ts';
 
@@ -19,6 +20,9 @@ export interface TrackStop {
   x: number;
   kind: 'end' | 'change' | 'stop';
   passed: boolean;
+  /** At a change: where you get off to walk, or where you get on. */
+  role?: 'walk' | 'board';
+  change?: Change;
 }
 
 export interface TrackSegment {
@@ -76,6 +80,7 @@ export function trackModel(
       x: i / last,
       kind: i === 0 || i === last ? 'end' : role ? 'change' : 'stop',
       passed: false,
+      ...(role && ch ? { role, change: ch } : {}),
     };
   });
 

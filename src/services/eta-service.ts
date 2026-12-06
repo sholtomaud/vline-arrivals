@@ -81,6 +81,8 @@ export interface Change {
   /** When the change is a short walk: the stop you get off at, and the minutes on foot. */
   walkFrom?: string;
   walk?: number;
+  /** The optional pack the connecting service is from ("metro", "tram"). */
+  pack?: string;
 }
 
 /** The words for a mode: "train", "light rail"; "service" if it's one we don't know. */
@@ -116,6 +118,8 @@ export interface Journey {
   changes?: Change[];
   /** The platform it leaves from, when the timetable says. */
   platform?: string;
+  /** The optional pack the first service is from ("metro", "tram"). */
+  pack?: string;
   /** A service on the way must be booked (or phoned) ahead. */
   booking?: boolean;
   /** Every stop on the way, with its time and (GTFS) coordinates, for following it by GPS. */
@@ -487,6 +491,9 @@ function search(net: Network, from: string, to: string): Journey[] {
       dep: r.board.dep,
       mode: net.trips[r.trip].mode,
       source: net.trips[r.trip].entry?.title,
+      ...(net.trips[r.trip].entry?.pack
+        ? { pack: net.trips[r.trip].entry!.pack }
+        : {}),
       ...(r.walkBefore
         ? {
             walkFrom: net.names.get(r.walkBefore.from) ?? r.walkBefore.from,
@@ -514,6 +521,7 @@ function search(net: Network, from: string, to: string): Journey[] {
       ...(rides[0].board.platform ? { platform: rides[0].board.platform } : {}),
       ...(rides.some((r) => r.board.book) ? { booking: true } : {}),
       source: first.entry?.title ?? '',
+      ...(first.entry?.pack ? { pack: first.entry.pack } : {}),
       temporary: rides.some((r) => net.trips[r.trip].entry?.temporary ?? false),
       ...(changes.length ? { change: changes[0], changes } : {}),
     });

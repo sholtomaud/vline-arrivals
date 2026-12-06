@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "7de74800dedfa0759fc1b1719c84fb7a423dd41d4866facfea31340da6b46f3b",
+  "rootSha256": "c36238f8b3ecd12a8a78f50f68589855cb86e4d2bf1ff2f6a699ee4c5ce7b9f9",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -77,6 +77,11 @@
       "path": "e2e/help-safety.spec.js",
       "zone": "tests",
       "sha256": "8497efa432b5680cad78967c254384bb03ad5bfdbfa6c5e23b7999759b9eb96c"
+    },
+    {
+      "path": "e2e/journey-line.spec.js",
+      "zone": "tests",
+      "sha256": "8bfa689e8f74994c6b22356aeb55700d79071f3c4d19cf7f57d74a633857d523"
     },
     {
       "path": "e2e/labels.spec.js",
@@ -329,9 +334,24 @@
       "sha256": "9a469ddad165b08d10540ffdcef4ee43e4b2d9183d2056eb84389663d9aa7dce"
     },
     {
+      "path": "src/services/journey-rows.test.ts",
+      "zone": "tests",
+      "sha256": "12e73f0f1a930b298966d8b725c4e766a5bd3a5076bd9d763d3710a99eb842f4"
+    },
+    {
+      "path": "src/services/location-help.test.ts",
+      "zone": "tests",
+      "sha256": "b7e2b5b2ba6a65cda60ffa3f714d8ea09de5fcf13292c9f3468acf87a6540a7b"
+    },
+    {
       "path": "src/services/metro.test.ts",
       "zone": "tests",
       "sha256": "ea9aedc80c36fb905b57af6a2d4ba9bf7bce13d38b7e4c533ed368ec9dc6387a"
+    },
+    {
+      "path": "src/services/mode-style.test.ts",
+      "zone": "tests",
+      "sha256": "2f2e16a5830f06e3798c9782516b975c120dc8d3f0e1fd42424bd4cd359f7b45"
     },
     {
       "path": "src/services/multimode.test.ts",
@@ -372,6 +392,11 @@
       "path": "src/services/text-message.test.ts",
       "zone": "tests",
       "sha256": "3eea4f689abd410e503f592c92bb9fbb5f6bc43f23953babc15b25ac6a4cbf8e"
+    },
+    {
+      "path": "src/services/theme-contrast.test.ts",
+      "zone": "tests",
+      "sha256": "4721d5d5498285595df63f872c6abf4422686a2fc6f4067a6df9d6b9d573d4d5"
     },
     {
       "path": "src/services/track.test.ts",

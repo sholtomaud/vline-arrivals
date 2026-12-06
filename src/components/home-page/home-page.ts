@@ -75,7 +75,9 @@ import {
   regionAt,
 } from '../../services/regions.ts';
 import { Router } from '../../core/router/router.ts';
-import { trackModel } from '../../services/track.ts';
+import { journeyRows, type StopRow } from '../../services/journey-rows.ts';
+import { railImage, styleOf } from '../../services/mode-style.ts';
+import { locationRefused } from '../../services/location-help.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
 import template from './home-page.html?raw';
@@ -415,9 +417,11 @@ export class HomeComponent extends BaseComponent {
             status.textContent =
               "Your area isn't covered yet. Choose a network below, or ask for yours.";
         },
-        () => {
+        (err) => {
           status.textContent =
-            "Couldn't get your location. Choose your network below.";
+            err.code === err.PERMISSION_DENIED
+              ? `${locationRefused(navigator.userAgent)} Or choose your network below.`
+              : "Couldn't get your location. Choose your network below.";
         },
         { maximumAge: 0, timeout: 15_000 }
       );
@@ -555,7 +559,7 @@ export class HomeComponent extends BaseComponent {
       (err) => {
         this.#gpsNote =
           err.code === err.PERMISSION_DENIED
-            ? 'Location is off for this app. Allow it in your browser settings to follow by GPS.'
+            ? locationRefused(navigator.userAgent)
             : "Can't get a position right now.";
         if (err.code === err.PERMISSION_DENIED) this.#stopTracking(false);
         this.#render();
@@ -904,7 +908,7 @@ export class HomeComponent extends BaseComponent {
     const t = this.#trip;
     const title = $(this, '[data-board-title]');
     const chip = $<HTMLElement>(this, '[data-chip]');
-    const legs = $(this, '[data-legs]');
+    const legs = $(this, '[data-legs-extra]');
     const how = $(this, '[data-assumption]');
     $<HTMLElement>(this, '[data-clear]').hidden = !(t && tripEst) || !!selected;
     const track = $<HTMLButtonElement>(this, '[data-track]');
@@ -949,7 +953,10 @@ export class HomeComponent extends BaseComponent {
         eta === undefined ? null : Date.now() + (eta - exact) * 60_000;
       this.#tick();
       this.#renderLine(j, on && { now: exact, ...on });
-      legs.innerHTML = j ? legsHtml(j) : '';
+      // The rows say the changes and platform; on its own, only booking. Without a
+      // drawable route (no path), the plan in words.
+      const drawn = !$<HTMLElement>(this, '[data-line]').hidden;
+      legs.innerHTML = j ? legsHtml(j, drawn) : '';
     };
 
     if (selected) {
@@ -1064,15 +1071,19 @@ export class HomeComponent extends BaseComponent {
     }
   }
 
-  /** The trip on a line, left to right, with the train on it when you're aboard. */
+  /**
+   * The trip down the page: where you get on, each ride or walk (its stops
+   * folded), each change and where you get off, on a line coloured and
+   * patterned by mode (mode-style.ts), with the vehicle on it when you're aboard.
+   */
   #renderLine(
     j: Journey | undefined,
     on?: { now: number; delay: number; gps: boolean }
   ) {
     const box = $<HTMLElement>(this, '[data-line]');
-    const m = j ? trackModel(j, on?.now, on?.delay ?? 0) : null;
-    box.hidden = !m;
-    if (!m || !j) {
+    const r = j ? journeyRows(j, on?.now, on?.delay ?? 0) : null;
+    box.hidden = !r;
+    if (!r || !j) {
       box.replaceChildren();
       return;
     }
@@ -1082,59 +1093,100 @@ export class HomeComponent extends BaseComponent {
       if (text !== undefined) e.textContent = text;
       return e;
     };
-    const at = (e: HTMLElement, name: string, x: number) => {
-      e.style.setProperty(name, `${(x * 100).toFixed(2)}%`);
+    const last = r.rows.length - 1;
+    // A piece of line in a mode's colour and pattern (mode-style.ts).
+    const rail = (mode: string, cls: string) => {
+      const look = styleOf(mode);
+      const e = el(
+        'span',
+        `line-rail ${cls}${look.double ? ' line-rail--double' : ''}`
+      );
+      e.setAttribute('aria-hidden', 'true');
+      e.style.setProperty('--seg-colour', look.colour);
+      e.style.setProperty('--seg-width', `${look.width}px`);
+      e.style.setProperty('--seg-image', railImage(look));
+      e.style.setProperty(
+        '--seg-fill',
+        look.dashes.length ? 'transparent' : look.colour
+      );
       return e;
     };
-    const draw = el('div', 'line-draw');
-    draw.setAttribute('aria-hidden', 'true');
-    const changes = m.stops.filter((s) => s.kind === 'change');
-    if (changes.length) {
-      const top = el('div', 'line-labels line-labels--top');
-      for (const s of changes)
-        top.append(at(el('span', 'line-label', s.name), '--x', s.x));
-      draw.append(top);
-    }
-    const rail = el('div', 'line-rail');
-    for (const g of m.segments) {
-      const seg = el('span', `line-seg line-seg--${g.mode.toLowerCase()}`);
-      at(seg, '--x0', g.x0);
-      at(seg, '--x1', g.x1);
-      rail.append(seg);
-    }
-    if (m.at !== undefined)
-      rail.append(at(el('span', 'line-done'), '--x1', m.at));
-    for (const s of m.stops)
-      rail.append(
-        at(
-          el(
-            'span',
-            `line-stop line-stop--${s.kind}${s.passed ? ' is-passed' : ''}`
-          ),
-          '--x',
-          s.x
-        )
-      );
-    if (m.at !== undefined) {
-      const seg =
-        m.segments.find((g) => m.at! >= g.x0 && m.at! <= g.x1) ?? m.segments[0];
-      const train = el(
+    const legMode = (k: number) => {
+      const row = r.rows[k];
+      return row?.type === 'leg' ? row.look : undefined;
+    };
+    const stopItem = (row: StopRow, i: number) => {
+      const li = el('li', `line-row line-row--${row.kind}`);
+      const dot = el(
         'span',
-        `line-train${on?.gps ? ' line-train--gps' : ''}`
+        `line-stop line-stop--${row.kind}${row.passed ? ' is-passed' : ''}`
       );
-      train.innerHTML = modeIcon(seg.mode);
-      rail.append(at(train, '--x', m.at));
-    }
-    draw.append(rail);
-    const ends = el('div', 'line-labels line-labels--ends');
-    ends.append(
-      el('span', 'line-end', m.stops[0].name),
-      el('span', 'line-end', m.stops[m.stops.length - 1].name)
-    );
-    draw.append(ends);
+      dot.setAttribute('aria-hidden', 'true');
+      const name = el(
+        'span',
+        `line-name${row.kind === 'end' ? ' line-end' : row.kind === 'change' ? ' line-label' : ''}`,
+        row.name
+      );
+      li.append(dot, name, el('span', 'line-time', row.time));
+      // The line through this row: into the dot from the leg above, out to the leg below.
+      const above = legMode(i - 1);
+      const below = legMode(i + 1);
+      if (above) li.append(rail(above, 'line-rail--in'));
+      if (below) li.append(rail(below, 'line-rail--out'));
+      if (row.note) {
+        const note = el('span', 'line-note');
+        if (row.spoken) {
+          const shown = el('span', '', row.note);
+          shown.setAttribute('aria-hidden', 'true');
+          note.append(shown, el('span', 'sr-only', row.spoken));
+        } else note.textContent = row.note;
+        li.append(note);
+      }
+      if (i === 0) li.classList.add('line-row--first');
+      if (i === last) li.classList.add('line-row--last');
+      return li;
+    };
+    const list = el('ol', 'line-list');
+    list.setAttribute('aria-label', 'Your trip');
+    r.rows.forEach((row, i) => {
+      if (row.type === 'stop') {
+        list.append(stopItem(row, i));
+        return;
+      }
+      const leg = el(
+        'li',
+        `line-leg line-seg line-seg--${row.mode.toLowerCase()}`
+      );
+      leg.style.setProperty('--seg-colour', styleOf(row.look).colour);
+      const line = rail(row.look, 'line-rail--leg');
+      const label = el('span', 'line-mode');
+      label.innerHTML = modeIcon(row.look);
+      label.append(el('span', '', row.label));
+      const here = r.vehicle?.leg === i;
+      if (row.stops.length) {
+        const more = el('details', 'line-more') as HTMLDetailsElement;
+        const summary = el('summary', '');
+        summary.append(label);
+        const inner = el('ol', 'line-list line-list--inner');
+        row.stops.forEach((s) => inner.append(stopItem(s, -1)));
+        more.append(summary, inner);
+        // On board, the stops of the ride you're on are shown.
+        more.open = here;
+        leg.append(line, more);
+      } else leg.append(line, label);
+      if (here && r.vehicle) {
+        const v = el('span', `line-train${on?.gps ? ' line-train--gps' : ''}`);
+        v.setAttribute('aria-hidden', 'true');
+        v.style.setProperty('--part', `${(r.vehicle.part * 100).toFixed(1)}%`);
+        v.innerHTML = modeIcon(r.vehicle.mode);
+        leg.append(v);
+      }
+      list.append(leg);
+    });
 
     const caption = el('p', 'line-caption');
     const icons = el('span', 'line-modes');
+    icons.setAttribute('aria-hidden', 'true');
     icons.innerHTML = [
       j.mode,
       ...changesOf(j).flatMap((c) =>
@@ -1143,16 +1195,17 @@ export class HomeComponent extends BaseComponent {
     ]
       .map(modeIcon)
       .join('');
+    const stops = r.model.stops;
     caption.append(
       icons,
       el(
         'span',
         'sr-only',
-        `${m.stops[0].name} to ${m.stops[m.stops.length - 1].name}: `
+        `${stops[0].name} to ${stops[stops.length - 1].name}: `
       ),
-      el('span', '', m.summary + (on?.gps ? ' (GPS)' : ''))
+      el('span', '', r.model.summary + (on?.gps ? ' (GPS)' : ''))
     );
-    box.replaceChildren(draw, caption);
+    box.replaceChildren(caption, list);
   }
 
   #renderFavourites() {
@@ -1462,12 +1515,16 @@ export class HomeComponent extends BaseComponent {
   }
 }
 
-function legsHtml(j: Journey): string {
+function legsHtml(j: Journey, drawn = false): string {
   const cs = changesOf(j);
   const esc = (s: string) =>
     s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  // The line drawing above shows the route and modes; this says the details.
   const parts: string[] = [];
+  if (drawn) {
+    return j.booking
+      ? '<span class="booking">Book this coach ahead: <a href="tel:1800800007">1800 800 007</a> (V/Line)</span>'
+      : '';
+  }
   if (j.platform)
     parts.push(`<span class="platform">Platform ${esc(j.platform)}</span>`);
   for (const c of cs) {

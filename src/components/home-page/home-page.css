@@ -561,85 +561,79 @@
   }
 }
 
-/* The trip as a line, left to right. */
+/* The trip down the page: stops and changes as rows, each ride or walk as a
+   leg whose line has the mode's colour and pattern (mode-style.ts). */
 :host .line {
-  margin-top: 0.7rem;
+  margin-top: 0.8rem;
 }
 :host .line[hidden] {
   display: none;
 }
-:host .line-draw {
-  padding: 0 0.5rem;
+:host .line-list {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
 }
-:host .line-labels--top {
+:host .line-list--inner {
+  margin: 0.2rem 0 0.1rem;
+}
+:host .line-row,
+:host .line-leg {
   position: relative;
-  height: 1.15rem;
+  display: grid;
+  grid-template-columns: 1.9rem 1fr auto;
+  column-gap: 0.55rem;
+  align-items: baseline;
+}
+:host .line-row {
+  padding: 0.18rem 0;
+}
+:host .line-name {
+  grid-column: 2;
+  font: 600 1.12rem/1.2 var(--font-board);
+  min-width: 0;
 }
 :host .line-label {
-  position: absolute;
-  left: var(--x);
-  transform: translateX(-50%);
-  font: 600 0.95rem/1.15 var(--font-board);
   color: var(--amber);
-  white-space: nowrap;
 }
-:host .line-rail {
-  position: relative;
-  height: 2rem;
+:host .line-row--stop .line-name {
+  font: 500 1rem/1.2 var(--font-board);
+  color: var(--on-line-soft);
 }
-:host .line-seg,
-:host .line-done {
-  position: absolute;
-  top: 50%;
-  height: 4px;
-  transform: translateY(-50%);
-  border-radius: 2px;
+:host .line-time {
+  grid-column: 3;
+  font: 600 1.05rem/1.2 var(--font-board);
+  font-variant-numeric: tabular-nums;
 }
-:host .line-seg {
-  left: var(--x0);
-  width: calc(var(--x1) - var(--x0));
-  background: rgb(255 255 255 / 0.4);
+:host .line-row--stop .line-time {
+  font-weight: 500;
+  color: var(--on-line-soft);
 }
-:host .line-seg--coach,
-:host .line-seg--bus {
-  background: repeating-linear-gradient(
-    90deg,
-    rgb(255 255 255 / 0.55) 0 7px,
-    transparent 7px 12px
-  );
+:host .line-note {
+  grid-column: 2 / 4;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--on-line-soft);
 }
-/* On foot: a dotted line between the two stops. */
-:host .line-seg--walk {
-  height: 4px;
-  background: radial-gradient(
-      circle,
-      rgb(255 255 255 / 0.8) 0 1.6px,
-      transparent 2px
-    )
-    0 50% / 7px 4px repeat-x;
-}
-:host .line-done {
-  left: 0;
-  width: var(--x1);
-  background: var(--on-line);
-}
+
+/* Stops sit on the line, in the first column. */
 :host .line-stop {
   position: absolute;
-  left: var(--x);
-  top: 50%;
-  width: 0.6rem;
-  height: 0.6rem;
+  left: 0.95rem;
+  top: 0.82rem;
+  width: 0.62rem;
+  height: 0.62rem;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--icon-cut);
-  border: 2px solid rgb(255 255 255 / 0.8);
+  border: 2px solid var(--on-line);
+  z-index: 1;
 }
 :host .line-stop--end,
 :host .line-stop--change {
-  width: 0.9rem;
-  height: 0.9rem;
+  width: 1rem;
+  height: 1rem;
   border-width: 3px;
-  border-color: var(--on-line);
 }
 :host .line-stop--change {
   border-color: var(--amber);
@@ -647,10 +641,96 @@
 :host .line-stop.is-passed {
   background: var(--on-line);
 }
+
+/* A leg: its line runs from the stop above to the stop below. */
+:host .line-leg {
+  padding: 0.3rem 0;
+  align-items: start;
+}
+:host .line-rail {
+  position: absolute;
+  left: 0.95rem;
+  top: 0;
+  bottom: 0;
+  width: var(--seg-width);
+  transform: translateX(-50%);
+  background-color: var(--seg-fill);
+  background-image: var(--seg-image);
+  border-radius: 1px;
+}
+:host .line-rail--in {
+  bottom: auto;
+  height: 0.82rem;
+}
+:host .line-rail--out {
+  top: 0.82rem;
+}
+:host .line-rail--double {
+  background: none;
+  border-inline: 2px solid var(--seg-colour);
+}
+:host .line-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--on-line-soft);
+}
+:host .line-mode .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--seg-colour);
+}
+:host .line-leg > .line-mode,
+:host .line-more {
+  grid-column: 2 / 4;
+}
+:host .line-more summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.75rem;
+  border-radius: 4px;
+}
+:host .line-more summary::-webkit-details-marker {
+  display: none;
+}
+:host .line-more summary::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.15rem;
+  border-right: 2px solid var(--on-line-soft);
+  border-bottom: 2px solid var(--on-line-soft);
+  transform: rotate(-45deg);
+}
+:host .line-more[open] summary::after {
+  transform: rotate(45deg);
+}
+:host .line-more summary:focus-visible {
+  outline: 2px solid var(--on-line);
+  outline-offset: 2px;
+}
+/* Stops on the way hang off the leg's line, which sits a column to the left. */
+:host .line-list--inner .line-row {
+  grid-template-columns: 1fr auto;
+  margin-left: -2.45rem;
+  padding-left: 2.45rem;
+}
+:host .line-list--inner .line-name {
+  grid-column: 1;
+}
+:host .line-list--inner .line-time {
+  grid-column: 2;
+}
+
+/* The vehicle, part way down its leg. */
 :host .line-train {
   position: absolute;
-  left: var(--x);
-  top: 50%;
+  left: 0.95rem;
+  top: var(--part);
   width: 1.9rem;
   height: 1.9rem;
   transform: translate(-50%, -50%);
@@ -661,6 +741,7 @@
   color: var(--line);
   --icon-cut: var(--on-line);
   box-shadow: 0 0 0 3px var(--line);
+  z-index: 2;
 }
 :host .line-train .icon {
   width: 1.2rem;
@@ -681,18 +762,8 @@
       0 0 0 0.8rem rgb(126 226 168 / 0);
   }
 }
-:host .line-labels--ends {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0.1rem -0.5rem 0;
-  font: 500 1rem/1.2 var(--font-board);
-}
-:host .line-end:last-child {
-  text-align: right;
-}
 :host .line-caption {
-  margin: 0.45rem 0 0;
+  margin: 0;
   display: flex;
   align-items: center;
   gap: 0.45rem;

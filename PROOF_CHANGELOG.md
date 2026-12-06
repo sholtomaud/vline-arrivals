@@ -431,3 +431,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Faster journey search and station-name fix: new test scraper/tests/test_station_names.py added to the seal. No existing test changed.
 - **Previous Attestation:** `cb53f6c3643fde8352698adc0abf5f4d4706160adbd5bedd45f11b5d26470d3a`
 - **Attestation SHA-256:** `02b9d1e53881ea218ed19e07820031553e39986bc223c2d87e48f76cbcbf49b0`
+
+## 2026-12-06T10:13:09Z — `5a857cf` (PASS)
+
+- **Commit:** `5a857cf`
+- **Timestamp:** `2026-12-06T10:13:09Z`
+- **Proof Lock Root SHA-256:** `c36238f8b3ecd12a8a78f50f68589855cb86e4d2bf1ff2f6a699ee4c5ce7b9f9`
+- **Verdict:** `PASS`
+- **Summary:** Vertical journey line (#55): new tests src/services/{journey-rows,mode-style,theme-contrast,location-help}.test.ts and e2e/journey-line.spec.js added to the seal. No existing test changed; the sealed screenshot references will need the update-screenshots label.
+- **Previous Attestation:** `02b9d1e53881ea218ed19e07820031553e39986bc223c2d87e48f76cbcbf49b0`
+- **Attestation SHA-256:** `457cff9543330b8faf3203e25541514666272ed134a5d8804c123c83a8c1d1e2`
