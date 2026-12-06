@@ -94,7 +94,7 @@ test('first open: find or choose your network, then it stays chosen', async ({
   });
   await expect(welcome).toBeVisible();
   // What's covered, said plainly.
-  await expect(welcome).toContainText('3 networks so far');
+  await expect(welcome).toContainText('4 networks so far');
   await expect(
     welcome.getByRole('button', { name: 'Find my network' })
   ).toBeVisible();
@@ -103,6 +103,7 @@ test('first open: find or choose your network, then it stays chosen', async ({
     /^Victoria/,
     /^SE Queensland.*Suggested/,
     /^Perth/,
+    /^Auckland/,
   ]);
   await expect(
     welcome.getByRole('link', { name: 'Ask for your network' })
@@ -171,6 +172,7 @@ test('choosing in the header counts too; Help lists where it works', async ({
     'Victoria: V/Line',
     'South East Queensland: Queensland Rail',
     'Perth: Perth trains',
+    'Auckland: Auckland trains',
   ]);
   await accessible(page, 'Help with coverage');
 });

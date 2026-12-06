@@ -32,14 +32,20 @@ test('regions say their country, and the lists are grouped by country', async ({
     .getByRole('banner')
     .getByRole('combobox', { name: 'Region' });
   await expect(region.locator('option:checked')).toHaveText('SE Qld, AU');
-  await expect(region.locator('optgroup')).toHaveAttribute(
+  await expect(region.locator('optgroup')).toHaveCount(2);
+  await expect(region.locator('optgroup').first()).toHaveAttribute(
     'label',
     'Australia'
+  );
+  await expect(region.locator('optgroup').nth(1)).toHaveAttribute(
+    'label',
+    'New Zealand'
   );
   await expect(region.locator('optgroup option')).toHaveText([
     'Vic, AU',
     'SE Qld, AU',
     'Perth, AU',
+    'Auckland, NZ',
   ]);
 
   // The welcome card: networks under their country.
@@ -52,18 +58,26 @@ test('regions say their country, and the lists are grouped by country', async ({
     /^SE Queensland/,
     /^Perth/,
   ]);
+  const newZealand = welcome.getByRole('group', { name: 'New Zealand' });
+  await expect(newZealand.getByRole('button')).toHaveText([/^Auckland/]);
   await accessible(page, 'welcome by country');
 
   // Settings: the same grouping, with full names.
   await page.goto('./settings');
   const select = page.getByRole('combobox', { name: 'Trains in' });
-  await expect(select.locator('optgroup')).toHaveAttribute(
+  await expect(select.locator('optgroup')).toHaveCount(2);
+  await expect(select.locator('optgroup').first()).toHaveAttribute(
     'label',
     'Australia'
+  );
+  await expect(select.locator('optgroup').nth(1)).toHaveAttribute(
+    'label',
+    'New Zealand'
   );
   await expect(select.locator('optgroup option')).toHaveText([
     'Victoria (V/Line)',
     'South East Queensland (Queensland Rail)',
     'Perth (Perth trains)',
+    'Auckland (Auckland trains)',
   ]);
 });

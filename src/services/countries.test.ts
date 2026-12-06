@@ -15,6 +15,7 @@ test('the header label: the short name and the country code', () => {
     'Vic, AU',
     'SE Qld, AU',
     'Perth, AU',
+    'Auckland, NZ',
   ]);
 });
 
@@ -23,7 +24,7 @@ test('lists are grouped by country, in the order they first appear', () => {
     ...REGIONS,
     {
       ...REGIONS[0],
-      id: 'akl',
+      id: 'wlg',
       country: 'NZ',
       countryName: 'New Zealand',
     },
@@ -33,7 +34,7 @@ test('lists are grouped by country, in the order they first appear', () => {
     groups.map((g) => [g.name, g.regions.map((r) => r.id)]),
     [
       ['Australia', ['vic', 'seq', 'perth', 'syd']],
-      ['New Zealand', ['akl']],
+      ['New Zealand', ['akl', 'wlg']],
     ]
   );
 });

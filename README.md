@@ -26,7 +26,7 @@ it's checked, with a build report made at each deploy
 (`scripts/safety-report.ts` → `safety.json`).
 
 The header shows the app's name, your **region** (tap to switch: Victoria,
-SE Queensland, Perth) and **Settings**.
+SE Queensland, Perth, Auckland) and **Settings**.
 
 **Offline first.** The app shell is cached by the service worker on your first
 visit, and the timetables are kept in IndexedDB. With no signal (say, in a
@@ -222,6 +222,7 @@ of regions is grouped by country.
 | Victoria | V/Line (and Metro, optional) | Victoria's GTFS Schedule, V/Line PDFs as a fallback |
 | South East Queensland | Queensland Rail | Translink's SEQ GTFS feed |
 | Perth | Perth trains | PTA timetable data, available free of charge from www.transperth.wa.gov.au |
+| Auckland (New Zealand) | Auckland trains | Auckland Transport's GTFS feed, CC BY 4.0 |
 
 Only feeds that need no API key are used, so the weekly build needs no
 secrets. To add a network, use **Ask for another region** in Settings (a
