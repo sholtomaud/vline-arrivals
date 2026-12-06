@@ -102,6 +102,18 @@ region that fails keeps its last good data. To add a region: an open feed
 (no API key), its area and time zone, and a credit line in its licence's
 words; check the scraper-check report's station names before merging.
 
+Screenshot tests: `e2e/visual.spec.js` compares seven key screens (phone
+size; light and dark) with reference images in
+`e2e/visual.spec.js-snapshots/`. They run in CI only, on Playwright's pinned
+Chromium (other builds draw text slightly differently), and are skipped
+locally. The images are sealed by their SHA-256 in
+`e2e/visual-baselines.spec.js`, so changing one needs `allow-test-change`.
+After a deliberate design change, ask the maintainer to label the PR
+`update-screenshots`: `.github/workflows/update-screenshots.yml` makes the
+images on GitHub's runner and commits them with their hashes. Then pull,
+re-seal (`proof lock`, `proof attest`) and push; that push runs CI, since
+the bot's own commit doesn't. Never make reference images on a laptop.
+
 Packs: an index entry with `pack` (e.g. `"metro"`, from GTFS folder 2) is
 optional. Phones download only the pack lines that serve stations you've
 picked and nothing else serves, or the whole pack if Settings says so

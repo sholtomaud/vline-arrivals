@@ -142,6 +142,24 @@ your ETA, if their app hasn't loaded timetables yet). It doesn't touch their
 own defaults, and stays until they dismiss it or the trip is over. Without a
 share sheet (most desktops), the message and link are copied instead.
 
+## Sharing the link
+
+A shared link shows a preview card (Open Graph and Twitter tags in
+`index.html`): `public/social-card.png`, 1200 × 627, drawn by
+`node scripts/social/make-card.ts` from `scripts/social/card.html` and the
+CI-made board screenshot. After changing it, paste the link into
+[LinkedIn's Post Inspector](https://www.linkedin.com/post-inspector/) so
+LinkedIn fetches it again.
+
+## Screenshot tests
+
+Seven key screens are checked against reviewed reference images in CI
+(`e2e/visual.spec.js`), so an unintended change to how the app looks fails
+the build. A pull request that changes the design on purpose gets the
+`update-screenshots` label: a workflow makes new reference images on
+GitHub's runner and commits them to the PR, where they show as pictures in
+the diff. The images are sealed by hash like the other tests.
+
 ## Regions
 
 The app covers more than Victoria. On first open it picks the region your

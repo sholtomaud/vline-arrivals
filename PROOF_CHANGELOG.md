@@ -292,12 +292,42 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Previous Attestation:** `0e3b80700224aff428327041579ce510797d679a2937f36263a122e9955553ce`
 - **Attestation SHA-256:** `5de87e91b5c519189a44966c110436aa39a79bef4a5bccd18a10f892576417c4`
 
-## 2026-12-06T00:58:24Z — `93d00fc` (PASS)
+## 2026-12-06T00:41:07Z — `93d00fc` (PASS)
 
 - **Commit:** `93d00fc`
-- **Timestamp:** `2026-12-06T00:58:24Z`
-- **Proof Lock Root SHA-256:** `46fc5c427e6c93a345da85482c82db3ef0ef5e64e2fbffb88c3fe904e2aed94e`
+- **Timestamp:** `2026-12-06T00:41:07Z`
+- **Proof Lock Root SHA-256:** `030d2c63273d51afac596190428c4afaebbdfa178e899042b2f1af8e79aa208f`
 - **Verdict:** `PASS`
-- **Summary:** Help and Safety (#37): new tests e2e/help-safety.spec.js and scripts/safety-report.test.ts added to the seal. No existing test or harness file changed.
+- **Summary:** Screenshot tests (#33): new tests e2e/visual.spec.js and e2e/visual-baselines.spec.js added to the seal (reference images to follow from CI). No existing test or harness file changed.
 - **Previous Attestation:** `5de87e91b5c519189a44966c110436aa39a79bef4a5bccd18a10f892576417c4`
-- **Attestation SHA-256:** `f41f38bf2da1294f1367a4965e32d11d70a8bd43e7948622da8d0dab70e34e6e`
+- **Attestation SHA-256:** `0b464e5748fd2f704a8bcb5456ac30bbeda36ba2116af4f095e988e6590f09fe`
+
+## 2026-12-06T00:45:21Z — `3777ab4` (PASS)
+
+- **Commit:** `3777ab4`
+- **Timestamp:** `2026-12-06T00:45:21Z`
+- **Proof Lock Root SHA-256:** `47b3de144ea73cb7a9e66bc2ed809cf0330c807dd2144238e6101dde538d90eb`
+- **Verdict:** `PASS`
+- **Summary:** Screenshot tests (#33): the seven reference images made by the update-screenshots workflow on GitHub's runner, and their hashes in e2e/visual-baselines.spec.js (new in this PR). Reviewed: the intended screens.
+- **Previous Attestation:** `0b464e5748fd2f704a8bcb5456ac30bbeda36ba2116af4f095e988e6590f09fe`
+- **Attestation SHA-256:** `e3e4022502ec677c171549c91ac9c179f4f9165966d542c27b6119ffd62a9f4c`
+
+## 2026-12-06T01:31:00Z — `3f6d782` (PASS)
+
+- **Commit:** `3f6d782`
+- **Timestamp:** `2026-12-06T01:31:00Z`
+- **Proof Lock Root SHA-256:** `095a555ab04b2dfe65ad016e3a61e3b058c56c9fa35a2a382a4cb42aaae79cab`
+- **Verdict:** `PASS`
+- **Summary:** Link preview (#35), merged with main after #34: e2e/social.spec.js (new in this PR) added to main's seal. No existing test or harness file changed.
+- **Previous Attestation:** `e3e4022502ec677c171549c91ac9c179f4f9165966d542c27b6119ffd62a9f4c`
+- **Attestation SHA-256:** `96f7b5270bffd706a77bbfa6de26907b92c2b2578bad2a1001e42d3ce879e8f1`
+
+## 2026-12-06T01:36:55Z — `aa70f6d` (PASS)
+
+- **Commit:** `aa70f6d`
+- **Timestamp:** `2026-12-06T01:36:55Z`
+- **Proof Lock Root SHA-256:** `8988b945fc709a2d69e0d95aff23773316a759b6c61d2e75164d6deb257630ca`
+- **Verdict:** `PASS`
+- **Summary:** Help and App security (#37), merged with main after #34 and #36: new tests e2e/help-safety.spec.js and scripts/safety-report.test.ts. CHANGED sealed test e2e/header.spec.js: the header's Settings button is now a menu (Settings, Help, App security), as the maintainer asked. Needs allow-test-change.
+- **Previous Attestation:** `96f7b5270bffd706a77bbfa6de26907b92c2b2578bad2a1001e42d3ce879e8f1`
+- **Attestation SHA-256:** `50f1336d766b3883f8b22d0535b9926010d8ada7dbcd340ba5efeabc7e4a2b50`

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "46fc5c427e6c93a345da85482c82db3ef0ef5e64e2fbffb88c3fe904e2aed94e",
+  "rootSha256": "8988b945fc709a2d69e0d95aff23773316a759b6c61d2e75164d6deb257630ca",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -61,12 +61,12 @@
     {
       "path": "e2e/header.spec.js",
       "zone": "tests",
-      "sha256": "2438d28e32736a7b895e485c1479ce0b92cd454972ec84daaca5750e2d295fc6"
+      "sha256": "a89843dd8f06a65122a38c4828583d8c9b5c00e8414ab52bb9ab09f3080591a7"
     },
     {
       "path": "e2e/help-safety.spec.js",
       "zone": "tests",
-      "sha256": "d3685f184a90c7b03171923ddef6ac127de9ed86b56ffc121c43c91bb0341907"
+      "sha256": "8497efa432b5680cad78967c254384bb03ad5bfdbfa6c5e23b7999759b9eb96c"
     },
     {
       "path": "e2e/labels.spec.js",
@@ -109,9 +109,24 @@
       "sha256": "280fd3af8c16270d3d2c16d0f570c843243b8e001b388c12cd763cc0a2de07b0"
     },
     {
+      "path": "e2e/social.spec.js",
+      "zone": "tests",
+      "sha256": "be04fb8d1f44387687b9d6209e176fcc7973866c3aaaa145bace82cd64e07df8"
+    },
+    {
       "path": "e2e/text.spec.js",
       "zone": "tests",
       "sha256": "ea391a2c2d1b0b6779595fade86093ded9f75352992dea844e1db906fab8f8a8"
+    },
+    {
+      "path": "e2e/visual-baselines.spec.js",
+      "zone": "tests",
+      "sha256": "43fc6f6f3352dd427eeab17398c34354915e406345161d8d77c05b0fdf4b81e8"
+    },
+    {
+      "path": "e2e/visual.spec.js",
+      "zone": "tests",
+      "sha256": "aeedb01be45d433097d8a1380bc2c99669ad097d5c9ee7ccd5c2f68515460fe1"
     },
     {
       "path": "package.json#scripts",
