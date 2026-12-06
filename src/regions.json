@@ -15,7 +15,8 @@
         "Train": "V/Line train stations",
         "Metro": "Metro train stations",
         "Coach": "V/Line coach stops",
-        "Tram": "Tram stops"
+        "Tram": "Tram stops",
+        "Bus": "Bus stops"
       },
       "credit": "Victoria's GTFS Schedule (Department of Transport and Planning, CC BY 4.0), with V/Line's PDF timetables as a fallback",
       "trip": {
@@ -32,6 +33,11 @@
           "title": "Trams (Melbourne)",
           "noun": "tram",
           "plural": "trams"
+        },
+        "bus": {
+          "title": "Buses (Victoria)",
+          "noun": "bus",
+          "plural": "buses"
         }
       }
     },
@@ -50,7 +56,8 @@
       "routeTypes": [2],
       "labels": {
         "Train": "Train stations",
-        "Ferry": "Ferry wharves"
+        "Ferry": "Ferry wharves",
+        "Bus": "Bus stops"
       },
       "credit": "Translink's South East Queensland GTFS feed (Queensland Government open data)",
       "packs": {
@@ -59,6 +66,12 @@
           "noun": "ferry",
           "plural": "ferries",
           "routeTypes": [4]
+        },
+        "bus": {
+          "title": "Buses (South East Queensland)",
+          "noun": "bus",
+          "plural": "buses",
+          "routeTypes": [3]
         }
       }
     },
@@ -76,9 +89,18 @@
       "gtfs": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
       "routeTypes": [2],
       "labels": {
-        "Train": "Train stations"
+        "Train": "Train stations",
+        "Bus": "Bus stops"
       },
-      "credit": "Public Transport Authority of WA timetable data. This data is available free of charge from www.transperth.wa.gov.au"
+      "credit": "Public Transport Authority of WA timetable data. This data is available free of charge from www.transperth.wa.gov.au",
+      "packs": {
+        "bus": {
+          "title": "Buses (Perth)",
+          "noun": "bus",
+          "plural": "buses",
+          "routeTypes": [3]
+        }
+      }
     }
   ]
 }

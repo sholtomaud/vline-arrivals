@@ -25,14 +25,16 @@ import re
 import zipfile
 from datetime import date, timedelta
 
-FOLDERS = {"1": "TRAIN", "2": "METRO", "3": "TRAM", "5": "COACH"}
+FOLDERS = {"1": "TRAIN", "2": "METRO", "3": "TRAM", "4": "BUS", "5": "COACH"}
 # Folders the app downloads only when asked for (see AGENTS.md, "Packs").
-PACKS = {"2": "metro", "3": "tram"}
+PACKS = {"2": "metro", "3": "tram", "4": "bus"}
+# Folders of local stops, named by their corner rather than the town.
+LOCAL = {"3", "4"}
 # Packs that run so often their timetables are kept to fewer days ahead (the
 # weekly update keeps them current): nine weeks of trams is too much for a phone.
 PACK_DAYS = {"tram": 14}
 # Route titles name the mode, except V/Line's own trains.
-SUFFIX = {"COACH": " (coach)", "METRO": " (Metro)", "TRAM": " (tram)"}
+SUFFIX = {"COACH": " (coach)", "METRO": " (Metro)", "TRAM": " (tram)", "BUS": " (bus)"}
 # Cleaned names that still look odd, with the stop name they came from (for the scraper check).
 ODD_NAMES: dict[str, str] = {}
 WEEKDAY_COLUMNS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
@@ -43,14 +45,16 @@ def has_place(name: str) -> bool:
     return bool(re.search(r"\(([^)]*)\)\s*$", name) or re.search(r"\b(station|stn)\b", name, re.I))
 
 
-def clean_stop_name(name: str) -> str:
+def clean_stop_name(name: str, local: bool = False) -> str:
     """The place a stop is in, as people name it.
 
     Stations keep their station name: 'Southern Cross Railway Station
     (Melbourne City)' -> 'Southern Cross'; a coach bay at a station,
     'Ballarat Railway Station/Lydiard St North (Ballarat Central)' ->
     'Ballarat'. Other coach stops are named 'Street/Cross Street (Town)', so
-    they take the town: 'High St/Hume Hwy (Wodonga)' -> 'Wodonga'.
+    they take the town: 'High St/Hume Hwy (Wodonga)' -> 'Wodonga'. Local
+    stops (trams, buses: `local`) keep their corner, since a suburb has many:
+    'Station St/Main Rd (Ringwood)' -> 'Station St/Main Rd, Ringwood'.
     """
     # Tram stops lead with their stop number: '138-Acland St/Carlisle St (St Kilda)'.
     # Others end with their stop code: 'Acland St #139', 'Olympic Boulevard #7D'.
@@ -64,13 +68,15 @@ def clean_stop_name(name: str) -> str:
     # Other networks name the platform too: "Roma Street station, platform 6", "Perth Stn Platform 7".
     base = re.sub(r",?\s+platform\s+\w+$", "", base, flags=re.I)
     parts = [p.strip() for p in re.split(r"\s*/\s*", base) if p.strip()]
-    station = next((p for p in parts if re.search(r"\b(railway|train)?\s*(station|stn)\b", p, re.I)), None)
+    # 'Ringwood Railway Station', 'Roma Street station', 'Perth Stn', not 'Station St'.
+    station = next((p for p in parts if re.search(r"\b(railway|train)\s+(station|stn)\b|\bstn\b|\bstation$",
+                                                  p, re.I)), None)
     if station:
         n = re.sub(r"\s+(railway|train|coach)\s+(station|stop|terminal)$", "", station, flags=re.I)
         # Anything after "Stn" is the operator's note: "Brunswick Junction Stn Transwa Brunswick Junction".
         n = re.sub(r"\s+(station|stn)\b.*$", "", n, flags=re.I)
-    elif numbered and town:
-        # A suburb has many tram stops, so the corner names the place.
+    elif (numbered or local) and town:
+        # A suburb has many tram and bus stops, so the corner names the place.
         n = f"{base}, {town}"
     elif town:
         n = town
@@ -184,12 +190,12 @@ class Places:
 
     def __init__(self, feeds: dict[str, Feed], cluster_km: float = 3.0):
         rows = {(folder, r["stop_id"]): r for folder, feed in feeds.items() for r in feed.rows("stops.txt")}
-        named = [(w, clean_stop_name(r["stop_name"])) for r in rows.values()
+        named = [(w, clean_stop_name(r["stop_name"], key[0] in LOCAL)) for key, r in rows.items()
                  if has_place(r["stop_name"]) and (w := _coords(r))]
         by_name: dict[str, list[tuple[tuple[str, str], tuple[float, float]]]] = {}
         self.names: dict[tuple[str, str], str] = {}
         for key, r in rows.items():
-            clean = clean_stop_name(r.get("stop_name", key[1]))
+            clean = clean_stop_name(r.get("stop_name", key[1]), key[0] in LOCAL)
             self.names[key] = clean
             where = _coords(r)
             if where:
@@ -212,7 +218,7 @@ class Places:
                 self.names[key] = label[c]
 
     def name(self, folder: str, stop_id: str, row: dict) -> str:
-        return self.names.get((folder, stop_id)) or clean_stop_name(row.get("stop_name", stop_id))
+        return self.names.get((folder, stop_id)) or clean_stop_name(row.get("stop_name", stop_id), folder in LOCAL)
 
 
 def _cluster(points: list[tuple[float, float]], km: float) -> list[int]:
@@ -328,9 +334,9 @@ def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places |
         sid = trip["service_id"]
         table["calendars"][sid] = calendars[sid]
         table["services"].append({
-            "mode": "COACH" if replacement or mode == "COACH" else "TRAM" if mode == "TRAM" else "TRAIN",
+            "mode": "COACH" if replacement or mode == "COACH" else mode if mode in ("TRAM", "BUS") else "TRAIN",
             "note": None if not replacement or mode == "COACH"
-            else "Replacement bus" if mode in ("METRO", "TRAM") else "Replacement coach",
+            else "Replacement bus" if mode in ("METRO", "TRAM", "BUS") else "Replacement coach",
             "cal": sid,
             "stops": stops_out,
         })
