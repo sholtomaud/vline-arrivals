@@ -291,3 +291,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Header (#31): new tests works-gently.test.ts and e2e/header.spec.js. CHANGED sealed test e2e/regions.spec.js: the header text is now 'Arrivals' with a region switcher (was 'V/Line Arrivals' / 'Train Arrivals'), as the maintainer asked; it also checks the switcher shows the region. Needs allow-test-change.
 - **Previous Attestation:** `0e3b80700224aff428327041579ce510797d679a2937f36263a122e9955553ce`
 - **Attestation SHA-256:** `5de87e91b5c519189a44966c110436aa39a79bef4a5bccd18a10f892576417c4`
+
+## 2026-12-06T00:58:24Z — `93d00fc` (PASS)
+
+- **Commit:** `93d00fc`
+- **Timestamp:** `2026-12-06T00:58:24Z`
+- **Proof Lock Root SHA-256:** `46fc5c427e6c93a345da85482c82db3ef0ef5e64e2fbffb88c3fe904e2aed94e`
+- **Verdict:** `PASS`
+- **Summary:** Help and Safety (#37): new tests e2e/help-safety.spec.js and scripts/safety-report.test.ts added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `5de87e91b5c519189a44966c110436aa39a79bef4a5bccd18a10f892576417c4`
+- **Attestation SHA-256:** `f41f38bf2da1294f1367a4965e32d11d70a8bd43e7948622da8d0dab70e34e6e`

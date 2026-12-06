@@ -761,3 +761,14 @@
     color: var(--on-line-soft);
   }
 }
+
+:host .foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+:host .foot-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}

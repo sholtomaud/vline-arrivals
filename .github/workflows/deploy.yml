@@ -107,6 +107,11 @@ jobs:
         run: |
           npm ci
           npx vite build --base "/${{ github.event.repository.name }}/"
+          # Only the development server's live reload needs ws:; not the published app.
+          sed -i "s# connect-src 'self' ws:;# connect-src 'self';#" dist/index.html
+          grep -q "connect-src 'self';" dist/index.html
+          # The Safety page's build report: this commit, its tests and seal.
+          node scripts/safety-report.ts dist
           node scripts/precache.ts dist
           # Pages serves 404.html for unknown paths, so deep links reach the router.
           cp dist/index.html dist/404.html

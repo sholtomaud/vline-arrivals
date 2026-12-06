@@ -1,0 +1,97 @@
+:host {
+  display: block;
+}
+:host .page {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.5rem max(1rem, env(safe-area-inset-right)) 3rem
+    max(1rem, env(safe-area-inset-left));
+}
+:host .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+:host .back .icon {
+  width: 20px;
+  height: 20px;
+}
+:host h1 {
+  margin: 0.25rem 0 0;
+  font: 600 2rem/1.1 var(--font-board);
+}
+:host h2 {
+  margin: 1.75rem 0 0.25rem;
+  font: 600 1.35rem/1.2 var(--font-board);
+}
+:host h3 {
+  margin: 1rem 0 0.25rem;
+  font: 600 1.1rem/1.2 var(--font-ui);
+}
+:host .lede,
+:host .help,
+:host .note {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+:host .note {
+  font-size: 0.95rem;
+}
+:host .platform {
+  margin: 0.5rem 0;
+  padding: 0 1rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--sheet);
+}
+:host .platform[open] {
+  padding-bottom: 0.75rem;
+}
+:host summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font: 600 1.15rem/1.2 var(--font-board);
+  cursor: pointer;
+}
+:host .steps,
+:host .facts {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.4rem;
+  line-height: 1.5;
+}
+:host .steps li,
+:host .facts li {
+  margin: 0.35rem 0;
+}
+:host .glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  vertical-align: middle;
+  color: var(--line);
+  border: 1.5px solid var(--rule);
+  border-radius: 0.4rem;
+  background: var(--paper);
+}
+:host .glyph .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+:host a {
+  color: var(--line);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+@media (prefers-color-scheme: dark) {
+  :host .glyph,
+  :host a {
+    color: var(--on-line-soft);
+  }
+}

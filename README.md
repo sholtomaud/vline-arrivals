@@ -19,6 +19,12 @@ It's a Progressive Web App, built mobile-first:
 - **iPhone / iPad (Safari):** tap **Share → Add to Home Screen** (the app shows
   this hint). It opens full screen with its own splash screen.
 
+The app's **Help** page (from Settings, or the foot of the main screen) has
+step-by-step install instructions for each phone and browser, and **Is it
+safe?** says exactly what the app keeps, what it asks for and when, and how
+it's checked, with a build report made at each deploy
+(`scripts/safety-report.ts` → `safety.json`).
+
 The header shows the app's name, your **region** (tap to switch: Victoria,
 SE Queensland, Perth) and **Settings**.
 

@@ -21,6 +21,7 @@ const skip = [
   /^icons\/splash-/,
   /^icons\/screenshot-/,
   /^sw\.js$/,
+  /^safety\.json$/, // always fetched fresh by the Safety page
 ];
 
 function walk(dir: string): string[] {

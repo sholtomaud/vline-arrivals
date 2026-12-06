@@ -1,0 +1,152 @@
+<main class="page" id="main">
+  <a href="/settings" class="back" data-back></a>
+  <h1>Is it safe?</h1>
+  <p class="lede">
+    You shouldn't have to take that on trust, so here's exactly what Arrivals
+    is, what it keeps, and how it's checked.
+  </p>
+
+  <h2>What you're putting on your phone</h2>
+  <ul class="facts">
+    <li>
+      A web page saved to your home screen: it's
+      <strong>not an app download</strong>, and there's nothing to install from
+      a store. It runs inside your browser's sandbox, like any website.
+    </li>
+    <li>
+      It can't see your files, photos, messages, contacts list or other apps.
+    </li>
+    <li>
+      To remove it, delete the icon (and, if you like, clear this site's data in
+      your browser's settings).
+    </li>
+  </ul>
+
+  <h2>What it keeps, and where</h2>
+  <ul class="facts">
+    <li>
+      On this phone only: your settings, favourites, your last 200 trips (to
+      learn your usual train) and the timetables.
+    </li>
+    <li>
+      There's <strong>no account</strong>, no sign-in, no analytics, no ads and
+      no cookies. Nothing you type or do is sent anywhere.
+    </li>
+    <li>
+      The app only ever talks to this site, to fetch itself and timetables. Its
+      content security policy blocks any other connection.
+    </li>
+    <li>
+      The site is hosted on GitHub Pages. Like any web host, GitHub sees your IP
+      address when the page loads (<a
+        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        target="_blank"
+        rel="noopener"
+        >GitHub's privacy statement</a
+      >).
+    </li>
+  </ul>
+
+  <h2>What it asks for, and when</h2>
+  <p class="help">
+    Nothing is asked for until you use the feature that needs it, and every one
+    is optional.
+  </p>
+  <table class="perms">
+    <thead>
+      <tr>
+        <th scope="col">Permission</th>
+        <th scope="col">When and why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Location</th>
+        <td>
+          When you tap <strong>Follow by GPS</strong> on a train: to see where
+          the train is and how late. Used on the phone only; it never leaves it.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Notifications</th>
+        <td>
+          Also when you tap Follow by GPS, if the stop alarm is on: to alert you
+          before your stop.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Contacts (one)</th>
+        <td>
+          Only if you tap <strong>Choose from contacts</strong> in Settings
+          (Android Chrome): your phone shows its own picker, and the app gets
+          only the one name and number you pick.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Vibration and screen</th>
+        <td>
+          During a trip you're following: to buzz before your stop and keep the
+          screen on. No prompt; they stop when the trip ends.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Messages and sharing</th>
+        <td>
+          The text and share buttons open your own Messages app or share sheet
+          with the message ready. You press Send.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>How it's built and checked</h2>
+  <ul class="facts">
+    <li>
+      The code is open for anyone to read:
+      <a
+        href="https://github.com/sholtomaud/vline-arrivals"
+        target="_blank"
+        rel="noopener"
+        >github.com/sholtomaud/vline-arrivals</a
+      >
+      (MIT licence).
+    </li>
+    <li>
+      The app contains no third-party code: everything in it is built from that
+      repository. Build tools are checked against their publishers' signatures
+      and kept up to date automatically.
+    </li>
+    <li>
+      It's written with an AI assistant (Claude) and every change goes through a
+      reviewed pull request. Automated tests, accessibility checks and
+      screenshot checks must pass first.
+    </li>
+    <li>
+      The tests are sealed: a tamper check blocks any change that weakens or
+      removes them unless the maintainer approves it, and each re-seal is
+      recorded in a public log.
+    </li>
+  </ul>
+
+  <h2>This version</h2>
+  <div class="report" data-report aria-live="polite">
+    <p class="help">Loading the build report…</p>
+  </div>
+
+  <h2>Found a problem?</h2>
+  <p class="help">
+    Please report security issues privately through
+    <a
+      href="https://github.com/sholtomaud/vline-arrivals/security/advisories/new"
+      target="_blank"
+      rel="noopener"
+      >GitHub's vulnerability reporting</a
+    >. Anything else:
+    <a
+      href="https://github.com/sholtomaud/vline-arrivals/issues"
+      target="_blank"
+      rel="noopener"
+      >open an issue</a
+    >.
+  </p>
+</main>
