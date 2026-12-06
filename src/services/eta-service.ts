@@ -221,6 +221,9 @@ function running(tables: Table[], clock: Clock, entry?: IndexEntry) {
 interface Connection {
   from: string;
   to: string;
+  /** `from` and `to` as stop numbers (Network.keys). */
+  f: number;
+  t: number;
   dep: number;
   arr: number;
   trip: number;
@@ -230,8 +233,10 @@ interface Connection {
   /** Getting on at `from` needs booking ahead. */
   book: boolean;
   platform?: string;
-  fromPt: PathPoint;
-  toPt: PathPoint;
+  /** Where it runs, for drawing a journey's path: its table and stop positions. */
+  table: Table;
+  ai: number;
+  bi: number;
 }
 
 interface Network {
@@ -240,8 +245,11 @@ interface Network {
   byTrip: Connection[][];
   trips: { mode: string; note: string | null; entry?: IndexEntry }[];
   names: Map<string, string>;
-  /** Stops with other names close enough to walk to, and how many minutes. */
-  walks: Map<string, { to: string; minutes: number }[]>;
+  /** Each stop's key (norm of its name), by stop number. */
+  keys: string[];
+  ids: Map<string, number>;
+  /** By stop number: stops with other names close enough to walk to, and how many minutes. */
+  walks: { to: number; minutes: number }[][];
 }
 
 /** How far a change may walk, and how fast (metres, metres a minute, minutes to find the stop). */
@@ -257,7 +265,8 @@ function metres(a: [number, number], b: [number, number]): number {
 }
 
 /** The last few sets of footpaths, by the stops they were worked out for. */
-const footpathCache = new Map<string, Network['walks']>();
+type Walks = Map<string, { to: string; minutes: number }[]>;
+const footpathCache = new Map<string, Walks>();
 
 /** Footpaths between differently named stops within WALK_MAX_M (from GTFS coordinates). */
 function footpaths(coords: Map<string, [number, number]>) {
@@ -267,14 +276,15 @@ function footpaths(coords: Map<string, [number, number]>) {
     .join('|');
   const known = footpathCache.get(key);
   if (known) return known;
-  const walks: Network['walks'] = new Map();
-  const list = [...coords];
+  const walks: Walks = new Map();
+  // Sorted north to south, each stop is only compared with the stops within
+  // about 400 m north-south of it (0.005 degrees or less).
+  const list = [...coords].sort((x, y) => x[1][0] - y[1][0]);
   for (let i = 0; i < list.length; i++) {
     const [a, pa] = list[i];
     for (let k = i + 1; k < list.length; k++) {
       const [b, pb] = list[k];
-      // Cheap pre-check: about 0.005 degrees is 400 m or more north-south.
-      if (Math.abs(pa[0] - pb[0]) > 0.005) continue;
+      if (pb[0] - pa[0] > 0.005) break;
       const d = metres(pa, pb);
       if (d > WALK_MAX_M) continue;
       const minutes = Math.ceil(d / WALK_M_PER_MIN) + WALK_EXTRA_MIN;
@@ -288,40 +298,59 @@ function footpaths(coords: Map<string, [number, number]>) {
   return walks;
 }
 
-function network(items: ReturnType<typeof running>): Network {
+function network(items: ReturnType<typeof running>, since = 0): Network {
   const connections: Connection[] = [];
   const byTrip: Connection[][] = [];
   const trips: Network['trips'] = [];
   const names = new Map<string, string>();
   const coords = new Map<string, [number, number]>();
+  const ids = new Map<string, number>();
+  const keys: string[] = [];
+  const id = (key: string) => {
+    let n = ids.get(key);
+    if (n === undefined) {
+      n = keys.push(key) - 1;
+      ids.set(key, n);
+    }
+    return n;
+  };
+  // Each table's stop keys, worked out once rather than for every hop.
+  const tableKeys = new Map<Table, string[]>();
+  const keysOf = (table: Table) => {
+    let k = tableKeys.get(table);
+    if (!k) {
+      k = table.stations.map(norm);
+      tableKeys.set(table, k);
+    }
+    return k;
+  };
   for (const { table, service, entry } of items) {
+    const stationKeys = keysOf(table);
     table.coords?.forEach((c, i) => {
-      const key = norm(table.stations[i]);
+      const key = stationKeys[i];
       if (c && !coords.has(key)) coords.set(key, [c[0], c[1]]);
     });
     const trip =
       trips.push({ mode: service.mode, note: service.note, entry }) - 1;
     byTrip.push([]);
     const stops = service.stops;
-    const point = (idx: number, t: number): PathPoint => {
-      const c = table.coords?.[idx];
-      return c
-        ? { name: table.stations[idx], t, lat: c[0], lon: c[1] }
-        : { name: table.stations[idx], t };
-    };
     for (let k = 0; k + 1 < stops.length; k++) {
       const a = stops[k];
       const b = stops[k + 1];
       const dep = a[2] ?? a[1];
       const arr = b[1] ?? b[2];
-      if (dep == null || arr == null) continue;
+      if (dep == null || arr == null || dep < since) continue;
       const from = table.stations[a[0]];
       const to = table.stations[b[0]];
-      if (!names.has(norm(from))) names.set(norm(from), from);
-      if (!names.has(norm(to))) names.set(norm(to), to);
+      const fromKey = stationKeys[a[0]];
+      const toKey = stationKeys[b[0]];
+      if (!names.has(fromKey)) names.set(fromKey, from);
+      if (!names.has(toKey)) names.set(toKey, to);
       const c: Connection = {
-        from: norm(from),
-        to: norm(to),
+        from: fromKey,
+        to: toKey,
+        f: id(fromKey),
+        t: id(toKey),
         dep,
         arr,
         trip,
@@ -329,15 +358,25 @@ function network(items: ReturnType<typeof running>): Network {
         alight: b[3] !== 'u',
         book: a[3] === 'b',
         ...(a[4] ? { platform: a[4] } : {}),
-        fromPt: point(a[0], dep),
-        toPt: point(b[0], arr),
+        table,
+        ai: a[0],
+        bi: b[0],
       };
       connections.push(c);
       byTrip[trip].push(c);
     }
   }
   connections.sort((x, y) => x.dep - y.dep || x.arr - y.arr);
-  return { connections, byTrip, trips, names, walks: footpaths(coords) };
+  const walks: Network['walks'] = keys.map(() => []);
+  for (const [a, list] of footpaths(coords)) {
+    const n = ids.get(a);
+    if (n === undefined) continue;
+    for (const w of list) {
+      const m = ids.get(w.to);
+      if (m !== undefined) walks[n].push({ to: m, minutes: w.minutes });
+    }
+  }
+  return { connections, byTrip, trips, names, keys, ids, walks };
 }
 
 interface Ride {
@@ -360,60 +399,75 @@ function earliest(
   to: string,
   t0: number
 ): Ride[] | null {
-  const best = new Map<string, number>([[from, t0]]);
-  const reachedBy = new Map<string, Ride>();
+  const a = net.ids.get(from);
+  const b = net.ids.get(to);
+  if (a === undefined || b === undefined) return null;
+  const n = net.keys.length;
+  const best = new Float64Array(n).fill(Infinity);
+  best[a] = t0;
+  const reachedBy = new Map<number, Ride>();
   // Stops reached on foot from where a ride got you (changes only, never the ends).
-  const walkedFrom = new Map<string, { from: string; minutes: number }>();
+  const walkedFrom = new Map<number, { from: number; minutes: number }>();
   const boardedAt = new Map<number, Connection>();
-  for (const c of net.connections) {
-    if (c.dep < t0) continue;
-    if ((best.get(to) ?? Infinity) <= c.dep) break;
-    if (!boardedAt.has(c.trip)) {
-      if (!c.board || (best.get(c.from) ?? Infinity) > c.dep) continue;
+  const conns = net.connections;
+  // The first connection leaving at t0 or later (they are sorted by departure).
+  let lo = 0;
+  for (let hi = conns.length; lo < hi;) {
+    const mid = (lo + hi) >> 1;
+    if (conns[mid].dep < t0) lo = mid + 1;
+    else hi = mid;
+  }
+  for (let i = lo; i < conns.length; i++) {
+    const c: Connection = conns[i];
+    if (best[b] <= c.dep) break;
+    let boarded = boardedAt.get(c.trip);
+    if (!boarded) {
+      if (!c.board || best[c.f] > c.dep) continue;
+      boarded = c;
       boardedAt.set(c.trip, c);
     }
-    if (c.alight && c.arr < (best.get(c.to) ?? Infinity) && c.to !== from) {
-      best.set(c.to, c.arr);
-      walkedFrom.delete(c.to);
-      reachedBy.set(c.to, {
-        trip: c.trip,
-        board: boardedAt.get(c.trip)!,
-        alight: c,
-      });
-      for (const w of net.walks.get(c.to) ?? []) {
-        const t = c.arr + w.minutes;
-        if (w.to === from || w.to === to) continue;
-        if (t < (best.get(w.to) ?? Infinity)) {
-          best.set(w.to, t);
+    if (c.alight && c.arr < best[c.t] && c.t !== a) {
+      best[c.t] = c.arr;
+      walkedFrom.delete(c.t);
+      reachedBy.set(c.t, { trip: c.trip, board: boarded, alight: c });
+      const near: { to: number; minutes: number }[] = net.walks[c.t];
+      for (const w of near) {
+        const on: number = c.arr + w.minutes;
+        if (w.to === a || w.to === b) continue;
+        if (on < best[w.to]) {
+          best[w.to] = on;
           reachedBy.delete(w.to);
-          walkedFrom.set(w.to, { from: c.to, minutes: w.minutes });
+          walkedFrom.set(w.to, { from: c.t, minutes: w.minutes });
         }
       }
     }
   }
-  if (!reachedBy.has(to)) return null;
+  if (!reachedBy.has(b)) return null;
   const rides: Ride[] = [];
-  for (let at = to, guard = 0; at !== from && guard < 20; guard++) {
+  for (let at = b, guard = 0; at !== a && guard < 20; guard++) {
     const ride = reachedBy.get(at);
     if (!ride) return null;
     rides.unshift(ride);
-    at = ride.board.from;
+    at = ride.board.f;
     const walk = walkedFrom.get(at);
     if (walk) {
-      ride.walkBefore = walk;
+      ride.walkBefore = { from: net.keys[walk.from], minutes: walk.minutes };
       at = walk.from;
     }
   }
   return rides;
 }
 
+/** A stop of a table at a time, with its coordinates when known. */
+function point(table: Table, idx: number, t: number): PathPoint {
+  const c = table.coords?.[idx];
+  return c
+    ? { name: table.stations[idx], t, lat: c[0], lon: c[1] }
+    : { name: table.stations[idx], t };
+}
+
 /** Every journey from `from` to `to` among these services, best first per departure. */
-function search(
-  items: ReturnType<typeof running>,
-  from: string,
-  to: string
-): Journey[] {
-  const net = network(items);
+function search(net: Network, from: string, to: string): Journey[] {
   const a = norm(from);
   const b = norm(to);
   if (a === b) return [];
@@ -445,9 +499,11 @@ function search(
       const conns = net.byTrip[r.trip];
       const i = conns.indexOf(r.board);
       const k = conns.indexOf(r.alight);
-      if (!path.length || path[path.length - 1].name !== r.board.fromPt.name)
-        path.push(r.board.fromPt);
-      for (const c of conns.slice(i, k + 1)) path.push(c.toPt);
+      const start = point(r.board.table, r.board.ai, r.board.dep);
+      if (!path.length || path[path.length - 1].name !== start.name)
+        path.push(start);
+      for (const c of conns.slice(i, k + 1))
+        path.push(point(c.table, c.bi, c.arr));
     }
     out.push({
       dep: rides[0].board.dep,
@@ -520,13 +576,34 @@ const cache = new WeakMap<Timetable[], Map<string, Journey[]>>();
  * temporary timetable in force that covers both stations replaces the
  * regular ones, as V/Line intends.
  */
+/** The day's network for these timetables, built once and kept for the next search. */
+const networks = new WeakMap<Timetable[], Map<string, Network>>();
+function networkFor(
+  timetables: Timetable[],
+  key: string,
+  build: () => Network
+): Network {
+  const kept = networks.get(timetables) ?? new Map<string, Network>();
+  networks.set(timetables, kept);
+  let net = kept.get(key);
+  if (!net) {
+    net = build();
+    // A few days (today, yesterday, a temporary set) at most.
+    if (kept.size >= 4) kept.delete(kept.keys().next().value!);
+    kept.set(key, net);
+  }
+  return net;
+}
+
 export function journeysOn(
   timetables: Timetable[],
   from: string,
   to: string,
-  clock: Clock
+  clock: Clock,
+  /** Only journeys leaving at or after this (minutes), so earlier hops need not be searched. */
+  since = 0
 ): Journey[] {
-  const key = `${clock.date}|${clock.weekday}|${norm(from)}|${norm(to)}`;
+  const key = `${clock.date}|${clock.weekday}|${since}|${norm(from)}|${norm(to)}`;
   const memo = cache.get(timetables) ?? new Map<string, Journey[]>();
   cache.set(timetables, memo);
   const hit = memo.get(key);
@@ -546,9 +623,26 @@ export function journeysOn(
   const temporary = usable.filter(
     (t) => t.entry.temporary && covers(t, from, to, clock)
   );
-  let list = temporary.length ? search(items(temporary), from, to) : [];
+  const day = `${clock.date}|${clock.weekday}|${since}`;
+  let list = temporary.length
+    ? search(
+        networkFor(
+          timetables,
+          `${day}|${temporary.map((t) => t.entry.id)}`,
+          () => network(items(temporary), since)
+        ),
+        from,
+        to
+      )
+    : [];
   if (!list.length)
-    list = search(items(usable.filter((t) => !t.entry.temporary)), from, to);
+    list = search(
+      networkFor(timetables, day, () =>
+        network(items(usable.filter((t) => !t.entry.temporary)), since)
+      ),
+      from,
+      to
+    );
   memo.set(key, list);
   return list;
 }
@@ -565,9 +659,9 @@ export function journeysAround(
     weekday: (clock.weekday + 6) % 7,
     minutes: clock.minutes + DAY,
   };
-  const late = journeysOn(timetables, from, to, yesterday)
-    .filter((j) => j.dep >= DAY - 180)
-    .map((j) => ({ ...j, dep: j.dep - DAY, arr: j.arr - DAY }));
+  const late = journeysOn(timetables, from, to, yesterday, DAY - 180).map(
+    (j) => ({ ...j, dep: j.dep - DAY, arr: j.arr - DAY })
+  );
   return [...late, ...journeysOn(timetables, from, to, clock)];
 }
 
