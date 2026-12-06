@@ -79,6 +79,24 @@
         "Train": "Train stations"
       },
       "credit": "Public Transport Authority of WA timetable data. This data is available free of charge from www.transperth.wa.gov.au"
+    },
+    {
+      "id": "akl",
+      "country": "NZ",
+      "countryName": "New Zealand",
+      "abbr": "Auckland",
+      "name": "Auckland",
+      "short": "Auckland",
+      "network": "Auckland trains",
+      "timezone": "Pacific/Auckland",
+      "area": [-37.3, 174.4, -36.6, 175.2],
+      "data": "data/regions/akl/",
+      "gtfs": "https://gtfs.at.govt.nz/gtfs.zip",
+      "routeTypes": [2],
+      "labels": {
+        "Train": "Train stations"
+      },
+      "credit": "Auckland Transport timetable data, licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0)."
     }
   ]
 }

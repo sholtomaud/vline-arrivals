@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "b884391e535c8d3aff72a5f7651bc8c34a6b5c7dcf2af27e83b5e249557786b1",
+  "rootSha256": "1ad42696f51310f5ba3afa2285cec4920776bb88d4b3b61fd678c840e06a0b44",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -44,6 +44,11 @@
       "sha256": "9b4e4579ed1cdb1581d3d959e06ddf0558ec19610ed9c090aed8e0b7f52199d3"
     },
     {
+      "path": "e2e/auckland.spec.js",
+      "zone": "tests",
+      "sha256": "e016f259926cabb8ccfa30e2a480d476cc93fab8a098a2dedae8e8832ac37630"
+    },
+    {
       "path": "e2e/board.spec.js",
       "zone": "tests",
       "sha256": "8b0886c30cb470413fa40fd3b33bd130bbf653cbd3154c2b89ff5086a535fa6d"
@@ -56,7 +61,7 @@
     {
       "path": "e2e/countries.spec.js",
       "zone": "tests",
-      "sha256": "52d1e8cab8cf1b6201ccf0b67d5ae43bd5cb265e1c822eef86cca608a3dfc1b4"
+      "sha256": "3afd94efeed86c038ef2025ae80a12310e4e35e75e0c063c1fb8a6b37bfc3c65"
     },
     {
       "path": "e2e/gps-board.spec.js",
@@ -151,7 +156,7 @@
     {
       "path": "e2e/visual-baselines.spec.js",
       "zone": "tests",
-      "sha256": "57f5e65ee2d6869f361038274e5858604433a69155ac18dd4174b5376563a337"
+      "sha256": "e3726a58da4195fb891725ba4d15659708d3279d3b771f234a123c37c140f36c"
     },
     {
       "path": "e2e/visual.spec.js",
@@ -161,7 +166,7 @@
     {
       "path": "e2e/welcome.spec.js",
       "zone": "tests",
-      "sha256": "929179de5bdfc57be56bad9ced2ad8563aa6e02a533dfb9ba15569173816bf4c"
+      "sha256": "c48373a64081cdcb11acdbc6abe335257eb8f148b198e39be9e633d96e804811"
     },
     {
       "path": "package.json#scripts",
@@ -294,6 +299,11 @@
       "sha256": "1e58ea34b082570fd53d3de2cb7026061c31245b28fbedfa0e478c7dbe8565d1"
     },
     {
+      "path": "src/services/auckland.test.ts",
+      "zone": "tests",
+      "sha256": "22d0dce2ee951b177a550d47783ff015b07352f518d5fe48893d63542ac60060"
+    },
+    {
       "path": "src/services/changes.test.ts",
       "zone": "tests",
       "sha256": "b2e0e5193b169e7d2d04d84b56c445b73c3b0056025b3d7b581d18715bb0e722"
@@ -311,7 +321,7 @@
     {
       "path": "src/services/countries.test.ts",
       "zone": "tests",
-      "sha256": "c1ef0e442c82ce9b239c45e911b66b7fe03465eaebb2e0e9ed5c588a3f6c5e1d"
+      "sha256": "44ae82ccb493568120b3ce0ac75597caa205ab0cb5c883160a84d817d06dd577"
     },
     {
       "path": "src/services/eta-service.test.ts",
@@ -381,7 +391,7 @@
     {
       "path": "src/services/regions.test.ts",
       "zone": "tests",
-      "sha256": "1b27b07ca2ad1f6dd08485e02cd7ff35c7a11fc763251d65961a051daf412d86"
+      "sha256": "f9dffd4dfc5cfeb31b5359b85d27e81807d651cbf34f26c099bb5dbe0e58fc8c"
     },
     {
       "path": "src/services/share-service.test.ts",

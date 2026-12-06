@@ -451,3 +451,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Journey line (#55), after review: screenshot reference images and their sealed hashes from CI's update-screenshots run re-sealed; new test e2e/journey-line-fold.spec.js added. No other test changed.
 - **Previous Attestation:** `457cff9543330b8faf3203e25541514666272ed134a5d8804c123c83a8c1d1e2`
 - **Attestation SHA-256:** `de0a3fa75c832c82e69d044145d9c4f2e59bf2510277f2f19657c6ef6b62c6d0`
+
+## 2026-12-06T11:22:43Z — `4023d63` (PASS)
+
+- **Commit:** `4023d63`
+- **Timestamp:** `2026-12-06T11:22:43Z`
+- **Proof Lock Root SHA-256:** `1ad42696f51310f5ba3afa2285cec4920776bb88d4b3b61fd678c840e06a0b44`
+- **Verdict:** `PASS`
+- **Summary:** Auckland, the first region outside Australia (#44). Sealed tests extended for the new region, none weakened: regions.test.ts (region list gains 'akl'), countries.test.ts (header labels gain 'Auckland, NZ'; the grouping test's pretend NZ region is renamed akl->wlg so it no longer collides with the real one), e2e/countries.spec.js and e2e/welcome.spec.js (lists gain Auckland; dropdowns now check both country groups). New: src/services/auckland.test.ts, e2e/auckland.spec.js. Also re-seals e2e/visual-baselines.spec.js after CI's screenshot commits on #58.
+- **Previous Attestation:** `de0a3fa75c832c82e69d044145d9c4f2e59bf2510277f2f19657c6ef6b62c6d0`
+- **Attestation SHA-256:** `def0eca2117ebcf39492f0b18aa51b042bf5dd5c4e839dc8f80d371607ac82b3`
