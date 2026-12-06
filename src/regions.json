@@ -2,6 +2,9 @@
   "regions": [
     {
       "id": "vic",
+      "country": "AU",
+      "countryName": "Australia",
+      "abbr": "Vic",
       "name": "Victoria",
       "short": "Victoria",
       "network": "V/Line",
@@ -18,6 +21,9 @@
     },
     {
       "id": "seq",
+      "country": "AU",
+      "countryName": "Australia",
+      "abbr": "SE Qld",
       "name": "South East Queensland",
       "short": "SE Queensland",
       "network": "Queensland Rail",
@@ -31,6 +37,9 @@
     },
     {
       "id": "perth",
+      "country": "AU",
+      "countryName": "Australia",
+      "abbr": "Perth",
       "name": "Perth",
       "short": "Perth",
       "network": "Perth trains",

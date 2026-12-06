@@ -94,7 +94,7 @@ test('the header: "Arrivals", the region to switch, and a menu', async ({
   await expect(header.getByRole('link', { name: 'Arrivals' })).toBeVisible();
   const region = header.getByRole('combobox', { name: 'Region' });
   await expect(region).toHaveValue('vic');
-  await expect(region.locator('option:checked')).toHaveText('Victoria');
+  await expect(region.locator('option:checked')).toHaveText('Vic, AU');
   // The region is set in a different type from the app's name.
   const fonts = await page.evaluate(() => [
     getComputedStyle(document.querySelector('[data-brand]')).fontFamily,
@@ -118,7 +118,7 @@ test('the header: "Arrivals", the region to switch, and a menu', async ({
   // Switching here redraws the page in the new region, without reloading.
   await page.evaluate(() => (window.__stillHere = true));
   await region.selectOption('seq');
-  await expect(region.locator('option:checked')).toHaveText('SE Queensland');
+  await expect(region.locator('option:checked')).toHaveText('SE Qld, AU');
   await expect(page.getByRole('combobox', { name: 'From' })).toHaveValue('');
   await page.getByRole('combobox', { name: 'From' }).fill('Ips');
   await expect(

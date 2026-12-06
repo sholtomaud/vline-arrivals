@@ -8,8 +8,13 @@ import data from '../regions.json' with { type: 'json' };
 export interface Region {
   id: string;
   name: string;
-  /** For the header's region switcher. */
+  /** For lists and messages: "SE Queensland". */
   short: string;
+  /** For the header, with the country: "SE Qld" → "SE Qld, AU". */
+  abbr: string;
+  /** ISO 3166 country code ("AU") and its name ("Australia"). */
+  country: string;
+  countryName: string;
   network: string;
   timezone: string;
   /** [south, west, north, east] in degrees. */
@@ -92,4 +97,36 @@ export function addRegionUrl(): string {
     ].join('\n')
   );
   return url.toString();
+}
+
+/** The header's label for a region: "Vic, AU". */
+export function regionLabel(r: Region): string {
+  return `${r.abbr}, ${r.country}`;
+}
+
+/** Regions grouped by country, countries in the order they first appear. */
+export function byCountry(regions: Region[]) {
+  const groups: { country: string; name: string; regions: Region[] }[] = [];
+  for (const r of regions) {
+    let g = groups.find((x) => x.country === r.country);
+    if (!g)
+      groups.push(
+        (g = { country: r.country, name: r.countryName, regions: [] })
+      );
+    g.regions.push(r);
+  }
+  return groups;
+}
+
+/** A <select>'s options, one <optgroup> per country. */
+export function regionOptions(
+  regions: Region[],
+  text: (r: Region) => string
+): HTMLOptGroupElement[] {
+  return byCountry(regions).map((g) => {
+    const group = document.createElement('optgroup');
+    group.label = g.name;
+    group.append(...g.regions.map((r) => new Option(text(r), r.id)));
+    return group;
+  });
 }

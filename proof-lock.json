@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "cdb92f2005706c1f1017c1977d4d5baa24eb01e6c5deec9957b2dda29ab6d4db",
+  "rootSha256": "fdd84fb5033762c91a4f6b87544063bfe1b99c543b4a80287c76b871cca9588f",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -49,6 +49,11 @@
       "sha256": "8b0886c30cb470413fa40fd3b33bd130bbf653cbd3154c2b89ff5086a535fa6d"
     },
     {
+      "path": "e2e/countries.spec.js",
+      "zone": "tests",
+      "sha256": "52d1e8cab8cf1b6201ccf0b67d5ae43bd5cb265e1c822eef86cca608a3dfc1b4"
+    },
+    {
       "path": "e2e/gps-board.spec.js",
       "zone": "tests",
       "sha256": "9280f09c707296a667ef4ecd0707a9ffed5efab8e95be4af2cda5ed13bb118d6"
@@ -61,7 +66,7 @@
     {
       "path": "e2e/header.spec.js",
       "zone": "tests",
-      "sha256": "a89843dd8f06a65122a38c4828583d8c9b5c00e8414ab52bb9ab09f3080591a7"
+      "sha256": "9f53b9c218b8a114fd47ebd769a36f6b3bd3e2e3f21e58eb805d507223a197c3"
     },
     {
       "path": "e2e/help-safety.spec.js",
@@ -237,6 +242,11 @@
       "path": "src/services/commute.test.ts",
       "zone": "tests",
       "sha256": "54d2629532fd7534b44d2d25cc420cf2a18ad7c09c207259c4df2e45164ada8b"
+    },
+    {
+      "path": "src/services/countries.test.ts",
+      "zone": "tests",
+      "sha256": "c1ef0e442c82ce9b239c45e911b66b7fe03465eaebb2e0e9ed5c588a3f6c5e1d"
     },
     {
       "path": "src/services/eta-service.test.ts",
