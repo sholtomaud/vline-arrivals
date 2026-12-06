@@ -116,6 +116,17 @@ images on GitHub's runner and commits them with their hashes. Then pull,
 re-seal (`proof lock`, `proof attest`) and push; that push runs CI, since
 the bot's own commit doesn't. Never make reference images on a laptop.
 
+Adding a region ("Add a region: …" issues): run `python scraper/new_region.py
+URL --id ID --name NAME --write` (open feeds only; it drafts everything but
+the credit line), then `npx prettier --write src/regions.json`, write the
+credit in the licence's own words, and open a PR. Check the scraper report's
+station names and sizes before asking for review.
+
+The `gh-pages` branch is only storage for the deploy (data/, /dashboard):
+each deploy replaces it with one fresh commit, so it keeps no history. The
+site is published from the Deploy workflow's artifact; a custom domain lives
+in Settings › Pages and the deploy reads it from there.
+
 New users choose their network on first open (the welcome card on the
 main screen: "Find my network" with one tap of GPS, or the list, the time
 zone's guess marked); `settings.regionConfirmed` records it. Never ask for
