@@ -15,7 +15,12 @@ import {
   setDefault,
 } from '../../services/favourites.ts';
 import { moveToRegion, currentRegion } from '../../services/region-setup.ts';
-import { addRegionUrl, REGIONS, regionAt } from '../../services/regions.ts';
+import {
+  addRegionUrl,
+  REGIONS,
+  regionAt,
+  regionOptions,
+} from '../../services/regions.ts';
 import { icons } from '../icons.ts';
 import template from './settings-page.html?raw';
 import style from './settings-page.css?raw';
@@ -141,7 +146,7 @@ export class SettingsPage extends BaseComponent {
   #setupRegion(form: HTMLFormElement) {
     const select = form.region as HTMLSelectElement;
     select.replaceChildren(
-      ...REGIONS.map((r) => new Option(`${r.name} (${r.network})`, r.id))
+      ...regionOptions(REGIONS, (r) => `${r.name} (${r.network})`)
     );
     select.value = currentRegion().id;
     (this.querySelector('[data-add-region]') as HTMLAnchorElement).href =

@@ -35,7 +35,9 @@ There is no server. Everything runs in two places:
   be the trip the app opens on.
 - `src/services/track.ts` — the trip as a line: stations evenly spaced, the
   train and coach parts, and where the train is (`trackModel`).
-- `src/regions.json` — the regions: id, name, network, time zone, area
+- `src/regions.json` — the regions: id, name, short name, abbreviation
+  and country (`abbr`, `country`, `countryName`: the header shows "Vic,
+  AU" and lists are grouped by country), network, time zone, area
   `[south, west, north, east]`, data path, station group labels, credit,
   and (except Victoria) the GTFS link and route types. Read by the scraper
   (`scrape.py --region ID`) and bundled into the app.

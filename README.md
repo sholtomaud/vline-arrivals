@@ -191,6 +191,9 @@ phone's time zone is in; **Settings › Region** lets you choose another, or
 **Use my location** to pick the one you're in (your location stays on the
 phone). Each region has its own timetables, clock and last trip.
 
+The header shows the region with its country ("Vic, AU"), and every list
+of regions is grouped by country.
+
 | Region | Trains | Timetables |
 |---|---|---|
 | Victoria | V/Line (and Metro, optional) | Victoria's GTFS Schedule, V/Line PDFs as a fallback |

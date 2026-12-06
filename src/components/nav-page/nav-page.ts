@@ -6,7 +6,7 @@ import {
 } from '../../services/install.ts';
 import { Router } from '../../core/router/router.ts';
 import { currentRegion, moveToRegion } from '../../services/region-setup.ts';
-import { REGIONS } from '../../services/regions.ts';
+import { REGIONS, regionLabel, regionOptions } from '../../services/regions.ts';
 import { icons } from '../icons.ts';
 import template from './nav-page.html?raw';
 import style from './nav-page.css?raw';
@@ -28,7 +28,7 @@ export class NavComponent extends BaseComponent {
     const select = this.querySelector(
       '[data-region-select]'
     ) as HTMLSelectElement;
-    select.replaceChildren(...REGIONS.map((r) => new Option(r.short, r.id)));
+    select.replaceChildren(...regionOptions(REGIONS, regionLabel));
     select.value = currentRegion().id;
     select.addEventListener('change', () => {
       moveToRegion(select.value);

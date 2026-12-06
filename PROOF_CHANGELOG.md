@@ -351,3 +351,23 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Welcome (#39): new test e2e/welcome.spec.js. CHANGED sealed test e2e/visual.spec.js: its settings now say the network was chosen (regionConfirmed), so the board screenshots show a returning user rather than the new first-open welcome card; the images are unchanged. Needs allow-test-change.
 - **Previous Attestation:** `b7bb20d6956893e9f0c12988bd1f52fad36c07eac444f78223f7dbbc2d1b25e9`
 - **Attestation SHA-256:** `8ada2595402e76f5469398c38c6625bb762ce2c277730e589fb983db5707c746`
+
+## 2026-12-06T03:06:38Z — `31b546f` (PASS)
+
+- **Commit:** `31b546f`
+- **Timestamp:** `2026-12-06T03:06:38Z`
+- **Proof Lock Root SHA-256:** `fdd84fb5033762c91a4f6b87544063bfe1b99c543b4a80287c76b871cca9588f`
+- **Verdict:** `PASS`
+- **Summary:** Countries (#41): new tests countries.test.ts and e2e/countries.spec.js. CHANGED sealed test e2e/header.spec.js: the header pill reads 'Vic, AU' / 'SE Qld, AU' instead of 'Victoria' / 'SE Queensland', as the maintainer asked. Needs allow-test-change.
+- **Previous Attestation:** `8ada2595402e76f5469398c38c6625bb762ce2c277730e589fb983db5707c746`
+- **Attestation SHA-256:** `f770bfb3a4d030c263ef83b15c0c5553dfb9c601d091e293f60887d9a84bc6fb`
+
+## 2026-12-06T03:11:04Z — `c53032e` (PASS)
+
+- **Commit:** `c53032e`
+- **Timestamp:** `2026-12-06T03:11:04Z`
+- **Proof Lock Root SHA-256:** `7d089c0860b046a78eb654aa35453dfbb0730e3c371da79c07a22075c17d4970`
+- **Verdict:** `PASS`
+- **Summary:** Countries (#41): the seven screenshot reference images remade by the update-screenshots workflow for the new header label, and their hashes in the sealed e2e/visual-baselines.spec.js (needs allow-test-change). Reviewed: only the header pill text differs.
+- **Previous Attestation:** `f770bfb3a4d030c263ef83b15c0c5553dfb9c601d091e293f60887d9a84bc6fb`
+- **Attestation SHA-256:** `fd1b6cc66f1a03611b41c4f7f6dd76ef2f1b840111019ed27b89385fe0a4d62b`

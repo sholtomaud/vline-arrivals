@@ -67,7 +67,12 @@ import {
   regionChosen,
   takeNote,
 } from '../../services/region-setup.ts';
-import { addRegionUrl, REGIONS, regionAt } from '../../services/regions.ts';
+import {
+  addRegionUrl,
+  byCountry,
+  REGIONS,
+  regionAt,
+} from '../../services/regions.ts';
 import { Router } from '../../core/router/router.ts';
 import { trackModel } from '../../services/track.ts';
 import { icons, modeIcon } from '../icons.ts';
@@ -350,27 +355,45 @@ export class HomeComponent extends BaseComponent {
       if (router) void router.navigate(router.currentPath || '/');
     };
     const guess = currentRegion().id;
+    // One group per country, each network a large button.
+    const button = (r: (typeof REGIONS)[number]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'welcome-region';
+      const name = document.createElement('span');
+      name.className = 'welcome-name';
+      name.textContent = r.short;
+      const network = document.createElement('span');
+      network.className = 'welcome-network';
+      network.textContent = r.network;
+      b.append(name, ' ', network);
+      if (r.id === guess) {
+        const tag = document.createElement('span');
+        tag.className = 'welcome-tag';
+        tag.textContent = 'Suggested';
+        b.append(' ', tag);
+      }
+      b.addEventListener('click', () => choose(r.id));
+      const li = document.createElement('li');
+      li.append(b);
+      return li;
+    };
     $(this, '[data-welcome-list]').replaceChildren(
-      ...REGIONS.map((r) => {
+      ...byCountry(REGIONS).map((g) => {
         const li = document.createElement('li');
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'welcome-region';
-        const name = document.createElement('span');
-        name.className = 'welcome-name';
-        name.textContent = r.short;
-        const network = document.createElement('span');
-        network.className = 'welcome-network';
-        network.textContent = r.network;
-        b.append(name, ' ', network);
-        if (r.id === guess) {
-          const tag = document.createElement('span');
-          tag.className = 'welcome-tag';
-          tag.textContent = 'Suggested';
-          b.append(' ', tag);
-        }
-        b.addEventListener('click', () => choose(r.id));
-        li.append(b);
+        const id = `welcome-country-${g.country}`;
+        const heading = document.createElement('p');
+        heading.className = 'welcome-country';
+        heading.id = id;
+        heading.textContent = g.name;
+        const group = document.createElement('div');
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-labelledby', id);
+        const list = document.createElement('ul');
+        list.className = 'welcome-regions';
+        list.append(...g.regions.map(button));
+        group.append(heading, list);
+        li.append(group);
         return li;
       })
     );
