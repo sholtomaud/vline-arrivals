@@ -391,3 +391,23 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Region script and evergreen deploy (#48): new test scraper/tests/test_new_region.py added to the seal. No existing test or harness file changed.
 - **Previous Attestation:** `db30ee122fa7743a1e708ca844218aa31d9ed170afd72fea32563445ad647814`
 - **Attestation SHA-256:** `be3796e619700f4f2519e8d3ab217281bb9aad4839787beffae9c90da2fede3b`
+
+## 2026-12-06T05:02:09Z — `568e3e2` (PASS)
+
+- **Commit:** `568e3e2`
+- **Timestamp:** `2026-12-06T05:02:09Z`
+- **Proof Lock Root SHA-256:** `05cfc0e457633b7c1161111c85fef4a5eb94e583a641fc7030d2b97a8ab5cd26`
+- **Verdict:** `PASS`
+- **Summary:** Trams and ferries as packs (#43): new tests e2e/tram.spec.js, scraper/tests/test_gtfs_tram.py (fixture make_gtfs_tram.py) and src/services/pack-choices.test.ts added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `be3796e619700f4f2519e8d3ab217281bb9aad4839787beffae9c90da2fede3b`
+- **Attestation SHA-256:** `0650113d9896c364ff72830d4d7a9a6a11a9c75d3afa869408ba82a585059b50`
+
+## 2026-12-06T05:16:16Z — `a07857f` (PASS)
+
+- **Commit:** `a07857f`
+- **Timestamp:** `2026-12-06T05:16:16Z`
+- **Proof Lock Root SHA-256:** `e2646ea8adbc55465bd5a897d2b4c565b98fdb22b87ab1762f5536ac1ab49957`
+- **Verdict:** `PASS`
+- **Summary:** Trams and ferries as packs (#43), after the live check: tests for live tram stop names and the two-week tram window added to scraper/tests/test_gtfs_tram.py (new in this PR). No other test changed.
+- **Previous Attestation:** `0650113d9896c364ff72830d4d7a9a6a11a9c75d3afa869408ba82a585059b50`
+- **Attestation SHA-256:** `d7d1696b7f2e72498d266e64eb5da69f362bc7a9085513a87c10b99789162c28`

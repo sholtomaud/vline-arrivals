@@ -4,6 +4,7 @@
  * No DOM here, so it is unit-tested.
  */
 import data from '../regions.json' with { type: 'json' };
+import type { PackInfo } from './pack-choices.ts';
 
 export interface Region {
   id: string;
@@ -29,6 +30,8 @@ export interface Region {
   trip?: { from: string; to: string };
   gtfs?: string;
   routeTypes?: number[];
+  /** Optional packs (downloaded only for the stops your trips use): how they're named. */
+  packs?: Record<string, PackInfo>;
 }
 
 export const REGIONS = data.regions as unknown as Region[];

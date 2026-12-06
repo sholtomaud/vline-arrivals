@@ -25,9 +25,14 @@ import re
 import zipfile
 from datetime import date, timedelta
 
-FOLDERS = {"1": "TRAIN", "2": "METRO", "5": "COACH"}
+FOLDERS = {"1": "TRAIN", "2": "METRO", "3": "TRAM", "5": "COACH"}
 # Folders the app downloads only when asked for (see AGENTS.md, "Packs").
-PACKS = {"2": "metro"}
+PACKS = {"2": "metro", "3": "tram"}
+# Packs that run so often their timetables are kept to fewer days ahead (the
+# weekly update keeps them current): nine weeks of trams is too much for a phone.
+PACK_DAYS = {"tram": 14}
+# Route titles name the mode, except V/Line's own trains.
+SUFFIX = {"COACH": " (coach)", "METRO": " (Metro)", "TRAM": " (tram)"}
 # Cleaned names that still look odd, with the stop name they came from (for the scraper check).
 ODD_NAMES: dict[str, str] = {}
 WEEKDAY_COLUMNS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
@@ -47,6 +52,12 @@ def clean_stop_name(name: str) -> str:
     'Ballarat'. Other coach stops are named 'Street/Cross Street (Town)', so
     they take the town: 'High St/Hume Hwy (Wodonga)' -> 'Wodonga'.
     """
+    # Tram stops lead with their stop number: '138-Acland St/Carlisle St (St Kilda)'.
+    # Others end with their stop code: 'Acland St #139', 'Olympic Boulevard #7D'.
+    name = re.sub(r"\s*#\s*\w+$", "", name)
+    numbered = re.match(r"^[A-Za-z]?\d{1,3}[A-Za-z]?-(?=[A-Za-z])", name)
+    if numbered:
+        name = name[numbered.end():]
     bracket = re.search(r"\(([^)]*)\)\s*$", name)
     town = bracket[1].strip() if bracket else None
     base = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
@@ -58,10 +69,14 @@ def clean_stop_name(name: str) -> str:
         n = re.sub(r"\s+(railway|train|coach)\s+(station|stop|terminal)$", "", station, flags=re.I)
         # Anything after "Stn" is the operator's note: "Brunswick Junction Stn Transwa Brunswick Junction".
         n = re.sub(r"\s+(station|stn)\b.*$", "", n, flags=re.I)
+    elif numbered and town:
+        # A suburb has many tram stops, so the corner names the place.
+        n = f"{base}, {town}"
     elif town:
         n = town
     else:
-        n = parts[0] if parts else name
+        # Prefer a part without numbers: 'MCG Gates 4-7/John Cain Arena' -> 'John Cain Arena'.
+        n = next((p for p in parts if not re.search(r"\d", p)), parts[0]) if parts else name
         # An address with no town ('85 Franklin St'): the street is the best name there is.
         n = re.sub(r"^\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\s+", "", n)
     n = re.sub(r"\s+", " ", n).strip(" -")
@@ -313,9 +328,9 @@ def build_routes(feed: Feed, mode: str, start: date, end: date, places: Places |
         sid = trip["service_id"]
         table["calendars"][sid] = calendars[sid]
         table["services"].append({
-            "mode": "COACH" if replacement or mode == "COACH" else "TRAIN",
+            "mode": "COACH" if replacement or mode == "COACH" else "TRAM" if mode == "TRAM" else "TRAIN",
             "note": None if not replacement or mode == "COACH"
-            else "Replacement bus" if mode == "METRO" else "Replacement coach",
+            else "Replacement bus" if mode in ("METRO", "TRAM") else "Replacement coach",
             "cal": sid,
             "stops": stops_out,
         })
@@ -336,16 +351,19 @@ def build(zip_bytes: bytes, start: date, end: date) -> list[dict]:
     places = Places(feeds)
     for folder, feed in feeds.items():
         mode = FOLDERS[folder]
-        for route in build_routes(feed, mode, start, end, places, folder):
+        days = PACK_DAYS.get(PACKS.get(folder, ""))
+        until = min(end, start + timedelta(days=days + 1)) if days else end  # start is yesterday
+        for route in build_routes(feed, mode, start, until, places, folder):
             rid = re.sub(r"[^A-Za-z0-9_-]+", "-", route["route_id"]).strip("-")
             stations = sorted({s for t in route["tables"] for s in t["stations"]})
             out.append({
                 "id": f"gtfs-{folder}-{rid}",
-                "title": route["title"] + (" (coach)" if mode == "COACH" else " (Metro)" if mode == "METRO" else ""),
+                "title": route["title"] + SUFFIX.get(mode, ""),
                 "mode": mode,
                 **({"pack": PACKS[folder]} if folder in PACKS else {}),
                 "tables": route["tables"],
                 "stations": stations,
+                **({"validTo": until.isoformat()} if until != end else {}),
             })
     return out
 
@@ -385,11 +403,17 @@ def mode_for(route_type: str) -> str:
 
 
 def build_flat(zip_bytes: bytes, start: date, end: date, region: str,
-               route_types: list[int] | None = None) -> list[dict]:
-    """Another network's routes (rail by default): [{id, title, mode, tables, stations}]."""
+               route_types: list[int] | None = None,
+               packs: dict[str, list[int]] | None = None) -> list[dict]:
+    """Another network's routes (rail by default): [{id, title, mode, tables, stations}].
+
+    `packs` maps an optional pack to its route types ({"ferry": [4]}); those
+    routes are built too, named the same way, and carry `pack`.
+    """
     feed = open_flat(zip_bytes)
     places = Places({"_": feed})
-    types = {str(t) for t in (route_types or RAIL)}
+    pack_of = {str(t): p for p, ts in (packs or {}).items() for t in ts}
+    types = {str(t) for t in (route_types or RAIL)} | set(pack_of)
     kinds = {r["route_id"]: r.get("route_type", "") for r in feed.rows("routes.txt")}
     out = []
     for route in build_routes(feed, "TRAIN", start, end, places, "_", types):
@@ -404,6 +428,7 @@ def build_flat(zip_bytes: bytes, start: date, end: date, region: str,
             "id": f"gtfs-{region}-{rid}",
             "title": route["title"],
             "mode": mode,
+            **({"pack": pack_of[kind]} if (kind := kinds.get(route["route_id"], "").strip()) in pack_of else {}),
             "tables": route["tables"],
             "stations": sorted({s for t in route["tables"] for s in t["stations"]}),
         })
@@ -418,7 +443,7 @@ def gtfs_departures(tables: list[dict], day: str) -> set[tuple[str, int]]:
         for s in t["services"]:
             if s.get("cal") and day not in cals.get(s["cal"], []):
                 continue
-            for idx, _arr, dep, flag in s["stops"]:
+            for idx, _arr, dep, flag, *_platform in s["stops"]:
                 if dep is not None and flag != "d":
                     out.add((norm(t["stations"][idx]), dep))
     return out

@@ -41,6 +41,9 @@ export interface Settings {
   metro?: 'lines' | 'all' | 'off';
   /** Metro stations you've picked, whose lines are kept on the phone. */
   metroStations?: string[];
+  /** The same for other packs (trams, ferries, …), by pack (pack-choices.ts). */
+  packModes?: Record<string, 'lines' | 'all' | 'off'>;
+  packStations?: Record<string, string[]>;
   /** The chosen region (regions.ts); unset: guessed from the phone's time zone. */
   region?: string;
   /** You chose the region (or GPS found it); until then the app asks on first open. */

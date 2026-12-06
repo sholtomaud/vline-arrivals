@@ -632,6 +632,25 @@ const VLINE_LABELS: Record<string, string> = {
   Coach: 'V/Line coach stops',
 };
 
+/** Fallback group names for other modes, where a region doesn't name them. */
+const MODE_LABELS: Record<string, string> = {
+  Tram: 'Tram stops',
+  'Light Rail': 'Light rail stops',
+  Ferry: 'Ferry wharves',
+  Bus: 'Bus stops',
+};
+
+/** The order groups are listed in (and the first one a station is in wins). */
+const GROUP_ORDER = [
+  'Train',
+  'Metro',
+  'Tram',
+  'Light Rail',
+  'Ferry',
+  'Bus',
+  'Coach',
+];
+
 export function stationGroups(
   entries: IndexEntry[],
   labels: Record<string, string> = VLINE_LABELS
@@ -645,38 +664,30 @@ export function stationGroups(
       group: 'Stations',
     }));
   }
-  const train = new Map<string, string>();
-  const metro = new Map<string, string>();
-  const coach = new Map<string, string>();
+  // Each entry's group from its section; anything else counts as Train.
+  const groups = new Map<string, Map<string, string>>(
+    GROUP_ORDER.map((g) => [g, new Map()])
+  );
   for (const e of gtfs) {
-    const target = e.sections?.includes('Coach')
-      ? coach
-      : e.sections?.includes('Metro')
-        ? metro
-        : train;
+    const section = GROUP_ORDER.find((g) => e.sections?.includes(g)) ?? 'Train';
+    const target = groups.get(section)!;
     for (const s of e.stations ?? [])
       if (!target.has(norm(s))) target.set(norm(s), s);
   }
-  // Each station once, in the first group it's in: V/Line train, Metro, coach.
-  for (const key of train.keys()) {
-    metro.delete(key);
-    coach.delete(key);
+  // Each station once, in the first group it's in.
+  const seen = new Set<string>();
+  const out: StationOption[] = [];
+  for (const g of GROUP_ORDER) {
+    const names = groups.get(g)!;
+    const group =
+      labels[g] ?? VLINE_LABELS[g] ?? MODE_LABELS[g] ?? `${g} stops`;
+    const keep = [...names].filter(([key]) => !seen.has(key));
+    for (const [key] of keep) seen.add(key);
+    out.push(
+      ...sorted(keep.map(([, name]) => name)).map((name) => ({ name, group }))
+    );
   }
-  for (const key of metro.keys()) coach.delete(key);
-  return [
-    ...sorted(train.values()).map((name) => ({
-      name,
-      group: labels.Train ?? VLINE_LABELS.Train,
-    })),
-    ...sorted(metro.values()).map((name) => ({
-      name,
-      group: labels.Metro ?? VLINE_LABELS.Metro,
-    })),
-    ...sorted(coach.values()).map((name) => ({
-      name,
-      group: labels.Coach ?? VLINE_LABELS.Coach,
-    })),
-  ];
+  return out;
 }
 
 /** Type-ahead matches: names starting with the text, then a word starting with it, then containing it. */
