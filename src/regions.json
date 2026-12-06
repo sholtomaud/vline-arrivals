@@ -3,6 +3,7 @@
     {
       "id": "vic",
       "name": "Victoria",
+      "short": "Victoria",
       "network": "V/Line",
       "timezone": "Australia/Melbourne",
       "area": [-39.2, 140.9, -33.9, 150.1],
@@ -18,6 +19,7 @@
     {
       "id": "seq",
       "name": "South East Queensland",
+      "short": "SE Queensland",
       "network": "Queensland Rail",
       "timezone": "Australia/Brisbane",
       "area": [-28.4, 151.8, -26.0, 153.7],
@@ -30,6 +32,7 @@
     {
       "id": "perth",
       "name": "Perth",
+      "short": "Perth",
       "network": "Perth trains",
       "timezone": "Australia/Perth",
       "area": [-32.9, 115.5, -31.3, 116.4],

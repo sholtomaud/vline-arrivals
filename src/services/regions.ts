@@ -8,6 +8,8 @@ import data from '../regions.json' with { type: 'json' };
 export interface Region {
   id: string;
   name: string;
+  /** For the header's region switcher. */
+  short: string;
   network: string;
   timezone: string;
   /** [south, west, north, east] in degrees. */

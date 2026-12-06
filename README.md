@@ -1,4 +1,6 @@
-# 🚆 V/Line Arrivals
+# 🚆 Arrivals
+
+*(formerly V/Line Arrivals; the repository keeps its name.)*
 
 **When will I get home?** Set your departure station and home town once, press
 **I'm departing now** when the train pulls out, and the app tells you when
@@ -16,6 +18,9 @@ It's a Progressive Web App, built mobile-first:
   **I'm departing now** shortcut.
 - **iPhone / iPad (Safari):** tap **Share → Add to Home Screen** (the app shows
   this hint). It opens full screen with its own splash screen.
+
+The header shows the app's name, your **region** (tap to switch: Victoria,
+SE Queensland, Perth) and **Settings**.
 
 **Offline first.** The app shell is cached by the service worker on your first
 visit, and the timetables are kept in IndexedDB. With no signal (say, in a

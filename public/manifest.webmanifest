@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "V/Line Arrivals",
+  "name": "Arrivals",
   "short_name": "Arrivals",
   "description": "When will I get home on V/Line? Press “I'm departing now” and get an arrival estimate from the timetable, allowing for a late train. Works offline.",
   "lang": "en-AU",

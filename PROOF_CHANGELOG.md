@@ -281,3 +281,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Regions (#28): e2e/regions.spec.js (new in this PR) checks the brand name and the Settings examples per region. No test from main changed.
 - **Previous Attestation:** `7f37893ffc903247b48900d4ccde6256323a2373ebb62597e30d34b0618aea5e`
 - **Attestation SHA-256:** `0e3b80700224aff428327041579ce510797d679a2937f36263a122e9955553ce`
+
+## 2026-12-06T00:28:22Z — `7dbb998` (PASS)
+
+- **Commit:** `7dbb998`
+- **Timestamp:** `2026-12-06T00:28:22Z`
+- **Proof Lock Root SHA-256:** `4babebba34a5de5667dde4330df0c06f67880880238b01084ebc0d120dbd1803`
+- **Verdict:** `PASS`
+- **Summary:** Header (#31): new tests works-gently.test.ts and e2e/header.spec.js. CHANGED sealed test e2e/regions.spec.js: the header text is now 'Arrivals' with a region switcher (was 'V/Line Arrivals' / 'Train Arrivals'), as the maintainer asked; it also checks the switcher shows the region. Needs allow-test-change.
+- **Previous Attestation:** `0e3b80700224aff428327041579ce510797d679a2937f36263a122e9955553ce`
+- **Attestation SHA-256:** `5de87e91b5c519189a44966c110436aa39a79bef4a5bccd18a10f892576417c4`

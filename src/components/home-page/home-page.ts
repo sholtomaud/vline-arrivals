@@ -49,7 +49,7 @@ import {
   remember,
   usualDirection,
   usualService,
-  worksAhead,
+  worksAheadGently,
   type TripRecord,
 } from '../../services/commute.ts';
 import {
@@ -770,10 +770,25 @@ export class HomeComponent extends BaseComponent {
     const key = `${from}|${home}|${clock.date}|${this.#timetables.length}`;
     if (key === this.#worksFor || !this.#timetables.length) return;
     this.#worksFor = key;
-    window.setTimeout(() => {
-      const warnings = groupWarnings(
-        worksAhead(this.#timetables, from, home, clock, 14)
-      ).slice(0, 4);
+    // A day at a time, so the page stays responsive (each day is a few ms);
+    // dropped if the trip changes meanwhile.
+    const breathe = () =>
+      new Promise<boolean>((done) =>
+        window.setTimeout(
+          () => done(this.#worksFor === key && this.isConnected),
+          0
+        )
+      );
+    void worksAheadGently(
+      this.#timetables,
+      from,
+      home,
+      clock,
+      14,
+      breathe
+    ).then((ahead) => {
+      if (!ahead) return;
+      const warnings = groupWarnings(ahead).slice(0, 4);
       const section = $<HTMLElement>(this, '[data-works]');
       $(this, '[data-works-list]').replaceChildren(
         ...warnings.map((w) =>
@@ -781,7 +796,7 @@ export class HomeComponent extends BaseComponent {
         )
       );
       section.hidden = warnings.length === 0;
-    }, 50);
+    });
   }
 
   #renderBoard(

@@ -4,7 +4,9 @@ import {
   promptInstall,
   type InstallMode,
 } from '../../services/install.ts';
-import { currentRegion } from '../../services/region-setup.ts';
+import { Router } from '../../core/router/router.ts';
+import { currentRegion, moveToRegion } from '../../services/region-setup.ts';
+import { REGIONS } from '../../services/regions.ts';
 import { icons } from '../icons.ts';
 import template from './nav-page.html?raw';
 import style from './nav-page.css?raw';
@@ -19,10 +21,23 @@ export class NavComponent extends BaseComponent {
   }
 
   init() {
-    (this.querySelector('[data-settings]') as HTMLElement).innerHTML =
+    (this.querySelector('[data-settings-icon]') as HTMLElement).innerHTML =
       icons.settings;
-    this.#brand();
-    addEventListener('regionchange', () => this.#brand());
+    // The region, to switch in one tap (also in Settings).
+    const select = this.querySelector(
+      '[data-region-select]'
+    ) as HTMLSelectElement;
+    select.replaceChildren(...REGIONS.map((r) => new Option(r.short, r.id)));
+    select.value = currentRegion().id;
+    select.addEventListener('change', () => {
+      moveToRegion(select.value);
+      // The page again, in the new region (no reload).
+      const router = Router.instance;
+      if (router) void router.navigate(router.currentPath || '/');
+    });
+    addEventListener('regionchange', () => {
+      select.value = currentRegion().id;
+    });
     this.delegate('click', '[data-install]', () => promptInstall());
     this.delegate('click', '[data-dismiss]', () => {
       try {
@@ -51,14 +66,6 @@ export class NavComponent extends BaseComponent {
   }
 
   // The store outlives the nav: subscribe on every connect.
-  /** V/Line's name only in Victoria. */
-  #brand() {
-    const name =
-      currentRegion().id === 'vic' ? 'V/Line Arrivals' : 'Train Arrivals';
-    (this.querySelector('[data-brand]') as HTMLElement).textContent = name;
-    document.title = name;
-  }
-
   connected() {
     installStore.addEventListener('change', this.#onChange);
     this.#show(installStore.getState().mode);
