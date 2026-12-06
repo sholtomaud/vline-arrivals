@@ -78,6 +78,13 @@ import { Router } from '../../core/router/router.ts';
 import { journeyRows, type StopRow } from '../../services/journey-rows.ts';
 import { railImage, styleOf } from '../../services/mode-style.ts';
 import { locationRefused } from '../../services/location-help.ts';
+import {
+  HERE,
+  REACH_M,
+  journeysFromHere,
+  stopsNear,
+  type Position,
+} from '../../services/from-here.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
 import template from './home-page.html?raw';
@@ -124,6 +131,9 @@ export class HomeComponent extends BaseComponent {
   #gpsNote = '';
   /** Legs of the journey line opened by you, for the trip shown (#openTrip). */
   #openLegs = new Set<string>();
+  /** Planning from your location: the last fix, and how finding it went. */
+  #here: { at: Position; time: number } | null = null;
+  #hereState: 'idle' | 'finding' | 'refused' | 'failed' = 'idle';
   #openTrip = '';
   #alarmFired = false;
   #arrivedShown = false;
@@ -183,6 +193,10 @@ export class HomeComponent extends BaseComponent {
       this.#saveStations();
     });
     this.delegate('click', '[data-depart]', () => this.#startTrip());
+    this.delegate('click', '[data-here-plan]', (_e, el) => {
+      this.#from.value = el.dataset.station ?? '';
+      this.#saveStations();
+    });
     this.delegate('click', '[data-fav]', (_e, el) => {
       this.#from.value = el.dataset.from ?? '';
       this.#home.value = el.dataset.to ?? '';
@@ -470,8 +484,18 @@ export class HomeComponent extends BaseComponent {
   /** "Departing now" (no `dep`), or "I'm on the 17:58" (`dep`). */
   #startTrip(dep?: number) {
     const clock = melbourneClock(new Date());
+    // From your location, the trip is from the stop you walk to.
+    let from = this.#settings.from;
+    if (from === HERE) {
+      const list = this.#journeys(HERE, this.#settings.home, clock);
+      const j =
+        (dep !== undefined && list.find((x) => x.dep === dep)) ||
+        upcoming(list, clock.minutes, 1)[0] ||
+        list.at(-1);
+      from = j?.walkStart?.to ?? from;
+    }
     this.#trip = {
-      from: this.#settings.from,
+      from,
       home: this.#settings.home,
       date: clock.date,
       boardedAt: clock.minutes,
@@ -778,7 +802,73 @@ export class HomeComponent extends BaseComponent {
   }
 
   #journeys(from: string, home: string, clock: Clock) {
+    if (from === HERE)
+      return this.#here
+        ? journeysFromHere(this.#timetables, this.#here.at, home, clock)
+        : [];
     return journeysAround(this.#timetables, from, home, clock);
+  }
+
+  /** One location fix for planning from here (asked for only once you chose it). */
+  #locate() {
+    if (this.#hereState === 'finding') return;
+    if (!('geolocation' in navigator)) {
+      this.#hereState = 'failed';
+      this.#renderHere();
+      return;
+    }
+    this.#hereState = 'finding';
+    this.#renderHere();
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        this.#here = {
+          at: { lat: p.coords.latitude, lon: p.coords.longitude },
+          time: Date.now(),
+        };
+        this.#hereState = 'idle';
+        this.#render();
+      },
+      (err) => {
+        this.#hereState =
+          err.code === err.PERMISSION_DENIED ? 'refused' : 'failed';
+        this.#render();
+      },
+      { maximumAge: 60_000, timeout: 20_000 }
+    );
+  }
+
+  /** What planning from here needs you to know: finding you, refused, or nothing in reach. */
+  #renderHere() {
+    const box = $<HTMLElement>(this, '[data-here-note]');
+    const text = $<HTMLElement>(box, '[data-here-text]');
+    const plan = $<HTMLButtonElement>(box, '[data-here-plan]');
+    plan.hidden = true;
+    if (this.#settings.from !== HERE) {
+      box.hidden = true;
+      return;
+    }
+    let say = '';
+    if (this.#hereState === 'finding') say = 'Finding your location…';
+    else if (this.#hereState === 'refused')
+      say = locationRefused(navigator.userAgent);
+    else if (this.#hereState === 'failed')
+      say = "Couldn't find your location. Try again, or choose a station.";
+    else if (this.#here) {
+      const near = stopsNear(this.#timetables, this.#here.at);
+      if (!near.stops.length && near.nearest) {
+        const km = (near.nearest.metres / 1000).toFixed(1);
+        say = `No stop within a ${Math.round(REACH_M / 80) + 2} minute walk. The nearest is ${near.nearest.name}, ${km} km away.`;
+        plan.textContent = `Plan from ${near.nearest.name}`;
+        plan.dataset.station = near.nearest.name;
+        plan.hidden = false;
+      } else if (near.stops.length)
+        say = `From your location: walking to ${near.stops
+          .slice(0, 3)
+          .map((s) => `${s.name} (${s.minutes} min)`)
+          .join(', ')}.`;
+    }
+    text.textContent = say;
+    box.hidden = !say;
   }
 
   #estimate(trip: SavedTrip, list: Journey[]): Estimate | null {
@@ -808,11 +898,23 @@ export class HomeComponent extends BaseComponent {
         : this.#timetables.map((t) => t.entry),
       currentRegion().labels
     );
-    this.#from.options = options;
+    // "Your location" first in From, where the phone can find you.
+    this.#from.options =
+      'geolocation' in navigator
+        ? [{ name: HERE, group: 'Near you' }, ...options]
+        : options;
     this.#home.options = options;
 
     this.#renderShared(clock);
     this.#renderFavourites();
+    // From your location: a fix no older than five minutes.
+    if (
+      from === HERE &&
+      this.#hereState === 'idle' &&
+      (!this.#here || Date.now() - this.#here.time > 5 * 60_000)
+    )
+      this.#locate();
+    this.#renderHere();
 
     const list = this.#journeys(from, home, clock);
     const t = this.#trip;
@@ -1319,10 +1421,16 @@ export class HomeComponent extends BaseComponent {
       $(li, '.dep-time').append(...timed('Depart', j.dep));
       $(li, '.dep-arr').append(sr(', '), ...timed('Arrive', j.arr));
       const mid = $<HTMLElement>(li, '.dep-mid');
+      const walk = j.walkStart;
+      const leaveAt = j.dep - (walk?.minutes ?? 0);
       const when =
         j.dep < now
           ? `left ${duration(now - j.dep)} ago`
-          : `in ${duration(j.dep - now)}`;
+          : walk
+            ? leaveAt <= now
+              ? 'leave now'
+              : `leave in ${duration(leaveAt - now)}`
+            : `in ${duration(j.dep - now)}`;
       const cs = changesOf(j);
       mid.innerHTML = [j.mode, ...cs.map((c) => c.mode)].map(modeIcon).join('');
       if (this.#usualDep === j.dep) {
@@ -1333,6 +1441,7 @@ export class HomeComponent extends BaseComponent {
       }
       const text = document.createElement('span');
       text.textContent =
+        (walk ? `walk ${walk.minutes} min to ${walk.to}, then ` : '') +
         `${duration(j.arr - j.dep)}, ${cs.length ? `change at ${cs.map((c) => c.station).join(', ')}` : 'direct'}` +
         (j.platform ? `, platform ${j.platform}` : '') +
         (j.booking ? ', book ahead' : '') +

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "1ad42696f51310f5ba3afa2285cec4920776bb88d4b3b61fd678c840e06a0b44",
+  "rootSha256": "0866cdc895958fb17580f30f2ee8b1d9a0a0ca11af328e47a70b832edcb84d37",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -62,6 +62,11 @@
       "path": "e2e/countries.spec.js",
       "zone": "tests",
       "sha256": "3afd94efeed86c038ef2025ae80a12310e4e35e75e0c063c1fb8a6b37bfc3c65"
+    },
+    {
+      "path": "e2e/from-here.spec.js",
+      "zone": "tests",
+      "sha256": "e15af2bb3ef302321467c518b6536780cacb769f893f1ad9b4275860848da4ed"
     },
     {
       "path": "e2e/gps-board.spec.js",
@@ -342,6 +347,11 @@
       "path": "src/services/fixtures/ballarat-temporary-fixture.json",
       "zone": "harness",
       "sha256": "fa89a4591c2abc29b8aa52314d7e496ec42ee55f1fa011bf1d63a83526201dd5"
+    },
+    {
+      "path": "src/services/from-here.test.ts",
+      "zone": "tests",
+      "sha256": "846195ad1e6158bde56a074003f3c2ce8444d43d69ccf1d68763930599012746"
     },
     {
       "path": "src/services/gtfs-sources.test.ts",

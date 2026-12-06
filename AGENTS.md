@@ -45,6 +45,10 @@ There is no server. Everything runs in two places:
   that service colours stay apart under simulated protan, deutan and
   tritan vision; every mode's pattern is unique, so colour is never the
   only cue. `theme-contrast.test.ts` keeps the card's text at 7:1.
+- `src/services/from-here.ts` — planning from your location: `HERE`
+  ("Your location", what From holds), the stops within `REACH_M`, and
+  journeys from them with `walkStart`; one is kept only if no other lets you
+  leave as late and arrive as early. `upcoming` counts the walk.
 - `src/services/location-help.ts` — what to say, by phone, when location
   is refused.
 - `src/regions.json` — the regions: id, name, short name, abbreviation

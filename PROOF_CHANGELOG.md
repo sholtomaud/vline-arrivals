@@ -461,3 +461,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Auckland, the first region outside Australia (#44). Sealed tests extended for the new region, none weakened: regions.test.ts (region list gains 'akl'), countries.test.ts (header labels gain 'Auckland, NZ'; the grouping test's pretend NZ region is renamed akl->wlg so it no longer collides with the real one), e2e/countries.spec.js and e2e/welcome.spec.js (lists gain Auckland; dropdowns now check both country groups). New: src/services/auckland.test.ts, e2e/auckland.spec.js. Also re-seals e2e/visual-baselines.spec.js after CI's screenshot commits on #58.
 - **Previous Attestation:** `de0a3fa75c832c82e69d044145d9c4f2e59bf2510277f2f19657c6ef6b62c6d0`
 - **Attestation SHA-256:** `def0eca2117ebcf39492f0b18aa51b042bf5dd5c4e839dc8f80d371607ac82b3`
+
+## 2026-12-06T20:42:51Z — `04ecfc6` (PASS)
+
+- **Commit:** `04ecfc6`
+- **Timestamp:** `2026-12-06T20:42:51Z`
+- **Proof Lock Root SHA-256:** `0866cdc895958fb17580f30f2ee8b1d9a0a0ca11af328e47a70b832edcb84d37`
+- **Verdict:** `PASS`
+- **Summary:** Plan from your location (#60): new tests src/services/from-here.test.ts and e2e/from-here.spec.js added to the seal. No existing test changed.
+- **Previous Attestation:** `def0eca2117ebcf39492f0b18aa51b042bf5dd5c4e839dc8f80d371607ac82b3`
+- **Attestation SHA-256:** `6448f434d8d1fb6799ae6f81299283566e5cf57e6db42eb05f45b21659ea89aa`
