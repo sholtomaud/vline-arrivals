@@ -11,6 +11,7 @@
 import type { IndexEntry, Timetable } from './eta-service.ts';
 import { wantedEntries } from './packs.ts';
 import { routeTables } from './compact.ts';
+import { expandList, type OwnList } from './own-list.ts';
 import type { Favourite } from './favourites.ts';
 import type { SharedTrip } from './share-service.ts';
 import type { TripRecord } from './commute.ts';
@@ -215,7 +216,16 @@ export async function loadSyncedAt(): Promise<string | undefined> {
 /** Every published timetable (downloaded or not) and the optional packs, saved by the last sync. */
 export interface Catalogue {
   entries: IndexEntry[];
-  packs: Record<string, { routes: number; bytes: number }>;
+  packs: Record<
+    string,
+    {
+      routes: number;
+      bytes: number;
+      /** sha256 and size of the pack's own list, when it isn't in the index. */
+      catalogue?: string;
+      catalogueBytes?: number;
+    }
+  >;
 }
 
 export async function loadCatalogue(): Promise<Catalogue> {
@@ -223,6 +233,32 @@ export async function loadCatalogue(): Promise<Catalogue> {
     s.get('catalogue')
   ).catch(() => undefined);
   return saved ?? { entries: [], packs: {} };
+}
+
+/** A pack's own list: the copy kept from last time if it is the same, else downloaded. */
+async function ownList(
+  pack: string,
+  sha: string,
+  fetchImpl: typeof fetch
+): Promise<IndexEntry[] | null> {
+  const key = `list:${pack}`;
+  const kept = await tx<{ sha: string; entries: IndexEntry[] } | undefined>(
+    'meta',
+    'readonly',
+    (s) => s.get(key)
+  ).catch(() => undefined);
+  if (kept?.sha === sha) return kept.entries;
+  try {
+    const res = await fetchImpl(`${REGION.data}packs/${pack}.json`);
+    if (!res.ok) throw new Error(String(res.status));
+    const entries = expandList((await res.json()) as OwnList);
+    await tx('meta', 'readwrite', (s) => s.put({ sha, entries }, key)).catch(
+      () => {}
+    );
+    return entries;
+  } catch {
+    return kept?.entries ?? null;
+  }
 }
 
 export interface SyncResult extends Catalogue {
@@ -238,11 +274,12 @@ export interface SyncResult extends Catalogue {
  * `fetchImpl` is injectable for tests.
  */
 export async function sync(
-  want: { packs?: string[]; lines?: string[] } = {},
+  want: { packs?: string[]; lines?: string[]; lists?: string[] } = {},
   fetchImpl: typeof fetch = fetch.bind(globalThis)
 ): Promise<SyncResult> {
   const packs = want.packs ?? [];
   const lines = want.lines ?? [];
+  const lists = want.lists ?? [];
   const local = await loadTimetables();
   let index: {
     hash?: string;
@@ -265,6 +302,13 @@ export async function sync(
       offline: true,
     };
   }
+  // Packs listed apart (own-list.ts): their entries join the index when wanted.
+  for (const pack of lists) {
+    const sha = index.packs?.[pack]?.catalogue;
+    if (!sha) continue;
+    const listed = await ownList(pack, sha, fetchImpl);
+    if (listed) index.timetables = [...index.timetables, ...listed];
+  }
   const catalogue: Catalogue = {
     entries: index.timetables,
     packs: index.packs ?? {},
@@ -273,7 +317,7 @@ export async function sync(
     () => {}
   );
   // One comparison covers everything: same data and packs, nothing to fetch.
-  const version = `${index.hash}|${[...packs].sort().join(',')}|${[...lines].sort().join(',')}`;
+  const version = `${index.hash}|${[...packs].sort().join(',')}|${[...lines].sort().join(',')}|${[...lists].sort().join(',')}`;
   const knownVersion = await tx<string | undefined>('meta', 'readonly', (s) =>
     s.get('indexHash')
   ).catch(() => undefined);

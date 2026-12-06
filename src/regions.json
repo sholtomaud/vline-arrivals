@@ -37,7 +37,10 @@
         "bus": {
           "title": "Buses (Victoria)",
           "noun": "bus",
-          "plural": "buses"
+          "plural": "buses",
+          "ownList": true,
+          "default": "off",
+          "all": false
         }
       }
     },
@@ -91,7 +94,10 @@
           "title": "Buses (Perth)",
           "noun": "bus",
           "plural": "buses",
-          "routeTypes": [3]
+          "routeTypes": [3],
+          "ownList": true,
+          "default": "off",
+          "all": false
         }
       }
     }

@@ -45,6 +45,10 @@ def has_place(name: str) -> bool:
     return bool(re.search(r"\(([^)]*)\)\s*$", name) or re.search(r"\b(station|stn)\b", name, re.I))
 
 
+# The last word of a street name ('Royal Pde', 'Frankston-Dandenong Rd').
+STREET = re.compile(r"\b(St|Rd|Ave?|Dr|Hwy|Pde|Cres|Bvd|Blvd|Ct|Pl|Gr|Tce|Way|La|Lane|Cl|Esp|Fwy|Cct|Sq|Pkwy)$")
+
+
 def clean_stop_name(name: str, local: bool = False) -> str:
     """The place a stop is in, as people name it.
 
@@ -62,6 +66,9 @@ def clean_stop_name(name: str, local: bool = False) -> str:
     numbered = re.match(r"^[A-Za-z]?\d{1,3}[A-Za-z]?-(?=[A-Za-z])", name)
     if numbered:
         name = name[numbered.end():]
+    # 'Opp 690 Creswick Rd': the street. '(GAEP)': an abbreviation, not a town.
+    name = re.sub(r"^(opp|near|nr|cnr)\.?\s+\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\s+", "", name, flags=re.I)
+    name = re.sub(r"\s*\([A-Z]{2,8}\)(?=\s*/)", "", name)
     bracket = re.search(r"\(([^)]*)\)\s*$", name)
     town = bracket[1].strip() if bracket else None
     base = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
@@ -80,6 +87,9 @@ def clean_stop_name(name: str, local: bool = False) -> str:
         n = f"{base}, {town}"
     elif town:
         n = town
+    elif local and len(parts) > 1 and STREET.search(parts[0]):
+        # A corner with no suburb: both streets ('College Cres/Royal Pde').
+        n = "/".join(parts)
     else:
         # Prefer a part without numbers: 'MCG Gates 4-7/John Cain Arena' -> 'John Cain Arena'.
         n = next((p for p in parts if not re.search(r"\d", p)), parts[0]) if parts else name

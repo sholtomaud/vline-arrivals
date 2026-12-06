@@ -11,9 +11,13 @@ PDF fallback's names are reported but don't fail the check.
 from __future__ import annotations
 
 import json
+import sys as _sys
 import re
 import sys
 from pathlib import Path
+
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 # Letters, spaces and the punctuation real Victorian place names use
 # ("St Albans", "Bacchus Marsh", "O'Briens", "Koo Wee Rup", "Mt. Beauty"),
@@ -34,7 +38,9 @@ def problems(name: str) -> list[str]:
 
 def main() -> int:
     data = Path(sys.argv[1] if len(sys.argv) > 1 else "public/data")
-    index = json.loads((data / "index.json").read_text())
+    # With packs listed in their own files merged back in (catalogue.py).
+    index = catalogue.read_index(data / "index.json")
+    plain_index = json.loads((data / "index.json").read_text())
     entries = index["timetables"]
     gtfs = [e for e in entries if e.get("source") == "gtfs"]
     # The app offers GTFS names when there are any, so those must all be valid.
@@ -73,8 +79,10 @@ def main() -> int:
             packs.setdefault(e["pack"], []).append(e)
     for name, es in sorted(packs.items()):
         sizes = sorted(((kb([e]), e["title"]) for e in es), reverse=True)
+        listed = (plain_index.get("packs", {}).get(name) or {}).get("catalogueBytes")
         print(f"Optional pack {name!r}: {len(es)} lines, {kb(es)} kB in all "
-              f"(plain files {kb(es, plain=True)} kB); largest: "
+              + (f"(its own list {listed // 1024} kB) " if listed else "")
+              + f"(plain files {kb(es, plain=True)} kB); largest: "
               + ", ".join(f"{t} {k} kB" for k, t in sizes[:3]))
     print(f"{len(entries)} timetables; {len(names)} station names offered, {total_bad} invalid, "
           f"{len(empty)} timetables with no tables")

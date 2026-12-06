@@ -51,6 +51,7 @@ from urllib.parse import urljoin
 
 sys.path.insert(0, str(Path(__file__).parent))
 from parse_pdf import PARSER_VERSION, describe_layout, extract_pages, parse_pdf  # noqa: E402
+import catalogue  # noqa: E402
 import compact  # noqa: E402
 import gtfs  # noqa: E402
 
@@ -411,7 +412,7 @@ def main() -> int:
     out = Path(args.out)
     (out / "timetables").mkdir(parents=True, exist_ok=True)
     index_path = out / "index.json"
-    old_index = json.loads(index_path.read_text()) if index_path.exists() else {}
+    old_index = catalogue.read_index(index_path)
     old = {e["id"]: e for e in old_index.get("timetables", [])}
 
     region = next((r for r in load_regions() if r["id"] == args.region), None)
@@ -455,7 +456,9 @@ def main() -> int:
         index = {"region": region["id"], "source": region["gtfs"], **{k: v for k, v in index.items() if k != "source"}}
     changed = removed or index != old_index
     if changed:
-        index_path.write_text(json.dumps(index, indent=1))
+        # Packs listed in their own file (regions.json: "ownList") leave the index everyone downloads.
+        own = {p for p, i in region.get("packs", {}).items() if i.get("ownList")}
+        index_path.write_text(json.dumps(catalogue.split(index, own, out), indent=1))
     print(f"{len(entries)} timetables ({len(gtfs_entries)} from GTFS), {downloads} downloaded, {parses} parsed")
     print("changed" if changed else "unchanged")
     if os.environ.get("GITHUB_OUTPUT"):

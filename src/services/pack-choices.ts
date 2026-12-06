@@ -20,6 +20,12 @@ export interface PackInfo {
   plural: string;
   /** Flat-feed regions: the GTFS route types the pack is built from. */
   routeTypes?: number[];
+  /** Until chosen in Settings (otherwise 'lines'). */
+  default?: PackMode;
+  /** false: "All lines" isn't offered (too big, or too slow to search). */
+  all?: boolean;
+  /** Its entries are listed in packs/<pack>.json, not index.json (own-list.ts). */
+  ownList?: boolean;
 }
 
 export interface PackSettings {
@@ -29,8 +35,16 @@ export interface PackSettings {
   packStations?: Record<string, string[]>;
 }
 
-export function packMode(s: PackSettings, pack: string): PackMode {
-  return (pack === 'metro' ? s.metro : s.packModes?.[pack]) ?? 'lines';
+export function packMode(
+  s: PackSettings,
+  pack: string,
+  info?: PackInfo
+): PackMode {
+  const mode =
+    (pack === 'metro' ? s.metro : s.packModes?.[pack]) ??
+    info?.default ??
+    'lines';
+  return mode === 'all' && info?.all === false ? 'lines' : mode;
 }
 
 export function setPackMode<S extends PackSettings>(
@@ -60,14 +74,15 @@ function withStations<S extends PackSettings>(
 /** What to keep on the phone: whole packs, and single lines from the others. */
 export function want(
   s: PackSettings,
-  entries: IndexEntry[]
+  entries: IndexEntry[],
+  info: Record<string, PackInfo> = {}
 ): { packs: string[]; lines: string[] } {
   const all = [
     ...new Set(entries.map((e) => e.pack).filter(Boolean)),
   ] as string[];
-  const packs = all.filter((p) => packMode(s, p) === 'all').sort();
+  const packs = all.filter((p) => packMode(s, p, info[p]) === 'all').sort();
   const lines = all
-    .filter((p) => packMode(s, p) === 'lines')
+    .filter((p) => packMode(s, p, info[p]) === 'lines')
     .flatMap((p) =>
       packLinesFor(entries, stationsFor(s, p)).filter(
         (id) => entries.find((e) => e.id === id)?.pack === p
@@ -90,7 +105,7 @@ export function needs<S extends PackSettings>(
   const added: string[] = [];
   for (const station of stations.filter(Boolean)) {
     for (const pack of packsFor(entries, [station])) {
-      const mode = packMode(settings, pack);
+      const mode = packMode(settings, pack, info[pack]);
       const name = info[pack] ?? { noun: pack, plural: pack, title: pack };
       if (mode === 'all') continue;
       if (mode === 'off')

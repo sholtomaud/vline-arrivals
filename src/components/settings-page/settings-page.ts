@@ -193,13 +193,22 @@ export class SettingsPage extends BaseComponent {
       help.className = 'help';
       help.id = helpId;
       help.textContent = `For trips that start or end on ${p.plural}. A ${p.noun} line is added when you pick one of its stops.`;
+      if (p.ownList) {
+        // Their stops aren't in the list every phone gets: say what turning them on costs.
+        const list = document.createElement('span');
+        list.dataset.listSize = pack;
+        help.append(list);
+      }
       set.append(legend, help);
-      const mode = packMode(settings, pack);
-      for (const [value, text] of [
+      const mode = packMode(settings, pack, p);
+      const choices = [
         ['lines', 'Only the lines my trips use'],
         ['all', 'All lines'],
         ['off', 'Off'],
-      ] as const) {
+      ] as const;
+      for (const [value, text] of choices.filter(
+        ([v]) => v !== 'all' || p.all !== false
+      )) {
         const label = document.createElement('label');
         label.className = 'check';
         const input = document.createElement('input');
@@ -234,6 +243,12 @@ export class SettingsPage extends BaseComponent {
       for (const el of this.querySelectorAll<HTMLElement>('[data-pack-size]')) {
         const bytes = packs[el.dataset.packSize ?? '']?.bytes;
         el.textContent = bytes ? ` (about ${(bytes / 1e6).toFixed(1)} MB)` : '';
+      }
+      for (const el of this.querySelectorAll<HTMLElement>('[data-list-size]')) {
+        const bytes = packs[el.dataset.listSize ?? '']?.catalogueBytes;
+        el.textContent = bytes
+          ? ` Turning them on downloads the list of stops (about ${(bytes / 1e6).toFixed(1)} MB).`
+          : '';
       }
     });
   }
