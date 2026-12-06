@@ -39,7 +39,10 @@ export class SafetyPage extends BaseComponent {
     const back = this.querySelector('[data-back]') as HTMLAnchorElement;
     back.innerHTML = icons.back;
     back.append('Settings');
-    (this.querySelector('[data-licence]') as HTMLElement).textContent = licence;
+    // Its paragraphs rejoined, so they wrap to the screen.
+    (this.querySelector('[data-licence]') as HTMLElement).textContent = licence
+      .trim()
+      .replace(/([^\n])\n(?!\n)/g, '$1 ');
     void this.#report();
   }
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "8988b945fc709a2d69e0d95aff23773316a759b6c61d2e75164d6deb257630ca",
+  "rootSha256": "fe9b8a996711beba114dbf6357a565cf0e4bddfabdfae7bfa0191e23bf2f787c",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -121,7 +121,7 @@
     {
       "path": "e2e/visual-baselines.spec.js",
       "zone": "tests",
-      "sha256": "43fc6f6f3352dd427eeab17398c34354915e406345161d8d77c05b0fdf4b81e8"
+      "sha256": "437dbb4bbd7a1f9557ced5eb0cb916010f68101ebfa4e82606a525d356eb093d"
     },
     {
       "path": "e2e/visual.spec.js",
