@@ -57,9 +57,11 @@ def main() -> int:
             print(f"  odd GTFS stop name: {clean!r} from {raw!r}")
     else:
         print("GTFS: none (PDF timetables only)")
-    def kb(es):
-        return sum((data / "timetables" / f"{e['id']}.json").stat().st_size for e in es
-                   if (data / "timetables" / f"{e['id']}.json").exists()) // 1024
+    def kb(es, plain=False):
+        # What a phone downloads: the compact file (format 2) when there is one.
+        paths = [data / ("timetables-v2" if e.get("compact") and not plain else "timetables") / f"{e['id']}.json"
+                 for e in es]
+        return sum(p.stat().st_size for p in paths if p.exists()) // 1024
     used = [e for e in entries if e.get("source") == "gtfs" or (e.get("temporary") and not e.get("superseded"))] \
         if gtfs else entries
     base = [e for e in used if not e.get("pack")]
@@ -71,7 +73,8 @@ def main() -> int:
             packs.setdefault(e["pack"], []).append(e)
     for name, es in sorted(packs.items()):
         sizes = sorted(((kb([e]), e["title"]) for e in es), reverse=True)
-        print(f"Optional pack {name!r}: {len(es)} lines, {kb(es)} kB in all; largest: "
+        print(f"Optional pack {name!r}: {len(es)} lines, {kb(es)} kB in all "
+              f"(plain files {kb(es, plain=True)} kB); largest: "
               + ", ".join(f"{t} {k} kB" for k, t in sizes[:3]))
     print(f"{len(entries)} timetables; {len(names)} station names offered, {total_bad} invalid, "
           f"{len(empty)} timetables with no tables")

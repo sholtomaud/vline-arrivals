@@ -8,8 +8,9 @@
  *   changed, so the app keeps working offline with the last copy. When the
  *   index's overall hash matches the one stored, nothing else is fetched.
  */
-import type { IndexEntry, Timetable, Table } from './eta-service.ts';
+import type { IndexEntry, Timetable } from './eta-service.ts';
 import { wantedEntries } from './packs.ts';
+import { routeTables } from './compact.ts';
 import type { Favourite } from './favourites.ts';
 import type { SharedTrip } from './share-service.ts';
 import type { TripRecord } from './commute.ts';
@@ -302,11 +303,10 @@ export async function sync(
         return;
       }
       try {
-        const res = await fetchImpl(
-          `${REGION.data}timetables/${entry.id}.json`
-        );
-        const body: { tables: Table[] } = await res.json();
-        fresh.push({ entry, tables: body.tables });
+        // The compact file (format 2) when the index has one: much smaller.
+        const folder = entry.compact ? 'timetables-v2' : 'timetables';
+        const res = await fetchImpl(`${REGION.data}${folder}/${entry.id}.json`);
+        fresh.push({ entry, tables: routeTables(await res.json()) });
         downloaded++;
       } catch {
         failed++;

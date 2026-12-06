@@ -51,6 +51,7 @@ from urllib.parse import urljoin
 
 sys.path.insert(0, str(Path(__file__).parent))
 from parse_pdf import PARSER_VERSION, describe_layout, extract_pages, parse_pdf  # noqa: E402
+import compact  # noqa: E402
 import gtfs  # noqa: E402
 
 INDEX_URL = "https://www.vline.com.au/Timetables/Additional-pages/train-coach-master-timetables"
@@ -205,6 +206,7 @@ def scrape_gtfs(args, out: Path, old_index: dict) -> tuple[list[dict], dict | No
         entries.append({
             "id": r["id"], "title": r["title"], "url": url, "source": "gtfs", "temporary": False,
             "validFrom": start.isoformat(), "validTo": r.get("validTo", end.isoformat()), "sha256": file_sha,
+            **write_compact(out, r),
             "stations": r["stations"], "tables": len(r["tables"]), "sections": [r["mode"].title()],
             **({"pack": r["pack"]} if r.get("pack") else {}),
         })
@@ -214,6 +216,25 @@ def scrape_gtfs(args, out: Path, old_index: dict) -> tuple[list[dict], dict | No
             "oddNames": dict(sorted(gtfs.ODD_NAMES.items()))}
     print(f"~ GTFS: {len(entries)} routes, {sum(len(e['stations']) for e in entries)} route-stops")
     return entries, meta
+
+
+def write_compact(out: Path, r: dict) -> dict:
+    """The route in format 2 (compact.py) beside the plain file; {"compact": its sha256}, or {}.
+
+    The plain file stays for app versions that don't read format 2 yet.
+    """
+    body = compact.pack({"id": r["id"], "title": r["title"], "tables": r["tables"]})
+    if body is None:
+        return {}
+    text = compact.dumps(body)
+    (out / "timetables-v2").mkdir(parents=True, exist_ok=True)
+    (out / "timetables-v2" / f"{r['id']}.json").write_text(text)
+    return {"compact": compact.sha256(text)}
+
+
+def download_path(out: Path, e: dict) -> Path:
+    """The file a phone downloads for an entry: the compact one when there is one."""
+    return out / ("timetables-v2" if e.get("compact") else "timetables") / f"{e['id']}.json"
 
 
 REGIONS_FILE = Path(__file__).resolve().parent.parent / "src" / "regions.json"
@@ -263,6 +284,7 @@ def scrape_region(args, out: Path, old_index: dict, region: dict) -> tuple[list[
         entries.append({
             "id": r["id"], "title": r["title"], "url": url, "source": "gtfs", "temporary": False,
             "validFrom": start.isoformat(), "validTo": end.isoformat(), "sha256": file_sha,
+            **write_compact(out, r),
             "stations": r["stations"], "tables": len(r["tables"]),
             "sections": [r["mode"].replace("_", " ").title()],
             **({"pack": r["pack"]} if r.get("pack") else {}),
@@ -408,8 +430,10 @@ def main() -> int:
 
     live = {e["id"] for e in entries}
     removed = False
-    for stale in [*(out / "timetables").glob("*.json"), *(out / "debug").glob("*.txt")]:
-        if stale.stem not in live:
+    compacts = {e["id"] for e in entries if e.get("compact")}
+    for stale in [*(out / "timetables").glob("*.json"), *(out / "debug").glob("*.txt"),
+                  *(f for f in (out / "timetables-v2").glob("*.json") if f.stem not in compacts)]:
+        if stale.stem not in live or stale.parent.name == "timetables-v2":
             stale.unlink()
             removed = True
     overall = hashlib.sha256(json.dumps(
@@ -424,7 +448,7 @@ def main() -> int:
         if e.get("pack"):
             p = packs.setdefault(e["pack"], {"routes": 0, "bytes": 0})
             p["routes"] += 1
-            p["bytes"] += (out / "timetables" / f"{e['id']}.json").stat().st_size
+            p["bytes"] += download_path(out, e).stat().st_size
     if packs:
         index["packs"] = packs
     if region["id"] != "vic":

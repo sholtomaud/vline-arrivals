@@ -263,7 +263,8 @@ pre-filled GitHub issue), or add it to `src/regions.json` with its GTFS link.
                 │ vite build (Boba app) → merge into gh-pages → Pages   │
                 └───────────────────────────────────────────────────────┘
  gh-pages:  /            the app
-            /data/       index.json (+ overall hash) and timetables/<id>.json
+            /data/       index.json (+ overall hash), timetables/<id>.json and
+                         their compact copies in timetables-v2/<id>.json
             /dashboard/  Agentic Uplift cockpit (uplift.yml)
 
  Browser:   service worker → app shell cached on first visit (offline first)
