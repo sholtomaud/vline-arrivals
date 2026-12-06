@@ -151,6 +151,30 @@ CI-made board screenshot. After changing it, paste the link into
 [LinkedIn's Post Inspector](https://www.linkedin.com/post-inspector/) so
 LinkedIn fetches it again.
 
+## Your own domain
+
+The deploy is ready for a custom domain; nothing in the code needs to change.
+
+1. Buy the domain. In GitHub, **verify it first** (Settings › Pages ›
+   *Add a verified domain*), which stops anyone else using it on GitHub.
+2. At the domain's DNS provider, add `A` records for the apex (`@`) to
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and
+   `185.199.111.153` (and optionally the `AAAA` records
+   `2606:50c0:8000::153` to `2606:50c0:8003::153`), and a `CNAME` for
+   `www` pointing to `sholtomaud.github.io`.
+3. In the repository's **Settings › Pages**, enter the domain and save
+   (GitHub adds a `CNAME` file to `gh-pages`, which the deploy keeps), then
+   tick **Enforce HTTPS** once it's offered (it can take up to a day).
+4. Run the **Deploy** workflow. It sees the `CNAME`, builds the app for the
+   domain's root and points the link preview at the domain. Then remake the
+   preview card (`node scripts/social/make-card.ts`, after changing the
+   address in `scripts/social/card.html`) and check it in LinkedIn's Post
+   Inspector.
+
+Phones keep their settings and timetables per address, so anyone already
+using the github.io address starts afresh on the new one: worth doing before
+the app is promoted widely.
+
 ## Screenshot tests
 
 Seven key screens are checked against reviewed reference images in CI

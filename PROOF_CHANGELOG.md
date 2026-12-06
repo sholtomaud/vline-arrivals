@@ -341,3 +341,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Help and App security (#37): the seven screenshot reference images remade by the update-screenshots workflow for the menu button and the footer links, and their hashes in the sealed e2e/visual-baselines.spec.js (needs allow-test-change, already applied). Reviewed: same screens, new header and footer.
 - **Previous Attestation:** `50f1336d766b3883f8b22d0535b9926010d8ada7dbcd340ba5efeabc7e4a2b50`
 - **Attestation SHA-256:** `b7bb20d6956893e9f0c12988bd1f52fad36c07eac444f78223f7dbbc2d1b25e9`
+
+## 2026-12-06T01:55:45Z — `8bda41b` (PASS)
+
+- **Commit:** `8bda41b`
+- **Timestamp:** `2026-12-06T01:55:45Z`
+- **Proof Lock Root SHA-256:** `cdb92f2005706c1f1017c1977d4d5baa24eb01e6c5deec9957b2dda29ab6d4db`
+- **Verdict:** `PASS`
+- **Summary:** Welcome (#39): new test e2e/welcome.spec.js. CHANGED sealed test e2e/visual.spec.js: its settings now say the network was chosen (regionConfirmed), so the board screenshots show a returning user rather than the new first-open welcome card; the images are unchanged. Needs allow-test-change.
+- **Previous Attestation:** `b7bb20d6956893e9f0c12988bd1f52fad36c07eac444f78223f7dbbc2d1b25e9`
+- **Attestation SHA-256:** `8ada2595402e76f5469398c38c6625bb762ce2c277730e589fb983db5707c746`

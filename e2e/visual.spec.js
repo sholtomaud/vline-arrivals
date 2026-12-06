@@ -79,6 +79,8 @@ const seq = {
 const at = (hhmm) => new Date(`2026-12-04T${hhmm}:00+11:00`); // Friday, Melbourne
 const HALFWAY_BM_BALLAN = { latitude: -37.64375, longitude: 144.33255 };
 const SETTINGS = {
+  // Someone who has chosen their network (no first-open welcome).
+  regionConfirmed: true,
   from: 'Southern Cross',
   home: 'Wendouree',
   contactName: 'Mum',
@@ -193,6 +195,7 @@ test('South East Queensland', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-07T07:05:00+10:00'));
   await open(page, './', {
     region: 'seq',
+    regionConfirmed: true,
     from: 'Ipswich',
     home: 'Roma Street',
   });

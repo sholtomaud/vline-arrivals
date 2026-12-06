@@ -60,7 +60,15 @@ import {
   toggleFavourite,
 } from '../../services/favourites.ts';
 import { packLinesFor, packsFor } from '../../services/packs.ts';
-import { currentRegion } from '../../services/region-setup.ts';
+import {
+  currentRegion,
+  moveToRegion,
+  noteForNextScreen,
+  regionChosen,
+  takeNote,
+} from '../../services/region-setup.ts';
+import { addRegionUrl, REGIONS, regionAt } from '../../services/regions.ts';
+import { Router } from '../../core/router/router.ts';
 import { trackModel } from '../../services/track.ts';
 import { icons, modeIcon } from '../icons.ts';
 import { StationPicker } from '../station-picker/station-picker.ts';
@@ -133,6 +141,7 @@ export class HomeComponent extends BaseComponent {
   async init() {
     $(this, '[data-swap]').innerHTML = icons.swap;
     $(this, '[data-share]').innerHTML = icons.share;
+    this.#welcome();
     // Who the timetables come from, as the region's publisher asks.
     const region = currentRegion();
     if (region.id !== 'vic') {
@@ -314,6 +323,81 @@ export class HomeComponent extends BaseComponent {
     saveSettings(this.#settings);
     this.#render();
     if (this.#needPacks()) void this.#syncPacks();
+  }
+
+  /**
+   * First open: which network? GPS with a tap, or the list (the time zone's
+   * guess marked). Once chosen it's the default; the header changes it.
+   */
+  #welcome() {
+    const note = takeNote();
+    if (note) {
+      const el = $<HTMLElement>(this, '[data-commute-note]');
+      el.textContent = note;
+      el.hidden = false;
+    }
+    const card = $<HTMLElement>(this, '[data-welcome]');
+    card.hidden = regionChosen();
+    if (card.hidden) return;
+    const n = REGIONS.length;
+    $(this, '[data-welcome-cover]').textContent =
+      `Arrivals covers ${n} networks so far, and more are on the way.`;
+    ($(this, '[data-welcome-ask]') as HTMLAnchorElement).href = addRegionUrl();
+    const choose = (id: string, note?: string) => {
+      moveToRegion(id);
+      if (note) noteForNextScreen(note);
+      const router = Router.instance;
+      if (router) void router.navigate(router.currentPath || '/');
+    };
+    const guess = currentRegion().id;
+    $(this, '[data-welcome-list]').replaceChildren(
+      ...REGIONS.map((r) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'welcome-region';
+        const name = document.createElement('span');
+        name.className = 'welcome-name';
+        name.textContent = r.short;
+        const network = document.createElement('span');
+        network.className = 'welcome-network';
+        network.textContent = r.network;
+        b.append(name, ' ', network);
+        if (r.id === guess) {
+          const tag = document.createElement('span');
+          tag.className = 'welcome-tag';
+          tag.textContent = 'Suggested';
+          b.append(' ', tag);
+        }
+        b.addEventListener('click', () => choose(r.id));
+        li.append(b);
+        return li;
+      })
+    );
+    const status = $<HTMLElement>(this, '[data-welcome-status]');
+    const find = $<HTMLButtonElement>(this, '[data-welcome-find]');
+    find.hidden = !('geolocation' in navigator);
+    find.addEventListener('click', () => {
+      status.textContent = 'Finding where you are…';
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          const r = regionAt(REGIONS, coords.latitude, coords.longitude);
+          if (r)
+            choose(
+              r.id,
+              `You're in ${r.short}. Change it any time at the top of the screen.`
+            );
+          else
+            status.textContent =
+              "Your area isn't covered yet. Choose a network below, or ask for yours.";
+        },
+        () => {
+          status.textContent =
+            "Couldn't get your location. Choose your network below.";
+        },
+        { maximumAge: 0, timeout: 15_000 }
+      );
+    });
   }
 
   /** The optional packs and pack lines to keep on the phone (see packs.ts). */

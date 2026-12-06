@@ -772,3 +772,98 @@
   align-items: center;
   min-height: 2.75rem;
 }
+
+/* First open: which network? */
+:host .welcome {
+  padding: 1.1rem 1.1rem 0.6rem;
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+}
+:host .welcome[hidden] {
+  display: none;
+}
+:host .welcome h2 {
+  margin: 0;
+  font: 600 1.6rem/1.1 var(--font-board);
+}
+:host .welcome-lede {
+  margin: 0.35rem 0 0.9rem;
+  color: var(--ink-soft);
+}
+:host .welcome-find {
+  width: 100%;
+  min-height: 3rem;
+  font: 600 1.2rem/1 var(--font-board);
+  color: var(--on-line);
+  background: var(--line);
+  border: 0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+:host .welcome-small,
+:host .welcome-status {
+  margin: 0.4rem 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+:host .welcome-status:empty {
+  display: none;
+}
+:host .welcome-or {
+  margin: 0.9rem 0 0.4rem;
+  font-weight: 600;
+}
+:host .welcome-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+:host .welcome-region {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+:host .welcome-region:hover {
+  border-color: var(--line);
+}
+:host .welcome-name {
+  font: 600 1.2rem/1.1 var(--font-board);
+}
+:host .welcome-network {
+  color: var(--ink-soft);
+}
+:host .welcome-tag {
+  margin-left: auto;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  /* Dark on the amber in both themes. */
+  color: #1d1320;
+  background: var(--amber);
+  border-radius: 999px;
+}
+:host .welcome a {
+  color: var(--line);
+  text-decoration: underline;
+}
+@media (prefers-color-scheme: dark) {
+  :host .welcome {
+    border-color: var(--on-line-soft);
+  }
+  :host .welcome a {
+    color: var(--on-line-soft);
+  }
+}

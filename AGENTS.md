@@ -114,6 +114,14 @@ images on GitHub's runner and commits them with their hashes. Then pull,
 re-seal (`proof lock`, `proof attest`) and push; that push runs CI, since
 the bot's own commit doesn't. Never make reference images on a laptop.
 
+New users choose their network on first open (the welcome card on the
+main screen: "Find my network" with one tap of GPS, or the list, the time
+zone's guess marked); `settings.regionConfirmed` records it. Never ask for
+location on page load. When you add a region, the welcome card and Help
+list it by themselves; also update the coverage in `index.html`'s
+description and Open Graph tags, and the preview card
+(`scripts/social/card.html`).
+
 Packs: an index entry with `pack` (e.g. `"metro"`, from GTFS folder 2) is
 optional. Phones download only the pack lines that serve stations you've
 picked and nothing else serves, or the whole pack if Settings says so

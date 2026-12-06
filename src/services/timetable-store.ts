@@ -43,6 +43,8 @@ export interface Settings {
   metroStations?: string[];
   /** The chosen region (regions.ts); unset: guessed from the phone's time zone. */
   region?: string;
+  /** You chose the region (or GPS found it); until then the app asks on first open. */
+  regionConfirmed?: boolean;
   /** Each other region's last trip, for coming back to it. */
   trips?: Record<string, { from: string; home: string }>;
 }
