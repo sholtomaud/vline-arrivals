@@ -9,7 +9,7 @@ There is no server. Everything runs in two places:
 
 | Where | What |
 | --- | --- |
-| GitHub Actions (`deploy.yml`, weekly) | `scraper/scrape.py --gtfs` converts Victoria's GTFS Schedule feed (`scraper/gtfs.py`, regional train and coach folders, and Metro trains as an optional pack) into one JSON file per route, and still scrapes V/Line's PDFs (`scraper/parse_pdf.py`) as a fallback, marking regular PDFs `fallback` and temporary ones `superseded` when GTFS already has their departures. Everything goes into `data/` on the `gh-pages` branch. |
+| GitHub Actions (`deploy.yml`, weekly) | `scraper/scrape.py --gtfs` converts Victoria's GTFS Schedule feed (`scraper/gtfs.py`, regional train and coach folders, and Metro trains and trams as optional packs) into one JSON file per route, and still scrapes V/Line's PDFs (`scraper/parse_pdf.py`) as a fallback, marking regular PDFs `fallback` and temporary ones `superseded` when GTFS already has their departures. Everything goes into `data/` on the `gh-pages` branch. |
 | The browser | `src/services/timetable-store.ts` syncs `data/` into IndexedDB (skipping everything when `index.json`'s overall `hash` is unchanged); defaults live in localStorage, mirrored to IndexedDB. `src/services/eta-service.ts` works out the estimate. |
 
 ## 2. Layout
@@ -143,14 +143,20 @@ coordinates; `WALK_*` constants). A walking change has `walkFrom` and
 `route_type` (`gtfs.mode_for`); `modeName` and `modeIcon` give the words
 and pictogram for each.
 
-Packs: an index entry with `pack` (e.g. `"metro"`, from GTFS folder 2) is
-optional. Phones download only the pack lines that serve stations you've
+Packs: an index entry with `pack` is optional. In Victoria they come from
+GTFS folders (`gtfs.PACKS`: folder 2 `metro`, folder 3 `tram`); other
+regions list them in `src/regions.json` as `packs: {id: {title, noun,
+plural, routeTypes}}` (SEQ's ferries are route type 4), and Settings shows
+one group per pack (`src/services/pack-choices.ts` holds the choices and
+the notes). Phones download only the pack lines that serve stations you've
 picked and nothing else serves, or the whole pack if Settings says so
 (`src/services/packs.ts`: `packsFor`, `packLinesFor`, `wantedEntries`). `index.packs` gives each pack's `routes` and `bytes`. All
 entries, downloaded or not, are kept as the catalogue for the station pickers.
 
 Stop names (`scraper/gtfs.py`): stations keep their name, other stops take
-the town in brackets or their landmark name, and a name used more than 3 km
+the town in brackets or their landmark name, tram stops drop their stop
+number and keep their corner ("138-Acland St/Carlisle St (St Kilda)" →
+"Acland St/Carlisle St, St Kilda"), and a name used more than 3 km
 apart gets the nearest town (`Places`). Journeys are found by a connection
 scan over every service running that day (`eta-service.ts`), so places are
 joined by name: never let two different places end up with the same name. Times are minutes after midnight of the service

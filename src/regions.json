@@ -14,10 +14,26 @@
       "labels": {
         "Train": "V/Line train stations",
         "Metro": "Metro train stations",
-        "Coach": "V/Line coach stops"
+        "Coach": "V/Line coach stops",
+        "Tram": "Tram stops"
       },
       "credit": "Victoria's GTFS Schedule (Department of Transport and Planning, CC BY 4.0), with V/Line's PDF timetables as a fallback",
-      "trip": { "from": "Southern Cross", "to": "Wendouree" }
+      "trip": {
+        "from": "Southern Cross",
+        "to": "Wendouree"
+      },
+      "packs": {
+        "metro": {
+          "title": "Metro trains (Melbourne)",
+          "noun": "Metro",
+          "plural": "Metro trains"
+        },
+        "tram": {
+          "title": "Trams (Melbourne)",
+          "noun": "tram",
+          "plural": "trams"
+        }
+      }
     },
     {
       "id": "seq",
@@ -32,8 +48,19 @@
       "data": "data/regions/seq/",
       "gtfs": "https://gtfsrt.api.translink.com.au/GTFS/SEQ_GTFS.zip",
       "routeTypes": [2],
-      "labels": { "Train": "Train stations" },
-      "credit": "Translink's South East Queensland GTFS feed (Queensland Government open data)"
+      "labels": {
+        "Train": "Train stations",
+        "Ferry": "Ferry wharves"
+      },
+      "credit": "Translink's South East Queensland GTFS feed (Queensland Government open data)",
+      "packs": {
+        "ferry": {
+          "title": "Ferries (Brisbane)",
+          "noun": "ferry",
+          "plural": "ferries",
+          "routeTypes": [4]
+        }
+      }
     },
     {
       "id": "perth",
@@ -48,7 +75,9 @@
       "data": "data/regions/perth/",
       "gtfs": "https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
       "routeTypes": [2],
-      "labels": { "Train": "Train stations" },
+      "labels": {
+        "Train": "Train stations"
+      },
       "credit": "Public Transport Authority of WA timetable data. This data is available free of charge from www.transperth.wa.gov.au"
     }
   ]

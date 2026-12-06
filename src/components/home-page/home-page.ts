@@ -60,7 +60,7 @@ import {
   MAX_FAVOURITES,
   toggleFavourite,
 } from '../../services/favourites.ts';
-import { packLinesFor, packsFor } from '../../services/packs.ts';
+import { needs, want } from '../../services/pack-choices.ts';
 import {
   currentRegion,
   moveToRegion,
@@ -424,46 +424,33 @@ export class HomeComponent extends BaseComponent {
     });
   }
 
-  /** The optional packs and pack lines to keep on the phone (see packs.ts). */
+  /** The optional packs and pack lines to keep on the phone (pack-choices.ts). */
   #want(): { packs: string[]; lines: string[] } {
-    const mode = this.#settings.metro ?? 'lines';
-    if (mode === 'all') return { packs: ['metro'], lines: [] };
-    if (mode === 'off') return { packs: [], lines: [] };
-    return {
-      packs: [],
-      lines: packLinesFor(this.#entries, this.#settings.metroStations ?? []),
-    };
+    return want(this.#settings, this.#entries);
   }
 
   /**
-   * Whether the trip needs Metro lines that aren't on the phone yet. Unless
-   * Metro is off (then the screen says so), they're added: true means
+   * Whether the trip needs pack lines that aren't on the phone yet. Unless
+   * that pack is off (then the screen says so), they're added: true means
    * download them now.
    */
   #needPacks(): boolean {
-    const { from, home } = this.#settings;
-    const metroOnly = [from, home].filter((s) =>
-      packsFor(this.#entries, [s]).includes('metro')
+    const r = needs(
+      this.#settings,
+      this.#entries,
+      [this.#settings.from, this.#settings.home],
+      currentRegion().packs ?? {}
     );
-    const mode = this.#settings.metro ?? 'lines';
-    if (!metroOnly.length || mode === 'all') return false;
-    const note = $<HTMLElement>(this, '[data-commute-note]');
-    if (mode === 'off') {
-      note.textContent = `${metroOnly[0]} needs Metro trains, which are turned off in Settings.`;
-      note.hidden = false;
-      return false;
+    if (r.settings !== this.#settings) {
+      this.#settings = r.settings;
+      saveSettings(this.#settings);
     }
-    const known = this.#settings.metroStations ?? [];
-    const added = metroOnly.filter(
-      (s) => !known.some((k) => norm(k) === norm(s))
-    );
-    if (!added.length) return false;
-    this.#settings = { ...this.#settings, metroStations: [...known, ...added] };
-    saveSettings(this.#settings);
-    const lines = packLinesFor(this.#entries, added).length;
-    note.textContent = `Added the Metro line${lines === 1 ? '' : 's'} for ${added.join(' and ')}.`;
-    note.hidden = false;
-    return true;
+    if (r.note) {
+      const note = $<HTMLElement>(this, '[data-commute-note]');
+      note.textContent = r.note;
+      note.hidden = false;
+    }
+    return r.download;
   }
 
   async #syncPacks() {

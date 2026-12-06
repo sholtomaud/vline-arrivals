@@ -21,6 +21,7 @@ import {
   regionAt,
   regionOptions,
 } from '../../services/regions.ts';
+import { packMode, setPackMode } from '../../services/pack-choices.ts';
 import { icons } from '../icons.ts';
 import template from './settings-page.html?raw';
 import style from './settings-page.css?raw';
@@ -50,24 +51,7 @@ export class SettingsPage extends BaseComponent {
     form.alarm.checked = s.alarm !== false;
     this.#setupRegion(form);
     this.#exampleHome();
-    const metro = s.metro ?? 'lines';
-    for (const r of this.querySelectorAll<HTMLInputElement>(
-      'input[name="metro"]'
-    )) {
-      r.checked = r.value === metro;
-      // Saved on its own, so other settings never change it.
-      r.addEventListener('change', (e: Event) => {
-        e.stopPropagation();
-        saveSettings({ ...loadSettings(), metro: r.value as 'lines' });
-        (this.querySelector('[data-saved]') as HTMLElement).textContent =
-          'Saved.';
-      });
-    }
-    loadCatalogue().then(({ packs }) => {
-      const bytes = packs.metro?.bytes;
-      (this.querySelector('[data-metro-size]') as HTMLElement).textContent =
-        bytes ? ` (about ${(bytes / 1e6).toFixed(1)} MB)` : '';
-    });
+    this.#renderPacks();
     form.alarmMinutes.value = String(s.alarmMinutes ?? 3);
     (this.querySelector('[data-pick-contact]') as HTMLElement).hidden =
       !contactPicker();
@@ -138,6 +122,8 @@ export class SettingsPage extends BaseComponent {
       ...(current.metroStations
         ? { metroStations: current.metroStations }
         : {}),
+      ...(current.packModes ? { packModes: current.packModes } : {}),
+      ...(current.packStations ? { packStations: current.packStations } : {}),
     });
     (this.querySelector('[data-saved]') as HTMLElement).textContent = 'Saved.';
     this.#example();
@@ -152,12 +138,11 @@ export class SettingsPage extends BaseComponent {
     (this.querySelector('[data-add-region]') as HTMLAnchorElement).href =
       addRegionUrl();
     const status = this.querySelector('[data-locate-status]') as HTMLElement;
-    const networks = this.querySelector('[data-networks]') as HTMLElement;
-    networks.hidden = currentRegion().id !== 'vic';
+    this.#renderPacks();
     const move = (id: string, how: string) => {
       const region = moveToRegion(id);
       select.value = region.id;
-      networks.hidden = region.id !== 'vic';
+      this.#renderPacks();
       status.textContent = `${how}${region.name}.`;
       this.#exampleHome();
     };
@@ -184,6 +169,72 @@ export class SettingsPage extends BaseComponent {
         },
         { maximumAge: 0, timeout: 15_000 }
       );
+    });
+  }
+
+  /**
+   * Networks: for each of the region's optional packs (Metro trains, trams,
+   * ferries, …), just the lines your trips use, all of it (with its size),
+   * or off. Hidden where the region has none.
+   */
+  #renderPacks() {
+    const info = currentRegion().packs ?? {};
+    const section = this.querySelector('[data-networks]') as HTMLElement;
+    section.hidden = Object.keys(info).length === 0;
+    const settings = loadSettings();
+    const groups = Object.entries(info).map(([pack, p]) => {
+      const set = document.createElement('fieldset');
+      set.className = 'choice';
+      const helpId = `pack-help-${pack}`;
+      set.setAttribute('aria-describedby', helpId);
+      const legend = document.createElement('legend');
+      legend.textContent = p.title;
+      const help = document.createElement('p');
+      help.className = 'help';
+      help.id = helpId;
+      help.textContent = `For trips that start or end on ${p.plural}. A ${p.noun} line is added when you pick one of its stops.`;
+      set.append(legend, help);
+      const mode = packMode(settings, pack);
+      for (const [value, text] of [
+        ['lines', 'Only the lines my trips use'],
+        ['all', 'All lines'],
+        ['off', 'Off'],
+      ] as const) {
+        const label = document.createElement('label');
+        label.className = 'check';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `pack-${pack}`;
+        input.value = value;
+        input.checked = mode === value;
+        // Saved on its own, so other settings never change it.
+        input.addEventListener('change', (e) => {
+          e.stopPropagation();
+          saveSettings(setPackMode(loadSettings(), pack, value));
+          (this.querySelector('[data-saved]') as HTMLElement).textContent =
+            'Saved.';
+        });
+        const span = document.createElement('span');
+        span.textContent = text;
+        if (value === 'all') {
+          const size = document.createElement('span');
+          size.dataset.packSize = pack;
+          span.append(size);
+        }
+        label.append(input, span);
+        set.append(label);
+      }
+      return set;
+    });
+    (this.querySelector('[data-pack-list]') as HTMLElement).replaceChildren(
+      ...groups
+    );
+    // How much "All lines" downloads, from the last sync.
+    void loadCatalogue().then(({ packs }) => {
+      for (const el of this.querySelectorAll<HTMLElement>('[data-pack-size]')) {
+        const bytes = packs[el.dataset.packSize ?? '']?.bytes;
+        el.textContent = bytes ? ` (about ${(bytes / 1e6).toFixed(1)} MB)` : '';
+      }
     });
   }
 

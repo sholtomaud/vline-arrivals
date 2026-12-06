@@ -225,7 +225,7 @@ def load_regions() -> list[dict]:
 
 
 def scrape_region(args, out: Path, old_index: dict, region: dict) -> tuple[list[dict], dict | None]:
-    """Another region's GTFS feed (rail only); the previous data if anything fails."""
+    """Another region's GTFS feed (rail, plus its packs); the previous data if anything fails."""
     old_meta = old_index.get("gtfs")
     old_entries = old_index.get("timetables", [])
     today = date.fromisoformat(args.today) if args.today else date.today()
@@ -238,7 +238,8 @@ def scrape_region(args, out: Path, old_index: dict, region: dict) -> tuple[list[
                 and old_meta.get("parserVersion") == PARSER_VERSION and not args.full):
             return old_entries, old_meta
         start, end = today - timedelta(days=1), today + timedelta(days=REGION_DAYS)
-        routes = gtfs.build_flat(data, start, end, region["id"], region.get("routeTypes"))
+        packs = {p: info["routeTypes"] for p, info in region.get("packs", {}).items() if info.get("routeTypes")}
+        routes = gtfs.build_flat(data, start, end, region["id"], region.get("routeTypes"), packs)
     except Exception as exc:
         # Say where, so a new feed's quirk can be fixed from the report.
         where = traceback.extract_tb(exc.__traceback__)[-1]
@@ -264,6 +265,7 @@ def scrape_region(args, out: Path, old_index: dict, region: dict) -> tuple[list[
             "validFrom": start.isoformat(), "validTo": end.isoformat(), "sha256": file_sha,
             "stations": r["stations"], "tables": len(r["tables"]),
             "sections": [r["mode"].replace("_", " ").title()],
+            **({"pack": r["pack"]} if r.get("pack") else {}),
         })
     meta = {"url": url, "sha256": sha, "builtOn": today.isoformat(), "parserVersion": PARSER_VERSION,
             "routes": len(entries), "licence": region["credit"],

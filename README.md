@@ -234,9 +234,11 @@ pre-filled GitHub issue), or add it to `src/regions.json` with its GTFS link.
    tidied ("Ballarat Railway Station (Ballarat Central)" → "Ballarat"); a
    landmark name used in different places gets the nearest town
    ("General Store, Nathalia"), so one name always means one place.
-   **Melbourne's Metro trains** come from the same feed as an optional pack.
-   Phones download only the Metro lines your trips use (picking Werribee
-   adds the Werribee line), or all of them if you choose that in Settings.
+   **Melbourne's Metro trains and trams** come from the same feed as
+   optional packs (and Brisbane's ferries from Translink's feed).
+   Phones download only the lines your trips use (picking Werribee adds the
+   Werribee line, a tram stop adds its tram route), or all of them, or none,
+   as you choose in Settings › Networks.
    Journeys then change between Metro and V/Line at shared stations
    (Footscray, Southern Cross, …). A change is only suggested if it gets you
    there sooner or lets you leave at least 10 minutes later.
@@ -321,8 +323,8 @@ proof-aware circuit breaker allows it.
 
 ## Limitations
 
-- Journeys can change between V/Line trains and coaches, and Metro trains
-  when that pack is on, but not Melbourne's trams or buses.
+- Journeys can change between V/Line trains and coaches, and Metro trains,
+  trams and Brisbane's ferries when those packs are on, but not buses yet.
 - "All things being equal": the train is assumed to neither make up nor lose
   more time. It is an estimate, not live tracking — check
   [vline.com.au](https://www.vline.com.au/) for disruptions.
