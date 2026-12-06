@@ -44,6 +44,8 @@ export interface Table {
 export interface IndexEntry {
   id: string;
   title: string;
+  /** sha256 of the compact copy in timetables-v2/, when there is one. */
+  compact?: string;
   url: string;
   temporary: boolean;
   validFrom: string | null;

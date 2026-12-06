@@ -411,3 +411,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Trams and ferries as packs (#43), after the live check: tests for live tram stop names and the two-week tram window added to scraper/tests/test_gtfs_tram.py (new in this PR). No other test changed.
 - **Previous Attestation:** `0650113d9896c364ff72830d4d7a9a6a11a9c75d3afa869408ba82a585059b50`
 - **Attestation SHA-256:** `d7d1696b7f2e72498d266e64eb5da69f362bc7a9085513a87c10b99789162c28`
+
+## 2026-12-06T07:44:26Z — `cde5e06` (PASS)
+
+- **Commit:** `cde5e06`
+- **Timestamp:** `2026-12-06T07:44:26Z`
+- **Proof Lock Root SHA-256:** `1916e83cc8ac78476653f227080f14cdc4c06d5881411c9b3f65c74f4cf892f2`
+- **Verdict:** `PASS`
+- **Summary:** Compact route files (#51): new tests src/services/compact.test.ts, scraper/tests/test_compact.py, e2e/compact.spec.js and the shared fixture src/services/fixtures/compact-fixture.json (with its generator) added to the seal. No existing test or fixture changed.
+- **Previous Attestation:** `d7d1696b7f2e72498d266e64eb5da69f362bc7a9085513a87c10b99789162c28`
+- **Attestation SHA-256:** `cb53f6c3643fde8352698adc0abf5f4d4706160adbd5bedd45f11b5d26470d3a`

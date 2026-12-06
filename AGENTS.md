@@ -97,6 +97,17 @@ station) and each service a `cal`; index
 entries have `source` (`gtfs`/`pdf`), `fallback` and `superseded`; phones
 don't download `fallback`/`superseded` PDFs while GTFS data exists.
 
+`data/timetables-v2/<id>.json` (format 2, `scraper/compact.py`): the same
+GTFS route with each stopping pattern stored once — table `patterns` (stops
+with times after the first departure), `kinds` ([mode, note]), `services`
+([pattern, first departure, cal, kind]) and `calendars` whose in-order dates
+are `{from, on: "1101…"}`. The index entry's `compact` is its sha256, and
+phones fetch it instead of the plain file (`src/services/compact.ts`
+expands it; `expand(pack(route)) == route` is tested on both sides through
+`src/services/fixtures/compact-fixture.json`, written by
+`scraper/tests/make_compact_fixture.py`). The plain files stay for app
+versions that don't read format 2; pack sizes count the compact files.
+
 Regions: `scrape.py --region ID --out data/regions/ID` builds another
 region from its flat GTFS zip (`gtfs.build_flat`: rail route types only,
 no PDFs); `deploy.yml` does every region in `src/regions.json` weekly, and a

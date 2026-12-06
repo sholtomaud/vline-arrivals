@@ -1,0 +1,1627 @@
+[
+ {
+  "plain": {
+   "id": "gtfs-1-X",
+   "title": "Ballarat",
+   "tables": [
+    {
+     "direction": {
+      "from": "Southern Cross",
+      "to": "Wendouree",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Southern Cross",
+      "Footscray",
+      "Wendouree"
+     ],
+     "coords": [
+      [
+       -37.818,
+       144.953
+      ],
+      null,
+      [
+       -37.54,
+       143.82
+      ]
+     ],
+     "calendars": {
+      "WK": [
+       "2026-12-07",
+       "2026-12-08",
+       "2026-12-09"
+      ]
+     },
+     "services": [
+      {
+       "mode": "TRAIN",
+       "note": null,
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1020,
+         1020,
+         "",
+         "8"
+        ],
+        [
+         1,
+         1028,
+         1029,
+         "d"
+        ],
+        [
+         2,
+         1105,
+         1105,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "TRAIN",
+       "note": null,
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1040,
+         1040,
+         "",
+         "8"
+        ],
+        [
+         1,
+         1048,
+         1049,
+         "d"
+        ],
+        [
+         2,
+         1125,
+         1125,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "COACH",
+       "note": "Replacement coach",
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1100,
+         1100,
+         ""
+        ],
+        [
+         2,
+         1210,
+         1210,
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "compact": {
+   "id": "gtfs-1-X",
+   "title": "Ballarat",
+   "format": 2,
+   "tables": [
+    {
+     "direction": {
+      "from": "Southern Cross",
+      "to": "Wendouree",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Southern Cross",
+      "Footscray",
+      "Wendouree"
+     ],
+     "coords": [
+      [
+       -37.818,
+       144.953
+      ],
+      null,
+      [
+       -37.54,
+       143.82
+      ]
+     ],
+     "calendars": {
+      "WK": {
+       "from": "2026-12-07",
+       "on": "111"
+      }
+     },
+     "patterns": [
+      [
+       [
+        0,
+        0,
+        0,
+        "",
+        "8"
+       ],
+       [
+        1,
+        8,
+        9,
+        "d"
+       ],
+       [
+        2,
+        85,
+        85,
+        ""
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        0,
+        ""
+       ],
+       [
+        2,
+        110,
+        110,
+        ""
+       ]
+      ]
+     ],
+     "kinds": [
+      [
+       "TRAIN",
+       null
+      ],
+      [
+       "COACH",
+       "Replacement coach"
+      ]
+     ],
+     "services": [
+      [
+       0,
+       1020,
+       "WK",
+       0
+      ],
+      [
+       0,
+       1040,
+       "WK",
+       0
+      ],
+      [
+       1,
+       1100,
+       "WK",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "plain": {
+   "id": "gtfs-1-X",
+   "title": "Ballarat",
+   "tables": [
+    {
+     "direction": {
+      "from": "Southern Cross",
+      "to": "Wendouree",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Southern Cross",
+      "Footscray",
+      "Wendouree"
+     ],
+     "coords": [
+      [
+       -37.818,
+       144.953
+      ],
+      null,
+      [
+       -37.54,
+       143.82
+      ]
+     ],
+     "calendars": {
+      "WK": [
+       "2026-12-31",
+       "2027-01-01",
+       "2027-01-03"
+      ]
+     },
+     "services": [
+      {
+       "mode": "TRAIN",
+       "note": null,
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1020,
+         1020,
+         "",
+         "8"
+        ],
+        [
+         1,
+         1028,
+         1029,
+         "d"
+        ],
+        [
+         2,
+         1105,
+         1105,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "TRAIN",
+       "note": null,
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1040,
+         1040,
+         "",
+         "8"
+        ],
+        [
+         1,
+         1048,
+         1049,
+         "d"
+        ],
+        [
+         2,
+         1125,
+         1125,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "COACH",
+       "note": "Replacement coach",
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1100,
+         1100,
+         ""
+        ],
+        [
+         2,
+         1210,
+         1210,
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "compact": {
+   "id": "gtfs-1-X",
+   "title": "Ballarat",
+   "format": 2,
+   "tables": [
+    {
+     "direction": {
+      "from": "Southern Cross",
+      "to": "Wendouree",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Southern Cross",
+      "Footscray",
+      "Wendouree"
+     ],
+     "coords": [
+      [
+       -37.818,
+       144.953
+      ],
+      null,
+      [
+       -37.54,
+       143.82
+      ]
+     ],
+     "calendars": {
+      "WK": {
+       "from": "2026-12-31",
+       "on": "1101"
+      }
+     },
+     "patterns": [
+      [
+       [
+        0,
+        0,
+        0,
+        "",
+        "8"
+       ],
+       [
+        1,
+        8,
+        9,
+        "d"
+       ],
+       [
+        2,
+        85,
+        85,
+        ""
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        0,
+        ""
+       ],
+       [
+        2,
+        110,
+        110,
+        ""
+       ]
+      ]
+     ],
+     "kinds": [
+      [
+       "TRAIN",
+       null
+      ],
+      [
+       "COACH",
+       "Replacement coach"
+      ]
+     ],
+     "services": [
+      [
+       0,
+       1020,
+       "WK",
+       0
+      ],
+      [
+       0,
+       1040,
+       "WK",
+       0
+      ],
+      [
+       1,
+       1100,
+       "WK",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "plain": {
+   "id": "gtfs-1-X",
+   "title": "Ballarat",
+   "tables": [
+    {
+     "direction": {
+      "from": "Southern Cross",
+      "to": "Wendouree",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Southern Cross",
+      "Footscray",
+      "Wendouree"
+     ],
+     "coords": [
+      [
+       -37.818,
+       144.953
+      ],
+      null,
+      [
+       -37.54,
+       143.82
+      ]
+     ],
+     "calendars": {
+      "WK": [
+       "2026-12-08",
+       "2026-12-07"
+      ]
+     },
+     "services": [
+      {
+       "mode": "TRAIN",
+       "note": null,
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1020,
+         1020,
+         "",
+         "8"
+        ],
+        [
+         1,
+         1028,
+         1029,
+         "d"
+        ],
+        [
+         2,
+         1105,
+         1105,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "TRAIN",
+       "note": null,
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1040,
+         1040,
+         "",
+         "8"
+        ],
+        [
+         1,
+         1048,
+         1049,
+         "d"
+        ],
+        [
+         2,
+         1125,
+         1125,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "COACH",
+       "note": "Replacement coach",
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1100,
+         1100,
+         ""
+        ],
+        [
+         2,
+         1210,
+         1210,
+         ""
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "compact": {
+   "id": "gtfs-1-X",
+   "title": "Ballarat",
+   "format": 2,
+   "tables": [
+    {
+     "direction": {
+      "from": "Southern Cross",
+      "to": "Wendouree",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Southern Cross",
+      "Footscray",
+      "Wendouree"
+     ],
+     "coords": [
+      [
+       -37.818,
+       144.953
+      ],
+      null,
+      [
+       -37.54,
+       143.82
+      ]
+     ],
+     "calendars": {
+      "WK": [
+       "2026-12-08",
+       "2026-12-07"
+      ]
+     },
+     "patterns": [
+      [
+       [
+        0,
+        0,
+        0,
+        "",
+        "8"
+       ],
+       [
+        1,
+        8,
+        9,
+        "d"
+       ],
+       [
+        2,
+        85,
+        85,
+        ""
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        0,
+        ""
+       ],
+       [
+        2,
+        110,
+        110,
+        ""
+       ]
+      ]
+     ],
+     "kinds": [
+      [
+       "TRAIN",
+       null
+      ],
+      [
+       "COACH",
+       "Replacement coach"
+      ]
+     ],
+     "services": [
+      [
+       0,
+       1020,
+       "WK",
+       0
+      ],
+      [
+       0,
+       1040,
+       "WK",
+       0
+      ],
+      [
+       1,
+       1100,
+       "WK",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "plain": {
+   "id": "gtfs-1-1-BAL",
+   "title": "Ballarat - Melbourne Via Ballan",
+   "tables": [
+    {
+     "direction": {
+      "from": "Southern Cross",
+      "to": "Wendouree",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Southern Cross",
+      "Footscray",
+      "Bacchus Marsh",
+      "Ballarat",
+      "Wendouree"
+     ],
+     "coords": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "services": [
+      {
+       "mode": "TRAIN",
+       "note": null,
+       "cal": "WK",
+       "stops": [
+        [
+         0,
+         1058,
+         1058,
+         "u",
+         "1"
+        ],
+        [
+         1,
+         1066,
+         1066,
+         "u"
+        ],
+        [
+         2,
+         1096,
+         1096,
+         ""
+        ],
+        [
+         3,
+         1134,
+         1136,
+         ""
+        ],
+        [
+         4,
+         1143,
+         1143,
+         "d"
+        ]
+       ]
+      },
+      {
+       "mode": "TRAIN",
+       "note": null,
+       "cal": "WORKS",
+       "stops": [
+        [
+         0,
+         1058,
+         1058,
+         "u",
+         "1"
+        ],
+        [
+         1,
+         1066,
+         1066,
+         "u"
+        ],
+        [
+         3,
+         1134,
+         1134,
+         "d"
+        ]
+       ]
+      },
+      {
+       "mode": "COACH",
+       "note": "Replacement coach",
+       "cal": "WORKS",
+       "stops": [
+        [
+         3,
+         1144,
+         1144,
+         "u"
+        ],
+        [
+         4,
+         1157,
+         1157,
+         "d"
+        ]
+       ]
+      }
+     ],
+     "calendars": {
+      "WK": [
+       "2026-12-07",
+       "2026-12-08",
+       "2026-12-09",
+       "2026-12-10",
+       "2026-12-11",
+       "2026-12-14",
+       "2026-12-15",
+       "2026-12-16",
+       "2026-12-17",
+       "2026-12-18",
+       "2026-12-21",
+       "2026-12-22",
+       "2026-12-23",
+       "2026-12-24",
+       "2026-12-25",
+       "2026-12-28",
+       "2026-12-29",
+       "2026-12-30",
+       "2026-12-31"
+      ],
+      "WORKS": [
+       "2026-11-30",
+       "2026-12-01",
+       "2026-12-02",
+       "2026-12-03",
+       "2026-12-04"
+      ]
+     }
+    }
+   ]
+  },
+  "compact": {
+   "id": "gtfs-1-1-BAL",
+   "title": "Ballarat - Melbourne Via Ballan",
+   "format": 2,
+   "tables": [
+    {
+     "direction": {
+      "from": "Southern Cross",
+      "to": "Wendouree",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Southern Cross",
+      "Footscray",
+      "Bacchus Marsh",
+      "Ballarat",
+      "Wendouree"
+     ],
+     "coords": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "calendars": {
+      "WK": {
+       "from": "2026-12-07",
+       "on": "1111100111110011111001111"
+      },
+      "WORKS": {
+       "from": "2026-11-30",
+       "on": "11111"
+      }
+     },
+     "patterns": [
+      [
+       [
+        0,
+        0,
+        0,
+        "u",
+        "1"
+       ],
+       [
+        1,
+        8,
+        8,
+        "u"
+       ],
+       [
+        2,
+        38,
+        38,
+        ""
+       ],
+       [
+        3,
+        76,
+        78,
+        ""
+       ],
+       [
+        4,
+        85,
+        85,
+        "d"
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        0,
+        "u",
+        "1"
+       ],
+       [
+        1,
+        8,
+        8,
+        "u"
+       ],
+       [
+        3,
+        76,
+        76,
+        "d"
+       ]
+      ],
+      [
+       [
+        3,
+        0,
+        0,
+        "u"
+       ],
+       [
+        4,
+        13,
+        13,
+        "d"
+       ]
+      ]
+     ],
+     "kinds": [
+      [
+       "TRAIN",
+       null
+      ],
+      [
+       "COACH",
+       "Replacement coach"
+      ]
+     ],
+     "services": [
+      [
+       0,
+       1058,
+       "WK",
+       0
+      ],
+      [
+       1,
+       1058,
+       "WORKS",
+       0
+      ],
+      [
+       2,
+       1144,
+       "WORKS",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "plain": {
+   "id": "gtfs-3-3-96",
+   "title": "St Kilda Beach - East Brunswick (tram)",
+   "tables": [
+    {
+     "direction": {
+      "from": "St Kilda Beach/Acland St, St Kilda",
+      "to": "Flinders St",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "St Kilda Beach/Acland St, St Kilda",
+      "Acland St/Carlisle St, St Kilda",
+      "Southern Cross",
+      "Flinders St"
+     ],
+     "coords": [
+      [
+       -37.8679,
+       144.9771
+      ],
+      [
+       -37.87,
+       144.9805
+      ],
+      [
+       -37.818,
+       144.953
+      ],
+      [
+       -37.8175,
+       144.9668
+      ]
+     ],
+     "services": [
+      {
+       "mode": "TRAM",
+       "note": null,
+       "cal": "TWK",
+       "stops": [
+        [
+         0,
+         1020,
+         1020,
+         ""
+        ],
+        [
+         1,
+         1022,
+         1022,
+         ""
+        ],
+        [
+         2,
+         1040,
+         1040,
+         ""
+        ],
+        [
+         3,
+         1046,
+         1046,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "COACH",
+       "note": "Replacement bus",
+       "cal": "TWK",
+       "stops": [
+        [
+         0,
+         1050,
+         1050,
+         ""
+        ],
+        [
+         2,
+         1075,
+         1075,
+         ""
+        ]
+       ]
+      }
+     ],
+     "calendars": {
+      "TWK": [
+       "2026-11-30",
+       "2026-12-01",
+       "2026-12-02",
+       "2026-12-03",
+       "2026-12-04",
+       "2026-12-07",
+       "2026-12-08",
+       "2026-12-09",
+       "2026-12-10",
+       "2026-12-11",
+       "2026-12-14"
+      ]
+     }
+    }
+   ]
+  },
+  "compact": {
+   "id": "gtfs-3-3-96",
+   "title": "St Kilda Beach - East Brunswick (tram)",
+   "format": 2,
+   "tables": [
+    {
+     "direction": {
+      "from": "St Kilda Beach/Acland St, St Kilda",
+      "to": "Flinders St",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "St Kilda Beach/Acland St, St Kilda",
+      "Acland St/Carlisle St, St Kilda",
+      "Southern Cross",
+      "Flinders St"
+     ],
+     "coords": [
+      [
+       -37.8679,
+       144.9771
+      ],
+      [
+       -37.87,
+       144.9805
+      ],
+      [
+       -37.818,
+       144.953
+      ],
+      [
+       -37.8175,
+       144.9668
+      ]
+     ],
+     "calendars": {
+      "TWK": {
+       "from": "2026-11-30",
+       "on": "111110011111001"
+      }
+     },
+     "patterns": [
+      [
+       [
+        0,
+        0,
+        0,
+        ""
+       ],
+       [
+        1,
+        2,
+        2,
+        ""
+       ],
+       [
+        2,
+        20,
+        20,
+        ""
+       ],
+       [
+        3,
+        26,
+        26,
+        ""
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        0,
+        ""
+       ],
+       [
+        2,
+        25,
+        25,
+        ""
+       ]
+      ]
+     ],
+     "kinds": [
+      [
+       "TRAM",
+       null
+      ],
+      [
+       "COACH",
+       "Replacement bus"
+      ]
+     ],
+     "services": [
+      [
+       0,
+       1020,
+       "TWK",
+       0
+      ],
+      [
+       1,
+       1050,
+       "TWK",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "plain": {
+   "id": "gtfs-5-5-AB",
+   "title": "Ballarat - Apollo Bay (coach)",
+   "tables": [
+    {
+     "direction": {
+      "from": "Ballarat",
+      "to": "Apollo Bay",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Ballarat",
+      "Apollo Bay",
+      "General Store, Nathalia",
+      "General Store, Goroke"
+     ],
+     "coords": [
+      [
+       -37.559,
+       143.86
+      ],
+      [
+       -38.757,
+       143.669
+      ],
+      [
+       -36.06,
+       145.21
+      ],
+      [
+       -36.72,
+       141.48
+      ]
+     ],
+     "services": [
+      {
+       "mode": "COACH",
+       "note": null,
+       "cal": "DAILY",
+       "stops": [
+        [
+         0,
+         420,
+         420,
+         ""
+        ],
+        [
+         2,
+         540,
+         540,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "COACH",
+       "note": null,
+       "cal": "DAILY",
+       "stops": [
+        [
+         3,
+         570,
+         570,
+         ""
+        ],
+        [
+         1,
+         720,
+         720,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "COACH",
+       "note": null,
+       "cal": "DAILY",
+       "stops": [
+        [
+         0,
+         600,
+         605,
+         ""
+        ],
+        [
+         1,
+         780,
+         780,
+         ""
+        ]
+       ]
+      },
+      {
+       "mode": "COACH",
+       "note": null,
+       "cal": "DAILY",
+       "stops": [
+        [
+         0,
+         1430,
+         1430,
+         ""
+        ],
+        [
+         1,
+         1600,
+         1600,
+         ""
+        ]
+       ]
+      }
+     ],
+     "calendars": {
+      "DAILY": [
+       "2026-11-29",
+       "2026-11-30",
+       "2026-12-01",
+       "2026-12-02",
+       "2026-12-03",
+       "2026-12-04",
+       "2026-12-05",
+       "2026-12-06",
+       "2026-12-07",
+       "2026-12-08",
+       "2026-12-09",
+       "2026-12-10",
+       "2026-12-11",
+       "2026-12-12",
+       "2026-12-13",
+       "2026-12-14",
+       "2026-12-15",
+       "2026-12-16",
+       "2026-12-17",
+       "2026-12-18",
+       "2026-12-19",
+       "2026-12-20",
+       "2026-12-21",
+       "2026-12-22",
+       "2026-12-23",
+       "2026-12-24",
+       "2026-12-25",
+       "2026-12-26",
+       "2026-12-27",
+       "2026-12-28",
+       "2026-12-29",
+       "2026-12-30",
+       "2026-12-31",
+       "2027-01-01",
+       "2027-01-02",
+       "2027-01-03",
+       "2027-01-04",
+       "2027-01-05",
+       "2027-01-06",
+       "2027-01-07",
+       "2027-01-08",
+       "2027-01-09",
+       "2027-01-10",
+       "2027-01-11",
+       "2027-01-12",
+       "2027-01-13",
+       "2027-01-14",
+       "2027-01-15",
+       "2027-01-16",
+       "2027-01-17",
+       "2027-01-18",
+       "2027-01-19",
+       "2027-01-20",
+       "2027-01-21",
+       "2027-01-22",
+       "2027-01-23",
+       "2027-01-24",
+       "2027-01-25",
+       "2027-01-26",
+       "2027-01-27",
+       "2027-01-28",
+       "2027-01-29",
+       "2027-01-30"
+      ]
+     }
+    }
+   ]
+  },
+  "compact": {
+   "id": "gtfs-5-5-AB",
+   "title": "Ballarat - Apollo Bay (coach)",
+   "format": 2,
+   "tables": [
+    {
+     "direction": {
+      "from": "Ballarat",
+      "to": "Apollo Bay",
+      "via": null
+     },
+     "dayLabel": "GTFS calendar",
+     "days": {
+      "weekdays": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "publicHolidays": false,
+      "dates": []
+     },
+     "stations": [
+      "Ballarat",
+      "Apollo Bay",
+      "General Store, Nathalia",
+      "General Store, Goroke"
+     ],
+     "coords": [
+      [
+       -37.559,
+       143.86
+      ],
+      [
+       -38.757,
+       143.669
+      ],
+      [
+       -36.06,
+       145.21
+      ],
+      [
+       -36.72,
+       141.48
+      ]
+     ],
+     "calendars": {
+      "DAILY": {
+       "from": "2026-11-29",
+       "on": "111111111111111111111111111111111111111111111111111111111111111"
+      }
+     },
+     "patterns": [
+      [
+       [
+        0,
+        0,
+        0,
+        ""
+       ],
+       [
+        2,
+        120,
+        120,
+        ""
+       ]
+      ],
+      [
+       [
+        3,
+        0,
+        0,
+        ""
+       ],
+       [
+        1,
+        150,
+        150,
+        ""
+       ]
+      ],
+      [
+       [
+        0,
+        -5,
+        0,
+        ""
+       ],
+       [
+        1,
+        175,
+        175,
+        ""
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        0,
+        ""
+       ],
+       [
+        1,
+        170,
+        170,
+        ""
+       ]
+      ]
+     ],
+     "kinds": [
+      [
+       "COACH",
+       null
+      ]
+     ],
+     "services": [
+      [
+       0,
+       420,
+       "DAILY",
+       0
+      ],
+      [
+       1,
+       570,
+       "DAILY",
+       0
+      ],
+      [
+       2,
+       605,
+       "DAILY",
+       0
+      ],
+      [
+       3,
+       1430,
+       "DAILY",
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ }
+]
