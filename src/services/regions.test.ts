@@ -13,7 +13,7 @@ import { formatTime, melbourneClock, setZone } from './eta-service.ts';
 test('the bundled regions: Victoria first, then keyless feeds', () => {
   assert.deepEqual(
     REGIONS.map((r) => r.id),
-    ['vic', 'seq', 'perth']
+    ['vic', 'seq', 'perth', 'akl']
   );
 });
 
