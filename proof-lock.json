@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "c36238f8b3ecd12a8a78f50f68589855cb86e4d2bf1ff2f6a699ee4c5ce7b9f9",
+  "rootSha256": "b884391e535c8d3aff72a5f7651bc8c34a6b5c7dcf2af27e83b5e249557786b1",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -79,6 +79,11 @@
       "sha256": "8497efa432b5680cad78967c254384bb03ad5bfdbfa6c5e23b7999759b9eb96c"
     },
     {
+      "path": "e2e/journey-line-fold.spec.js",
+      "zone": "tests",
+      "sha256": "2d7cca107bc4df6e09d1cb3f79989dc453a70d637a013bdd7d69869912281062"
+    },
+    {
       "path": "e2e/journey-line.spec.js",
       "zone": "tests",
       "sha256": "8bfa689e8f74994c6b22356aeb55700d79071f3c4d19cf7f57d74a633857d523"
@@ -146,7 +151,7 @@
     {
       "path": "e2e/visual-baselines.spec.js",
       "zone": "tests",
-      "sha256": "e2164c636526553d6e7c65d812d4564ec43d28471e7f636a63414a44dea13588"
+      "sha256": "57f5e65ee2d6869f361038274e5858604433a69155ac18dd4174b5376563a337"
     },
     {
       "path": "e2e/visual.spec.js",
