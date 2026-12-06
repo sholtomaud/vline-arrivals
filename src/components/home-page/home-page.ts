@@ -122,6 +122,9 @@ export class HomeComponent extends BaseComponent {
   #wakeLock: { release(): Promise<void> } | null = null;
   #live: (Live & { dep: number }) | null = null;
   #gpsNote = '';
+  /** Legs of the journey line opened by you, for the trip shown (#openTrip). */
+  #openLegs = new Set<string>();
+  #openTrip = '';
   #alarmFired = false;
   #arrivedShown = false;
   #audio: AudioContext | null = null;
@@ -1094,6 +1097,12 @@ export class HomeComponent extends BaseComponent {
       return e;
     };
     const last = r.rows.length - 1;
+    // Which trip this is, so legs opened on it stay open when the board redraws.
+    const tripKey = `${j.dep}|${j.arr}|${r.model.stops[0].name}|${r.model.stops[r.model.stops.length - 1].name}`;
+    if (tripKey !== this.#openTrip) {
+      this.#openTrip = tripKey;
+      this.#openLegs.clear();
+    }
     // A piece of line in a mode's colour and pattern (mode-style.ts).
     const rail = (mode: string, cls: string) => {
       const look = styleOf(mode);
@@ -1170,8 +1179,13 @@ export class HomeComponent extends BaseComponent {
         const inner = el('ol', 'line-list line-list--inner');
         row.stops.forEach((s) => inner.append(stopItem(s, -1)));
         more.append(summary, inner);
-        // On board, the stops of the ride you're on are shown.
-        more.open = here;
+        // Folded until you open them; kept open across redraws of the same trip.
+        const key = `${tripKey}|${i}`;
+        more.open = this.#openLegs.has(key);
+        more.addEventListener('toggle', () => {
+          if (more.open) this.#openLegs.add(key);
+          else this.#openLegs.delete(key);
+        });
         leg.append(line, more);
       } else leg.append(line, label);
       if (here && r.vehicle) {
