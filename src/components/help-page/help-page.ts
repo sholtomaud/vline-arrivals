@@ -1,4 +1,5 @@
 import { BaseComponent } from '../../core/base-component.ts';
+import { addRegionUrl, REGIONS } from '../../services/regions.ts';
 import { icons } from '../icons.ts';
 import template from './help-page.html?raw';
 import style from './help-page.css?raw';
@@ -38,6 +39,22 @@ export class HelpPage extends BaseComponent {
     const back = this.querySelector('[data-back]') as HTMLAnchorElement;
     back.innerHTML = icons.back;
     back.append('Settings');
+    // Where it works: the regions the app has, as they're added.
+    (this.querySelector('[data-coverage]') as HTMLElement).replaceChildren(
+      ...REGIONS.map((r) => {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = r.name;
+        li.append(strong, `: ${r.network}`);
+        return li;
+      })
+    );
+    (this.querySelector('[data-ask]') as HTMLAnchorElement).href =
+      addRegionUrl();
+    // This site's own address (it moves to its own domain one day).
+    (this.querySelector('[data-site]') as HTMLElement).textContent = (
+      location.host + document.baseURI.replace(location.origin, '')
+    ).replace(/\/$/, '');
     for (const el of this.querySelectorAll<HTMLElement>('[data-glyph]')) {
       const g = GLYPHS[el.dataset.glyph ?? ''];
       if (!g) continue;

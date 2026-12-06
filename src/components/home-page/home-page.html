@@ -41,6 +41,27 @@
 
   <p class="commute-note" data-commute-note role="status" hidden></p>
 
+  <section class="welcome" data-welcome aria-labelledby="welcome-title" hidden>
+    <h2 id="welcome-title">Where do you catch the train?</h2>
+    <p class="welcome-lede" data-welcome-cover></p>
+    <button type="button" class="welcome-find" data-welcome-find>
+      Find my network
+    </button>
+    <p class="welcome-small">
+      Uses your location once. It stays on this phone.
+    </p>
+    <p class="welcome-status" data-welcome-status role="status"></p>
+    <p class="welcome-or">Or choose yours:</p>
+    <ul class="welcome-list" aria-label="Networks" data-welcome-list></ul>
+    <p class="welcome-small">
+      Not listed?
+      <a data-welcome-ask target="_blank" rel="noopener"
+        >Ask for your network</a
+      >
+      (opens GitHub).
+    </p>
+  </section>
+
   <section class="trip" aria-label="Your trip">
     <station-picker data-label="From" data-name="from"></station-picker>
     <button

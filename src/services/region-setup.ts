@@ -44,13 +44,45 @@ export function startRegion(): Region {
   return region;
 }
 
-/** Settings: move to another region, keeping this one's trip for later. */
+/**
+ * Move to a region you chose (Settings, the header, the welcome card or
+ * GPS), keeping this one's trip for later. It's then your default.
+ */
 export function moveToRegion(id: string): Region {
   const settings = loadSettings();
   const from = current.id;
   const region = REGIONS.find((r) => r.id === id) ?? REGIONS[0];
-  if (region.id !== from)
-    saveSettings(switchRegion(settings, from, region.id, REGIONS));
+  const next =
+    region.id !== from
+      ? switchRegion(settings, from, region.id, REGIONS)
+      : { ...settings, region: region.id };
+  saveSettings({ ...next, regionConfirmed: true });
   applyRegion(region);
   return region;
+}
+
+/** Whether to ask which network on first open. */
+export function regionChosen(): boolean {
+  return loadSettings().regionConfirmed === true;
+}
+
+const NOTE_KEY = 'vline-arrivals:note';
+
+/** A line for the main screen to show once after it redraws (e.g. "You're in Perth."). */
+export function noteForNextScreen(text: string) {
+  try {
+    sessionStorage.setItem(NOTE_KEY, text);
+  } catch {
+    /* ignore */
+  }
+}
+
+export function takeNote(): string {
+  try {
+    const text = sessionStorage.getItem(NOTE_KEY) ?? '';
+    sessionStorage.removeItem(NOTE_KEY);
+    return text;
+  } catch {
+    return '';
+  }
 }

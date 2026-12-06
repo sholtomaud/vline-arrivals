@@ -106,10 +106,19 @@ jobs:
         if: steps.decide.outputs.deploy == 'true'
         run: |
           npm ci
-          npx vite build --base "/${{ github.event.repository.name }}/"
+          # With a custom domain (saved in Settings › Pages, which adds a CNAME
+          # file to gh-pages), the app lives at the domain's root.
+          domain="$(tr -d '[:space:]' < "${{ runner.temp }}/pages-site/CNAME" 2>/dev/null || true)"
+          base="/${{ github.event.repository.name }}/"
+          if [ -n "$domain" ]; then base="/"; fi
+          npx vite build --base "$base"
           # Only the development server's live reload needs ws:; not the published app.
           sed -i "s# connect-src 'self' ws:;# connect-src 'self';#" dist/index.html
           grep -q "connect-src 'self';" dist/index.html
+          # The link preview points at the domain the site is served from.
+          if [ -n "$domain" ]; then
+            sed -i "s#https://sholtomaud.github.io/vline-arrivals/#https://$domain/#g" dist/index.html
+          fi
           # The Safety page's build report: this commit, its tests and seal.
           node scripts/safety-report.ts dist
           node scripts/precache.ts dist
@@ -121,7 +130,8 @@ jobs:
         run: |
           set -euo pipefail
           dir="${{ runner.temp }}/pages-site"
-          find "$dir" -mindepth 1 -maxdepth 1 ! -name .git ! -name data ! -name dashboard ! -name llms.txt -exec rm -rf {} +
+          # CNAME is GitHub's record of the custom domain: never delete it.
+          find "$dir" -mindepth 1 -maxdepth 1 ! -name .git ! -name data ! -name dashboard ! -name llms.txt ! -name CNAME -exec rm -rf {} +
           cp -R dist/. "$dir/"
           touch "$dir/.nojekyll"
           cd "$dir"
