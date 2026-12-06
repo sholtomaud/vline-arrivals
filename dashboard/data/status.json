@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-06T10:29:04Z",
+  "repository": "sholtomaud/vline-arrivals",
+  "mode": "github",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47638470393",
+  "summary": {
+    "autonomy": "supervised",
+    "readiness_score": 97,
+    "proof_seal_ok": false,
+    "blockers_count": 1,
+    "gate_proceed": false,
+    "gate_reason": "proof-seal-broken"
+  },
+  "repo": {
+    "default_branch": "main",
+    "ecosystems": [
+      "npm"
+    ],
+    "languages": [
+      "JavaScript",
+      "Python",
+      "TypeScript"
+    ],
+    "file_count": 226,
+    "test_file_count": 71,
+    "zero_runtime_deps": true
+  },
+  "issues": {
+    "open": 6,
+    "closed": 22,
+    "closed_by_agent": 20,
+    "closed_by_human": 0,
+    "closed_agent_assisted": 2,
+    "opened_by_agent": 6,
+    "fix_referenced": 22,
+    "doom_loop_ratio_7d": 1.27,
+    "agent_resolution_share": 1
+  },
+  "pulls": {
+    "open": 0,
+    "merged": 28,
+    "open_agent_prs": 0,
+    "merged_agent_prs": 0,
+    "merged_assisted_prs": 20,
+    "merged_human_prs": 8,
+    "median_hours_to_merge": 0.8
+  },
+  "attribution": {
+    "basis": "measured",
+    "lower_bound": true,
+    "sources": [
+      "issues: author login, agent-filed label, opener disclosure",
+      "pull requests: author login, body trailers, squash merge commit",
+      "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
+    ],
+    "issues_sampled": 28,
+    "pulls_sampled": 29,
+    "commits_sampled": 88,
+    "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
+  },
+  "ci": {
+    "total_runs": 37,
+    "passing_runs": 37,
+    "pass_rate": 1,
+    "failing_workflows": []
+  },
+  "delivery": {
+    "releases_30d": 0,
+    "deployment_frequency_band": "insufficient",
+    "median_lead_time_hours": 0.8,
+    "lead_time_band": "elite"
+  },
+  "readiness": {
+    "score": 97,
+    "autonomy": "supervised",
+    "passed": 24,
+    "improve": 1,
+    "missing": 0,
+    "waiting": 1,
+    "total": 26,
+    "blockers": [
+      "proof-lock"
+    ],
+    "groups": [
+      {
+        "group": "Proof integrity",
+        "score": 89,
+        "passed": 4,
+        "total": 5
+      },
+      {
+        "group": "Code and CI",
+        "score": 100,
+        "passed": 4,
+        "total": 5
+      },
+      {
+        "group": "Supply chain and security",
+        "score": 100,
+        "passed": 9,
+        "total": 9
+      },
+      {
+        "group": "Agent operating model",
+        "score": 100,
+        "passed": 3,
+        "total": 3
+      },
+      {
+        "group": "Issues and delivery",
+        "score": 100,
+        "passed": 3,
+        "total": 3
+      },
+      {
+        "group": "Observability and budgets",
+        "score": 100,
+        "passed": 1,
+        "total": 1
+      }
+    ]
+  },
+  "proof": {
+    "ok": false,
+    "root_sha256": "c36238f8b3ecd12a8a78f50f68589855cb86e4d2bf1ff2f6a699ee4c5ce7b9f9",
+    "locked_files": 83,
+    "violations_count": 1,
+    "changelog_valid": true,
+    "changelog_entries": 44
+  },
+  "endpoints": {
+    "status": "data/status.json",
+    "audit": "data/audit.json",
+    "proof": "data/proof.json",
+    "gate": "data/gate.json",
+    "economics": "data/economics.json",
+    "schemas": {
+      "status": "schemas/status-v1.json",
+      "audit": "schemas/audit-v1.json",
+      "proof": "schemas/proof-v1.json",
+      "gate": "schemas/gate-v1.json",
+      "economics": "schemas/economics-v1.json"
+    }
+  }
+}

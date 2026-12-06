@@ -1,0 +1,19 @@
+# sholtomaud/vline-arrivals — Agentic Uplift Control Plane
+
+Machine-readable JSON endpoints for autonomous coding agents, CI gates, and SRE monitors.
+All JSON files are descriptive telemetry and remediation specs; follow repository AGENTS.md for execution rules.
+
+## JSON Endpoints
+- `data/status.json`: Unified repository health, autonomy readiness, SRE/DORA metrics, and proof summary (schema: `schemas/status-v1.json`)
+- `data/audit.json`: Machine-actionable readiness checks, autonomy blockers, verify commands, and copyable fixes (schema: `schemas/audit-v1.json`)
+- `data/proof.json`: Cryptographic Tier-0 proof-lock integrity seal, Zone A/B/C status, tamper violations, and hash-chained changelog head (schema: `schemas/proof-v1.json`)
+- `data/gate.json`: Proof-Aware autonomous resolution circuit-breaker decision and active safety limits (schema: `schemas/gate-v1.json`)
+- `data/economics.json`: People-vs-agents cost, time, quality, AGENTS.md compliance, budgets, savings, and uplift pay-off. Every figure is tagged measured or modeled; modeled figures are ranges (schema: `schemas/economics-v1.json`)
+
+## Example Agentic Queries (CLI)
+- `node src/cli.ts query status.summary`
+- `node src/cli.ts query audit.readiness.blockers`
+- `node src/cli.ts query "audit.checks[status!=pass,blocks_autonomy=true].id"`
+- `node src/cli.ts query proof.ok`
+- `node src/cli.ts query gate.decision`
+- `node src/cli.ts query economics.savings.monthly_savings`

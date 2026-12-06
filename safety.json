@@ -1,0 +1,20 @@
+{
+  "builtAt": "2026-12-06T11:01:38.192Z",
+  "commit": "4023d63",
+  "commitUrl": "https://github.com/sholtomaud/vline-arrivals/commit/4023d63aa8a9c3bb7e60631611d45179c6c4135c",
+  "buildUrl": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47641341145",
+  "tests": {
+    "unit": 126,
+    "endToEnd": 60,
+    "screenshots": 7,
+    "scraper": 67
+  },
+  "sealedFiles": 84,
+  "attestation": {
+    "at": "2026-12-06T10:45:01Z",
+    "verdict": "PASS",
+    "sha256": "de0a3fa75c832c82e69d044145d9c4f2e59bf2510277f2f19657c6ef6b62c6d0"
+  },
+  "thirdPartyCodeInApp": 0,
+  "contentSecurityPolicy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self';"
+}

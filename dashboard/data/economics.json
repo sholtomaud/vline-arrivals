@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-06T10:29:04Z",
+  "repository": "sholtomaud/vline-arrivals",
+  "mode": "github",
+  "price_table": {
+    "version": "2026-11-23",
+    "entries": [
+      {
+        "model": "claude-fable-5-2",
+        "provider": "anthropic",
+        "kind": "per-token",
+        "input_per_mtok": 8,
+        "output_per_mtok": 40,
+        "cache_read_per_mtok": 0.2,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "effective": "2026-11-03"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "provider": "anthropic",
+        "kind": "per-token",
+        "input_per_mtok": 4,
+        "output_per_mtok": 20,
+        "cache_read_per_mtok": 0.2,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "effective": "2026-11-03"
+      },
+      {
+        "model": "claude-opus-5",
+        "provider": "anthropic",
+        "kind": "per-token",
+        "input_per_mtok": 5,
+        "output_per_mtok": 25,
+        "cache_read_per_mtok": null,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "effective": "2026-11-03"
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "provider": "anthropic",
+        "kind": "per-token",
+        "input_per_mtok": 2,
+        "output_per_mtok": 10,
+        "cache_read_per_mtok": 0.1,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "effective": "2026-11-03"
+      },
+      {
+        "model": "claude-sonnet-5",
+        "provider": "anthropic",
+        "kind": "per-token",
+        "input_per_mtok": 2,
+        "output_per_mtok": 10,
+        "cache_read_per_mtok": null,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "effective": "2026-11-03"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "provider": "anthropic",
+        "kind": "per-token",
+        "input_per_mtok": 0.1,
+        "output_per_mtok": 0.5,
+        "cache_read_per_mtok": null,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "effective": "2026-11-03"
+      },
+      {
+        "model": "gemini-3.5-flash",
+        "provider": "google",
+        "kind": "per-token",
+        "input_per_mtok": 1.5,
+        "output_per_mtok": 9,
+        "cache_read_per_mtok": 0.15,
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "effective": "2026-11-23"
+      },
+      {
+        "model": "gemini-3.1-pro-preview",
+        "provider": "google",
+        "kind": "per-token",
+        "input_per_mtok": 2,
+        "output_per_mtok": 12,
+        "cache_read_per_mtok": 0.2,
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "effective": "2026-11-23"
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "provider": "google",
+        "kind": "per-token",
+        "input_per_mtok": 0.5,
+        "output_per_mtok": 3,
+        "cache_read_per_mtok": 0.05,
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "effective": "2026-11-23"
+      },
+      {
+        "model": "gemini-2.5-pro",
+        "provider": "google",
+        "kind": "per-token",
+        "input_per_mtok": 1.25,
+        "output_per_mtok": 10,
+        "cache_read_per_mtok": 0.125,
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "effective": "2026-11-23"
+      },
+      {
+        "model": "gemini-2.5-flash",
+        "provider": "google",
+        "kind": "per-token",
+        "input_per_mtok": 0.3,
+        "output_per_mtok": 2.5,
+        "cache_read_per_mtok": 0.03,
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "effective": "2026-11-23"
+      },
+      {
+        "model": "copilot-pro",
+        "provider": "github",
+        "kind": "per-seat",
+        "seat_per_month": 10,
+        "included_credits_per_seat": 1500,
+        "credit_usd": 0.01,
+        "source": "https://docs.github.com/en/copilot/get-started/plans",
+        "effective": "2026-11-23"
+      },
+      {
+        "model": "copilot-pro-plus",
+        "provider": "github",
+        "kind": "per-seat",
+        "seat_per_month": 39,
+        "included_credits_per_seat": 7000,
+        "credit_usd": 0.01,
+        "source": "https://docs.github.com/en/copilot/get-started/plans",
+        "effective": "2026-11-23"
+      },
+      {
+        "model": "copilot-business",
+        "provider": "github",
+        "kind": "per-seat",
+        "seat_per_month": 19,
+        "included_credits_per_seat": 1900,
+        "credit_usd": 0.01,
+        "source": "https://docs.github.com/en/copilot/get-started/plans",
+        "effective": "2026-11-23"
+      },
+      {
+        "model": "copilot-enterprise",
+        "provider": "github",
+        "kind": "per-seat",
+        "seat_per_month": 39,
+        "included_credits_per_seat": 3900,
+        "credit_usd": 0.01,
+        "source": "https://docs.github.com/en/copilot/get-started/plans",
+        "effective": "2026-11-23"
+      }
+    ]
+  },
+  "assumptions": {
+    "human_hourly_rate": 95,
+    "hands_on_hours": {
+      "security": {
+        "low": 4,
+        "high": 16
+      },
+      "bug": {
+        "low": 2,
+        "high": 8
+      },
+      "other": {
+        "low": 1,
+        "high": 6
+      }
+    },
+    "review_hours_per_round": {
+      "low": 0.25,
+      "high": 1
+    },
+    "revert_hours": {
+      "low": 1,
+      "high": 4
+    },
+    "ci_minute_usd": 0.006,
+    "agent_model": "claude-opus-5-5",
+    "assumed_tokens_per_issue": {
+      "input": {
+        "low": 300000,
+        "high": 3000000
+      },
+      "output": {
+        "low": 20000,
+        "high": 200000
+      }
+    },
+    "copilot_seats": 0,
+    "copilot_plan": "copilot-business",
+    "monthly_human_budget": 2000,
+    "monthly_agentic_budget": 50,
+    "price_overrides": {}
+  },
+  "provenance": {
+    "measured": [
+      "resolved counts by origin",
+      "elapsed hours open to close",
+      "hours to first linked PR",
+      "review rounds",
+      "reverts and reopens",
+      "linked fixes",
+      "CI minutes",
+      "reported agent token usage and run time",
+      "AGENTS.md compliance shares"
+    ],
+    "modeled": [
+      "hands-on human hours",
+      "$ per resolved issue",
+      "monthly budget spend, pace, and projection",
+      "all-human counterfactual and savings",
+      "agent token cost when usage is not reported"
+    ],
+    "caveat": "Measured figures are lower-bound observations from the most recent GitHub records. Modeled figures ($, hands-on hours, budgets, savings) are ranges derived from the stated assumptions and price table; tune them in uplift.config.json → costs."
+  },
+  "sample": {
+    "resolved_issues": 22,
+    "window_days": 3
+  },
+  "people": {
+    "resolved": 0,
+    "median_elapsed_hours": null,
+    "hands_on_hours": null,
+    "usd_per_issue": null,
+    "reported_usage_share": null,
+    "agent_run_minutes_median": null
+  },
+  "agents": {
+    "resolved": 22,
+    "median_elapsed_hours": 1.4,
+    "hands_on_hours": {
+      "low": 0.25,
+      "high": 1
+    },
+    "usd_per_issue": {
+      "low": 25.35,
+      "high": 111
+    },
+    "reported_usage_share": 0,
+    "agent_run_minutes_median": null
+  },
+  "quality": {
+    "people": {
+      "linked_fix_share": null,
+      "revert_rate": null,
+      "reopen_rate": null,
+      "change_failure_rate": null,
+      "median_hours_to_first_pr": null,
+      "median_review_rounds": null
+    },
+    "agents": {
+      "linked_fix_share": 1,
+      "revert_rate": 0,
+      "reopen_rate": 0,
+      "change_failure_rate": 0,
+      "median_hours_to_first_pr": 0.1,
+      "median_review_rounds": 0
+    },
+    "best_in_class": {
+      "linked_fix_share": 0.95,
+      "revert_rate": 0.02,
+      "reopen_rate": 0.05,
+      "change_failure_rate": 0.05,
+      "median_hours_to_first_pr": 24,
+      "median_review_rounds": 1
+    }
+  },
+  "compliance": {
+    "people": {
+      "prs": 8,
+      "conventional_title": 1,
+      "links_issue": 0.375,
+      "attributed": null,
+      "touches_tests": 0.5,
+      "ci_green_first_push": null
+    },
+    "agents": {
+      "prs": 20,
+      "conventional_title": 0.95,
+      "links_issue": 0.95,
+      "attributed": 1,
+      "touches_tests": 1,
+      "ci_green_first_push": null
+    }
+  },
+  "budgets": {
+    "human": {
+      "budget": 2000,
+      "spent": {
+        "low": 522.5,
+        "high": 2090
+      },
+      "measured_spent": null,
+      "pace_per_day": {
+        "low": 87.08,
+        "high": 348.33
+      },
+      "projected_month_end": {
+        "low": 2699.58,
+        "high": 10798.33
+      },
+      "days_elapsed": 6,
+      "days_in_month": 31
+    },
+    "agentic": {
+      "budget": 50,
+      "spent": {
+        "low": 35.2,
+        "high": 352
+      },
+      "measured_spent": 0,
+      "pace_per_day": {
+        "low": 5.87,
+        "high": 58.67
+      },
+      "projected_month_end": {
+        "low": 181.87,
+        "high": 1818.67
+      },
+      "days_elapsed": 6,
+      "days_in_month": 31
+    }
+  },
+  "savings": {
+    "actual_monthly": {
+      "low": 557.7,
+      "high": 2442
+    },
+    "all_human_counterfactual": {
+      "low": 2185,
+      "high": 12730
+    },
+    "monthly_savings": {
+      "low": -257,
+      "high": 12172.3
+    }
+  },
+  "payoff": [
+    {
+      "date": "2026-12-06",
+      "readiness_score": 97,
+      "monthly_savings": {
+        "low": -257,
+        "high": 12172.3
+      },
+      "agent_change_failure_rate": 0
+    }
+  ]
+}

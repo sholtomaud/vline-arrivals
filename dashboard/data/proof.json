@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-06T10:29:04Z",
+  "ok": false,
+  "source": "local:proof-lock.json",
+  "root_sha256": "c36238f8b3ecd12a8a78f50f68589855cb86e4d2bf1ff2f6a699ee4c5ce7b9f9",
+  "locked_files": 83,
+  "harness_files": 12,
+  "test_files": 71,
+  "metric_floors": {
+    "minUnitTests": 0,
+    "minPropertyTests": 0,
+    "minArchRules": 9,
+    "maxSkippedTests": 0
+  },
+  "added_test_files": [],
+  "authorized_changes": [],
+  "violations": [
+    {
+      "code": "modified-test-file",
+      "path": "e2e/visual-baselines.spec.js",
+      "message": "Locked test file \"e2e/visual-baselines.spec.js\" was modified (expected e2164c636526, got 57f5e65ee2d6). Fix the implementation or request \"allow-test-change\" PR label."
+    }
+  ],
+  "changelog": {
+    "valid": true,
+    "count": 44,
+    "head_attestation": "457cff9543330b8faf3203e25541514666272ed134a5d8804c123c83a8c1d1e2",
+    "errors": []
+  }
+}
