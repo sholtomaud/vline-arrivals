@@ -64,7 +64,9 @@ def clean_stop_name(name: str) -> str:
     # Other networks name the platform too: "Roma Street station, platform 6", "Perth Stn Platform 7".
     base = re.sub(r",?\s+platform\s+\w+$", "", base, flags=re.I)
     parts = [p.strip() for p in re.split(r"\s*/\s*", base) if p.strip()]
-    station = next((p for p in parts if re.search(r"\b(railway|train)?\s*(station|stn)\b", p, re.I)), None)
+    # 'Ringwood Railway Station', 'Roma Street station', 'Perth Stn', not 'Station St'.
+    station = next((p for p in parts if re.search(r"\b(railway|train)\s+(station|stn)\b|\bstn\b|\bstation$",
+                                                  p, re.I)), None)
     if station:
         n = re.sub(r"\s+(railway|train|coach)\s+(station|stop|terminal)$", "", station, flags=re.I)
         # Anything after "Stn" is the operator's note: "Brunswick Junction Stn Transwa Brunswick Junction".

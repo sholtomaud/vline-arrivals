@@ -421,3 +421,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Compact route files (#51): new tests src/services/compact.test.ts, scraper/tests/test_compact.py, e2e/compact.spec.js and the shared fixture src/services/fixtures/compact-fixture.json (with its generator) added to the seal. No existing test or fixture changed.
 - **Previous Attestation:** `d7d1696b7f2e72498d266e64eb5da69f362bc7a9085513a87c10b99789162c28`
 - **Attestation SHA-256:** `cb53f6c3643fde8352698adc0abf5f4d4706160adbd5bedd45f11b5d26470d3a`
+
+## 2026-12-06T09:46:55Z — `4d0ea26` (PASS)
+
+- **Commit:** `4d0ea26`
+- **Timestamp:** `2026-12-06T09:46:55Z`
+- **Proof Lock Root SHA-256:** `7de74800dedfa0759fc1b1719c84fb7a423dd41d4866facfea31340da6b46f3b`
+- **Verdict:** `PASS`
+- **Summary:** Faster journey search and station-name fix: new test scraper/tests/test_station_names.py added to the seal. No existing test changed.
+- **Previous Attestation:** `cb53f6c3643fde8352698adc0abf5f4d4706160adbd5bedd45f11b5d26470d3a`
+- **Attestation SHA-256:** `02b9d1e53881ea218ed19e07820031553e39986bc223c2d87e48f76cbcbf49b0`

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "1916e83cc8ac78476653f227080f14cdc4c06d5881411c9b3f65c74f4cf892f2",
+  "rootSha256": "7de74800dedfa0759fc1b1719c84fb7a423dd41d4866facfea31340da6b46f3b",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -252,6 +252,11 @@
       "path": "scraper/tests/test_scrape.py",
       "zone": "tests",
       "sha256": "f689c07e35a99dad1f13df474877bbe2b58c0bb52a115a682e429ff943501d06"
+    },
+    {
+      "path": "scraper/tests/test_station_names.py",
+      "zone": "tests",
+      "sha256": "013f765a663f2238bd040ea61578054a07f5a9c1707f6435d1e2a50d8c4253c5"
     },
     {
       "path": "scripts/boba.test.ts",
