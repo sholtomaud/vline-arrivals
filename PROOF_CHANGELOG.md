@@ -311,3 +311,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Screenshot tests (#33): the seven reference images made by the update-screenshots workflow on GitHub's runner, and their hashes in e2e/visual-baselines.spec.js (new in this PR). Reviewed: the intended screens.
 - **Previous Attestation:** `0b464e5748fd2f704a8bcb5456ac30bbeda36ba2116af4f095e988e6590f09fe`
 - **Attestation SHA-256:** `e3e4022502ec677c171549c91ac9c179f4f9165966d542c27b6119ffd62a9f4c`
+
+## 2026-12-06T01:31:00Z — `3f6d782` (PASS)
+
+- **Commit:** `3f6d782`
+- **Timestamp:** `2026-12-06T01:31:00Z`
+- **Proof Lock Root SHA-256:** `095a555ab04b2dfe65ad016e3a61e3b058c56c9fa35a2a382a4cb42aaae79cab`
+- **Verdict:** `PASS`
+- **Summary:** Link preview (#35), merged with main after #34: e2e/social.spec.js (new in this PR) added to main's seal. No existing test or harness file changed.
+- **Previous Attestation:** `e3e4022502ec677c171549c91ac9c179f4f9165966d542c27b6119ffd62a9f4c`
+- **Attestation SHA-256:** `96f7b5270bffd706a77bbfa6de26907b92c2b2578bad2a1001e42d3ce879e8f1`

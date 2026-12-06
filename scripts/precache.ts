@@ -20,6 +20,7 @@ const skip = [
   /^data\//,
   /^icons\/splash-/,
   /^icons\/screenshot-/,
+  /^social-card\.png$/, // only for link previews
   /^sw\.js$/,
 ];
 
