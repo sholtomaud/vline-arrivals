@@ -588,16 +588,15 @@
 :host .line-row {
   padding: 0.18rem 0;
 }
+/* Stops are white: bold where you get on, change or get off, regular on the
+   way. Colour is kept for the modes' lines and icons. */
 :host .line-name {
   grid-column: 2;
-  font: 600 1.12rem/1.2 var(--font-board);
+  font: 700 1.12rem/1.2 var(--font-board);
   min-width: 0;
 }
-:host .line-label {
-  color: var(--amber);
-}
 :host .line-row--stop .line-name {
-  font: 500 1rem/1.2 var(--font-board);
+  font: 400 1rem/1.2 var(--font-board);
   color: var(--on-line-soft);
 }
 :host .line-time {
@@ -606,7 +605,7 @@
   font-variant-numeric: tabular-nums;
 }
 :host .line-row--stop .line-time {
-  font-weight: 500;
+  font-weight: 400;
   color: var(--on-line-soft);
 }
 :host .line-note {
@@ -635,9 +634,6 @@
   height: 1rem;
   border-width: 3px;
 }
-:host .line-stop--change {
-  border-color: var(--amber);
-}
 :host .line-stop.is-passed {
   background: var(--on-line);
 }
@@ -650,17 +646,17 @@
 :host .line-rail {
   position: absolute;
   left: 0.95rem;
-  top: 0;
-  bottom: 0;
+  /* A pixel over each end, so pieces meet without a seam. */
+  top: -1px;
+  bottom: -1px;
   width: var(--seg-width);
   transform: translateX(-50%);
   background-color: var(--seg-fill);
   background-image: var(--seg-image);
-  border-radius: 1px;
 }
 :host .line-rail--in {
   bottom: auto;
-  height: 0.82rem;
+  height: calc(0.82rem + 1px);
 }
 :host .line-rail--out {
   top: 0.82rem;

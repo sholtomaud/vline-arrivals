@@ -441,3 +441,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Vertical journey line (#55): new tests src/services/{journey-rows,mode-style,theme-contrast,location-help}.test.ts and e2e/journey-line.spec.js added to the seal. No existing test changed; the sealed screenshot references will need the update-screenshots label.
 - **Previous Attestation:** `02b9d1e53881ea218ed19e07820031553e39986bc223c2d87e48f76cbcbf49b0`
 - **Attestation SHA-256:** `457cff9543330b8faf3203e25541514666272ed134a5d8804c123c83a8c1d1e2`
+
+## 2026-12-06T10:45:01Z — `4fcc3eb` (PASS)
+
+- **Commit:** `4fcc3eb`
+- **Timestamp:** `2026-12-06T10:45:01Z`
+- **Proof Lock Root SHA-256:** `b884391e535c8d3aff72a5f7651bc8c34a6b5c7dcf2af27e83b5e249557786b1`
+- **Verdict:** `PASS`
+- **Summary:** Journey line (#55), after review: screenshot reference images and their sealed hashes from CI's update-screenshots run re-sealed; new test e2e/journey-line-fold.spec.js added. No other test changed.
+- **Previous Attestation:** `457cff9543330b8faf3203e25541514666272ed134a5d8804c123c83a8c1d1e2`
+- **Attestation SHA-256:** `de0a3fa75c832c82e69d044145d9c4f2e59bf2510277f2f19657c6ef6b62c6d0`
