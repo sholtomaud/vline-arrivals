@@ -3,7 +3,13 @@
  * parts by train and by coach, and where the train is now (from GPS, or the
  * timetable plus the delay). No DOM here, so it is unit-tested.
  */
-import { changesOf, formatTime, norm, type Journey } from './eta-service.ts';
+import {
+  changesOf,
+  formatTime,
+  modeName,
+  norm,
+  type Journey,
+} from './eta-service.ts';
 
 export interface TrackStop {
   name: string;
@@ -45,22 +51,30 @@ export function trackModel(
   const changes = changesOf(j);
   const last = path.length - 1;
   // Each stop's place, and when the train leaves it (later than arriving at a change).
+  // A change is one stop, or two when you walk between them: where you get
+  // off ("walk") and where you get on ("board").
   let c = 0;
   const leaves: number[] = [];
+  const roles: ('walk' | 'board' | null)[] = [];
   const stops: TrackStop[] = path.map((p, i) => {
-    const change =
-      i > 0 &&
-      i < last &&
-      c < changes.length &&
-      norm(p.name) === norm(changes[c].station)
-        ? changes[c++]
-        : undefined;
-    leaves.push(change ? change.dep : p.t);
+    const ch = i > 0 && i < last && c < changes.length ? changes[c] : null;
+    let role: 'walk' | 'board' | null = null;
+    if (ch && norm(p.name) === norm(ch.station)) {
+      role = 'board';
+      c++;
+    } else if (
+      ch?.walkFrom &&
+      norm(p.name) === norm(ch.walkFrom) &&
+      norm(path[i + 1]?.name ?? '') === norm(ch.station)
+    )
+      role = 'walk';
+    roles.push(role);
+    leaves.push(role === 'board' ? ch!.dep : p.t);
     return {
       name: p.name,
       t: p.t,
       x: i / last,
-      kind: i === 0 || i === last ? 'end' : change ? 'change' : 'stop',
+      kind: i === 0 || i === last ? 'end' : role ? 'change' : 'stop',
       passed: false,
     };
   });
@@ -69,12 +83,12 @@ export function trackModel(
   let x0 = 0;
   let mode = j.mode;
   let k = 0;
-  for (const s of stops) {
-    if (s.kind !== 'change') continue;
+  stops.forEach((s, i) => {
+    if (!roles[i]) return;
     segments.push({ x0, x1: s.x, mode });
     x0 = s.x;
-    mode = changes[k++].mode;
-  }
+    mode = roles[i] === 'walk' ? 'WALK' : changes[k++].mode;
+  });
   segments.push({ x0, x1: 1, mode });
 
   const middle = stops.filter((s) => s.kind === 'stop').length;
@@ -106,12 +120,22 @@ export function trackModel(
   }
   let i = 0;
   while (i < last && path[i + 1].t <= at) i++;
-  // Waiting for the next part of the trip.
-  if (at < leaves[i]) {
-    model.at = stops[i].x;
-    const ch = changes.find((x) => norm(x.station) === norm(stops[i].name));
+  // Waiting for the next part of the trip (or walking to it).
+  const changeAt = (name: string) =>
+    changes.find(
+      (x) =>
+        norm(x.station) === norm(name) || norm(x.walkFrom ?? '') === norm(name)
+    );
+  if (at < leaves[i] || roles[i] === 'walk') {
+    const ch = roles[i] ? changeAt(stops[i].name) : undefined;
+    if (roles[i] === 'walk' && ch) {
+      // On foot, then at the stop until it leaves.
+      const span = Math.max(1, ch.walk ?? 0);
+      const part = Math.min(1, (at - path[i].t) / span);
+      model.at = stops[i].x + (stops[i + 1].x - stops[i].x) * part;
+    } else model.at = stops[i].x;
     model.summary = ch
-      ? `Change at ${ch.station} for the ${formatTime(ch.dep)} ${ch.mode.toLowerCase()}`
+      ? `Change at ${ch.station} for the ${formatTime(ch.dep)} ${modeName(ch.mode)}`
       : `At ${stops[i].name}`;
     model.next = stops[i + 1];
     return model;

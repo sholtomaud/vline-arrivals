@@ -262,7 +262,8 @@ def scrape_region(args, out: Path, old_index: dict, region: dict) -> tuple[list[
         entries.append({
             "id": r["id"], "title": r["title"], "url": url, "source": "gtfs", "temporary": False,
             "validFrom": start.isoformat(), "validTo": end.isoformat(), "sha256": file_sha,
-            "stations": r["stations"], "tables": len(r["tables"]), "sections": ["Train"],
+            "stations": r["stations"], "tables": len(r["tables"]),
+            "sections": [r["mode"].replace("_", " ").title()],
         })
     meta = {"url": url, "sha256": sha, "builtOn": today.isoformat(), "parserVersion": PARSER_VERSION,
             "routes": len(entries), "licence": region["credit"],

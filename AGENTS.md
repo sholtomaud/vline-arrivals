@@ -124,6 +124,14 @@ list it by themselves; also update the coverage in `index.html`'s
 description and Open Graph tags, and the preview card
 (`scripts/social/card.html`).
 
+Journeys (eta-service.ts) are a connection scan over every service running
+that day. Changes happen at stops with the same name, or on foot between
+differently named stops within 400 m (`footpaths`, from the timetables'
+coordinates; `WALK_*` constants). A walking change has `walkFrom` and
+`walk` (minutes); the track line draws it dotted. Modes come from GTFS
+`route_type` (`gtfs.mode_for`); `modeName` and `modeIcon` give the words
+and pictogram for each.
+
 Packs: an index entry with `pack` (e.g. `"metro"`, from GTFS folder 2) is
 optional. Phones download only the pack lines that serve stations you've
 picked and nothing else serves, or the whole pack if Settings says so

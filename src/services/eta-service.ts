@@ -76,6 +76,27 @@ export interface Change {
   /** Departure of the connecting service. */
   dep: number;
   mode: string;
+  /** When the change is a short walk: the stop you get off at, and the minutes on foot. */
+  walkFrom?: string;
+  walk?: number;
+}
+
+/** The words for a mode: "train", "light rail"; "service" if it's one we don't know. */
+export function modeName(mode: string): string {
+  const names: Record<string, string> = {
+    TRAIN: 'train',
+    COACH: 'coach',
+    BUS: 'bus',
+    TRAM: 'tram',
+    LIGHT_RAIL: 'light rail',
+    METRO: 'metro',
+    FERRY: 'ferry',
+    CABLE_CAR: 'cable car',
+    FUNICULAR: 'funicular',
+    MONORAIL: 'monorail',
+    WALK: 'walk',
+  };
+  return names[mode.toUpperCase()] ?? 'service';
 }
 
 export interface Journey {
@@ -217,6 +238,52 @@ interface Network {
   byTrip: Connection[][];
   trips: { mode: string; note: string | null; entry?: IndexEntry }[];
   names: Map<string, string>;
+  /** Stops with other names close enough to walk to, and how many minutes. */
+  walks: Map<string, { to: string; minutes: number }[]>;
+}
+
+/** How far a change may walk, and how fast (metres, metres a minute, minutes to find the stop). */
+const WALK_MAX_M = 400;
+const WALK_M_PER_MIN = 80;
+const WALK_EXTRA_MIN = 2;
+
+function metres(a: [number, number], b: [number, number]): number {
+  const rad = Math.PI / 180;
+  const x = (b[1] - a[1]) * rad * Math.cos(((a[0] + b[0]) / 2) * rad);
+  const y = (b[0] - a[0]) * rad;
+  return Math.hypot(x, y) * 6_371_000;
+}
+
+/** The last few sets of footpaths, by the stops they were worked out for. */
+const footpathCache = new Map<string, Network['walks']>();
+
+/** Footpaths between differently named stops within WALK_MAX_M (from GTFS coordinates). */
+function footpaths(coords: Map<string, [number, number]>) {
+  const key = [...coords]
+    .map(([name, [lat, lon]]) => `${name}@${lat},${lon}`)
+    .sort()
+    .join('|');
+  const known = footpathCache.get(key);
+  if (known) return known;
+  const walks: Network['walks'] = new Map();
+  const list = [...coords];
+  for (let i = 0; i < list.length; i++) {
+    const [a, pa] = list[i];
+    for (let k = i + 1; k < list.length; k++) {
+      const [b, pb] = list[k];
+      // Cheap pre-check: about 0.005 degrees is 400 m or more north-south.
+      if (Math.abs(pa[0] - pb[0]) > 0.005) continue;
+      const d = metres(pa, pb);
+      if (d > WALK_MAX_M) continue;
+      const minutes = Math.ceil(d / WALK_M_PER_MIN) + WALK_EXTRA_MIN;
+      (walks.get(a) ?? walks.set(a, []).get(a)!).push({ to: b, minutes });
+      (walks.get(b) ?? walks.set(b, []).get(b)!).push({ to: a, minutes });
+    }
+  }
+  if (footpathCache.size >= 4)
+    footpathCache.delete(footpathCache.keys().next().value!);
+  footpathCache.set(key, walks);
+  return walks;
 }
 
 function network(items: ReturnType<typeof running>): Network {
@@ -224,7 +291,12 @@ function network(items: ReturnType<typeof running>): Network {
   const byTrip: Connection[][] = [];
   const trips: Network['trips'] = [];
   const names = new Map<string, string>();
+  const coords = new Map<string, [number, number]>();
   for (const { table, service, entry } of items) {
+    table.coords?.forEach((c, i) => {
+      const key = norm(table.stations[i]);
+      if (c && !coords.has(key)) coords.set(key, [c[0], c[1]]);
+    });
     const trip =
       trips.push({ mode: service.mode, note: service.note, entry }) - 1;
     byTrip.push([]);
@@ -263,13 +335,15 @@ function network(items: ReturnType<typeof running>): Network {
     }
   }
   connections.sort((x, y) => x.dep - y.dep || x.arr - y.arr);
-  return { connections, byTrip, trips, names };
+  return { connections, byTrip, trips, names, walks: footpaths(coords) };
 }
 
 interface Ride {
   trip: number;
   board: Connection;
   alight: Connection;
+  /** Walked to the stop this ride starts from, from another stop. */
+  walkBefore?: { from: string; minutes: number };
 }
 
 /**
@@ -286,6 +360,8 @@ function earliest(
 ): Ride[] | null {
   const best = new Map<string, number>([[from, t0]]);
   const reachedBy = new Map<string, Ride>();
+  // Stops reached on foot from where a ride got you (changes only, never the ends).
+  const walkedFrom = new Map<string, { from: string; minutes: number }>();
   const boardedAt = new Map<number, Connection>();
   for (const c of net.connections) {
     if (c.dep < t0) continue;
@@ -296,11 +372,21 @@ function earliest(
     }
     if (c.alight && c.arr < (best.get(c.to) ?? Infinity) && c.to !== from) {
       best.set(c.to, c.arr);
+      walkedFrom.delete(c.to);
       reachedBy.set(c.to, {
         trip: c.trip,
         board: boardedAt.get(c.trip)!,
         alight: c,
       });
+      for (const w of net.walks.get(c.to) ?? []) {
+        const t = c.arr + w.minutes;
+        if (w.to === from || w.to === to) continue;
+        if (t < (best.get(w.to) ?? Infinity)) {
+          best.set(w.to, t);
+          reachedBy.delete(w.to);
+          walkedFrom.set(w.to, { from: c.to, minutes: w.minutes });
+        }
+      }
     }
   }
   if (!reachedBy.has(to)) return null;
@@ -310,6 +396,11 @@ function earliest(
     if (!ride) return null;
     rides.unshift(ride);
     at = ride.board.from;
+    const walk = walkedFrom.get(at);
+    if (walk) {
+      ride.walkBefore = walk;
+      at = walk.from;
+    }
   }
   return rides;
 }
@@ -340,6 +431,12 @@ function search(
       dep: r.board.dep,
       mode: net.trips[r.trip].mode,
       source: net.trips[r.trip].entry?.title,
+      ...(r.walkBefore
+        ? {
+            walkFrom: net.names.get(r.walkBefore.from) ?? r.walkBefore.from,
+            walk: r.walkBefore.minutes,
+          }
+        : {}),
     }));
     const path: PathPoint[] = [];
     for (const r of rides) {
@@ -612,7 +709,9 @@ export function changesInBrief(j: Journey): string {
   const cs = changesOf(j);
   if (!cs.length) return '';
   if (cs.length === 1)
-    return `changing at ${cs[0].station} to the ${cs[0].mode.toLowerCase()}`;
+    return cs[0].walkFrom
+      ? `walking ${cs[0].walk} min from ${cs[0].walkFrom} to ${cs[0].station} for the ${modeName(cs[0].mode)}`
+      : `changing at ${cs[0].station} to the ${modeName(cs[0].mode)}`;
   const places = cs.map((c) => c.station);
   return `changing at ${places.slice(0, -1).join(', ')} and ${places.at(-1)}`;
 }

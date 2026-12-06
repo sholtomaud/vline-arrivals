@@ -44,9 +44,13 @@ V/Line has no public real-time feed for regional trains, so the app reasons
 from the timetable:
 
 1. It finds the services from your station to your destination that run
-   today: direct ones, and trips with one change (say, a train to Ballarat
-   and a replacement coach on to Wendouree). When a temporary timetable is in
-   force and covers both of your stations, it replaces the regular one.
+   today: direct ones, and trips with changes (say, a train to Ballarat and
+   a replacement coach on to Wendouree), in any mode the timetables have:
+   train, coach, bus, tram, ferry and so on. A change can be a short walk to
+   another stop up to 400 m away (at 80 m a minute, plus 2 minutes to find
+   the stop): "walk 4 min from Roma Street to Roma Street Busway for the
+   08:10 bus". When a temporary timetable is in force and covers both of
+   your stations, it replaces the regular one.
 2. When you press **I'm departing now**, it assumes you're on the **most recent
    scheduled departure** before that moment. If that was 17:38 and you pressed
    the button at 17:57, the train is taken to be **19 minutes late**.
