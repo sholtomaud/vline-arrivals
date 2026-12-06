@@ -204,7 +204,7 @@ def scrape_gtfs(args, out: Path, old_index: dict) -> tuple[list[dict], dict | No
         file_sha = gtfs.write_route(out / "timetables" / f"{r['id']}.json", r)
         entries.append({
             "id": r["id"], "title": r["title"], "url": url, "source": "gtfs", "temporary": False,
-            "validFrom": start.isoformat(), "validTo": end.isoformat(), "sha256": file_sha,
+            "validFrom": start.isoformat(), "validTo": r.get("validTo", end.isoformat()), "sha256": file_sha,
             "stations": r["stations"], "tables": len(r["tables"]), "sections": [r["mode"].title()],
             **({"pack": r["pack"]} if r.get("pack") else {}),
         })

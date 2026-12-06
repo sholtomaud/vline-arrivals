@@ -34,6 +34,15 @@ class TramStopNames(unittest.TestCase):
         self.assertEqual(gtfs.clean_stop_name("125-Sydney Rd/Brunswick Rd (Brunswick)"),
                          "Sydney Rd/Brunswick Rd, Brunswick")
 
+    def test_stop_codes_after_a_hash_are_dropped(self):
+        # Some stops in the live feed: 'Name #<stop code>'.
+        self.assertEqual(gtfs.clean_stop_name("Acland St #139"), "Acland St")
+        self.assertEqual(gtfs.clean_stop_name("North Melbourne Town Hall  #12"), "North Melbourne Town Hall")
+        self.assertEqual(gtfs.clean_stop_name("Olympic Boulevard #7D"), "Olympic Boulevard")
+
+    def test_a_corner_without_numbers_is_preferred(self):
+        self.assertEqual(gtfs.clean_stop_name("MCG Gates 4-7/John Cain Arena #7C"), "John Cain Arena")
+
     def test_coach_stops_still_take_the_town(self):
         self.assertEqual(gtfs.clean_stop_name("High St/Hume Hwy (Wodonga)"), "Wodonga")
         self.assertEqual(gtfs.clean_stop_name("85 Franklin St"), "Franklin St")
@@ -48,6 +57,16 @@ class TramBuild(unittest.TestCase):
         tram = self.routes["gtfs-3-3-96"]
         self.assertEqual(tram["title"], "St Kilda Beach - East Brunswick (tram)")
         self.assertEqual((tram["mode"], tram["pack"]), ("TRAM", "tram"))
+
+    def test_trams_cover_two_weeks_not_nine(self):
+        # Trams run so often that nine weeks of them is too much for a phone;
+        # the weekly update keeps two weeks ahead.
+        tram, train = self.routes["gtfs-3-3-96"], self.routes["gtfs-1-1-BAL"]
+        last = lambda r: max(d for t in r["tables"] for ds in t["calendars"].values() for d in ds)
+        self.assertEqual(tram["validTo"], "2026-12-14")
+        self.assertLessEqual(last(tram), "2026-12-14")
+        self.assertNotIn("validTo", train)
+        self.assertGreater(last(train), "2026-12-14")
 
     def test_tram_services_are_trams_with_replacement_buses(self):
         services = self.routes["gtfs-3-3-96"]["tables"][0]["services"]

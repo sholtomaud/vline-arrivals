@@ -28,6 +28,9 @@ from datetime import date, timedelta
 FOLDERS = {"1": "TRAIN", "2": "METRO", "3": "TRAM", "5": "COACH"}
 # Folders the app downloads only when asked for (see AGENTS.md, "Packs").
 PACKS = {"2": "metro", "3": "tram"}
+# Packs that run so often their timetables are kept to fewer days ahead (the
+# weekly update keeps them current): nine weeks of trams is too much for a phone.
+PACK_DAYS = {"tram": 14}
 # Route titles name the mode, except V/Line's own trains.
 SUFFIX = {"COACH": " (coach)", "METRO": " (Metro)", "TRAM": " (tram)"}
 # Cleaned names that still look odd, with the stop name they came from (for the scraper check).
@@ -50,6 +53,8 @@ def clean_stop_name(name: str) -> str:
     they take the town: 'High St/Hume Hwy (Wodonga)' -> 'Wodonga'.
     """
     # Tram stops lead with their stop number: '138-Acland St/Carlisle St (St Kilda)'.
+    # Others end with their stop code: 'Acland St #139', 'Olympic Boulevard #7D'.
+    name = re.sub(r"\s*#\s*\w+$", "", name)
     numbered = re.match(r"^[A-Za-z]?\d{1,3}[A-Za-z]?-(?=[A-Za-z])", name)
     if numbered:
         name = name[numbered.end():]
@@ -70,7 +75,8 @@ def clean_stop_name(name: str) -> str:
     elif town:
         n = town
     else:
-        n = parts[0] if parts else name
+        # Prefer a part without numbers: 'MCG Gates 4-7/John Cain Arena' -> 'John Cain Arena'.
+        n = next((p for p in parts if not re.search(r"\d", p)), parts[0]) if parts else name
         # An address with no town ('85 Franklin St'): the street is the best name there is.
         n = re.sub(r"^\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\s+", "", n)
     n = re.sub(r"\s+", " ", n).strip(" -")
@@ -345,7 +351,9 @@ def build(zip_bytes: bytes, start: date, end: date) -> list[dict]:
     places = Places(feeds)
     for folder, feed in feeds.items():
         mode = FOLDERS[folder]
-        for route in build_routes(feed, mode, start, end, places, folder):
+        days = PACK_DAYS.get(PACKS.get(folder, ""))
+        until = min(end, start + timedelta(days=days + 1)) if days else end  # start is yesterday
+        for route in build_routes(feed, mode, start, until, places, folder):
             rid = re.sub(r"[^A-Za-z0-9_-]+", "-", route["route_id"]).strip("-")
             stations = sorted({s for t in route["tables"] for s in t["stations"]})
             out.append({
@@ -355,6 +363,7 @@ def build(zip_bytes: bytes, start: date, end: date) -> list[dict]:
                 **({"pack": PACKS[folder]} if folder in PACKS else {}),
                 "tables": route["tables"],
                 "stations": stations,
+                **({"validTo": until.isoformat()} if until != end else {}),
             })
     return out
 

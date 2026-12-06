@@ -148,7 +148,8 @@ GTFS folders (`gtfs.PACKS`: folder 2 `metro`, folder 3 `tram`); other
 regions list them in `src/regions.json` as `packs: {id: {title, noun,
 plural, routeTypes}}` (SEQ's ferries are route type 4), and Settings shows
 one group per pack (`src/services/pack-choices.ts` holds the choices and
-the notes). Phones download only the pack lines that serve stations you've
+the notes). Trams keep two weeks ahead, not nine (`gtfs.PACK_DAYS`; the
+entry's `validTo` says so), because they run so often. Phones download only the pack lines that serve stations you've
 picked and nothing else serves, or the whole pack if Settings says so
 (`src/services/packs.ts`: `packsFor`, `packLinesFor`, `wantedEntries`). `index.packs` gives each pack's `routes` and `bytes`. All
 entries, downloaded or not, are kept as the catalogue for the station pickers.
@@ -156,7 +157,8 @@ entries, downloaded or not, are kept as the catalogue for the station pickers.
 Stop names (`scraper/gtfs.py`): stations keep their name, other stops take
 the town in brackets or their landmark name, tram stops drop their stop
 number and keep their corner ("138-Acland St/Carlisle St (St Kilda)" →
-"Acland St/Carlisle St, St Kilda"), and a name used more than 3 km
+"Acland St/Carlisle St, St Kilda") and any trailing stop code ("Acland St #139"
+→ "Acland St"), and a name used more than 3 km
 apart gets the nearest town (`Places`). Journeys are found by a connection
 scan over every service running that day (`eta-service.ts`), so places are
 joined by name: never let two different places end up with the same name. Times are minutes after midnight of the service
