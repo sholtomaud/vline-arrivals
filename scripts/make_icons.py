@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "icons"
 PURPLE = "#7b2c83"
-NAME = "V/Line Arrivals"
+NAME = "Arrivals"
 
 # The train, drawn on a 64-unit square, centred on (32, 32).
 GLYPH = """

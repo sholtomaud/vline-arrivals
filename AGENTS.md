@@ -2,7 +2,7 @@
 
 ## 1. What this is
 
-**V/Line Arrivals** answers one question: *when will I get home?* It is a static
+**Arrivals** (formerly V/Line Arrivals) answers one question: *when will I get home?* It is a static
 site on GitHub Pages built with [Boba](https://github.com/sholtomaud/boba)
 (native Web Components, a tiny router and store, Vite for the browser bundle).
 There is no server. Everything runs in two places:

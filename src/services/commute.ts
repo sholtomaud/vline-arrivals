@@ -138,19 +138,58 @@ export function worksAhead(
   start: Clock,
   days = 14
 ): WorksWarning[] {
-  const looked = Array.from({ length: days }, (_, i) => {
-    const day = addDays(start.date, i);
-    const list = journeysOn(timetables, from, to, { ...day, minutes: 0 });
-    const coachShare = list.length
-      ? list.filter(usesCoach).length / list.length
-      : 0;
-    return {
-      ...day,
-      list,
-      coachShare,
-      typical: median(list.map((j) => j.arr - j.dep)),
-    };
-  });
+  const looked = Array.from({ length: days }, (_, i) =>
+    lookAt(timetables, from, to, start, i)
+  );
+  return worksIn(looked, from);
+}
+
+/**
+ * The same, one day at a time: `breathe()` runs between days (so the page
+ * stays responsive) and returns false to stop, e.g. when the trip changed;
+ * then the result is null.
+ */
+export async function worksAheadGently(
+  timetables: Timetable[],
+  from: string,
+  to: string,
+  start: Clock,
+  days: number,
+  breathe: () => Promise<boolean>
+): Promise<WorksWarning[] | null> {
+  const looked: Looked[] = [];
+  for (let i = 0; i < days; i++) {
+    if (!(await breathe())) return null;
+    looked.push(lookAt(timetables, from, to, start, i));
+  }
+  return worksIn(looked, from);
+}
+
+type Looked = ReturnType<typeof lookAt>;
+
+/** One day's journeys, how many by coach, and how long they usually take. */
+function lookAt(
+  timetables: Timetable[],
+  from: string,
+  to: string,
+  start: Clock,
+  i: number
+) {
+  const day = addDays(start.date, i);
+  const list = journeysOn(timetables, from, to, { ...day, minutes: 0 });
+  const coachShare = list.length
+    ? list.filter(usesCoach).length / list.length
+    : 0;
+  return {
+    ...day,
+    list,
+    coachShare,
+    typical: median(list.map((j) => j.arr - j.dep)),
+  };
+}
+
+/** Each day compared with the usual trip on the same kind of day. */
+function worksIn(looked: Looked[], from: string): WorksWarning[] {
   const baseline = (weekday: number) => {
     const same = looked.filter(
       (d) => dayClass(d.weekday) === dayClass(weekday) && d.list.length
