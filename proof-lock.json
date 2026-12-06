@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "4babebba34a5de5667dde4330df0c06f67880880238b01084ebc0d120dbd1803",
+  "rootSha256": "030d2c63273d51afac596190428c4afaebbdfa178e899042b2f1af8e79aa208f",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -107,6 +107,16 @@
       "path": "e2e/text.spec.js",
       "zone": "tests",
       "sha256": "ea391a2c2d1b0b6779595fade86093ded9f75352992dea844e1db906fab8f8a8"
+    },
+    {
+      "path": "e2e/visual-baselines.spec.js",
+      "zone": "tests",
+      "sha256": "d87e94d72cf28d6a2dadface14080581d37560d06d17d7e4923e3b1f64c7b175"
+    },
+    {
+      "path": "e2e/visual.spec.js",
+      "zone": "tests",
+      "sha256": "aeedb01be45d433097d8a1380bc2c99669ad097d5c9ee7ccd5c2f68515460fe1"
     },
     {
       "path": "package.json#scripts",

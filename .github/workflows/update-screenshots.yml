@@ -1,0 +1,67 @@
+name: Update screenshots
+
+# Makes the screenshot reference images for e2e/visual.spec.js on GitHub's
+# runner (the pinned Chromium; text drawn on other computers differs) and
+# commits them, with their hashes in e2e/visual-baselines.spec.js, to the PR.
+# Runs when a maintainer labels a PR `update-screenshots`. Review the images
+# in the PR's diff; changing reviewed ones still needs `allow-test-change`.
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    # Only for branches in this repository, never forks.
+    if: >-
+      github.event.label.name == 'update-screenshots' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.x
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Make the reference images
+        run: |
+          npx playwright install --with-deps chromium
+          rm -rf e2e/visual.spec.js-snapshots
+          npx playwright test e2e/visual.spec.js --project=chromium --update-snapshots
+          node scripts/visual-hashes.ts
+          # Same twice in a row, or they aren't worth keeping.
+          npx playwright test e2e/visual.spec.js e2e/visual-baselines.spec.js --project=chromium
+
+      - name: Commit them to the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/visual.spec.js-snapshots e2e/visual-baselines.spec.js
+          if git diff --cached --quiet; then
+            echo "The reference images haven't changed."
+          else
+            git commit -m "test: screenshot reference images from CI" \
+              -m "Made by the update-screenshots workflow on the pinned Chromium; review them in the diff."
+            git push
+          fi
+          gh pr edit "$PR" --remove-label update-screenshots

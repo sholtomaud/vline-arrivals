@@ -136,6 +136,15 @@ your ETA, if their app hasn't loaded timetables yet). It doesn't touch their
 own defaults, and stays until they dismiss it or the trip is over. Without a
 share sheet (most desktops), the message and link are copied instead.
 
+## Screenshot tests
+
+Seven key screens are checked against reviewed reference images in CI
+(`e2e/visual.spec.js`), so an unintended change to how the app looks fails
+the build. A pull request that changes the design on purpose gets the
+`update-screenshots` label: a workflow makes new reference images on
+GitHub's runner and commits them to the PR, where they show as pictures in
+the diff. The images are sealed by hash like the other tests.
+
 ## Regions
 
 The app covers more than Victoria. On first open it picks the region your
