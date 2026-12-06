@@ -167,10 +167,12 @@ The deploy is ready for a custom domain; nothing in the code needs to change.
    `2606:50c0:8000::153` to `2606:50c0:8003::153`), and a `CNAME` for
    `www` pointing to `sholtomaud.github.io`.
 3. In the repository's **Settings › Pages**, enter the domain and save
-   (GitHub adds a `CNAME` file to `gh-pages`, which the deploy keeps), then
-   tick **Enforce HTTPS** once it's offered (it can take up to a day).
-4. Run the **Deploy** workflow. It sees the `CNAME`, builds the app for the
-   domain's root and points the link preview at the domain. Then remake the
+   (the site is published by the Deploy workflow, so GitHub keeps the
+   domain in its settings; there's no `CNAME` file to add), then tick
+   **Enforce HTTPS** once it's offered (it can take up to a day).
+4. Run the **Deploy** workflow. It reads the domain from the Pages settings,
+   builds the app for the domain's root and points the link preview at the
+   domain. Then remake the
    preview card (`node scripts/social/make-card.ts`, after changing the
    address in `scripts/social/card.html`) and check it in LinkedIn's Post
    Inspector.
@@ -178,6 +180,21 @@ The deploy is ready for a custom domain; nothing in the code needs to change.
 Phones keep their settings and timetables per address, so anyone already
 using the github.io address starts afresh on the new one: worth doing before
 the app is promoted widely.
+
+## Adding a region
+
+Any network with an open GTFS feed (no API key) can be added:
+
+    python scraper/new_region.py https://…/gtfs.zip --id bne --name "Brisbane" --write
+    npx prettier --write src/regions.json
+
+The script refuses a feed that needs a key. It reads the time zone from
+the feed, the country from it, the area from the stops, the network's name
+and its modes, and adds a draft entry to `src/regions.json`. What it can't
+know is the **credit line**: read the feed's licence and write it in the
+licence's own words (a test refuses a region without one). In the pull
+request, the scraper check builds the region and reports its station names
+and size; check those, and it's live after the next weekly deploy.
 
 ## Screenshot tests
 

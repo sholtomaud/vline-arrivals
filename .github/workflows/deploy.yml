@@ -1,7 +1,8 @@
 # Builds the timetables (Victoria's GTFS Schedule feed, with V/Line's PDFs as
 # a fallback) into JSON and deploys the app to
-# GitHub Pages, from the gh-pages branch (which also holds /dashboard, the
-# Agentic Uplift cockpit; see uplift.yml).
+# GitHub Pages (as this workflow's artifact). The gh-pages branch keeps the
+# last scraped data and /dashboard (the Agentic Uplift cockpit; see
+# uplift.yml) between runs, as one fresh commit each time: no history.
 #
 # Weekly, only what may have changed is fetched (see scraper/scrape.py): the
 # GTFS zip only when the open data catalogue says it changed; known regular
@@ -33,6 +34,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write # update gh-pages, preserving /dashboard
+      pages: read # the custom domain, if one is set
     outputs:
       deploy: ${{ steps.decide.outputs.deploy }}
     steps:
@@ -104,11 +106,14 @@ jobs:
 
       - name: Build the app
         if: steps.decide.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           npm ci
-          # With a custom domain (saved in Settings › Pages, which adds a CNAME
-          # file to gh-pages), the app lives at the domain's root.
-          domain="$(tr -d '[:space:]' < "${{ runner.temp }}/pages-site/CNAME" 2>/dev/null || true)"
+          # With a custom domain (Settings › Pages), the app lives at the
+          # domain's root. Pages is published from this workflow, so GitHub
+          # keeps the domain in its settings, not in a CNAME file.
+          domain="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.cname // empty' 2>/dev/null || true)"
           base="/${{ github.event.repository.name }}/"
           if [ -n "$domain" ]; then base="/"; fi
           npx vite build --base "$base"
@@ -125,7 +130,7 @@ jobs:
           # Pages serves 404.html for unknown paths, so deep links reach the router.
           cp dist/index.html dist/404.html
 
-      - name: Merge into gh-pages (keeping data/ and /dashboard)
+      - name: Replace gh-pages with one fresh commit (keeping data/ and /dashboard)
         if: steps.decide.outputs.deploy == 'true'
         run: |
           set -euo pipefail
@@ -138,9 +143,13 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          if ! git diff --cached --quiet; then
-            git commit --quiet -m "Deploy app and timetables (${GITHUB_SHA:0:7})"
-            git push --quiet origin HEAD:gh-pages
+          # One fresh commit with no history: the timetables are evergreen, so
+          # old weeks' copies needn't pile up in the repository. Pushed only
+          # when something changed.
+          tree="$(git write-tree)"
+          if [ "$tree" != "$(git rev-parse -q --verify 'HEAD^{tree}' || true)" ]; then
+            commit="$(git commit-tree "$tree" -m "Deploy app and timetables (${GITHUB_SHA:0:7})")"
+            git push --quiet --force origin "$commit:refs/heads/gh-pages"
           fi
           # Strip .git (which holds the temporary auth header) before packaging.
           rm -rf "$dir/.git"

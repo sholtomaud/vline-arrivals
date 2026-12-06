@@ -381,3 +381,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Multi-mode (#42): new tests multimode.test.ts, e2e/multimode.spec.js and scraper/tests/test_modes.py added to the seal. No existing test or harness file changed.
 - **Previous Attestation:** `fd1b6cc66f1a03611b41c4f7f6dd76ef2f1b840111019ed27b89385fe0a4d62b`
 - **Attestation SHA-256:** `db30ee122fa7743a1e708ca844218aa31d9ed170afd72fea32563445ad647814`
+
+## 2026-12-06T04:31:37Z — `1d664e4` (PASS)
+
+- **Commit:** `1d664e4`
+- **Timestamp:** `2026-12-06T04:31:37Z`
+- **Proof Lock Root SHA-256:** `cb394186dd75f55ccfc3b4bb943b9ba25376c16a1d584c23727cfbb70542dcbf`
+- **Verdict:** `PASS`
+- **Summary:** Region script and evergreen deploy (#48): new test scraper/tests/test_new_region.py added to the seal. No existing test or harness file changed.
+- **Previous Attestation:** `db30ee122fa7743a1e708ca844218aa31d9ed170afd72fea32563445ad647814`
+- **Attestation SHA-256:** `be3796e619700f4f2519e8d3ab217281bb9aad4839787beffae9c90da2fede3b`
