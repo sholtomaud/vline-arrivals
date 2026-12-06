@@ -35,6 +35,18 @@ There is no server. Everything runs in two places:
   be the trip the app opens on.
 - `src/services/track.ts` — the trip as a line: stations evenly spaced, the
   train and coach parts, and where the train is (`trackModel`).
+- `src/services/journey-rows.ts` — the board's vertical journey line from
+  `trackModel`: stop rows (with short notes and the full sentence for
+  screen readers) and leg rows (mode, look, label, folded stops), and where
+  the vehicle is. The legs keep the `.line-seg--<mode>` class and the rows
+  `.line-stop`, `.line-end`, `.line-label`, which the e2e tests read.
+- `src/services/mode-style.ts` — each mode's colour and line pattern.
+  `mode-style.test.ts` checks contrast on the card (light and dark) and
+  that service colours stay apart under simulated protan, deutan and
+  tritan vision; every mode's pattern is unique, so colour is never the
+  only cue. `theme-contrast.test.ts` keeps the card's text at 7:1.
+- `src/services/location-help.ts` — what to say, by phone, when location
+  is refused.
 - `src/regions.json` — the regions: id, name, short name, abbreviation
   and country (`abbr`, `country`, `countryName`: the header shows "Vic,
   AU" and lists are grouped by country), network, time zone, area

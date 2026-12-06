@@ -1,4 +1,5 @@
 import { BaseComponent } from '../../core/base-component.ts';
+import { locationRefused } from '../../services/location-help.ts';
 import {
   loadCatalogue,
   loadSettings,
@@ -163,9 +164,11 @@ export class SettingsPage extends BaseComponent {
             status.textContent =
               'No region covers where you are yet. Ask for it below.';
         },
-        () => {
+        (err) => {
           status.textContent =
-            "Couldn't get your location. Choose your region from the list.";
+            err.code === err.PERMISSION_DENIED
+              ? `${locationRefused(navigator.userAgent)} Or choose your region from the list.`
+              : "Couldn't get your location. Choose your region from the list.";
         },
         { maximumAge: 0, timeout: 15_000 }
       );

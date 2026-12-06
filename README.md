@@ -69,9 +69,11 @@ next morning).
   In Settings, choose one for the app to open on, instead of your usual trip
   for the time of day.
 - **The board** shows the arrival time ("eta 19:15") with a countdown to the
-  second, and the trip as a line from left to right: every station, the
-  changes and any coach part (dashed), and, once you're on it, where the
-  train is.
+  second, and the trip down the page: where you get on, each ride or walk
+  (its stops folded until you open them), each change and where you get
+  off, on a line coloured and patterned by mode, and, once you're on it,
+  where the train is. Colour is never the only difference: each mode also
+  has its own line pattern and icon.
 - **Departures** is today's timetable, in the page: from the last service
   that left to the end of the day, with **Show earlier services** above it.
   Tap one to see when it gets you home; then **I'm on the 15:25** starts the
