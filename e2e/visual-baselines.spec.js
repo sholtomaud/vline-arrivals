@@ -9,19 +9,19 @@ import fs from 'node:fs';
 const BASELINES = {
   // BEGIN BASELINES
   'board-dark-chromium-linux.png':
-    '48671ea7b28e1b7d8b2da4c0ffc6b2ff20996c1aef26548ea5ee71b4f3d4c8a9',
+    'efa5ef633df29d8254f1148ce661008b86e5b89e6ef6d1c09b5e0612086debf6',
   'board-light-chromium-linux.png':
-    '2a5912fdfcdb8ac3be29afb14c67896832ccde6fde7c9926c0ec8f6716e99e58',
+    '166cf726d1ace62dcd0ac20bb0d4e1414f6213fc239e949384a520d524bc2e1e',
   'on-the-train-chromium-linux.png':
-    '3d0f3a46385494e6d97f5591cf8407309420cd35f15c3a9398013879f2230934',
+    '4898ef73120babe6d9d4d8b3e7365ecb6985f9bb6b781ca6c3bd8c8604d5ee5e',
   'queensland-chromium-linux.png':
-    'e4d1cce5b0d147a0b00d4753d2657609ffe7257ee9745b9193d70704a55d4571',
+    '418f995c586b9526d53ce75f714f779c3bc55919cbd9daebfe18725121ee9b34',
   'settings-dark-chromium-linux.png':
-    '96acd1f42f3cefb5430e11fa7e3c78198997a08f293ebe8ea7af46c5c9ce9819',
+    '5f0b84a1c4f8649d46d1a99495c7a62baa49670fa7c11124b5672c36e39bcdf7',
   'settings-light-chromium-linux.png':
-    '4165d16453eaeeed803d4e37cdae719b8866acf0166e798933e341838d5f89fb',
+    '8ec36df840f8aba50f7d751b3d3708d3f03f920696c0294436c22597474ee426',
   'timetable-chromium-linux.png':
-    '52e31da7898010ead0c6ae4ad60afecd76f0d527dbba7e625db49e1526d12dec',
+    '290977abac055af54fe54536d0398c9026aed786b0447174b92913055749c3f8',
   // END BASELINES
 };
 
