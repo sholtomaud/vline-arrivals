@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T10:29:04Z",
+  "generated_at": "2026-12-06T11:01:49Z",
   "repository": "sholtomaud/vline-arrivals",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47638470393",
+  "run_url": "https://github.com/sholtomaud/vline-arrivals/actions/runs/47641341149",
   "summary": {
     "autonomy": "supervised",
     "readiness_score": 97,
@@ -22,8 +22,8 @@
       "Python",
       "TypeScript"
     ],
-    "file_count": 226,
-    "test_file_count": 71,
+    "file_count": 227,
+    "test_file_count": 72,
     "zero_runtime_deps": true
   },
   "issues": {
@@ -39,12 +39,12 @@
   },
   "pulls": {
     "open": 0,
-    "merged": 28,
+    "merged": 29,
     "open_agent_prs": 0,
     "merged_agent_prs": 0,
     "merged_assisted_prs": 20,
-    "merged_human_prs": 8,
-    "median_hours_to_merge": 0.8
+    "merged_human_prs": 9,
+    "median_hours_to_merge": 0.7
   },
   "attribution": {
     "basis": "measured",
@@ -55,20 +55,20 @@
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
     "issues_sampled": 28,
-    "pulls_sampled": 29,
-    "commits_sampled": 88,
+    "pulls_sampled": 30,
+    "commits_sampled": 92,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 37,
-    "passing_runs": 37,
+    "total_runs": 38,
+    "passing_runs": 38,
     "pass_rate": 1,
     "failing_workflows": []
   },
   "delivery": {
     "releases_30d": 0,
     "deployment_frequency_band": "insufficient",
-    "median_lead_time_hours": 0.8,
+    "median_lead_time_hours": 0.7,
     "lead_time_band": "elite"
   },
   "readiness": {
@@ -123,11 +123,11 @@
   },
   "proof": {
     "ok": false,
-    "root_sha256": "c36238f8b3ecd12a8a78f50f68589855cb86e4d2bf1ff2f6a699ee4c5ce7b9f9",
-    "locked_files": 83,
+    "root_sha256": "b884391e535c8d3aff72a5f7651bc8c34a6b5c7dcf2af27e83b5e249557786b1",
+    "locked_files": 84,
     "violations_count": 1,
     "changelog_valid": true,
-    "changelog_entries": 44
+    "changelog_entries": 45
   },
   "endpoints": {
     "status": "data/status.json",
