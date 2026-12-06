@@ -3,6 +3,8 @@ import { currentZone } from '../../services/eta-service.ts';
 import { icons } from '../icons.ts';
 import template from './safety-page.html?raw';
 import style from './safety-page.css?raw';
+// The repository's own LICENSE file, so the two can't drift apart.
+import licence from '../../../LICENSE?raw';
 
 /** dist/safety.json, written when the site is published (scripts/safety-report.ts). */
 interface SafetyReport {
@@ -37,6 +39,7 @@ export class SafetyPage extends BaseComponent {
     const back = this.querySelector('[data-back]') as HTMLAnchorElement;
     back.innerHTML = icons.back;
     back.append('Settings');
+    (this.querySelector('[data-licence]') as HTMLElement).textContent = licence;
     void this.#report();
   }
 

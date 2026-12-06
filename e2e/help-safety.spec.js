@@ -44,16 +44,21 @@ async function accessible(page, state) {
   ).toEqual([]);
 }
 
-test('Settings and the home screen link to Help and Safety', async ({
+test('Settings and the home screen link to Help and App security', async ({
   page,
 }) => {
   await page.goto('./settings');
   await page.getByRole('link', { name: 'Help: install on your phone' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Help');
   await page.goto('./');
-  await page.getByRole('link', { name: 'Is it safe?' }).click();
+  await page.getByRole('link', { name: 'App security' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Is it safe?'
+    'App security'
+  );
+  // The old address still works.
+  await page.goto('./safety');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'App security'
   );
 });
 
@@ -87,11 +92,11 @@ test.describe('on Android', () => {
   });
 });
 
-test('Safety: what it is, what it keeps, the permissions, and the build report', async ({
+test('App security: what it is, what it keeps, the permissions, the build report and the licence', async ({
   page,
 }) => {
   await page.route('**/safety.json', (r) => r.fulfill({ json: report }));
-  await page.goto('./safety');
+  await page.goto('./security');
   const main = page.getByRole('main');
   await expect(main).toContainText('not an app download');
   await expect(main).toContainText('no account');
@@ -113,12 +118,24 @@ test('Safety: what it is, what it keeps, the permissions, and the build report',
   await expect(built).toContainText('185 automated tests');
   await expect(built).toContainText('59 sealed files');
   await expect(built).toContainText('No third-party code');
-  await accessible(page, 'Safety');
+  // Licence and liability, in plain words and in full.
+  await expect(main).toContainText('without warranty');
+  await expect(main).toContainText('no liability');
+  await expect(main).toContainText('no support');
+  await expect(
+    main.getByRole('link', { name: 'raise an issue on GitHub' })
+  ).toHaveAttribute(
+    'href',
+    'https://github.com/sholtomaud/vline-arrivals/issues'
+  );
+  await main.getByText('The MIT licence in full').click();
+  await expect(main).toContainText('THE SOFTWARE IS PROVIDED "AS IS"');
+  await accessible(page, 'App security');
 });
 
-test('Safety without a build report (development)', async ({ page }) => {
+test('App security without a build report (development)', async ({ page }) => {
   await page.route('**/safety.json', (r) => r.fulfill({ status: 404 }));
-  await page.goto('./safety');
+  await page.goto('./security');
   await expect(page.locator('[data-report]')).toContainText(
     "The build report isn't available here"
   );

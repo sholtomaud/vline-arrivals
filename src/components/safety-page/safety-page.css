@@ -129,3 +129,21 @@
   align-items: center;
   cursor: pointer;
 }
+
+:host .licence summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+:host .licence pre {
+  margin: 0.25rem 0 0;
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+}

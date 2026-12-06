@@ -83,7 +83,7 @@ async function accessible(page, state) {
 
 const MELBOURNE_0805 = new Date('2026-12-07T08:05:00+11:00');
 
-test('the header: "Arrivals", the region to switch, and a clear Settings button', async ({
+test('the header: "Arrivals", the region to switch, and a menu', async ({
   page,
 }) => {
   await serve(page);
@@ -101,9 +101,10 @@ test('the header: "Arrivals", the region to switch, and a clear Settings button'
     getComputedStyle(document.querySelector('[data-region-select]')).fontFamily,
   ]);
   expect(fonts[0]).not.toEqual(fonts[1]);
-  // Settings: labelled, and a full-size target.
-  const settings = header.getByRole('link', { name: 'Settings' });
-  const box = await settings.boundingBox();
+  // The menu: labelled, and a full-size target.
+  const menu = header.getByRole('button', { name: 'Menu' });
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  const box = await menu.boundingBox();
   expect(box.width).toBeGreaterThanOrEqual(44);
   expect(box.height).toBeGreaterThanOrEqual(44);
   // Everything fits on one row.
@@ -126,8 +127,26 @@ test('the header: "Arrivals", the region to switch, and a clear Settings button'
   expect(await page.evaluate(() => window.__stillHere)).toBe(true);
   await expect(page).toHaveTitle('Arrivals');
 
+  // The menu slides out: Settings, Help, App security. Escape closes it and
+  // puts you back on the button.
+  await menu.click();
+  const drawer = page.getByRole('dialog', { name: 'Menu' });
+  await expect(drawer).toBeVisible();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(drawer.getByRole('link')).toHaveText([
+    'Settings',
+    'Help',
+    'App security',
+  ]);
+  await accessible(page, 'menu open');
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
+  await expect(menu).toBeFocused();
+
   // Settings shows the same region, and can still change it.
-  await settings.click();
+  await menu.click();
+  await drawer.getByRole('link', { name: 'Settings' }).click();
+  await expect(drawer).toBeHidden();
   await expect(
     page.getByRole('main').getByRole('combobox', { name: 'Trains in' })
   ).toHaveValue('seq');
