@@ -120,6 +120,8 @@ export interface Journey {
   platform?: string;
   /** The optional pack the first service is from ("metro", "tram"). */
   pack?: string;
+  /** Planned from your location (from-here.ts): the walk to the first stop. */
+  walkStart?: { to: string; minutes: number; metres: number };
   /** A service on the way must be booked (or phoned) ahead. */
   booking?: boolean;
   /** Every stop on the way, with its time and (GTFS) coordinates, for following it by GPS. */
@@ -679,7 +681,10 @@ export function upcoming(
   now: number,
   count = 5
 ): Journey[] {
-  return journeys.filter((j) => j.dep >= now).slice(0, count);
+  // From your location, you must also be able to walk to the first stop in time.
+  return journeys
+    .filter((j) => j.dep - (j.walkStart?.minutes ?? 0) >= now)
+    .slice(0, count);
 }
 
 export interface Estimate {

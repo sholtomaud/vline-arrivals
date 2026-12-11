@@ -448,6 +448,27 @@
   font-size: 0.9rem;
   color: var(--ink-soft);
 }
+:host .here-note[hidden] {
+  display: none;
+}
+:host .here-plan {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-left: 0.35rem;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--line);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+:host .here-plan[hidden] {
+  display: none;
+}
 
 /* Favourite trips: one tap to switch. */
 :host .favs {

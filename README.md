@@ -65,6 +65,13 @@ next morning).
 
 - **From / To** are type-ahead lists of every V/Line train station and coach
   stop, grouped by network. Your choice is saved as the default.
+- **Your location** (first in From): plan from where you are. One location
+  fix when you choose it; the app finds the stations and stops within about a
+  15-minute walk, adds the walk ("Walk 6 min, 300 m"), and shows the journey
+  that gets you there first, with when to leave. It works as a favourite
+  ("Your location to Ballarat"), planning from wherever you are when you open
+  it. Only stops in the timetables on your phone count, and walks are
+  straight-line.
 - **Favourite** (under From and To) keeps up to three trips one tap away.
   In Settings, choose one for the app to open on, instead of your usual trip
   for the time of day.

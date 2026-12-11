@@ -11,6 +11,11 @@ import {
   type Journey,
 } from './eta-service.ts';
 
+import { HERE } from './from-here.ts';
+
+/** The first service's mode in words. */
+const look0 = (j: Journey) => modeName(j.mode);
+
 /** Packs drawn as a mode of their own, though their services are named as trains. */
 const PACK_LOOK: Record<string, string> = { metro: 'METRO' };
 import { trackModel, type TrackModel } from './track.ts';
@@ -125,6 +130,37 @@ export function journeyRows(
       };
     }
     rows.push(stopRow(i));
+  }
+  // Planned from your location: you, the walk, then the first stop as where you get on.
+  const w = j.walkStart;
+  if (w) {
+    const first = rows[0] as StopRow;
+    const service = `${formatTime(j.dep)} ${look0(j)}`;
+    rows.splice(
+      0,
+      1,
+      {
+        type: 'stop',
+        name: HERE,
+        time: formatTime(j.dep - w.minutes),
+        kind: 'end',
+        passed: first.passed,
+      },
+      {
+        type: 'leg',
+        mode: 'WALK',
+        look: 'WALK',
+        label: `Walk ${w.minutes} min, ${w.metres} m`,
+        stops: [],
+      },
+      {
+        ...first,
+        kind: 'change',
+        note: `Board the ${service}${j.platform ? `, platform ${j.platform}` : ''}`,
+        spoken: `walk ${w.minutes} min from your location to ${first.name} for the ${service}`,
+      }
+    );
+    if (vehicle) vehicle = { ...vehicle, leg: vehicle.leg + 2 };
   }
   return { model, rows, ...(vehicle ? { vehicle } : {}) };
 }
