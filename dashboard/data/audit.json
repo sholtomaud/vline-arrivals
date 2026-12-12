@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T20:01:30Z",
-  "repository": "sholtomaud/vline-arrivals",
+  "generated_at": "2026-12-12T09:44:47Z",
+  "repository": "sholtomaud/arrivals",
   "mode": "github",
   "readiness": {
     "score": 95,
@@ -169,12 +169,12 @@
       "evidence": "Could not read branch rules on main (default GITHUB_TOKEN lacks administration:read). Run the gh CLI command below to verify or apply.",
       "why": "Prevents direct pushes to the default branch and enforces required CI + tamper-gate checks before merge.",
       "recommendation": "Apply a branch ruleset on main requiring PR reviews, CODEOWNERS approval, and the Proof Tamper Gate check(s).",
-      "verify_command": "gh api repos/sholtomaud/vline-arrivals/rulesets",
+      "verify_command": "gh api repos/sholtomaud/arrivals/rulesets",
       "fixes": [
         {
           "path": "",
           "language": "shell",
-          "content": "gh api --method POST repos/sholtomaud/vline-arrivals/rulesets --input - <<'JSON'\n{\n  \"name\": \"Protect main for autonomous agents\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [\n    {\n      \"actor_id\": 5,\n      \"actor_type\": \"RepositoryRole\",\n      \"bypass_mode\": \"pull_request\"\n    }\n  ],\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"refs/heads/main\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"type\": \"pull_request\",\n      \"parameters\": {\n        \"required_approving_review_count\": 1,\n        \"dismiss_stale_reviews_on_push\": true,\n        \"require_code_owner_review\": true,\n        \"require_last_push_approval\": false,\n        \"required_review_thread_resolution\": true\n      }\n    },\n    {\n      \"type\": \"required_status_checks\",\n      \"parameters\": {\n        \"strict_required_status_checks_policy\": true,\n        \"required_status_checks\": [\n          {\n            \"context\": \"Proof Tamper Gate\"\n          }\n        ]\n      }\n    }\n  ]\n}\nJSON"
+          "content": "gh api --method POST repos/sholtomaud/arrivals/rulesets --input - <<'JSON'\n{\n  \"name\": \"Protect main for autonomous agents\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [\n    {\n      \"actor_id\": 5,\n      \"actor_type\": \"RepositoryRole\",\n      \"bypass_mode\": \"pull_request\"\n    }\n  ],\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"refs/heads/main\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"type\": \"pull_request\",\n      \"parameters\": {\n        \"required_approving_review_count\": 1,\n        \"dismiss_stale_reviews_on_push\": true,\n        \"require_code_owner_review\": true,\n        \"require_last_push_approval\": false,\n        \"required_review_thread_resolution\": true\n      }\n    },\n    {\n      \"type\": \"required_status_checks\",\n      \"parameters\": {\n        \"strict_required_status_checks_policy\": true,\n        \"required_status_checks\": [\n          {\n            \"context\": \"Proof Tamper Gate\"\n          }\n        ]\n      }\n    }\n  ]\n}\nJSON"
         }
       ]
     },
@@ -186,7 +186,7 @@
       "impact": "high",
       "blocks_autonomy": false,
       "status": "improve",
-      "evidence": "Pass rate 90%; failing now: Agentic Uplift, CI, Scrape and Deploy.",
+      "evidence": "Pass rate 88%; failing now: Agentic Uplift.",
       "why": "Agents operating on a red default branch compound failures instead of converging.",
       "recommendation": "Restore failing default-branch workflows before resuming autonomous resolution.",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.ci --repo .",
@@ -439,7 +439,7 @@
       "status": "recommended",
       "check_id": "branch-protection",
       "why": "Makes the CI verification & PR tamper gate checks an unbypassable merge boundary on GitHub.",
-      "command": "gh api --method POST repos/sholtomaud/vline-arrivals/rulesets --input - <<'JSON'\n{\n  \"name\": \"Protect main for autonomous agents\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [\n    {\n      \"actor_id\": 5,\n      \"actor_type\": \"RepositoryRole\",\n      \"bypass_mode\": \"pull_request\"\n    }\n  ],\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"refs/heads/main\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"type\": \"pull_request\",\n      \"parameters\": {\n        \"required_approving_review_count\": 1,\n        \"dismiss_stale_reviews_on_push\": true,\n        \"require_code_owner_review\": true,\n        \"require_last_push_approval\": false,\n        \"required_review_thread_resolution\": true\n      }\n    },\n    {\n      \"type\": \"required_status_checks\",\n      \"parameters\": {\n        \"strict_required_status_checks_policy\": true,\n        \"required_status_checks\": [\n          {\n            \"context\": \"Proof Tamper Gate\"\n          }\n        ]\n      }\n    }\n  ]\n}\nJSON"
+      "command": "gh api --method POST repos/sholtomaud/arrivals/rulesets --input - <<'JSON'\n{\n  \"name\": \"Protect main for autonomous agents\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [\n    {\n      \"actor_id\": 5,\n      \"actor_type\": \"RepositoryRole\",\n      \"bypass_mode\": \"pull_request\"\n    }\n  ],\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"refs/heads/main\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"type\": \"pull_request\",\n      \"parameters\": {\n        \"required_approving_review_count\": 1,\n        \"dismiss_stale_reviews_on_push\": true,\n        \"require_code_owner_review\": true,\n        \"require_last_push_approval\": false,\n        \"required_review_thread_resolution\": true\n      }\n    },\n    {\n      \"type\": \"required_status_checks\",\n      \"parameters\": {\n        \"strict_required_status_checks_policy\": true,\n        \"required_status_checks\": [\n          {\n            \"context\": \"Proof Tamper Gate\"\n          }\n        ]\n      }\n    }\n  ]\n}\nJSON"
     },
     {
       "id": "tamper-labels",
@@ -448,7 +448,7 @@
       "status": "recommended",
       "check_id": "pr-tamper-gate",
       "why": "Enables maintainer-controlled override labels (allow-test-change, allow-harness-change) and agent issue queues (agentic-uplift, agent-ready).",
-      "command": "gh label create allow-test-change -R sholtomaud/vline-arrivals --color B60205 --description \"Maintainer-approved change to locked tests\" --force\ngh label create allow-harness-change -R sholtomaud/vline-arrivals --color D93F0B --description \"Maintainer-approved change to verification harness\" --force\ngh label create agentic-uplift -R sholtomaud/vline-arrivals --color 0E8A16 --description \"Automated uplift finding tracked by agentic-uplift\" --force\ngh label create agent-ready -R sholtomaud/vline-arrivals --color 1D76DB --description \"Approved by maintainer for guarded autonomous resolution\" --force"
+      "command": "gh label create allow-test-change -R sholtomaud/arrivals --color B60205 --description \"Maintainer-approved change to locked tests\" --force\ngh label create allow-harness-change -R sholtomaud/arrivals --color D93F0B --description \"Maintainer-approved change to verification harness\" --force\ngh label create agentic-uplift -R sholtomaud/arrivals --color 0E8A16 --description \"Automated uplift finding tracked by agentic-uplift\" --force\ngh label create agent-ready -R sholtomaud/arrivals --color 1D76DB --description \"Approved by maintainer for guarded autonomous resolution\" --force"
     },
     {
       "id": "github-pages",
@@ -457,7 +457,7 @@
       "status": "done",
       "check_id": null,
       "why": "Publishes data/{status,audit,proof,gate}.json, schemas/*-v1.json, llms.txt, and the flight-deck cockpit.",
-      "command": "gh api --method POST repos/sholtomaud/vline-arrivals/pages -f build_type=workflow || gh api --method PUT repos/sholtomaud/vline-arrivals/pages -f build_type=workflow"
+      "command": "gh api --method POST repos/sholtomaud/arrivals/pages -f build_type=workflow || gh api --method PUT repos/sholtomaud/arrivals/pages -f build_type=workflow"
     },
     {
       "id": "allow-auto-merge",
@@ -466,7 +466,7 @@
       "status": "recommended",
       "check_id": null,
       "why": "Lets `gh pr merge --auto` queue routine dependency updates behind the required checks instead of waiting for a person.",
-      "command": "gh api --method PATCH repos/sholtomaud/vline-arrivals -F allow_auto_merge=true"
+      "command": "gh api --method PATCH repos/sholtomaud/arrivals -F allow_auto_merge=true"
     },
     {
       "id": "local-hooks",
@@ -493,7 +493,7 @@
       "status": "recommended",
       "check_id": "guarded-resolve-workflow",
       "why": "Allows .github/workflows/agent-resolve.yml to resolve agent-ready issues when the Proof-Aware circuit breaker opens.",
-      "command": "gh secret set ANTHROPIC_API_KEY -R sholtomaud/vline-arrivals"
+      "command": "gh secret set ANTHROPIC_API_KEY -R sholtomaud/arrivals"
     }
   ]
 }

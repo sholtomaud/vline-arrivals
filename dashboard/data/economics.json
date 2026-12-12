@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T20:01:30Z",
-  "repository": "sholtomaud/vline-arrivals",
+  "generated_at": "2026-12-12T09:44:47Z",
+  "repository": "sholtomaud/arrivals",
   "mode": "github",
   "price_table": {
     "version": "2026-11-23",
@@ -300,14 +300,14 @@
       },
       "measured_spent": null,
       "pace_per_day": {
-        "low": 51.82,
-        "high": 207.27
+        "low": 47.5,
+        "high": 190
       },
       "projected_month_end": {
-        "low": 1606.36,
-        "high": 6425.45
+        "low": 1472.5,
+        "high": 5890
       },
-      "days_elapsed": 11,
+      "days_elapsed": 12,
       "days_in_month": 31
     },
     "agentic": {
@@ -318,14 +318,14 @@
       },
       "measured_spent": 0,
       "pace_per_day": {
-        "low": 3.49,
-        "high": 34.91
+        "low": 3.2,
+        "high": 32
       },
       "projected_month_end": {
-        "low": 108.22,
-        "high": 1082.18
+        "low": 99.2,
+        "high": 992
       },
-      "days_elapsed": 11,
+      "days_elapsed": 12,
       "days_in_month": 31
     }
   },
@@ -345,7 +345,7 @@
   },
   "payoff": [
     {
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "readiness_score": 95,
       "monthly_savings": {
         "low": -289,

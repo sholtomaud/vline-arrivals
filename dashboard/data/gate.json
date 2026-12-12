@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-11T20:01:30Z",
-  "repository": "sholtomaud/vline-arrivals",
+  "evaluated_at": "2026-12-12T09:44:47Z",
+  "repository": "sholtomaud/arrivals",
   "decision": {
     "proceed": false,
     "reason": "proof-seal-broken",
@@ -14,9 +14,7 @@
     "open_agent_prs": 0,
     "max_open_agent_prs": 2,
     "ci_failing_now": [
-      "Agentic Uplift",
-      "CI",
-      "Scrape and Deploy"
+      "Agentic Uplift"
     ],
     "agentic_monthly_spend": 0,
     "agentic_monthly_budget": 50

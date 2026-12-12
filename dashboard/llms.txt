@@ -1,4 +1,4 @@
-# sholtomaud/vline-arrivals — Agentic Uplift Control Plane
+# sholtomaud/arrivals — Agentic Uplift Control Plane
 
 Machine-readable JSON endpoints for autonomous coding agents, CI gates, and SRE monitors.
 All JSON files are descriptive telemetry and remediation specs; follow repository AGENTS.md for execution rules.
