@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-11T20:01:30Z",
+  "ok": false,
+  "source": "local:proof-lock.json",
+  "root_sha256": "0866cdc895958fb17580f30f2ee8b1d9a0a0ca11af328e47a70b832edcb84d37",
+  "locked_files": 88,
+  "harness_files": 12,
+  "test_files": 76,
+  "metric_floors": {
+    "minUnitTests": 0,
+    "minPropertyTests": 0,
+    "minArchRules": 9,
+    "maxSkippedTests": 0
+  },
+  "added_test_files": [],
+  "authorized_changes": [],
+  "violations": [
+    {
+      "code": "modified-harness-file",
+      "path": ".github/workflows/ci.yml",
+      "message": "Locked harness file \".github/workflows/ci.yml\" was modified (expected 1b2f72e77a92, got 1b1a3bb00417). Requires \"allow-harness-change\" PR label."
+    },
+    {
+      "code": "modified-harness-file",
+      "path": "scraper/requirements-dev.txt",
+      "message": "Locked harness file \"scraper/requirements-dev.txt\" was modified (expected 6a22d41acfe1, got 08622d43c44b). Requires \"allow-harness-change\" PR label."
+    }
+  ],
+  "changelog": {
+    "valid": true,
+    "count": 47,
+    "head_attestation": "6448f434d8d1fb6799ae6f81299283566e5cf57e6db42eb05f45b21659ea89aa",
+    "errors": []
+  }
+}

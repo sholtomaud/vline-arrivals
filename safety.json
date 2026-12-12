@@ -1,0 +1,20 @@
+{
+  "builtAt": "2026-12-12T08:06:37.730Z",
+  "commit": "a7a3f5f",
+  "commitUrl": "https://github.com/sholtomaud/arrivals/commit/a7a3f5f63cdcdb4e52f29902804d83dcb3b61dd2",
+  "buildUrl": "https://github.com/sholtomaud/arrivals/actions/runs/48950276348",
+  "tests": {
+    "unit": 138,
+    "endToEnd": 64,
+    "screenshots": 7,
+    "scraper": 67
+  },
+  "sealedFiles": 88,
+  "attestation": {
+    "at": "2026-12-06T20:42:51Z",
+    "verdict": "PASS",
+    "sha256": "6448f434d8d1fb6799ae6f81299283566e5cf57e6db42eb05f45b21659ea89aa"
+  },
+  "thirdPartyCodeInApp": 0,
+  "contentSecurityPolicy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self';"
+}

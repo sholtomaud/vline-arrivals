@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "evaluated_at": "2026-12-11T20:01:30Z",
+  "repository": "sholtomaud/vline-arrivals",
+  "decision": {
+    "proceed": false,
+    "reason": "proof-seal-broken",
+    "message": "Paused: cryptographic proof-lock seal is missing or tampered. Autonomous edits are blocked until a maintainer restores integrity.",
+    "issue": null
+  },
+  "constraints": {
+    "proof_seal_ok": false,
+    "require_proof_seal": true,
+    "open_agent_prs": 0,
+    "max_open_agent_prs": 2,
+    "ci_failing_now": [
+      "Agentic Uplift",
+      "CI",
+      "Scrape and Deploy"
+    ],
+    "agentic_monthly_spend": 0,
+    "agentic_monthly_budget": 50
+  }
+}

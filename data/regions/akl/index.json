@@ -1,0 +1,162 @@
+{
+ "region": "akl",
+ "source": "https://gtfs.at.govt.nz/gtfs.zip",
+ "gtfs": {
+  "url": "https://gtfs.at.govt.nz/gtfs.zip",
+  "sha256": "a8b5c863e8361e901ffdc42a67b12f300bb05fbd446af380503f920d2c687729",
+  "builtOn": "2026-12-12",
+  "parserVersion": 8,
+  "routes": 4,
+  "licence": "Auckland Transport timetable data, licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0).",
+  "oddNames": {}
+ },
+ "hash": "29269ac0e98db1e52e9c0157c76e8b3022fc6ef87633a6e25d44cde7b4510e76",
+ "timetables": [
+  {
+   "id": "gtfs-akl-E-W-201",
+   "title": "E-W",
+   "url": "https://gtfs.at.govt.nz/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-11",
+   "validTo": "2027-01-02",
+   "sha256": "15d87376ef0f73ac1f0c165d2bd249d721cbc538a83af0baf1370701a1ba99ae",
+   "compact": "01c3e93c7cf1bf2b54e1a947b082e8f58f12caa57be14db9f238c890710971e3",
+   "stations": [
+    "Avondale",
+    "Baldwin Ave",
+    "Fruitvale Rd",
+    "Glen Eden",
+    "Glen Innes",
+    "Grafton",
+    "Henderson",
+    "Karanga-a-Hape",
+    "Kingsland",
+    "Manukau",
+    "Maungawhau",
+    "Meadowbank",
+    "Middlemore",
+    "Morningside",
+    "Mt Albert",
+    "New Lynn",
+    "Newmarket",
+    "Orakei",
+    "Otahuhu",
+    "Panmure",
+    "Papatoetoe",
+    "Puhinui",
+    "Ranui",
+    "Sturges Rd",
+    "Sunnyvale",
+    "Swanson",
+    "Sylvia Park",
+    "Te Waihorotiu",
+    "Waitemata"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-akl-HUIA-404",
+   "title": "HUIA",
+   "url": "https://gtfs.at.govt.nz/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-11",
+   "validTo": "2027-01-02",
+   "sha256": "b1a083224d79640ca561a16ecbff0d746b037e20ad34c9934cae91b2158d9438",
+   "compact": "1291c8c348bb544e191a501333d314623bfe9e510764059922fc2068c729d87b",
+   "stations": [
+    "Hamilton Frankton",
+    "Hamilton Rotokauri",
+    "Huntly",
+    "Puhinui",
+    "Pukekohe",
+    "The Strand, The Strand Train"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-akl-O-W-201",
+   "title": "O-W",
+   "url": "https://gtfs.at.govt.nz/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-11",
+   "validTo": "2027-01-02",
+   "sha256": "c3389d658bb6718ac93845fe1e47e411d7fa06546ec6396a86e27dbaa37871e3",
+   "compact": "4cd289d75f3adb953c2cc8c8684526fc28941e3ebec62425703194e9cd8b37ba",
+   "stations": [
+    "Avondale",
+    "Baldwin Ave",
+    "Ellerslie",
+    "Fruitvale Rd",
+    "Glen Eden",
+    "Grafton",
+    "Greenlane",
+    "Henderson",
+    "Kingsland",
+    "Maungawhau",
+    "Morningside",
+    "Mt Albert",
+    "New Lynn",
+    "Newmarket",
+    "Onehunga",
+    "Penrose",
+    "Remuera",
+    "Sunnyvale",
+    "Te Papapa"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  },
+  {
+   "id": "gtfs-akl-S-C-201",
+   "title": "S-C",
+   "url": "https://gtfs.at.govt.nz/gtfs.zip",
+   "source": "gtfs",
+   "temporary": false,
+   "validFrom": "2026-12-11",
+   "validTo": "2027-01-02",
+   "sha256": "f109f69749968bc01942a541bb7095766ee377e382afed7a9ff19827ede7718b",
+   "compact": "3731a029f3ecaebfddaccf9cff5134b3b82275e9822624b91aeb66cb921177ed",
+   "stations": [
+    "Drury",
+    "Ellerslie",
+    "Grafton",
+    "Greenlane",
+    "Homai",
+    "Karanga-a-Hape",
+    "Manukau",
+    "Manurewa",
+    "Maungawhau",
+    "Middlemore",
+    "Newmarket",
+    "Otahuhu",
+    "Paerata",
+    "Papakura",
+    "Papatoetoe",
+    "Parnell",
+    "Penrose",
+    "Puhinui",
+    "Pukekohe",
+    "Remuera",
+    "Takaanini",
+    "Te Mahia",
+    "Te Waihorotiu",
+    "Waitemata"
+   ],
+   "tables": 2,
+   "sections": [
+    "Train"
+   ]
+  }
+ ]
+}
